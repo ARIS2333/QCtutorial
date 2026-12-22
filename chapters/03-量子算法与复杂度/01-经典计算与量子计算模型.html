@@ -1,0 +1,19 @@
+<template id="models"><h1>经典计算与量子计算模型</h1>
+<div class="abstract"><strong>摘要</strong><p>从四项数据表区分判定、搜索和估计任务。布尔电路与可逆查询的对照说明，输入访问方式决定了哪些操作可计为一次查询，叠加查询的输出仍需经过干涉和测量才能读出。</p></div>
+<h2>输入的取得方式</h2>
+<p>同一张表可以对应不同的计算任务。给定四个位置 $00,01,10,11$，分别存放 $0,0,1,0$。判断表中是否有 1，找出 1 的位置，以及估计 1 所占的比例，要求的输出分别是一个判断、一个地址和一个数值。</p>
+
+<p>用 $f(x)$ 表示地址 $x$ 处的值。若表格直接交给算法，读取和存储数据都要计入成本。若只允许调用一个返回 $f(x)$ 的装置，则可以单独比较调用次数。后一种约定称为查询模型。装置内部如何得到答案，需要在实际实现时另行说明。</p>
+<p>经典确定性算法根据已读出的数据决定下一步。随机算法还可以依据随机数选择地址。例如等概率抽取一个位置，命中上表唯一的 1 的概率为 $1/4$。有放回地抽取两次，至少一次命中的概率为 $1-(3/4)^2=7/16$。</p>
+<h2>可逆查询的输出</h2>
+<p>量子电路用一组比特保存地址，这组比特称为地址寄存器。另设一位保存答案。对每个计算基输入，查询装置按 $|x,y\rangle\mapsto|x,y\oplus f(x)\rangle$ 工作。对前述四个地址制备等幅叠加，答案位初始为零，一次查询后得到</p>
+<div class="math">$$\tfrac12(|00,0\rangle+|01,0\rangle+|10,1\rangle+|11,0\rangle).$$</div>
+<p>此刻测量，得到 $10,1$ 的概率仍为 $1/4$。虽然四项都依赖函数值，一次测量只给出一条记录。量子算法还需要使不同分支发生干涉，让所求性质在少数测量结果上表现出来。</p>
+<h2>从小电路到算法</h2>
+<p>一个固定电路只容纳固定长度的输入。讨论输入规模增长时，需要给出随长度 $n$ 构造电路的统一规则。例如对每个地址位施加一次 $H$，无论 $n$ 多大都能从 $|0\rangle^{\otimes n}$ 制备 $2^n$ 项等幅叠加。同一个门重复作用于不同线，记为 $H^{\otimes n}$。描述这一步需要 $n$ 个门，输出也只包含 $n$ 个比特。</p>
+<h2>从布尔电路到可逆计算</h2>
+<p>经典布尔电路用与、或、非等逻辑门构造输出。例如只在地址 10 处取 1 的表可以写为 $f(a,b)=a\land\neg b$。一个非门和一个与门即可计算它。若只留下结果，输入 00、01、11 都会得到 0，无法从输出确定原输入。</p>
+<p>量子电路保留地址，用额外的一位 $y$ 记录结果。先翻转 B，以 A、B 同时为 1 为条件翻转 $y$，最后恢复 B。</p>
+<figure data-description="X(B) → Toffoli(A,B→Y) → X(B)。" class="quantum"><svg viewBox="0 0 342 204" style="width:342px" role="img" aria-label="可逆计算 a AND NOT b。查询后地址保持原值，答案位异或函数值。"><text x="39" y="44" text-anchor="middle" font-size="17">A  |a⟩</text><path d="M76 38H327" stroke="#305663" stroke-width="2" fill="none"/><text x="39" y="108" text-anchor="middle" font-size="17">B  |b⟩</text><path d="M76 102H327" stroke="#305663" stroke-width="2" fill="none"/><text x="39" y="172" text-anchor="middle" font-size="17">Y  |y⟩</text><path d="M76 166H327" stroke="#305663" stroke-width="2" fill="none"/><rect x="87" y="83" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="110" y="108" text-anchor="middle" font-size="17">X</text><path d="M184 38V166" stroke="#305663" stroke-width="2" fill="none"/><circle cx="184" cy="38" r="6" fill="#305663"/><circle cx="184" cy="102" r="6" fill="#305663"/><circle cx="184" cy="166" r="14" fill="white" stroke="#305663" stroke-width="2"/><path d="M170 166h28M184 152v28" stroke="#305663" stroke-width="2" fill="none"/><rect x="235" y="83" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="258" y="108" text-anchor="middle" font-size="17">X</text></svg><figcaption>图 3.1　可逆计算 a AND NOT b。查询后地址保持原值，答案位异或函数值。</figcaption></figure>
+<p>例如输入 $|10,0\rangle$ 依次变为 $|11,0\rangle$、$|11,1\rangle$ 和 $|10,1\rangle$。这三个门合起来实现一次查询。将其视为一个整体时统计的是调用次数，展开内部电路时统计的是基本门数。</p>
+</template>

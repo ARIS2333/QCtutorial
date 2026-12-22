@@ -1,0 +1,16 @@
+<template id="deutsch"><h1>Deutsch 算法</h1>
+<div class="abstract"><strong>摘要</strong><p>Deutsch 算法用一次相位查询和一次基变换取得两个函数值的异或。四种函数表的振幅演化说明，决定读数的是两项之间的相对符号，整体负号不携带可测信息。单次测量给出 $f(0)\oplus f(1)$，不能据此还原两个函数值。</p></div>
+<h2>两项函数表的判定问题</h2>
+<p>函数 $f$ 只有两个输入 0 和 1。两次经典读取可以确定整张表，但判定两项是否相同只需要得到 $f(0)\oplus f(1)$。Deutsch 算法将这一位信息编码为两个分支的相对相位。</p>
+<figure data-description="|01⟩ → H⊗H → U_f → H(x) → 测量 x" class="quantum"><svg viewBox="0 0 416 140" style="width:416px" role="img" aria-label="矩形 U_f 表示一次联合查询。只测量地址线。"><text x="39" y="44" text-anchor="middle" font-size="17">x  |0⟩</text><path d="M76 38H332" stroke="#305663" stroke-width="2" fill="none"/><path d="M332 36H401M332 40H401" stroke="#ab542f" stroke-width="2" fill="none"/><text x="39" y="108" text-anchor="middle" font-size="17">y  |1⟩</text><path d="M76 102H401" stroke="#305663" stroke-width="2" fill="none"/><rect x="87" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="110" y="44" text-anchor="middle" font-size="17">H</text><rect x="87" y="83" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="110" y="108" text-anchor="middle" font-size="17">H</text><rect x="152" y="17" width="64" height="106" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="184" y="76" text-anchor="middle" font-size="17">U_f</text><rect x="235" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="258" y="44" text-anchor="middle" font-size="17">H</text><rect x="309" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><path d="M318 45a14 14 0 0 1 28 0M332 45l10 -20" stroke="#305663" stroke-width="2" fill="none"/></svg><figcaption>图 3.5　矩形 U_f 表示一次联合查询。只测量地址线。</figcaption></figure>
+<h2>振幅的和与差</h2>
+<p>查询前的联合态是 $|+\rangle|-\rangle$。相位回踢后答案位始终为 $|-\rangle$，省略该因子，地址态为</p>
+<div class="math">$$\frac{(-1)^{f(0)}|0\rangle+(-1)^{f(1)}|1\rangle}{\sqrt2}.$$</div>
+<p>记 $s_j=(-1)^{f(j)}$。最后一个 $H$ 将地址变成</p>
+<div class="math">$$\frac{s_0+s_1}{2}|0\rangle+\frac{s_0-s_1}{2}|1\rangle.$$</div>
+<p>两个符号相同，差为零，必得 0。两个符号相反，和为零，必得 1。读数正好等于两项的异或。</p>
+<h2>四张输入表</h2>
+<table><tr><th>f(0)</th><th>f(1)</th><th>末态</th><th>读数</th></tr><tr><td>0</td><td>0</td><td>|0⟩</td><td>0</td></tr><tr><td>0</td><td>1</td><td>|1⟩</td><td>1</td></tr><tr><td>1</td><td>0</td><td>−|1⟩</td><td>1</td></tr><tr><td>1</td><td>1</td><td>−|0⟩</td><td>0</td></tr></table>
+<p>例如 $f(0)=1,f(1)=0$ 时，地址态从 $|+\rangle$ 变成 $-|-\rangle$，再变成 $-|1\rangle$。另一个非常值函数给出 $|1\rangle$。两者只差整体负号，测量无法区分。这正符合问题只要求判断两项是否相同的条件。</p>
+<p>任一确定性经典算法若只读一个位置，另一个位置仍可与它相同或不同。要求无误判时，经典最坏情况需要两次查询，量子电路需要一次。</p>
+</template>

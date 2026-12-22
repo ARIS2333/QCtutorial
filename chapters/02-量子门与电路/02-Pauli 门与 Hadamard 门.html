@@ -1,0 +1,16 @@
+<template id="hadamard"><h1>Pauli 门与 Hadamard 门</h1>
+<div class="abstract"><strong>摘要</strong><p>泡利门改变计算基分量的顺序或相位。Hadamard 门将两项振幅的和与差分配到不同输出端口，使原本不影响计算基计数的相对负号转化为可区分的读数。典型恒等式为 $HZH=X$，因此在计算基测量前加 $H$ 等效于测量 $X$。</p></div>
+<h2>三种泡利门</h2>
+<p>同一个泡利矩阵可以出现在两种不同的物理过程中。测量 $Z$ 时，仪器给出 $+1$ 或 $-1$。施加 $Z$ 门时，输入的第二个振幅变号，整个过程不产生经典读数。</p>
+
+<p>对输入 $|\psi\rangle=a|0\rangle+b|1\rangle$，由第 00 章的矩阵表示可得</p>
+<div class="math">$$\begin{aligned}X|\psi\rangle&amp;=b|0\rangle+a|1\rangle,\\Y|\psi\rangle&amp;=-ib|0\rangle+ia|1\rangle,\\Z|\psi\rangle&amp;=a|0\rangle-b|1\rangle.\end{aligned}$$</div>
+<p>例如 $X|+\rangle=|+\rangle$，因为两个振幅相同。$Z|+\rangle=|-\rangle$，虽然输出与输入正交，沿 $z$ 测量时却仍各占一半。</p>
+<h2>将相位差转换为读数</h2>
+<p>Hadamard 门把计算基变到 $x$ 基。把 $|+\rangle$ 与 $|-\rangle$ 依次写成矩阵的两列，得到</p>
+<div class="math">$$H=\frac1{\sqrt2}\begin{pmatrix}1&amp;1\\1&amp;-1\end{pmatrix},\qquad H\binom ab=\frac1{\sqrt2}\binom{a+b}{a-b}.$$</div>
+<p>这里 $H$ 是门的名称。它满足 $H^\dagger=H$ 且 $H^2=I$，所以 $H|+\rangle=|0\rangle$，$H|-\rangle=|1\rangle$。在计算基测量前插入 $H$，就能读出原态在 $x$ 基中的分量。</p>
+<figure data-description="|0⟩ → H → Z → H → 测量" class="quantum"><svg viewBox="0 0 416 76" style="width:416px" role="img" aria-label="中间的 Z 使输出从确定的 0 变成确定的 1。"><text x="39" y="44" text-anchor="middle" font-size="17">A  |0⟩</text><path d="M76 38H332" stroke="#305663" stroke-width="2" fill="none"/><path d="M332 36H401M332 40H401" stroke="#ab542f" stroke-width="2" fill="none"/><rect x="87" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="110" y="44" text-anchor="middle" font-size="17">H</text><rect x="161" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="184" y="44" text-anchor="middle" font-size="17">Z</text><rect x="235" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="258" y="44" text-anchor="middle" font-size="17">H</text><rect x="309" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><path d="M318 45a14 14 0 0 1 28 0M332 45l10 -20" stroke="#305663" stroke-width="2" fill="none"/></svg><figcaption>图 2.3　中间的 Z 使输出从确定的 0 变成确定的 1。</figcaption></figure>
+<div class="math">$$|0\rangle\xrightarrow{H}|+\rangle\xrightarrow{Z}|-\rangle\xrightarrow{H}|1\rangle.$$</div>
+<p>最后一个门的上分量为 $(1-1)/2=0$，下分量为 $(1+1)/2=1$。若省略 $Z$，相消与相长的位置恰好交换。对另一个基矢，$HZH|1\rangle=|0\rangle$。两个基矢上的作用共同确定了恒等式 $HZH=X$。</p>
+</template>

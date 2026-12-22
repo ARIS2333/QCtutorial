@@ -1,0 +1,20 @@
+<template id="clone"><h1>不可克隆定理</h1>
+<div class="abstract"><strong>摘要</strong><p>受控非门能复制计算基标签，对叠加输入却可能产生纠缠。利用幺正演化保持内积的性质，即使允许复制装置保留额外信息，也能证明它无法确定性地完美复制两个不同的非正交纯态。若两个输入的内积模为 $s$，完美复制要求 $s\le s^2$，因此排除了 $0&lt;s&lt;1$ 的情形。</p></div>
+<h2>复制两个基矢</h2>
+<p>沿 $z$ 轴自旋向上与向下的态彼此正交。测量 $S_z$ 就能确定是哪一个态，据此可以再制备一份。若输入还可能是 $|+\rangle$，同一次测量就可能改变输入。不可克隆定理说明，任何确定性的物理过程都无法完美复制任意未知纯态。</p>
+
+<p>设 A 保存输入，B 初始为 $|0\rangle$。定义一个变换，若 A 为 1 就翻转 B，否则保持 B 不动。这是受控非门，它把 $|00\rangle,|01\rangle$ 留在原处，交换 $|10\rangle,|11\rangle$，所以保持内积。</p>
+<p>对输入 $|0\rangle$ 与 $|1\rangle$，输出分别为 $|00\rangle$ 和 $|11\rangle$。若 A 处于叠加态，线性决定了输出：</p>
+<div class="math">$$U(|+\rangle|0\rangle)=\frac{|00\rangle+|11\rangle}{\sqrt2}.$$</div>
+<p>两份独立的 $|+\rangle$ 则应当是</p>
+<div class="math">$$|+\rangle|+\rangle=\frac{|00\rangle+|01\rangle+|10\rangle+|11\rangle}{2}.$$</div>
+<p>两者在 $z$ 基下的联合统计不同。实际输出中两位永远相同，理想的两份拷贝只有一半概率相同。取偏迹也可见，实际输出的每一侧都是 $I/2$。</p>
+<h2>任意复制装置的限制</h2>
+<p>设装置还包含初始状态为 $|m\rangle$ 的内部系统。把环境也计入后，封闭整体按幺正变换演化。若能复制两个可能输入，允许装置最终状态随输入改变，则</p>
+<div class="math">$$\begin{aligned}|\psi\rangle|0\rangle|m\rangle&\longmapsto|\psi\rangle|\psi\rangle|m_\psi\rangle,\\|\phi\rangle|0\rangle|m\rangle&\longmapsto|\phi\rangle|\phi\rangle|m_\phi\rangle.\end{aligned}$$</div>
+<p>完美拷贝要求输出的两份态均为纯态，因此由施密特分解，它们与装置之间不能仍有纠缠。上式的乘积形式不限制装置保留额外信息。</p>
+<p>幺正演化保持两个输入之间的内积。对等式两边取模，记 $s=|\langle\psi|\phi\rangle|$，则</p>
+<div class="math">$$s=s^2|\langle m_\psi|m_\phi\rangle|\le s^2.$$</div>
+<p>若 $0 &lt; s &lt; 1$，则 $s^2 &lt; s$，矛盾。$s=0$ 对应可以完全区分的正交态，$s=1$ 对应同一物理态。已知一份制备方法时，独立重复该方法可以得到任意多份样本。定理限制的是仅凭未知输入本身进行的普适、确定、精确复制。</p>
+<p>以 $|0\rangle$ 和 $|+\rangle$ 为例，输入的内积模为 $1/\sqrt2$。两份完美拷贝的内积模却只有 $1/2$。即使装置最终处于完全相同的状态，输出整体的内积模也至多为 $1/2$，无法保持输入的 $1/\sqrt2$。</p>
+</template>

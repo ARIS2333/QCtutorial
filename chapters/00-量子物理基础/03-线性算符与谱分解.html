@@ -1,0 +1,40 @@
+<template id="operators"><h1>线性算符与谱分解</h1>
+<div class="abstract"><strong>摘要</strong><p>谱分解用同一组本征矢描述厄米算符。对一般矩阵，奇异值分解分别选择输入和输出基，极分解则把正半定伸缩与幺正变换分开。两种描述都能解释矩阵如何改变向量的长度与方向。</p></div>
+<h2>从基矢写出矩阵</h2>
+<p>沿 $z$ 轴测量时，两个通道对应不同读数。把通道与读数一同写进一个矩阵，便得到自旋算符 $S_z$。它对上态乘以 $+\hbar/2$，对下态乘以 $-\hbar/2$。</p>
+
+
+<p>算符是一条把向量变成另一个向量的规则。所谓线性，是指先把向量相加再作用，与分别作用后再相加结果相同，数乘的系数也可以直接提出。因此</p>
+<div class="math">$$A(\alpha|0\rangle+\beta|1\rangle)=\alpha A|0\rangle+\beta A|1\rangle.$$</div>
+<p>线性算符对一组基矢的作用完全决定了它对任意向量的作用。矩阵的第一列是 $A|0\rangle$ 的坐标，第二列是 $A|1\rangle$ 的坐标。矩阵乘积 $AB$ 表示先作用 $B$，再作用 $A$。</p>
+<div class="math">$$S_z=\frac{\hbar}{2}\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad S_z\begin{pmatrix}\alpha\\\beta\end{pmatrix}=\frac{\hbar}{2}\begin{pmatrix}\alpha\\-\beta\end{pmatrix}.$$</div>
+<p>第一项和第二项各自乘上相应的读数。这个矩阵乘法同时保留两个分量，实际测量则只记录一个结果。</p>
+<h2>本征矢与本征值</h2>
+<p>沿 $z$ 轴的自旋分量、能量等可以测量的物理量统称为可观测量。量子力学用厄米算符表示它们。符号 $A^\dagger$ 表示对矩阵转置并取复共轭，厄米条件为 $A^\dagger=A$。例如 $S_z$ 是实对角矩阵，转置与复共轭都不会改变它。</p>
+<p>有些向量经过算符作用，结果恰好是自身的一个倍数。若归一化矢量满足 $A|u\rangle=a|u\rangle$，就称它为本征矢，对应的数 $a$ 称为本征值。由于 $a=\langle u|A|u\rangle$，取复共轭得 $a^*=\langle u|A^\dagger|u\rangle=a$，故本征值为实数。</p>
+<p>理想测量能读出的数就是这些本征值。在对应的本征态上测量，必定得到该值。例如，$|0\rangle$ 是 $S_z$ 的本征矢，本征值为 $\hbar/2$。若几个线性无关的本征矢对应相同的本征值，就称这个本征值简并。单位矩阵就是一个例子，它对所有向量都给出同一个倍数 $1$。</p>
+<h2>谱分解</h2>
+<p>厄米矩阵的谱定理保证可以选取一组正交归一的本征基。设第 $j$ 个基矢为 $|u_j\rangle$，对应本征值为 $a_j$。由完备性关系可得</p>
+<div class="math">$$A=AI=\sum_j A|u_j\rangle\langle u_j|=\sum_j a_j|u_j\rangle\langle u_j|.$$</div>
+<p>这称为谱分解。每个外积都是一个投影算符，只保留沿该基矢的分量。对 $S_z$，这个式子只有两项：</p>
+<div class="math">$$S_z=\frac{\hbar}{2}|0\rangle\langle0|-\frac{\hbar}{2}|1\rangle\langle1|.$$</div>
+<h2>迹与对角矩阵</h2>
+<p>迹 $\operatorname{Tr}$ 是矩阵对角元之和。在本征基下，它等于本征值之和。例如 $S_z$ 的两个本征值相反，迹为零。</p>
+
+<h2>矩阵指数与幺正变换</h2>
+<p>矩阵指数由幂级数 $e^A=I+A+A^2/2!+\cdots$ 定义。由于 $A^n|u_j\rangle=a_j^n|u_j\rangle$，逐项求和可得 $e^A|u_j\rangle=e^{a_j}|u_j\rangle$。例如</p>
+<div class="math">$$\exp\begin{pmatrix}i\theta&0\\0&-i\theta\end{pmatrix}=\begin{pmatrix}e^{i\theta}&0\\0&e^{-i\theta}\end{pmatrix}.$$</div>
+<p>两个对角元的模都为一，这个矩阵只改变相位，保持向量的长度。一般地，满足 $U^\dagger U=I$ 的矩阵称为幺正矩阵。变换后的长度平方为 $\langle\psi|U^\dagger U|\psi\rangle=1$，归一化因而得到保持。</p>
+
+<h2>一般矩阵的伸缩与换向</h2>
+<p>厄米矩阵可以在一组正交基中对角化。对一般矩阵，输入方向和输出方向可能不同。例如</p>
+<div class="math">$$B=\begin{pmatrix}0&amp;1\\1/2&amp;0\end{pmatrix},\qquad B|0\rangle=\tfrac12|1\rangle,\quad B|1\rangle=|0\rangle.$$</div>
+<p>沿第一个基矢的长度减半，沿第二个基矢的长度不变，两个方向最后交换。这个过程可写成 $B=WP$，其中</p>
+<div class="math">$$P=\begin{pmatrix}1/2&amp;0\\0&amp;1\end{pmatrix},\qquad W=\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}.$$</div>
+<figure class="plate" data-description="输入 0 的长度先减半再转到方向 1。输入 1 长度不变，转到方向 0。"><svg viewBox="0 0 520 148" role="img" aria-label="输入 0 的长度先减半再转到方向 1。输入 1 长度不变，转到方向 0。"><text x="80" y="24" text-anchor="middle" font-size="17" fill="#164f4b">输入</text><line x1="40" y1="126" x2="141" y2="126" stroke="#568982" stroke-width="2"/><line x1="40" y1="126" x2="40" y2="39" stroke="#568982" stroke-width="2"/><line x1="40" y1="126" x2="108" y2="126" stroke="#087267" stroke-width="4"/><circle cx="108" cy="126" r="5" fill="#087267"/><text x="124" y="120" text-anchor="middle" font-size="17" fill="#087267">0</text><line x1="40" y1="126" x2="40" y2="58" stroke="#b44a28" stroke-width="4"/><circle cx="40" cy="58" r="5" fill="#b44a28"/><text x="56" y="52" text-anchor="middle" font-size="17" fill="#b44a28">1</text><text x="254" y="24" text-anchor="middle" font-size="17" fill="#164f4b">P · 伸缩</text><line x1="214" y1="126" x2="315" y2="126" stroke="#568982" stroke-width="2"/><line x1="214" y1="126" x2="214" y2="39" stroke="#568982" stroke-width="2"/><line x1="214" y1="126" x2="248" y2="126" stroke="#087267" stroke-width="4"/><circle cx="248" cy="126" r="5" fill="#087267"/><text x="264" y="120" text-anchor="middle" font-size="17" fill="#087267">0</text><line x1="214" y1="126" x2="214" y2="58" stroke="#b44a28" stroke-width="4"/><circle cx="214" cy="58" r="5" fill="#b44a28"/><text x="230" y="52" text-anchor="middle" font-size="17" fill="#b44a28">1</text><text x="428" y="24" text-anchor="middle" font-size="17" fill="#164f4b">W · 换向</text><line x1="388" y1="126" x2="489" y2="126" stroke="#568982" stroke-width="2"/><line x1="388" y1="126" x2="388" y2="39" stroke="#568982" stroke-width="2"/><line x1="388" y1="126" x2="388" y2="92" stroke="#087267" stroke-width="4"/><circle cx="388" cy="92" r="5" fill="#087267"/><text x="404" y="86" text-anchor="middle" font-size="17" fill="#087267">0</text><line x1="388" y1="126" x2="456" y2="126" stroke="#b44a28" stroke-width="4"/><circle cx="456" cy="126" r="5" fill="#b44a28"/><text x="472" y="120" text-anchor="middle" font-size="17" fill="#b44a28">1</text></svg><figcaption>图 0.2　同色线段跟踪同一输入基矢。长度变化由 P 决定，W 交换坐标方向。</figcaption></figure>
+<p>这种先伸缩、再做幺正变换的写法称为极分解。对方阵，$P$ 是半正定矩阵，即本征值均非负的厄米矩阵，$W$ 可取为幺正矩阵。由 $B^\dagger B=P W^\dagger W P=P^2$，可得 $P=\sqrt{B^\dagger B}$。这里的平方根保留本征矢，对每个本征值取非负平方根。</p>
+<h2>奇异值从哪里来</h2>
+<p>若 $P|v_j\rangle=s_j|v_j\rangle$，令 $|u_j\rangle=W|v_j\rangle$，便有 $B|v_j\rangle=s_j|u_j\rangle$。将输入基和输出基分别排成矩阵 $V$ 和 $U$，得到奇异值分解（SVD）</p>
+<div class="math">$$B=U\Sigma V^\dagger,\qquad \Sigma_{jj}=s_j.$$</div>
+<p>本例中 $B^\dagger B$ 的对角元为 $1/4,1$，相应的奇异值为 $1/2,1$。矩阵 $B$ 本身的本征值却为 $\pm1/\sqrt2$。本征值描述方向不变时的倍数，奇异值描述一组正交输入方向上的长度变化。由于 $B$ 会缩短某些向量，它不能单独表示封闭系统的一次幺正演化。</p>
+</template>

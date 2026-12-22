@@ -1,0 +1,23 @@
+<template id="chsh"><h1>贝尔不等式与 CHSH 不等式</h1>
+<div class="abstract"><strong>摘要</strong><p>两侧各选两个测量方向，四组相关系数组成 CHSH 统计量。在测量选择独立于共享信息的局域模型中，其绝对值至多为 2。贝尔态在特定夹角下可达到 2√2，同时各侧的局部读数仍然均匀。采用 $S=E_{00}+E_{01}+E_{10}-E_{11}$，每组相关系数是两侧读数乘积的平均值。</p></div>
+<h2>四组独立的测量记录</h2>
+<p>贝尔态沿同一方向测得相同读数的现象，在某些方向上可以用两侧预先共享的一份记录来解释。贝尔不等式限制了这类局域模型在多组测量方向上能够同时产生的相关性。CHSH 不等式采用每侧两个方向，每次实验只选其中一个。</p>
+
+<p>每轮向两侧各发送一个粒子。A 侧独立选择 $A_0$ 或 $A_1$，B 侧选择 $B_0$ 或 $B_1$。把自旋读数除以 $\hbar/2$，两边的结果 $a,b$ 都是 $\pm1$。对固定的设置对 $(i,j)$，定义</p>
+<div class="math">$$E_{ij}=\langle ab\rangle_{ij}=P(a=b\mid i,j)-P(a\ne b\mid i,j).$$</div>
+<p>例如某组中 85% 的读数相同，其余相反，则 $E_{ij}=0.70$。四组统计各自产生一个平均值，按约定组合成 $S=E_{00}+E_{01}+E_{10}-E_{11}$。</p>
+<h2>局域模型的上限</h2>
+<p>假定每轮有一份共享信息 $\lambda$，其分布独立于两侧的设置选择。给定 $\lambda$ 后，每侧结果只由本侧设置与本地随机性决定。把产生随机结果所需的随机数也并入 $\lambda$，即可为该轮的四种本地选择分别指定 $a_0,a_1,b_0,b_1$。</p>
+<p>对每一份这样的记录，组合值为</p>
+<div class="math">$$s=a_0(b_0+b_1)+a_1(b_0-b_1).$$</div>
+<p>若 $b_0=b_1$，第二个括号为零，第一个为 $\pm2$。若两者相反，两个括号的角色互换。因此每份记录都有 $s=\pm2$。四组实验抽取同一分布的共享信息，取平均后必有 $|S|\le2$。</p>
+<h2>贝尔态的预测</h2>
+<p>取 $|\Phi^+\rangle$。在 $xz$ 平面中从 $z$ 轴向 $x$ 轴量角，角度 $\theta$ 对应的测量算符为 $M(\theta)=Z\cos\theta+X\sin\theta$。选择</p>
+<div class="math">$$A_0=Z,\quad A_1=X,\quad B_0=\frac{Z+X}{\sqrt2},\quad B_1=\frac{Z-X}{\sqrt2}.$$</div>
+<figure data-description="A₀、A₁、B₀、B₁ 相对 z 轴的角度分别为 0°、90°、45°、−45°。" class="plate"><svg viewBox="0 0 520 264" role="img" aria-label="两侧使用相同的坐标方向。B 的两条测量轴分别偏离 z 轴 ±45°。"><line x1="15" y1="144" x2="235" y2="144" stroke="#87aaa5" stroke-width="2"/><line x1="125" y1="34" x2="125" y2="254" stroke="#87aaa5" stroke-width="2"/><text x="247" y="149" text-anchor="middle" fill="#234843" font-size="18">x</text><text x="125" y="29" text-anchor="middle" fill="#234843" font-size="18">z</text><line x1="276" y1="144" x2="496" y2="144" stroke="#87aaa5" stroke-width="2"/><line x1="386" y1="34" x2="386" y2="254" stroke="#87aaa5" stroke-width="2"/><text x="508" y="149" text-anchor="middle" fill="#234843" font-size="18">x</text><text x="386" y="29" text-anchor="middle" fill="#234843" font-size="18">z</text><line x1="125" y1="144" x2="125" y2="60" stroke="#087267" stroke-width="4"/><circle cx="125" cy="60" r="6" fill="#087267" /><text x="148" y="47" text-anchor="middle" fill="#087267" font-size="18">A₀</text><line x1="125" y1="144" x2="209" y2="144" stroke="#087267" stroke-width="4"/><circle cx="209" cy="144" r="6" fill="#087267" /><text x="209" y="131" text-anchor="middle" fill="#087267" font-size="18">A₁</text><line x1="386" y1="144" x2="446" y2="84" stroke="#c45b32" stroke-width="4"/><circle cx="446" cy="84" r="6" fill="#c45b32" /><text x="446" y="71" text-anchor="middle" fill="#c45b32" font-size="18">B₀</text><line x1="386" y1="144" x2="326" y2="84" stroke="#c45b32" stroke-width="4"/><circle cx="326" cy="84" r="6" fill="#c45b32" /><text x="326" y="71" text-anchor="middle" fill="#c45b32" font-size="18">B₁</text></svg><figcaption>图 1.10　两侧使用相同的坐标方向。B 的两条测量轴分别偏离 z 轴 ±45°。</figcaption></figure>
+<p>$Z\otimes Z$ 保持 $|00\rangle,|11\rangle$ 不变，$X\otimes X$ 交换两项，所以二者在 $|\Phi^+\rangle$ 中的期望值均为 1。交叉项 $Z\otimes X$ 与 $X\otimes Z$ 将态映到 $|01\rangle,|10\rangle$ 张成的正交空间，期望值为零。展开两个测量算符的张量积得</p>
+<div class="math">$$E(\alpha,\beta)=\cos\alpha\cos\beta+\sin\alpha\sin\beta=\cos(\alpha-\beta).$$</div>
+<p>前三组夹角均为 $45^\circ$，最后一组为 $135^\circ$，所以</p>
+<div class="math">$$S=\frac1{\sqrt2}+\frac1{\sqrt2}+\frac1{\sqrt2}-\left(-\frac1{\sqrt2}\right)=2\sqrt2.$$</div>
+<p>这个值超过局域模型的上限。每一侧的约化态仍为 $I/2$，单独记录的正负结果始终各占一半。只有双方交换设置和读数、对齐相应的实验轮次后，才能计算上述相关性。任一方都无法靠改变自己的测量方向向另一方传递信息。</p>
+</template>

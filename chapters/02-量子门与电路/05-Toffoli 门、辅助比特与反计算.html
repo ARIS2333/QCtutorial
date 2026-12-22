@@ -1,0 +1,16 @@
+<template id="uncompute"><h1>Toffoli 门、辅助比特与反计算</h1>
+<div class="abstract"><strong>摘要</strong><p>Toffoli 门可将逻辑与写入辅助位。施加条件相位后逆向撤销计算，能够保留所需的相位并清除临时记录。比较两种处理方式下的联合测量概率，可以看出直接丢弃辅助位对干涉的影响。写入逻辑与、对辅助位施加 $Z$、再撤销写入，等效于对两个输入位执行 CZ。</p></div>
+<h2>可逆地记录一个条件</h2>
+<p>计算过程中，临时结果可能记录了不同分支的来源。只要这些记录仍然可区分，输入寄存器上的干涉就会受影响。</p>
+
+<p>Toffoli 门有两个控制位，只有两者均为 1 时才翻转目标位。它把 $|a,b,t\rangle$ 映到 $|a,b,t\oplus ab\rangle$。若辅助位 $t$ 初始为零，输出就记录了逻辑与 $ab$。再次施加同一门，辅助位恢复为零。</p>
+<figure data-description="|++0⟩ → Toffoli(A,B→t) → Z(t) → Toffoli(A,B→t)" class="quantum"><svg viewBox="0 0 342 204" style="width:342px" role="img" aria-label="写入条件、施加相位、清除条件。最后一条线恢复到初态。"><text x="39" y="44" text-anchor="middle" font-size="17">A  |+⟩</text><path d="M76 38H327" stroke="#305663" stroke-width="2" fill="none"/><text x="39" y="108" text-anchor="middle" font-size="17">B  |+⟩</text><path d="M76 102H327" stroke="#305663" stroke-width="2" fill="none"/><text x="39" y="172" text-anchor="middle" font-size="17">t  |0⟩</text><path d="M76 166H327" stroke="#305663" stroke-width="2" fill="none"/><path d="M110 38V166" stroke="#305663" stroke-width="2" fill="none"/><circle cx="110" cy="38" r="6" fill="#305663"/><circle cx="110" cy="102" r="6" fill="#305663"/><circle cx="110" cy="166" r="14" fill="white" stroke="#305663" stroke-width="2"/><path d="M96 166h28M110 152v28" stroke="#305663" stroke-width="2" fill="none"/><rect x="161" y="147" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="184" y="172" text-anchor="middle" font-size="17">Z</text><path d="M258 38V166" stroke="#305663" stroke-width="2" fill="none"/><circle cx="258" cy="38" r="6" fill="#305663"/><circle cx="258" cy="102" r="6" fill="#305663"/><circle cx="258" cy="166" r="14" fill="white" stroke="#305663" stroke-width="2"/><path d="M244 166h28M258 152v28" stroke="#305663" stroke-width="2" fill="none"/></svg><figcaption>图 2.8　写入条件、施加相位、清除条件。最后一条线恢复到初态。</figcaption></figure>
+<p>四个输入分支的演化可以逐项表示为</p>
+<div class="math">$$|a,b,0\rangle\longmapsto|a,b,f\rangle\longmapsto(-1)^f|a,b,f\rangle\longmapsto(-1)^f|a,b,0\rangle.$$</div>
+<p>其中 $f=a\cdot b$ 是两位的逻辑与。例如 $|110\rangle$ 依次变为 $|111\rangle$、$-|111\rangle$、$-|110\rangle$。其余三种输入的相位不变。最终 A、B 上实现了 CZ。</p>
+<h2>忽略辅助位的代价</h2>
+<p>把输入改为 $(|00\rangle+|11\rangle)/\sqrt2$。在第二个 Toffoli 之前，三比特态为 $(|000\rangle-|111\rangle)/\sqrt2$。若丢弃辅助位，交叉项因 $\langle0|1\rangle=0$ 消失，A、B 的约化态为</p>
+<div class="math">$$\rho_{AB}=\tfrac12(|00\rangle\langle00|+|11\rangle\langle11|).$$</div>
+<p>完成反计算后，输出为 $|\Phi^-\rangle|0\rangle$。两种情形沿 $z$ 测量结果相同，沿 $x$ 同时测量时，前者两位相反的概率为 $1/2$，后者为 1。</p>
+<p>一般地，若写入临时信息的电路为 $V$，清除这份信息需要按相反次序施加各门的逆，即 $V^\dagger$。上述例子中间的相位操作保留了所有计算基标签，因此逆电路仍能逐项清除记录。</p>
+</template>

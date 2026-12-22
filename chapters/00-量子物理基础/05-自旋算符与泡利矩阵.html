@@ -1,0 +1,50 @@
+<template id="spin"><h1>自旋算符与泡利矩阵</h1>
+<div class="abstract"><strong>摘要</strong><p>以 z 轴自旋本征态为基，由分束概率、相位约定和角动量对易关系确定三个自旋矩阵及其测量基。提出共同因子后得到泡利矩阵，可据此表示任意方向的自旋分量。采用 $S_k=\hbar\sigma_k/2$，沿 $y$ 向上的态为 $(|0\rangle+i|1\rangle)/\sqrt2$。</p></div>
+<h2>从分束结果确定测量基</h2>
+<p>同一束粒子可以沿不同方向接受测量。为了比较这些测量，固定有序基 $(|0\rangle,|1\rangle)$，把三个自旋分量 $S_z,S_x,S_y$ 都写在这组基下。</p>
+
+
+<p>对沿 $x$ 轴自旋向上的粒子测量 $S_z$，得到 $+\hbar/2$ 和 $-\hbar/2$ 的概率均为 $1/2$。根据玻恩规则，该态在 $z$ 基下的两个分量的模均为 $1/\sqrt2$。两个 $z$ 基矢各自的相位可以自由选取。约定它们的相位，使这个态的两个分量都为正实数。沿 $x$ 向下的态必须与它正交，因而可以取</p>
+<div class="math">$$|+\rangle=\frac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix},\qquad |-\rangle=\frac1{\sqrt2}\begin{pmatrix}1\\-1\end{pmatrix}.$$</div>
+<p>标签 $j,l$ 对应的两列的内积为 $(1-1)/2=0$。用第 3 节的谱分解，把两个投影分别乘上它们的读数，得到</p>
+<div class="math">$$\begin{aligned}S_x&=\frac{\hbar}{2}(|+\rangle\langle+|-|-\rangle\langle-|)\\
+&=\frac{\hbar}{4}\left[\begin{pmatrix}1&1\\1&1\end{pmatrix}-\begin{pmatrix}1&-1\\-1&1\end{pmatrix}\right]
+=\frac{\hbar}{2}\begin{pmatrix}0&1\\1&0\end{pmatrix}.\end{aligned}$$</div>
+<p>上述相位约定固定了 $S_x$ 的矩阵形式。在同一组基矢下，$S_y$ 的矩阵形式由 $S_z$ 与 $S_x$ 的对易关系确定。</p>
+<h2>角动量的对易关系</h2>
+<p>记 $[A,B]=AB-BA$。作用于向量时，第一项先做 $B$ 再做 $A$，第二项次序相反。若两种次序总给出相同的结果，就说两个算符对易。</p>
+<p>仅凭 $S_z$ 的两个读数无法推出另外两个分量。还需要自旋作为角动量所满足的物理规律。在右手坐标系中，角动量的对易关系为</p>
+<div class="math">$$[S_x,S_y]=i\hbar S_z,\quad [S_y,S_z]=i\hbar S_x,\quad [S_z,S_x]=i\hbar S_y.$$</div>
+<p>第二个横向分量可以直接从第三条关系求出。将 $S_z$ 和刚求得的 $S_x$ 按两种次序相乘，得到</p>
+<div class="math">$$S_z S_x=\frac{\hbar^2}{4}\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad S_x S_z=-S_z S_x.$$</div>
+<p>所以两者相减等于第一项的两倍。再除以 $i\hbar$，并用 $1/i=-i$，便有</p>
+<div class="math">$$S_y=\frac{[S_z,S_x]}{i\hbar}=\frac{\hbar}{2}\begin{pmatrix}0&-i\\i&0\end{pmatrix}.$$</div>
+<p>右上角和左下角互为复共轭，因而 $S_y$ 仍是厄米矩阵。</p>
+<h2>沿 $x$ 轴的测量基</h2>
+<p>将本征态写为 $a|0\rangle+b|1\rangle$，则本征方程为</p>
+<div class="math">$$\frac{\hbar}{2}\begin{pmatrix}b\\a\end{pmatrix}=\lambda\begin{pmatrix}a\\b\end{pmatrix}.$$</div>
+<p>令 $t=2\lambda/\hbar$。上面一行给出 $b=ta$，下面一行给出 $a=tb$。把前式代入后式，得到 $a=t^2a$。若 $a=0$，则 $b$ 也为零，不能表示归一化的态。因此 $t^2=1$，即 $\lambda^2=\hbar^2/4$。正、负本征值分别对应 $b=a$ 和 $b=-a$。由归一化条件 $|a|^2+|b|^2=1$，选取 $a$ 为正实数，得到</p>
+<div class="math">$$
+\lambda_\pm=\pm\hbar/2,\qquad
+|\pm\rangle=\frac{|0\rangle\pm|1\rangle}{\sqrt2}.
+$$</div>
+<h2>沿 $y$ 轴的测量基</h2>
+<p>设本征矢的两个分量为 $a,b$。列向量在 $S_y$ 的作用下满足</p>
+<div class="math">$$\frac{\hbar}{2}\begin{pmatrix}-ib\\ia\end{pmatrix}=\lambda\begin{pmatrix}a\\b\end{pmatrix}.$$</div>
+<p>令 $t=2\lambda/\hbar$，则 $-ib=ta$、$ia=tb$。将第一式写成 $b=ita$，代入第二式得 $t^2=1$。因此本征值仍为 $\pm\hbar/2$，但相应的分量关系为 $b=\pm ia$。归一化后得到</p>
+<div class="math">$$|\pm y\rangle=\frac{|0\rangle\pm i|1\rangle}{\sqrt2}.$$</div>
+<p>两个方向的正本征态 $|+\rangle$ 和 $|+y\rangle$ 在 $z$ 基中的相对相位分别为 $0$ 和 $\pi/2$。对第 2 节的等幅叠加态，取左矢时 $i$ 变成 $-i$，因此</p>
+<div class="math">$$\begin{aligned}
+P(+x)&=\left|\frac{1+e^{i\varphi}}2\right|^2=\frac{1+\cos\varphi}2,\\
+P(+y)&=\left|\frac{1-ie^{i\varphi}}2\right|^2=\frac{1+\sin\varphi}2.
+\end{aligned}$$</div>
+<p>例如 $\varphi=\pi/2$ 时，沿 $z$ 和 $x$ 轴测量均得到各半的概率，沿 $y$ 轴却必定得到 $+\hbar/2$。这给出了相对相位可由测量区分的具体例子。</p>
+<h2>泡利矩阵与任意方向的自旋</h2>
+<p>从三个自旋矩阵中提出共同的 $\hbar/2$，剩下的无量纲矩阵称为泡利矩阵，记为 $\sigma_x,\sigma_y,\sigma_z$，也常写作 $X,Y,Z$。</p>
+<div class="math">$$X=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad Y=\begin{pmatrix}0&-i\\i&0\end{pmatrix},\quad Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.$$</div>
+<p>直接相乘可得 $X^2=Y^2=Z^2=I$，且 $XY=iZ$、$YX=-iZ$。循环替换 $X,Y,Z$ 仍成立。</p>
+<p>若分析器沿单位向量 $\mathbf n=(n_x,n_y,n_z)$ 放置，测量的是自旋在该方向的分量</p>
+<div class="math">$$S_{\mathbf n}=n_xS_x+n_yS_y+n_zS_z=\frac{\hbar}{2}\mathbf n\cdot\boldsymbol\sigma.$$</div>
+<p>例如从 $z$ 轴向 $x$ 轴倾斜 $45^\circ$ 时，$S_{\mathbf n}=(S_z+S_x)/\sqrt2$。平方时交叉项因 $ZX+XZ=0$ 消失，仍有 $S_{\mathbf n}^2=\hbar^2 I/4$。</p>
+
+</template>

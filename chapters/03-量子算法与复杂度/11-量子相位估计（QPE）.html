@@ -1,0 +1,29 @@
+<template id="qpe"><h1>量子相位估计（QPE）</h1>
+<div class="abstract"><strong>摘要</strong><p>受控幂次把本征相位写入控制寄存器，逆 QFT 给出相位读数 $j/2^m$。量子计数将这一过程用于 Grover 旋转，从两个可能的相位恢复目标数量。</p></div>
+<h2>从一次回踢到相位序列</h2>
+<p>若 $U|u\rangle=e^{2\pi i\phi}|u\rangle$，单独对本征态施加 $U$ 只产生整体相位。相位估计（QPE）通过受控操作把相位转移到另一个寄存器上。用圈数表示相位，约定 $0\le\phi&lt;1$。</p>
+
+<p>由<a href="#controlled">一般受控门</a>的分支作用可知，一个控制位处于 $|+\rangle$ 时，受控 $U$ 的输出为 $(|0\rangle+e^{2\pi i\phi}|1\rangle)|u\rangle/\sqrt2$。若改用 $U^2$，相位步长加倍。设有 $m$ 个控制位，按二进制权重分别控制 $U^{2^{m-1}},\ldots,U$，地址为 $k$ 的分支总共执行 $U^k$。记 $M=2^m$，控制寄存器成为</p>
+<div class="math">$$\frac1{\sqrt M}\sum_{k=0}^{M-1}e^{2\pi i k\phi}|k\rangle.$$</div>
+<figure data-description="控制位 AB=|00⟩，目标 T=|u⟩。H(A)、H(B) → 受控 U²(A→T) → 受控 U(B→T) → 逆 QFT(AB) → 测量 AB" class="quantum"><svg viewBox="0 0 490 204" style="width:490px" role="img" aria-label="两位相位估计。高位控制平方，低位控制一次操作，联合方框为逆 QFT。"><text x="39" y="44" text-anchor="middle" font-size="17">A  |0⟩</text><path d="M76 38H406" stroke="#305663" stroke-width="2" fill="none"/><path d="M406 36H475M406 40H475" stroke="#ab542f" stroke-width="2" fill="none"/><text x="39" y="108" text-anchor="middle" font-size="17">B  |0⟩</text><path d="M76 102H406" stroke="#305663" stroke-width="2" fill="none"/><path d="M406 100H475M406 104H475" stroke="#ab542f" stroke-width="2" fill="none"/><text x="39" y="172" text-anchor="middle" font-size="17">T  |u⟩</text><path d="M76 166H475" stroke="#305663" stroke-width="2" fill="none"/><rect x="87" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="110" y="44" text-anchor="middle" font-size="17">H</text><rect x="87" y="83" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="110" y="108" text-anchor="middle" font-size="17">H</text><path d="M184 38V166" stroke="#305663" stroke-width="2" fill="none"/><circle cx="184" cy="38" r="6" fill="#305663"/><rect x="161" y="147" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="184" y="172" text-anchor="middle" font-size="17">U²</text><path d="M258 102V166" stroke="#305663" stroke-width="2" fill="none"/><circle cx="258" cy="102" r="6" fill="#305663"/><rect x="235" y="147" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="258" y="172" text-anchor="middle" font-size="17">U</text><rect x="300" y="17" width="64" height="106" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="332" y="76" text-anchor="middle" font-size="17">QFT⁻¹</text><rect x="383" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><path d="M392 45a14 14 0 0 1 28 0M406 45l10 -20" stroke="#305663" stroke-width="2" fill="none"/><rect x="383" y="83" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><path d="M392 109a14 14 0 0 1 28 0M406 109l10 -20" stroke="#305663" stroke-width="2" fill="none"/></svg><figcaption>图 3.12　两位相位估计。高位控制平方，低位控制一次操作，联合方框为逆 QFT。</figcaption></figure>
+<p>对图中的两位地址，$00$ 分支不执行 $U$，$01$ 执行一次，$10$ 执行 $U^2$，$11$ 执行 $U U^2=U^3$。以 $z=e^{2\pi i\phi}$ 记单次回踢因子，四个振幅依次为 $(1,z,z^2,z^3)/2$。这与<a href="#qft">四维傅里叶变换</a>中的相位序列具有相同形式。</p>
+<p>当 $\phi=j/M$ 时，上式恰为 $F_M|j\rangle$。逆变换后必得整数 $j$，相位估计值为 $j/M$。</p>
+<h2>已知门的检验</h2>
+<p>取 $U=S$，$|u\rangle=|1\rangle$。本征值 $i=e^{2\pi i/4}$。两位控制寄存器得到 $(1,i,-1,-i)^T/2$，逆 QFT 输出 $01$，即 $\phi=1/4$。</p>
+<p>若相位不在网格上，输出 $j$ 的振幅为</p>
+<div class="math">$$b_j=\frac1M\sum_{k=0}^{M-1}e^{2\pi i k(\phi-j/M)}.$$</div>
+<p>令 $\Delta=\phi-j/M$。对非网格相位求几何级数并取模平方，利用 $|1-e^{2\pi i x}|=2|\sin(\pi x)|$，得到</p>
+<div class="math">$$P(j)=\frac{\sin^2(\pi M\Delta)}{M^2\sin^2(\pi\Delta)}.$$</div>
+<p>当 $\phi=1/8,M=4$ 时，最近的两个网格点是 0 与 $1/4$。代入几何级数，两个概率均为 $1/[16\sin^2(\pi/8)]\approx0.427$，其余概率落在另外两点。</p>
+<h2>输入与成本</h2>
+<p>若输入为多个正交本征态的叠加，各相位分布按对应系数的模平方混合。例如 $S$ 的输入为 $|+\rangle$，两位估计会各以一半概率输出 00 或 01。</p>
+<p>若高次幂靠重复调用实现，调用次数为 $1+2+\cdots+2^{m-1}=M-1$。增加一个控制位可把网格间距减半，也使最大幂次翻倍。</p>
+<h2>量子计数</h2>
+<p>设 $N$ 个候选项中有 $K$ 个满足标记条件。初始均匀叠加态在每个地址上的概率为 $1/N$，成功分量的总概率为 $K/N$。因此第 9 节的旋转角满足 $\sin^2\theta=K/N$。</p>
+<p>在 $0&lt;K&lt;N$ 时，采用<a href="#amplify">振幅放大</a>中定义的 $Q$，其中扩散算符为 $2|s\rangle\langle s|-I$。在失败和成功两个方向构成的平面内，Grover 迭代使向量转过 $2\theta$。这个旋转的两个本征值为 $\cos(2\theta)\pm i\sin(2\theta)$，对应的相位圈数为 $\theta/\pi$ 和 $1-\theta/\pi$。两个圈数代入 $\sin^2(\pi\phi)$ 给出的结果相同。</p>
+<p>若 $m$ 个控制比特读到整数 $j$，则目标数的估计为</p>
+<div class="math">$$\widehat K=N\sin^2\left(\pi\frac{j}{2^m}\right).$$</div>
+<figure class="plate" data-description="8 项中 4 项被标记。读数 01 和 11 分别对应四分之一圈和四分之三圈，都估计出 4 项。"><svg viewBox="0 0 520 155" role="img" aria-label="8 项中 4 项被标记。读数 01 和 11 分别对应四分之一圈和四分之三圈，都估计出 4 项。"><text x="87" y="83" text-anchor="middle" font-size="17" fill="#164f4b">N = 8</text><text x="442" y="83" text-anchor="middle" font-size="17" fill="#164f4b">K = 4</text><line x1="130" y1="77" x2="195" y2="35" stroke="#568982" stroke-width="2"/><text x="260" y="41" text-anchor="middle" font-size="17" fill="#164f4b">01 · 1/4 圈</text><line x1="325" y1="35" x2="390" y2="77" stroke="#568982" stroke-width="2"/><line x1="130" y1="77" x2="195" y2="120" stroke="#568982" stroke-width="2"/><text x="260" y="126" text-anchor="middle" font-size="17" fill="#164f4b">11 · 3/4 圈</text><line x1="325" y1="120" x2="390" y2="77" stroke="#568982" stroke-width="2"/></svg><figcaption>图 3.13　两种不同的相位读数对应同一个目标数量。</figcaption></figure>
+<p>例如八个候选项中有四个目标。此时 $\theta=\pi/4$，两位相位寄存器的可能读数是 $01$ 与 $11$。前者给出 $8\sin^2(\pi/4)=4$，后者给出 $8\sin^2(3\pi/4)=4$。两种测量结果都没有指出任何一个具体目标的位置。</p>
+<p>若八个候选项中只有两个目标，则 $\theta=\pi/6$，对应的 $1/6$ 圈和 $5/6$ 圈都不在四点网格上。两位读数只可能给出 0、4 或 8，无法精确表示 2。增加控制位能缩小相位网格间距，但高次受控迭代也更昂贵。</p>
+</template>

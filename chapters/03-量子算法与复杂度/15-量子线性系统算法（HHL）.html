@@ -1,0 +1,20 @@
+<template id="hhl"><h1>量子线性系统算法（HHL）</h1>
+<div class="abstract"><strong>摘要</strong><p>HHL 算法在本征基中通过受控旋转实现按本征值倒数加权。二阶对角矩阵的例子展示相位估计、反计算和条件输出的全过程，并揭示输入态、缩放系数和条件数如何影响成功率。对 $A=\operatorname{diag}(1,2)$、输入 $|+\rangle$ 和旋转系数 $C=1$，成功率为 $5/8$，条件输出为 $(2|0\rangle+|1\rangle)/\sqrt5$。</p></div>
+<h2>本征基中的除法</h2>
+<p>线性方程 $A x=b$ 的经典解是一个向量。HHL 算法的输出是与 $A^{-1}|b\rangle$ 成比例的归一化量子态。两者的区别在读出时尤其重要。以下取可逆厄米矩阵，例子中本征值均为正。</p>
+
+<p>设 $A|u_j\rangle=\lambda_j|u_j\rangle$，$|b\rangle=\sum_j\beta_j|u_j\rangle$。由谱分解，解向量为 $\sum_j(\beta_j/\lambda_j)|u_j\rangle$。取</p>
+<div class="math">$$A=\begin{pmatrix}1&amp;0\\0&amp;2\end{pmatrix},\quad |b\rangle=\frac{|0\rangle+|1\rangle}{\sqrt2}.$$</div>
+<p>未归一化的解是 $(1,1/2)^T/\sqrt2$。其长度平方为 $5/8$，目标态为 $(2|0\rangle+|1\rangle)/\sqrt5$。</p>
+<h2>将本征值写入辅助寄存器</h2>
+<p>对 $U=e^{iA\pi/2}$ 做两位相位估计。本征值 1 与 2 对应 $1/4$ 圈和 $1/2$ 圈。保留相位寄存器而不测量，得到 $(|0\rangle|01\rangle+|1\rangle|10\rangle)/\sqrt2$。系数 $\pi/2$ 的选择使两个相位既可区分又恰好落在网格上。</p>
+<p>增加标志位，按本征值控制旋转，使标志位为 1 的振幅为 $C/\lambda_j$。要求 $0&lt;C\le\min_j|\lambda_j|$。本例取 $C=1$，两个分支的旋转分别是 $R_y(\pi)$ 和 $R_y(\pi/3)$。</p>
+<h2>反计算与条件输出</h2>
+<p>逆相位估计清空本征值寄存器。省略清零位，按数据、标志排列的态为</p>
+<div class="math">$$\frac1{\sqrt2}\left[|0\rangle|1\rangle+|1\rangle\left(\frac{\sqrt3}{2}|0\rangle+\frac12|1\rangle\right)\right].$$</div>
+<p>选出标志为 1 的分支，概率为 $5/8$，归一化后正好是目标态。若跳过逆相位估计，不同本征值留下正交记录，丢弃这些记录会破坏解向量的相干性。</p>
+<h2>输出限制</h2>
+<p>在成功分支测量 $Z$，期望值为 $4/5-1/5=3/5$。若需要所有坐标和绝对尺度，仅制备量子态并不够。一般问题还涉及如何模拟 $e^{iAt}$、制备输入、处理负本征值及相位近似。条件数 $\kappa=\max|\lambda_j|/\min|\lambda_j|$ 越大，小本征值上的求逆越敏感，标志位的成功率还取决于输入和旋转系数。对本征值精确可读的理想电路，各本征分支正交，故</p>
+<div class="math">$$p_{\rm succ}=\sum_j|\beta_j|^2\frac{C^2}{|\lambda_j|^2}\geq\frac{C^2}{\max_j|\lambda_j|^2}.$$</div>
+<p>取 $C=\min_j|\lambda_j|$ 时，下界才是 $1/\kappa^2$。本例 $\kappa=2$，若输入为 $|1\rangle$，成功率为 $1/4$。等幅输入给出 $5/8$。若把 $C$ 减半，两种输入的成功率都缩小到原来的四分之一。</p>
+</template>

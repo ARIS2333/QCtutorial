@@ -1,0 +1,16 @@
+<template id="encoding"><h1>量子态制备与数据编码</h1>
+<div class="abstract"><strong>摘要</strong><p>计算基编码、角度编码和振幅编码保留的数据不同。以四个标签的概率分布为例，利用边缘概率与条件旋转制备联合态，再把函数均值编码为标志位的成功概率，分析数据装载的成本。给定分布 $(1/2,1/4,1/4,0)$ 与函数值 $(0,1/2,1,0)$，标志位的成功率为 $3/8$。</p></div>
+<h2>计算基、角度与振幅</h2>
+<p>量子算法的输入可以是一个整数、一组振幅或一份概率分布。不同编码保留的信息不同，读出方式和制备成本也随之改变。</p>
+
+<p>整数 5 可写成 $|101\rangle$，从 $|000\rangle$ 出发翻转首尾两位即可。若数据是一个概率 $p$，用 $R_y(2\arcsin\sqrt p)|0\rangle$，便以概率 $p$ 测得 1。若数据是向量 $(3,4)$，归一化后的振幅编码是 $(3|0\rangle+4|1\rangle)/5$。原来的长度 5 须另行保存。</p>
+<h2>两个比特制备三种情景</h2>
+<p>设四个标签 $00,01,10,11$ 的概率分别为 $1/2,1/4,1/4,0$。选择非负振幅，目标态为</p>
+<div class="math">$$|\psi\rangle=\frac{|00\rangle}{\sqrt2}+\frac{|01\rangle}{2}+\frac{|10\rangle}{2}.$$</div>
+<p>第一位为 1 的概率为 $1/4$，先在第一位施加 $R_y(\pi/3)$。已知第一位为 0 时，第二位为 1 的条件概率为 $(1/4)/(3/4)=1/3$。第一位为 1 时第二位保持零。</p>
+<figure data-description="|00⟩ → Ry(π/3)(A) → X(A) → 受控 V(A→B) → X(A)" class="quantum"><svg viewBox="0 0 416 140" style="width:416px" role="img" aria-label="首门角度为 π/3。两次 X 把控制条件改为原始第一位等于 0。V 是第二次旋转。"><text x="39" y="44" text-anchor="middle" font-size="17">A  |0⟩</text><path d="M76 38H401" stroke="#305663" stroke-width="2" fill="none"/><text x="39" y="108" text-anchor="middle" font-size="17">B  |0⟩</text><path d="M76 102H401" stroke="#305663" stroke-width="2" fill="none"/><rect x="87" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="110" y="44" text-anchor="middle" font-size="17">Ry</text><rect x="161" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="184" y="44" text-anchor="middle" font-size="17">X</text><path d="M258 38V102" stroke="#305663" stroke-width="2" fill="none"/><circle cx="258" cy="38" r="6" fill="#305663"/><rect x="235" y="83" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="258" y="108" text-anchor="middle" font-size="17">V</text><rect x="309" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="332" y="44" text-anchor="middle" font-size="17">X</text></svg><figcaption>图 3.15　首门角度为 π/3。两次 X 把控制条件改为原始第一位等于 0。V 是第二次旋转。</figcaption></figure>
+<p>取 $V=R_y(2\arcsin(1/\sqrt3))$。第一分支振幅 $\sqrt3/2$ 乘上 $\sqrt{2/3}$ 和 $1/\sqrt3$，恰好给出 $1/\sqrt2$ 和 $1/2$。另一分支贡献 $|10\rangle/2$。</p>
+<h2>用成功概率表示平均值</h2>
+<p>若每个标签还有一个 $0\le g(x)\le1$ 的数值，可让额外标志位随 $x$ 旋转，使其条件成功率等于 $g(x)$。不同地址彼此正交，因此总成功率为 $\sum_x p_x g(x)$。取 $g=(0,1/2,1,0)$，得到 $1/8+1/4=3/8$。这就构造了第 12 节所需的制备电路。</p>
+<p>任意长度 $N$ 的分布若逐个分支写入条件概率，完整二叉树有 $N-1$ 个内部节点。地址只需 $\log_2 N$ 位，并不能据此推断制备时间也只有对数级。</p>
+</template>

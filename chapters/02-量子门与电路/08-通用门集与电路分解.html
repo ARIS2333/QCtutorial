@@ -1,0 +1,18 @@
+<template id="universal"><h1>通用门集与电路分解</h1>
+<div class="abstract"><strong>摘要</strong><p>用 Hadamard 门和 CNOT 合成 CZ，再从目标态的两个振幅确定旋转角。通过这两种构造区分制备一个态与实现一个门，并比较精确通用与近似通用门集。</p></div>
+<h2>改变目标位的测量基</h2>
+<p>同一幺正变换往往有多种电路表示。给定一组可用的基本门，电路分解的任务是写出实现目标变换的门序列，并说明是否需要近似。</p>
+
+<figure data-description="CZ(A,B) 等价于 H(B) → CNOT(A→B) → H(B)。" class="quantum"><svg viewBox="0 0 490 140" style="width:490px" role="img" aria-label="左侧为 CZ，右侧在 CNOT 的目标线上前后各施加一次 H。"><text x="39" y="44" text-anchor="middle" font-size="17">A  |a⟩</text><path d="M76 38H475" stroke="#305663" stroke-width="2" fill="none"/><text x="39" y="108" text-anchor="middle" font-size="17">B  |b⟩</text><path d="M76 102H475" stroke="#305663" stroke-width="2" fill="none"/><path d="M110 38V102" stroke="#305663" stroke-width="2" fill="none"/><circle cx="110" cy="38" r="6" fill="#305663"/><circle cx="110" cy="102" r="6" fill="#305663"/><rect x="163" width="42" height="140" fill="#f1f7f6"/><text x="184" y="76.0" text-anchor="middle" font-size="17">=</text><rect x="235" y="83" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="258" y="108" text-anchor="middle" font-size="17">H</text><path d="M332 38V102" stroke="#305663" stroke-width="2" fill="none"/><circle cx="332" cy="38" r="6" fill="#305663"/><circle cx="332" cy="102" r="14" fill="white" stroke="#305663" stroke-width="2"/><path d="M318 102h28M332 88v28" stroke="#305663" stroke-width="2" fill="none"/><rect x="383" y="83" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="406" y="108" text-anchor="middle" font-size="17">H</text></svg><figcaption>图 2.14　左侧为 CZ，右侧在 CNOT 的目标线上前后各施加一次 H。</figcaption></figure>
+<p>当控制位为 0，目标位上的变换为 $HIH=I$。当控制位为 1，目标位上的变换为 $HXH=Z$。因此</p>
+<div class="math">$$(I\otimes H)\,\mathrm{CNOT}\,(I\otimes H)=\mathrm{CZ}.$$</div>
+<p>两个分支的相位都与目标操作一致，等式对叠加输入同样成立。若仅验证四个输入的计算基概率，就无法区分 CZ 和恒等门。</p>
+<h2>从目标态确定旋转角</h2>
+<p>上一节传送的输入态是 $(\sqrt3|0\rangle+i|1\rangle)/2$。若初始比特为 $|0\rangle$，可以分别用两次旋转确定振幅的大小和相对相位。</p>
+<p>先绕 $y$ 轴旋转 $\theta$，测得 1 的概率为 $\sin^2(\theta/2)$。目标概率为 $1/4$，取 $\theta=\pi/3$。此时两个系数都是正实数。再绕 $z$ 轴旋转 $\varphi$，第二个分量相对于第一个分量多出因子 $e^{i\varphi}$。取 $\varphi=\pi/2$ 就得到</p>
+<div class="math">$$R_z(\pi/2)R_y(\pi/3)|0\rangle=e^{-i\pi/4}\frac{\sqrt3|0\rangle+i|1\rangle}{2}.$$</div>
+<p>整体相位不改变制备结果。若在这两步之前加一个 $Z$ 门，输入 $|0\rangle$ 时输出完全相同，输入 $|+\rangle$ 时却会先变成 $|-\rangle$。后续两次旋转保持正交性，所以两条电路对该输入给出正交的输出。这说明只核对一个输入，无法判定两个门等价。</p>
+<h2>精确通用与近似通用</h2>
+<p>量子电路的通用性定理表明，任意单比特门与 CNOT 组合可精确实现任意有限比特幺正变换。若只允许有限种固定门，可写出的有限电路只有可数多个，而旋转角连续可变。此时通常要求任意精度的近似。</p>
+<p>常用的近似通用门集为 $\{H,T,\mathrm{CNOT}\}$。例如 $P(\pi/2)$ 可用两个 $T$ 精确实现。对一般角度，需指定允许的近似误差。通用性只保证存在相应电路，门数仍可能随比特数迅速增长。</p>
+</template>

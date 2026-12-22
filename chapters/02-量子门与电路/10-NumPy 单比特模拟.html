@@ -1,0 +1,30 @@
+<template id="numpy"><h1>NumPy 单比特模拟</h1>
+<div class="abstract"><strong>摘要</strong><p>用 NumPy 表示复振幅和门矩阵，复现 S 门与 T 门引起的干涉。归一化、理论概率和有限次抽样分别用于检查态矢量、门序与计数波动。输入为 0 时，两个 H 门之间插入 S 或 T，理论上读到 1 的概率分别为 0.5 和约 0.1464。</p></div>
+<h2>矩阵与振幅</h2>
+<p>态矢量模拟直接保存复振幅。下例保留第 3 节的门顺序，从 $|0\rangle$ 出发，分别在两个 Hadamard 门之间插入 $S$ 和 $T$。</p>
+
+<figure data-description="|0⟩ → H → T → H" class="quantum"><svg viewBox="0 0 342 76" style="width:342px" role="img" aria-label="保留测量前的态矢量，由模平方得到精确模型下的概率。"><text x="39" y="44" text-anchor="middle" font-size="17">A  |0⟩</text><path d="M76 38H327" stroke="#305663" stroke-width="2" fill="none"/><rect x="87" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="110" y="44" text-anchor="middle" font-size="17">H</text><rect x="161" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="184" y="44" text-anchor="middle" font-size="17">T</text><rect x="235" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="258" y="44" text-anchor="middle" font-size="17">H</text></svg><figcaption>图 2.18　保留测量前的态矢量，由模平方得到精确模型下的概率。</figcaption></figure>
+<a href="实验/02/single.py" download>下载 single.py</a><pre><code>import numpy as np
+
+zero = np.array([1, 0], dtype=complex)
+H = np.array([[1, 1], [1, -1]]) / np.sqrt(2)
+
+
+def interference(phi):
+    phase = np.diag([1, np.exp(1j * phi)])
+    return H @ phase @ H @ zero
+
+
+if __name__ == &quot;__main__&quot;:
+    rng = np.random.default_rng(42)
+    for phi in (np.pi / 2, np.pi / 4):
+        state = interference(phi)
+        p = np.abs(state) ** 2
+        assert np.isclose(np.vdot(state, state), 1)
+        assert np.isclose(p[1], np.sin(phi / 2) ** 2)
+        print(p, rng.multinomial(1024, p))
+</code></pre>
+<p>一维数组按 $|0\rangle,|1\rangle$ 排列。表达式中右端的门先作用。对 $T$ 门，理论输出振幅为 $((1+e^{i\pi/4})/2,(1-e^{i\pi/4})/2)$，概率约为 $(0.853553,0.146447)$。对 $S$ 门，两项概率均为 $1/2$。</p>
+<h2>概率与有限次抽样</h2>
+<p>脚本先用内积检查归一化，再从概率分布独立抽取 1,024 次读数。对 $S$ 门，读数 1 的期望次数为 512，标准差为 $\sqrt{1024/4}=16$。模拟计数可以偏离 512，精确态矢量给出的概率仍为 $1/2$。</p>
+</template>

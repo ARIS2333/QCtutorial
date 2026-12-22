@@ -1,0 +1,26 @@
+<template id="bell"><h1>可分离态、纠缠态与贝尔态</h1>
+<div class="abstract"><strong>摘要</strong><p>双比特纯态能否分解为两个单比特态，可由振幅矩阵的行列式判断。四个贝尔态构成正交归一基。对比贝尔态与共享随机记录产生的混合态，可以说明单一方向上的相关性为何不足以判定纠缠。贝尔态 $|\Phi^+\rangle=(|00\rangle+|11\rangle)/\sqrt2$ 与等概率混合的 00、11 在 $z$ 基下统计相同，在 $x$ 基下则不同。</p></div>
+<h2>纯态能否分解</h2>
+<p>一对粒子沿同一轴测量时，两个读数可以始终相同，而每个读数单独看都各占一半。这样的相关性既可能来自共同的制备记录，也可能来自纠缠。两者在改变测量基后呈现不同的统计规律。</p>
+
+<p>若双比特纯态能写成 $|a\rangle_A|b\rangle_B$，则其振幅矩阵满足</p>
+<div class="math">$$C=\begin{pmatrix}c_{00}&c_{01}\\c_{10}&c_{11}\end{pmatrix}=\begin{pmatrix}\alpha\\\beta\end{pmatrix}(\gamma\ \delta).$$</div>
+<p>两行成比例或有一行为零，故 $\det C=0$。反过来，非零二阶矩阵若行列式为零，就能写成这样的列向量与行向量之积。归一化后得到两个局部态。不能分解的纯态称为纠缠态。</p>
+<p>例如 $|\Phi^+\rangle=(|00\rangle+|11\rangle)/\sqrt2$ 的振幅矩阵为 $I/\sqrt2$，行列式为 $1/2$。虽然各粒子都有两个可能读数，却找不到两个单独的态矢量来表示整个制备。</p>
+<h2> 相同的测量概率，不同的纠缠性质</h2>
+<p>两个态若只在 $|11\rangle$ 项上相差一个负号，在计算基下无法从计数区分。取</p>
+<div class="math">$$|\psi_\pm\rangle=\tfrac12(|00\rangle+|01\rangle+|10\rangle\pm|11\rangle).$$</div>
+<p>四种结果的概率均为 $1/4$。正号对应的态可以提出公因子，写成 $|+\rangle_A|+\rangle_B$。负号对应的态按第一位分组则为</p>
+<div class="math">$$|\psi_-\rangle=\frac{|0\rangle|+\rangle+|1\rangle|-\rangle}{\sqrt2}.$$</div>
+<p>此时 B 的条件态随 A 的读数而改变，无法提出同一个 B 态。相应的两个行列式分别为 $(1-1)/4=0$ 和 $(-1-1)/4=-1/2$。只有后一个态具有纠缠。</p>
+<h2>四个贝尔态</h2>
+<div class="math">$$|\Phi^\pm\rangle=\frac{|00\rangle\pm|11\rangle}{\sqrt2},\qquad |\Psi^\pm\rangle=\frac{|01\rangle\pm|10\rangle}{\sqrt2}.$$</div>
+<p>$\Phi$ 组在 $z$ 基下两位相同，$\Psi$ 组两位相反。同组内的正负号记录相对相位。例如 $\langle\Phi^+|\Phi^-\rangle=(1-1)/2=0$。不同组没有共同的计算基分量。四个态构成一组正交归一基，称为贝尔基。</p>
+<h2>两种相同的计数表</h2>
+<p>若抛硬币决定制备 $|00\rangle$ 或 $|11\rangle$，各占一半，丢弃记录后得到 $\rho_c=(|00\rangle\langle00|+|11\rangle\langle11|)/2$。它与 $|\Phi^+\rangle$ 在 $z$ 基下的计数表完全相同。</p>
+<p>换用 $x$ 基，代入 $|0\rangle=(|+\rangle+|-\rangle)/\sqrt2$ 和 $|1\rangle=(|+\rangle-|-\rangle)/\sqrt2$。在两项相加时，$|+-\rangle$ 与 $|-+\rangle$ 的系数相消，留下</p>
+<div class="math">$$|\Phi^+\rangle=\frac{|++\rangle+|--\rangle}{\sqrt2}.$$</div>
+<p>对 $\rho_c$，每次制备的两个粒子各自沿 $x$ 测得正负的概率均为一半，四种组合各占 $1/4$。</p>
+<figure data-description="按正负排列，贝尔态为 [[1/2,0],[0,1/2]]，统计混合为 [[1/4,1/4],[1/4,1/4]]。" class="plate"><svg viewBox="0 0 520 210" role="img" aria-label="两侧均测 X。深色表示较大的联合概率。"><text x="149" y="24" text-anchor="middle" fill="#234843" font-size="18">贝尔态</text><text x="410" y="24" text-anchor="middle" fill="#234843" font-size="18">统计混合</text><text x="101" y="60" text-anchor="middle" fill="#234843" font-size="18">B +</text><text x="22" y="106" text-anchor="middle" fill="#234843" font-size="18">A +</text><rect x="54" y="72" width="93" height="53" rx="7" fill="#087267"/><text x="100" y="106" text-anchor="middle" fill="white" font-size="21">1/2</text><rect x="152" y="72" width="93" height="53" rx="7" fill="#e2eae8"/><text x="198" y="106" text-anchor="middle" fill="#087267" font-size="21">0</text><text x="199" y="60" text-anchor="middle" fill="#234843" font-size="18">B −</text><text x="22" y="164" text-anchor="middle" fill="#234843" font-size="18">A −</text><rect x="54" y="130" width="93" height="53" rx="7" fill="#e2eae8"/><text x="100" y="164" text-anchor="middle" fill="#087267" font-size="21">0</text><rect x="152" y="130" width="93" height="53" rx="7" fill="#087267"/><text x="198" y="164" text-anchor="middle" fill="white" font-size="21">1/2</text><text x="361" y="60" text-anchor="middle" fill="#234843" font-size="18">B +</text><text x="282" y="106" text-anchor="middle" fill="#234843" font-size="18">A +</text><rect x="314" y="72" width="93" height="53" rx="7" fill="#b0dfd2"/><text x="360" y="106" text-anchor="middle" fill="#087267" font-size="21">1/4</text><rect x="412" y="72" width="93" height="53" rx="7" fill="#b0dfd2"/><text x="458" y="106" text-anchor="middle" fill="#087267" font-size="21">1/4</text><text x="459" y="60" text-anchor="middle" fill="#234843" font-size="18">B −</text><text x="282" y="164" text-anchor="middle" fill="#234843" font-size="18">A −</text><rect x="314" y="130" width="93" height="53" rx="7" fill="#b0dfd2"/><text x="360" y="164" text-anchor="middle" fill="#087267" font-size="21">1/4</text><rect x="412" y="130" width="93" height="53" rx="7" fill="#b0dfd2"/><text x="458" y="164" text-anchor="middle" fill="#087267" font-size="21">1/4</text></svg><figcaption>图 1.4　两侧均测 X。深色表示较大的联合概率。</figcaption></figure>
+<p>一般地，若混合态可写成 $\rho=\sum_k p_k\,\rho_A^{(k)}\otimes\rho_B^{(k)}$，其中 $p_k$ 为概率，就称它是可分离态。编号 $k$ 允许两边共享同一份随机制备记录。不存在这种分解时，混合态也具有纠缠。上面的计数表区分了指定的两种制备，单一方向上的相关性不足以判定纠缠。</p>
+</template>

@@ -1,0 +1,53 @@
+<template id="qiskit"><h1>Qiskit 电路与交叉验证</h1>
+<div class="abstract"><strong>摘要</strong><p>用非对称输入检查 Qiskit 与 NumPy 的比特顺序，再比较单比特干涉、传态测量前的联合态和四种修正结果。态矢量等价性检查允许整体相位不同。Q、A、B 分别对应 Qiskit 的 2、1、0 号位，单独翻转 Q 应使命中下标 4 的概率为 1。</p></div>
+<h2>用非对称输入检查线序</h2>
+<p>同一条电路可以用 NumPy 逐项乘矩阵，也可以在 Qiskit 中按时间顺序添加门。比较两种表示时，必须先统一数组中各比特的位置。</p>
+
+<p>Qiskit 的态矢量按 $|q_2q_1q_0\rangle$ 排列。约定 Q 对应编号 2，A 对应 1，B 对应 0。于是只翻转 Q 应得到 $|100\rangle$，唯一非零振幅位于下标 4。若用 $|000\rangle$ 或对称贝尔态检查，交换线序可能不改变输出。</p>
+<h2>逐项核对</h2>
+<a href="实验/02/verify.py" download>下载 verify.py</a><pre><code>import numpy as np
+from qiskit import QuantumCircuit
+from qiskit.quantum_info import Statevector
+from single import interference
+from teleport import before_measurement, psi
+
+Q, A, B = 2, 1, 0
+check = QuantumCircuit(3)
+check.x(Q)
+assert Statevector.from_instruction(check).equiv(Statevector.from_label(&quot;100&quot;))
+
+for phi in (np.pi / 2, np.pi / 4):
+    circuit = QuantumCircuit(1)
+    circuit.h(0)
+    circuit.p(phi, 0)
+    circuit.h(0)
+    assert Statevector.from_instruction(circuit).equiv(
+        Statevector(interference(phi))
+    )
+
+circuit = QuantumCircuit(3)
+circuit.ry(np.pi / 3, Q)
+circuit.s(Q)
+circuit.h(A)
+circuit.cx(A, B)
+circuit.cx(Q, A)
+circuit.h(Q)
+state = Statevector.from_instruction(circuit)
+assert state.equiv(Statevector(before_measurement()))
+
+for k, row in enumerate(state.data.reshape(4, 2)):
+    m, n = divmod(k, 2)
+    norm = np.linalg.norm(row)
+    assert np.isclose(norm ** 2, 0.25)
+    correction = QuantumCircuit(1)
+    if n:
+        correction.x(0)
+    if m:
+        correction.z(0)
+    out = Statevector(row / norm).evolve(correction)
+    assert out.equiv(Statevector(psi))
+    print(m, n, out.data)
+</code></pre>
+<p>脚本先比较单比特复振幅，再比较传态测量前的完整三比特态。若两个归一化向量只差整体相位，内积模平方仍为 1。最后对四个分支分别用 Qiskit 的门执行修正，与最初输入比较。此处在模拟器中按已知读数选取分支，没有向硬件提交任务。</p>
+<p>三个文件放在同一目录。运行环境需要 Python、NumPy 和 Qiskit。前两个脚本仅依赖 NumPy。所有断言的目标值均来自本章手算。</p>
+</template>

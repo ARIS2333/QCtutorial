@@ -1,0 +1,18 @@
+<template id="block"><h1>分块编码（Block Encoding）</h1>
+<div class="abstract"><strong>摘要</strong><p>引入辅助比特后，非幺正矩阵可以作为较大幺正矩阵的一个分块出现。四阶矩阵的算例说明如何读取目标分支、计算成功概率，以及组合两个分块编码时独立辅助位的作用。辅助位以 0 输入并投影回 0 时，数据位上的有效变换为 $A/\alpha$，成功概率是该分支的长度平方。</p></div>
+<h2>从一个输出分支读取矩阵</h2>
+<p>矩阵 $B=\operatorname{diag}(1,1/2)$ 把 $|1\rangle$ 的长度缩短一半，不能单独作为幺正门。增加一个辅助比特，便可以将缩短的部分与另一个输出通道联系起来，使整体保持归一化。</p>
+
+<p>令辅助位排在数据位之前。若幺正矩阵 $U$ 满足</p>
+<div class="math">$$(\langle0|\otimes I)U(|0\rangle\otimes I)=A/\alpha,$$</div>
+<p>则称 $U$ 是 $A$ 的一个精确分块编码，$\alpha&gt;0$ 为缩放因子。右边的 $|0\rangle$ 选中输入的前半列，左边的 $\langle0|$ 选中输出的前半行。留下的就是左上角分块。由于投影不能增加长度，$\alpha$ 至少为 $A$ 的最大奇异值。</p>
+<h2>一个完整的四阶矩阵</h2>
+<p>取 $\alpha=1$，$A=B$。当数据位为 0，辅助位保持不变；数据位为 1 时，辅助位绕 $y$ 轴旋转 $2\pi/3$。由半角公式得到</p>
+<div class="math">$$U=\begin{pmatrix}1&amp;0&amp;0&amp;0\\0&amp;1/2&amp;0&amp;-\sqrt3/2\\0&amp;0&amp;1&amp;0\\0&amp;\sqrt3/2&amp;0&amp;1/2\end{pmatrix}.$$</div>
+<figure data-description="左上块为 diag(1,1/2)，左下块为 diag(0,√3/2)。" class="plate"><svg viewBox="0 0 540 226" role="img" aria-label="绿色分块是目标矩阵。第一列分块对应辅助位初始为 0，橙色分块接收剩余振幅。"><rect x="163" y="6" width="162" height="101" fill="#b9e4d9" rx="4"/><rect x="163" y="112" width="162" height="101" fill="#f7decd" rx="4"/><text x="90" y="60" font-size="16" text-anchor="middle">辅助位 0</text><text x="90" y="169" font-size="16" text-anchor="middle">辅助位 1</text><text x="205" y="39" font-size="16" text-anchor="middle">1</text><text x="285" y="39" font-size="16" text-anchor="middle">0</text><text x="365" y="39" font-size="16" text-anchor="middle">0</text><text x="445" y="39" font-size="16" text-anchor="middle">0</text><text x="205" y="91" font-size="16" text-anchor="middle">0</text><text x="285" y="91" font-size="16" text-anchor="middle">1/2</text><text x="365" y="91" font-size="16" text-anchor="middle">0</text><text x="445" y="91" font-size="16" text-anchor="middle">−√3/2</text><text x="205" y="143" font-size="16" text-anchor="middle">0</text><text x="285" y="143" font-size="16" text-anchor="middle">0</text><text x="365" y="143" font-size="16" text-anchor="middle">1</text><text x="445" y="143" font-size="16" text-anchor="middle">0</text><text x="205" y="195" font-size="16" text-anchor="middle">0</text><text x="285" y="195" font-size="16" text-anchor="middle">√3/2</text><text x="365" y="195" font-size="16" text-anchor="middle">0</text><text x="445" y="195" font-size="16" text-anchor="middle">1/2</text></svg><figcaption>图 3.16　绿色分块是目标矩阵。第一列分块对应辅助位初始为 0，橙色分块接收剩余振幅。</figcaption></figure>
+<p>输入 $|0\rangle|+\rangle$ 时，输出为</p>
+<div class="math">$$|0\rangle\frac{|0\rangle+|1\rangle/2}{\sqrt2}+|1\rangle\frac{\sqrt3}{2\sqrt2}|1\rangle.$$</div>
+<p>辅助位为 0 的概率为 $5/8$，条件数据态为 $(2|0\rangle+|1\rangle)/\sqrt5$。这和<a href="#hhl">第 15 节的条件输出</a>相同，因为此处直接给出了那道题的逆矩阵。一般问题中，获得逆矩阵的分块编码本身就需要计算。</p>
+<h2>组合两个分块</h2>
+<p>若两个电路分别编码 $A/\alpha$ 和 $B/\beta$，用两组独立辅助位先执行前者再执行后者。第二个电路不接触第一组辅助位，因此第一组的失败分支无法回到全零。最后同时投影到全零得到 $BA/(\alpha\beta)$。若复用同一个辅助位，失败分支可能重新进入目标通道，不能直接将左上角分块相乘。</p>
+</template>

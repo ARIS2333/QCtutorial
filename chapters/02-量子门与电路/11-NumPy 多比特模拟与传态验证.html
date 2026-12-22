@@ -1,0 +1,41 @@
+<template id="multisim"><h1>NumPy 多比特模拟与传态验证</h1>
+<div class="abstract"><strong>摘要</strong><p>用张量积构造多比特门，将传态测量前的八个振幅按两位读数分成四组。逐组计算分支概率、条件态和修正后的保真度，可以分别核对每一条经典反馈路径。按 Q、A、B 排列振幅，重排为四行两列。每行的模平方和应为 $1/4$，修正后保真度应为 1。</p></div>
+<h2>从贝尔对到四个条件态</h2>
+<p>对双比特态，数组第 $2a+b$ 个位置保存 $|ab\rangle$ 的振幅。三比特按 Q、A、B 排列时，下标为 $4q+2a+b$。因此固定前两位后，末位的两个振幅在数组中相邻。</p>
+
+<p>脚本使用第 7 节的复振幅输入。先计算贝尔对，再将输入与贝尔对取张量积。贝尔测量前的八个振幅重排成四行，每行对应一种经典读数。</p>
+<a href="实验/02/teleport.py" download>下载 teleport.py</a><pre><code>import numpy as np
+from single import H, zero
+
+I = np.eye(2)
+X = np.array([[0, 1], [1, 0]])
+Z = np.diag([1, -1])
+CX = np.eye(4)[[0, 1, 3, 2]]
+psi = np.array([np.sqrt(3), 1j]) / 2
+
+
+def before_measurement():
+    bell = CX @ np.kron(H, I) @ np.kron(zero, zero)
+    state = np.kron(psi, bell)
+    state = np.kron(CX, I) @ state
+    return np.kron(H, np.eye(4)) @ state
+
+
+if __name__ == &quot;__main__&quot;:
+    for k, row in enumerate(before_measurement().reshape(4, 2)):
+        m, n = divmod(k, 2)
+        p = np.vdot(row, row).real
+        assert np.isclose(p, 0.25)
+        bob = row / np.sqrt(p)
+        if n:
+            bob = X @ bob
+        if m:
+            bob = Z @ bob
+        fidelity = abs(np.vdot(psi, bob)) ** 2
+        assert np.isclose(fidelity, 1)
+        print(m, n, p, fidelity)
+</code></pre>
+<h2>分支概率与保真度</h2>
+<p>每行的模平方之和给出分支概率。除以其平方根后才得到 B 的条件态。读数 11 对应最后一行，归一化前为 $(-i,\sqrt3)/4$，长度平方为 $1/4$。按先 $X$ 后 $Z$ 的次序修正，各分支与输入的保真度均应为 1。</p>
+<p>这里枚举全部测量分支，因而能够分别检查低概率事件。真实实验每轮只产生一个读数对。显式构造矩阵需要 $4^n$ 个复数，比保存 $2^n$ 个振幅更昂贵，这一实现适合少量比特的逐项核对。</p>
+</template>

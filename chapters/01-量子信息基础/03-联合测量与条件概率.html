@@ -1,0 +1,23 @@
+<template id="joint"><h1>联合测量与条件概率</h1>
+<div class="abstract"><strong>摘要</strong><p>从一个双比特纯态计算联合概率表，按行列求和得到边缘概率，按已知读数筛选并归一化得到条件态。改变第二次测量的基，可以观察到条件态中保留的相位信息。例中 $P(B=0)=1/2$，而 $P(B=0\mid A=0)=2/3$。分属两侧的投影彼此对易。</p></div>
+<h2>联合概率与边缘概率</h2>
+<p>对同一批双比特测量记录，可以统计完整的结果对，也可以只保留第一列，或只统计第一列为 0 的那些记录。这三种统计分别给出联合概率、边缘概率和条件概率。</p>
+
+<p>设每对粒子均制备在</p>
+<div class="math">$$|\psi\rangle=\frac{\sqrt2|00\rangle+|01\rangle+|11\rangle}{2}.$$</div>
+<p>沿 $z$ 轴分别测量两个粒子，得到 $(i,j)$ 的概率是 $p_{ij}=|\langle ij|\psi\rangle|^2$。表中每个格子对应一个互斥结果。</p>
+<figure data-description="联合概率矩阵（行 A、列 B）为 [[1/2,1/4],[0,1/4]]。" class="plate"><svg viewBox="0 0 520 218" role="img" aria-label="每行求和得到 A 的概率，每列求和得到 B 的概率。"><text x="182" y="36" text-anchor="middle" fill="#234843" font-size="18">B 0</text><text x="103" y="82" text-anchor="middle" fill="#234843" font-size="18">A 0</text><rect x="135" y="48" width="93" height="53" rx="7" fill="#087267"/><text x="181" y="82" text-anchor="middle" fill="white" font-size="21">1/2</text><rect x="233" y="48" width="93" height="53" rx="7" fill="#b0dfd2"/><text x="279" y="82" text-anchor="middle" fill="#087267" font-size="21">1/4</text><text x="280" y="36" text-anchor="middle" fill="#234843" font-size="18">B 1</text><text x="103" y="140" text-anchor="middle" fill="#234843" font-size="18">A 1</text><rect x="135" y="106" width="93" height="53" rx="7" fill="#e2eae8"/><text x="181" y="140" text-anchor="middle" fill="#087267" font-size="21">0</text><rect x="233" y="106" width="93" height="53" rx="7" fill="#b0dfd2"/><text x="279" y="140" text-anchor="middle" fill="#087267" font-size="21">1/4</text><text x="389" y="36" text-anchor="middle" fill="#c45b32" font-size="18">A 的概率</text><text x="389" y="82" text-anchor="middle" fill="#c45b32" font-size="18">3/4</text><text x="389" y="140" text-anchor="middle" fill="#c45b32" font-size="18">1/4</text><text x="79" y="198" text-anchor="middle" fill="#c45b32" font-size="18">B 的概率</text><text x="182" y="198" text-anchor="middle" fill="#c45b32" font-size="18">1/2</text><text x="280" y="198" text-anchor="middle" fill="#c45b32" font-size="18">1/2</text></svg><figcaption>图 1.3　每行求和得到 A 的概率，每列求和得到 B 的概率。</figcaption></figure>
+<p>只测量 A 时，结果 0 对应投影 $P_0=|0\rangle\langle0|\otimes I$。它保留第一位为 0 的全部分量。由于 $|00\rangle$ 与 $|01\rangle$ 正交，投影长度的平方为</p>
+<div class="math">$$P(A=0)=\|P_0|\psi\rangle\|^2=p_{00}+p_{01}=\frac34.$$</div>
+<p>这也是表格第一行的和。类似地，第二列的和给出 $P(B=1)=1/2$。</p>
+<h2>已知 A 的读数</h2>
+<p>若只保留 A 的读数为 0 的粒子对，统计范围缩小到原来的 $3/4$。B 的两个条件概率为</p>
+<div class="math">$$P(B=0\mid A=0)=\frac{1/2}{3/4}=\frac23,\qquad P(B=1\mid A=0)=\frac13.$$</div>
+<p>若此时尚未测量 B，归一化后的联合态为</p>
+<div class="math">$$\frac{P_0|\psi\rangle}{\sqrt{3/4}}=|0\rangle_A\otimes\frac{\sqrt2|0\rangle_B+|1\rangle_B}{\sqrt3}.$$</div>
+<p>测量 B 的 $z$ 分量就会得到上面的条件概率。若沿 $x$ 轴测量 B，则应先投影到 $|+\rangle$，得到 $P(+x\mid A=0)=(\sqrt2+1)^2/6$。此时两项振幅通向同一个测量结果，需要先相加再取模平方。</p>
+<h2>测量次序</h2>
+<p>A 上的投影 $P$ 与 B 上的投影 $Q$ 作用于不同因子，因此</p>
+<div class="math">$$(P\otimes I)(I\otimes Q)=P\otimes Q=(I\otimes Q)(P\otimes I).$$</div>
+<p>在两次测量之间没有额外演化时，交换这两次局部测量的次序不改变联合概率。条件概率则取决于选定的条件，例中 $P(A=0\mid B=0)=1$，与 $P(B=0\mid A=0)$ 不同。</p>
+</template>

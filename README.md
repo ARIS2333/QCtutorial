@@ -11,7 +11,7 @@ git clone https://github.com/ARIS2333/QCtutorial.git
 cd QCtutorial
 ```
 
-双击根目录下的 `index.html` 即可离线阅读。请保留同级脚本、样式和 `assets/` 目录。无需安装 Node.js、配置环境变量或执行构建。
+双击根目录下的 `index.html` 即可离线阅读。请保留同级的 `src/`、`assets/` 和 `实验/` 目录。无需安装 Node.js、配置环境变量或执行构建。
 
 ## 导出 Markdown
 
@@ -192,17 +192,30 @@ Windows 可将 `python3` 换成 `py -3`。打开 [本地教材](http://127.0.0.1
 
 </details>
 
-> 网页目录以 `catalog.js` 为准。
+> 网页目录以 `src/catalog.js` 为准。
 
 ## 项目结构
 
-- `index.html` 保存阅读页面和各节正文模板。
-- `catalog.js` 定义章节、顺序和分组。
-- `reader.js` 处理搜索、导航、公式渲染和交互图。
-- `style.css` 定义桌面和移动端样式。
-- `assets/` 包含本地 KaTeX、自动渲染脚本和字体，见 [KaTeX 许可证](assets/LICENSE)。
+- `chapters/` 按章存放正文，每节一个 HTML 模板，包含摘要、公式和内嵌 SVG 图。
+- `src/layout.html` 是页面框架，`src/style.css` 定义样式。
+- `src/catalog.js` 定义目录和分组，`src/reader.js` 处理搜索、导航、公式渲染和交互图。
+- `src/export.js` 负责 Markdown 导出。
+- `assets/katex/` 包含离线公式渲染库和字体，见 [KaTeX 许可证](assets/katex/LICENSE)。
+- `build.js` 将正文与页面框架合并为根目录的 `index.html`。
 - `实验/` 收录 [第 02 章实验](实验/02)，先用 NumPy 模拟，再用 Qiskit 核对。
-- `主线/`、`支线/` 和 `进度.md` 是早期 Markdown 存档，不代表当前课程结构。
+
+## 编辑教材
+
+例如，修改第一节时编辑 `chapters/00-量子物理基础/01-自旋与施特恩–盖拉赫实验.html`。新增小节时使用目录中的章号、章名、节号和标题，模板 id 在全书中唯一。构建脚本按编号自动注册小节，保留原有 id 可使书签继续有效。
+
+修改正文或页面框架后，在仓库根目录使用 Node.js 执行以下命令，无需安装第三方包。
+
+```sh
+node build.js
+node build.js --check
+```
+
+第一条命令生成离线入口，第二条只检查入口与源文件是否一致。提交时一并保留生成的 `index.html`，直接编辑该文件会在下次构建时被覆盖。
 
 ## 00–03 阅读建议与参考
 

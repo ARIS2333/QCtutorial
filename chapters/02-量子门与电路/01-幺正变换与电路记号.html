@@ -1,0 +1,16 @@
+<template id="circuit"><h1>幺正变换与电路记号</h1>
+<div class="abstract"><strong>摘要</strong><p>电路横向的时间顺序对应矩阵连乘，独立线路上的并行操作对应张量积。用相位变换比较重复施门、执行逆门和测量读出，可以区分幺正操作与产生经典记录的测量。同一条线上先执行 $U$ 再执行 $V$，总变换为 $VU$，逆变换为 $U^\dagger V^\dagger$。</p></div>
+<h2>时间顺序与矩阵顺序</h2>
+<p>量子电路规定了量子态的制备方式、操作顺序和测量方式。第 00 章中，自旋经过一段均匀磁场后积累相对相位。电路图用一个方框表示这段演化，框内的符号指定输入态与输出态之间的变换。</p>
+
+<figure data-description="输入 A=|ψ⟩，B=|0⟩。先对 A 做 U，再并行做 V(A) 和 W(B)。" class="quantum"><svg viewBox="0 0 268 140" style="width:268px" role="img" aria-label="上方的比特先经过 U 再经过 V。下方的 W 与 V 可以同时执行。"><text x="39" y="44" text-anchor="middle" font-size="17">A  |ψ⟩</text><path d="M76 38H253" stroke="#305663" stroke-width="2" fill="none"/><text x="39" y="108" text-anchor="middle" font-size="17">B  |0⟩</text><path d="M76 102H253" stroke="#305663" stroke-width="2" fill="none"/><rect x="87" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="110" y="44" text-anchor="middle" font-size="17">U</text><rect x="161" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="184" y="44" text-anchor="middle" font-size="17">V</text><rect x="161" y="83" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="184" y="108" text-anchor="middle" font-size="17">W</text></svg><figcaption>图 2.1　上方的比特先经过 U 再经过 V。下方的 W 与 V 可以同时执行。</figcaption></figure>
+<p>横线从左向右表示同一个比特在不同时刻的状态。空白线段表示恒等变换。若输入为 $|\psi\rangle_A|0\rangle_B$，则两列操作的结果为</p>
+<div class="math">$$|\psi_{\rm out}\rangle=(V\otimes W)(U\otimes I)|\psi,0\rangle=(VU|\psi\rangle)\otimes(W|0\rangle).$$</div>
+<p>电路中最靠左的门在矩阵乘积中最靠右。上下两条线按 A、B 的顺序取张量积，沿用第 01 章的坐标顺序 $00,01,10,11$。</p>
+<h2>幺正门的逆</h2>
+<p>理想封闭系统中的门满足 $U^\dagger U=I$。矩阵的两列分别为 $U|0\rangle$ 和 $U|1\rangle$，仍是一组正交单位向量。因此反向执行 $U^\dagger$ 能恢复输入。连续多个门的逆还需要颠倒顺序，$(VU)^\dagger=U^\dagger V^\dagger$。</p>
+<p>设 $U=\operatorname{diag}(1,i)$，输入为 $|+\rangle$。第一次通过 $U$ 后得到 $(|0\rangle+i|1\rangle)/\sqrt2$。再通过同一个门，第二项变为 $i^2=-1$ 倍，输出 $|-\rangle$。若第二次改用 $U^\dagger=\operatorname{diag}(1,-i)$，则 $(-i)i=1$，恢复 $|+\rangle$。</p>
+<h2>测量与经典记录</h2>
+<figure data-description="|+⟩ → U → 测量" class="quantum"><svg viewBox="0 0 268 76" style="width:268px" role="img" aria-label="仪表表示计算基测量。双线承载经典读数。"><text x="39" y="44" text-anchor="middle" font-size="17">A  |+⟩</text><path d="M76 38H184" stroke="#305663" stroke-width="2" fill="none"/><path d="M184 36H253M184 40H253" stroke="#ab542f" stroke-width="2" fill="none"/><rect x="87" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="110" y="44" text-anchor="middle" font-size="17">U</text><rect x="161" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><path d="M170 45a14 14 0 0 1 28 0M184 45l10 -20" stroke="#305663" stroke-width="2" fill="none"/></svg><figcaption>图 2.2　仪表表示计算基测量。双线承载经典读数。</figcaption></figure>
+<p>上图的 $U$ 仍取 $\operatorname{diag}(1,i)$，两种读数的概率各为 $1/2$。若初态改为 $|-\rangle$，这两个概率也不变。单凭这次读数无法恢复初态的相位，测量步骤不能用逆门撤销。</p>
+</template>

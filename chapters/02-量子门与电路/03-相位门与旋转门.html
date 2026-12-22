@@ -1,0 +1,16 @@
+<template id="rotation"><h1>相位门与旋转门</h1>
+<div class="abstract"><strong>摘要</strong><p>两个 Hadamard 门之间的相位差连续调节输出概率。由泡利矩阵的指数推导旋转门，并比较 S、T 与绕 z 轴旋转的关系，说明整体相位在受控操作中何时必须保留。在 $HP(\varphi)H|0\rangle$ 中，读到 1 的概率为 $\sin^2(\varphi/2)$。</p></div>
+<h2>S 门和 T 门</h2>
+<p>在两次 Hadamard 变换之间改变相对相位，输出概率可以从 0 连续变化到 1。相位门 $P(\varphi)=\operatorname{diag}(1,e^{i\varphi})$ 仅改变 $|1\rangle$ 分量的相位。</p>
+
+<p>$S=P(\pi/2)$，$T=P(\pi/4)$。连续施加相位门时角度相加，因此 $T^2=S$、$S^2=Z$。</p>
+<figure data-description="|0⟩ → H → P(φ) → H → 测量" class="quantum"><svg viewBox="0 0 416 76" style="width:416px" role="img" aria-label="两条振幅在第二个 H 门处相加或相减。"><text x="39" y="44" text-anchor="middle" font-size="17">A  |0⟩</text><path d="M76 38H332" stroke="#305663" stroke-width="2" fill="none"/><path d="M332 36H401M332 40H401" stroke="#ab542f" stroke-width="2" fill="none"/><rect x="87" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="110" y="44" text-anchor="middle" font-size="17">H</text><rect x="161" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="184" y="44" text-anchor="middle" font-size="17">P(φ)</text><rect x="235" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="258" y="44" text-anchor="middle" font-size="17">H</text><rect x="309" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><path d="M318 45a14 14 0 0 1 28 0M332 45l10 -20" stroke="#305663" stroke-width="2" fill="none"/></svg><figcaption>图 2.4　两条振幅在第二个 H 门处相加或相减。</figcaption></figure>
+<div class="math">$$HP(\varphi)H|0\rangle=\frac{1+e^{i\varphi}}2|0\rangle+\frac{1-e^{i\varphi}}2|1\rangle.$$</div>
+<p>由 $|1-e^{i\varphi}|^2=2-2\cos\varphi$ 得 $P(1)=\sin^2(\varphi/2)$。中间用 $S$ 门时，读到 1 的概率为 $1/2$。用 $T$ 门时，概率为 $(2-\sqrt2)/4\approx0.1464$。</p>
+<h2>布洛赫球上的旋转</h2>
+<p>取单位向量 $\mathbf n$，令 $N=n_xX+n_yY+n_zZ$。由泡利矩阵的反对易关系，$N^2=I$。把矩阵指数的偶次项和奇次项分别合并，得到</p>
+<div class="math">$$R_{\mathbf n}(\theta)=e^{-i\theta N/2}=\cos(\theta/2)I-i\sin(\theta/2)N.$$</div>
+<p>例如 $Y|0\rangle=i|1\rangle$，故 $R_y(\theta)|0\rangle=\cos(\theta/2)|0\rangle+\sin(\theta/2)|1\rangle$。取 $\theta=\pi/3$，输出为 $(\sqrt3|0\rangle+|1\rangle)/2$，测得 1 的概率为 $1/4$。绕 $x$ 轴转同样角度时第二个系数为 $-i/2$，计算基概率相同，沿 $x$ 测量则可以区分两种制备的统计分布。</p>
+<h2>整体相位的适用范围</h2>
+<p>$R_z(\varphi)=\operatorname{diag}(e^{-i\varphi/2},e^{i\varphi/2})$，因此 $P(\varphi)=e^{i\varphi/2}R_z(\varphi)$。单独施加这两个门只差一个整体相位。若只有叠加态中的一个分支执行该门，这个因子仅乘在该分支上，便可能成为可观测的相对相位。</p>
+</template>

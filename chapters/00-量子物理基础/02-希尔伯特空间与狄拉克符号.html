@@ -1,0 +1,37 @@
+<template id="vectors"><h1>希尔伯特空间与狄拉克符号</h1>
+<div class="abstract"><strong>摘要</strong><p>自旋纯态用二维复希尔伯特空间中的单位向量表示。狄拉克记号把基底展开、内积和投影统一起来，玻恩规则将投影振幅与读数概率联系起来。整体相位不影响测量，分量之间的相对相位则可能在换基后显现。在 $z$ 基下，$|\psi\rangle=\alpha|0\rangle+\beta|1\rangle$，沿 $|u\rangle$ 投影的概率为 $|\langle u|\psi\rangle|^2$。</p></div>
+<h2>制备与状态</h2>
+<p>上一节选出沿 $z$ 向上的那束粒子。这个制备过程有两个已知的后果：沿 $z$ 再测，向上的概率为一。改沿 $x$ 测，向上的概率为一半。量子态是对制备结果的数学描述，用它可以计算不同测量的概率。</p>
+<p>能用单个单位向量完整描述的量子态称为纯态。这里的向量用来记录两种可能结果的分量，与实验室里的空间箭头含义不同。</p>
+<h2>从两个通道到两个基矢</h2>
+<p>用狄拉克记号 $|\psi\rangle$ 表示态矢量，称为右矢（ket）。选取沿 $z$ 轴向上、向下的两个态为基矢，依次记为 $|0\rangle$ 和 $|1\rangle$。在这组基下，</p>
+<div class="math">$$|0\rangle=\begin{pmatrix}1\\0\end{pmatrix},\qquad |1\rangle=\begin{pmatrix}0\\1\end{pmatrix}.$$</div>
+<p>上下两行依次记录沿第一个和第二个基矢的分量。$|0\rangle$ 的第一个分量是 1，因此它和两个分量都为零的零向量不同。任意自旋纯态都可以写成这两个基矢的线性组合。这种线性组合称为叠加。系数称为概率振幅，可以是复数，其模平方决定测量概率。</p>
+<div class="math">$$|\psi\rangle=\alpha|0\rangle+\beta|1\rangle=\begin{pmatrix}\alpha\\\beta\end{pmatrix}.$$</div>
+
+
+
+
+<h2>内积与归一化</h2>
+
+<p>右矢 $|\psi\rangle$ 的共轭转置称为左矢（bra），记为 $\langle\psi|=(\alpha^*,\beta^*)$。纯态的归一化条件为</p>
+<div class="math">$$\langle\psi|\psi\rangle=|\alpha|^2+|\beta|^2=1.$$</div>
+
+<p>两个基矢的内积 $\langle0|1\rangle=0$，即它们相互正交。由此可得 $\langle0|\psi\rangle=\alpha$ 和 $\langle1|\psi\rangle=\beta$。</p>
+<h2>从两个分量还原一个态</h2>
+<p>这些二分量复向量组成的空间记为 $\mathbb C^2$。配上上述内积，它就是自旋 $1/2$ 的希尔伯特空间。向量的长度也叫范数，记为 $\|\psi\|=\sqrt{\langle\psi|\psi\rangle}$。纯态用长度为一的向量表示。</p>
+<p>左矢乘右矢得到一个数。交换顺序，列向量乘行向量得到一个矩阵，称为外积。例如</p>
+<div class="math">$$|0\rangle\langle0|=\begin{pmatrix}1\\0\end{pmatrix}(1\ \ 0)=\begin{pmatrix}1&0\\0&0\end{pmatrix}.$$</div>
+<p>投影算符 $|0\rangle\langle0|$ 保留态矢量的 $\alpha|0\rangle$ 分量，$|1\rangle\langle1|$ 保留 $\beta|1\rangle$ 分量。两者之和作用在任意态矢量上都得到原向量，因此</p>
+<div class="math">$$|0\rangle\langle0|+|1\rangle\langle1|=I.$$</div>
+<p>$I$ 是单位矩阵，作用在任何向量上都保持它不变。这条等式称为完备性关系。换用另一组正交归一基时，只需分别取内积，便能读出同一向量在新基下的坐标。</p>
+<h2>玻恩规则</h2>
+<p>若某一测量结果对应的归一化基矢为 $|u\rangle$，则该结果出现的概率为 $|\langle u|\psi\rangle|^2$。这条规则将态矢量与实验频率联系起来，是量子力学的基本假设。理想投影测量得到这一结果后，粒子处于 $|u\rangle$。因此立即重复测量时，同一结果的概率是 $|\langle u|u\rangle|^2=1$。</p>
+<p>例如 $|\psi\rangle=(\sqrt3|0\rangle+i|1\rangle)/2$。沿 $z$ 轴测量时，两个投影振幅为 $\sqrt3/2$ 和 $i/2$，概率分别为 $3/4$ 和 $1/4$。若把 $i$ 改成 $-i$，这组测量概率完全相同。仅凭这两个概率无法还原原来的复振幅。</p>
+<h2>相位与等概率制备</h2>
+<p>平面上的点也可以用距离和角度表示。从实轴正方向逆时针转过 $\theta$，长度为 $r$ 的箭头有水平分量 $r\cos\theta$ 和竖直分量 $r\sin\theta$。用欧拉公式 $e^{i\theta}=\cos\theta+i\sin\theta$，复数可写成 $r e^{i\theta}=r(\cos\theta+i\sin\theta)$，其中 $r$ 为模，$\theta$ 为相位。态矢量整体乘以 $e^{i\theta}$ 时，每一个投影振幅都乘以同一因子，其模平方不变。因此整体相位不影响任何测量概率。</p>
+<p>第 1 节中，选出 $+x$ 通道的粒子后再测量 $z$ 分量，两种读数各占一半。由玻恩规则，描述这束粒子的两个系数满足 $|\alpha|=|\beta|=1/\sqrt2$。利用整体相位的自由度令 $\alpha$ 为正实数，便得到</p>
+<div class="math">$$|\psi\rangle=\frac{|0\rangle+e^{i\varphi}|1\rangle}{\sqrt2}.$$</div>
+<p>这里 $\varphi$ 是第二个系数相对于第一个系数的相位。沿 $z$ 轴的统计结果只能确定两个系数的模，无法单独确定 $\varphi$。要区分不同的相对相位，需要给出其他方向的测量基。</p>
+
+</template>

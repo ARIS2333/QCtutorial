@@ -1,0 +1,44 @@
+<template id="schmidt"><h1>施密特分解</h1>
+<div class="abstract"><strong>摘要</strong><p>施密特分解把双系统纯态写成正交配对项。系数是约化态本征值的平方根。反向利用这些权重，可以为给定混合态构造联合纯态，这一过程称为纯化。施密特系数也是振幅矩阵的奇异值。</p></div>
+<h2>两项展开为何还要换基</h2>
+<p>同一个态在不同基下展开，非零项数可以不同。例如 $|+\rangle_A|+\rangle_B$ 在计算基下有四项，在 $x$ 基下只有一项。施密特分解（Schmidt decomposition）通过分别选择 A 和 B 的基，把双系统纯态写成尽可能少的成对分量。</p>
+
+<p>考虑 $|\chi\rangle=(|0\rangle|0\rangle+|1\rangle|+\rangle)/\sqrt2$。A 侧的两个向量正交，B 侧却有 $\langle0|+\rangle=1/\sqrt2$。若直接把两个 $1/\sqrt2$ 当成施密特系数，就会误以为它与贝尔态具有相同的纠缠程度。</p>
+<p>由偏迹得到</p>
+<div class="math">$$\rho_A=\frac12\begin{pmatrix}1&1/\sqrt2\\1/\sqrt2&1\end{pmatrix}.$$</div>
+<p>矩阵的两行互为倒序。它作用在 $(1,1)^T$ 上时，两行分别给出相同的和。作用在 $(1,-1)^T$ 上时，两行给出相反的差。因此本征矢为 $|+\rangle,|-\rangle$，对应本征值为 $\lambda_\pm=(1\pm1/\sqrt2)/2$。</p>
+<p>将 A 侧的 $|0\rangle,|1\rangle$ 换成这组基，B 侧的系数随之重新组合：</p>
+<div class="math">$$|\chi\rangle=|+\rangle_A\frac{|0\rangle_B+|+\rangle_B}{2}+|-\rangle_A\frac{|0\rangle_B-|+\rangle_B}{2}.$$</div>
+<p>两个分式的内积为 $(1-1/\sqrt2+1/\sqrt2-1)/4=0$。它们的长度平方恰为 $\lambda_+$ 与 $\lambda_-$。将各自的长度提出，剩下的就是 B 侧的两个正交单位向量。真正的施密特系数为 $\sqrt{\lambda_+}\approx0.924$ 和 $\sqrt{\lambda_-}\approx0.383$。</p>
+<h2>由约化态构造施密特基</h2>
+<p>在 A 上选取约化密度矩阵 $\rho_A$ 的正交归一本征基 $|u_k\rangle$，对应本征值为 $\lambda_k$。沿这组基展开联合态：</p>
+<div class="math">$$|\psi\rangle=\sum_k |u_k\rangle_A|w_k\rangle_B,\qquad |w_k\rangle=(\langle u_k|\otimes I)|\psi\rangle.$$</div>
+<p>向量 $|w_k\rangle$ 暂未归一化。它包含 A 得到结果 $k$ 的概率信息。将展开式代入 $|\psi\rangle\langle\psi|$ 并对 B 取偏迹，得到</p>
+<div class="math">$$\rho_A=\sum_{k,l}\langle w_l|w_k\rangle\,|u_k\rangle\langle u_l|.$$</div>
+<p>由于这组基已使 $\rho_A$ 对角化，非对角元为零。因此不同的 $|w_k\rangle$ 彼此正交，且 $\|w_k\|^2=\lambda_k$。舍去零向量，令 $|v_k\rangle=|w_k\rangle/\sqrt{\lambda_k}$，就得到</p>
+<div class="math">$$|\psi\rangle=\sum_{k=1}^r\sqrt{\lambda_k}\,|u_k\rangle_A|v_k\rangle_B.$$</div>
+<p>非负数 $\sqrt{\lambda_k}$ 称为施密特系数，非零系数的个数 $r$ 称为施密特秩。任意含 $m$ 个乘积项的展开在 A 侧最多张成 $m$ 维空间，所以 $m$ 不可能小于 $\rho_A$ 的秩 $r$。这也说明 $r=1$ 恰好对应乘积态。</p>
+<h2>四个分量缩成两项</h2>
+<p>考虑计算基中的态</p>
+<div class="math">$$|\psi\rangle=\frac{\sqrt3|00\rangle+\sqrt3|01\rangle+|10\rangle-|11\rangle}{2\sqrt2}.$$</div>
+<p>按第一位分组，第二位出现的两组振幅分别正比于 $(1,1)$ 和 $(1,-1)$。它们已经正交，因此</p>
+<div class="math">$$|\psi\rangle=\frac{\sqrt3}{2}|0\rangle|+\rangle+\frac12|1\rangle|-\rangle.$$</div>
+<figure data-description="A=0 与 B=+ 的配对权重为 3/4，A=1 与 B=− 为 1/4。" class="plate"><svg viewBox="0 0 520 180" role="img" aria-label="施密特基中的两组配对。线宽表示联合概率。"><text x="80" y="22" text-anchor="middle" fill="#234843" font-size="18">A 测 Z</text><text x="440" y="22" text-anchor="middle" fill="#234843" font-size="18">B 测 X</text><line x1="110" y1="75" x2="410" y2="75" stroke="#087267" stroke-width="12"/><text x="260" y="60" text-anchor="middle" fill="#234843" font-size="18">3/4</text><text x="80" y="82" text-anchor="middle" fill="#234843" font-size="18">0</text><text x="440" y="82" text-anchor="middle" fill="#234843" font-size="18">+</text><line x1="110" y1="150" x2="410" y2="150" stroke="#087267" stroke-width="4"/><text x="260" y="135" text-anchor="middle" fill="#234843" font-size="18">1/4</text><text x="80" y="157" text-anchor="middle" fill="#234843" font-size="18">1</text><text x="440" y="157" text-anchor="middle" fill="#234843" font-size="18">−</text></svg><figcaption>图 1.6　施密特基中的两组配对。线宽表示联合概率。</figcaption></figure>
+<p>在 A 侧测 $Z$、B 侧测 $X$，只可能出现 $(0,+)$ 与 $(1,-)$。对任何一侧取偏迹，另一侧的非零本征值都是 $3/4,1/4$，但本征矢分别属于不同的基。</p>
+<h2>从振幅矩阵计算</h2>
+<p>若振幅矩阵为 $C=(c_{ij})$，则 $(\rho_A)_{ik}=\sum_j c_{ij}c_{kj}^*$，即 $\rho_A=CC^\dagger$。例如第一行与自身做内积就给出 A 的读数为 0 的概率。非对角元 $(\rho_A)_{01}$ 则是 $\sum_j c_{0j}c_{1j}^*$，复共轭作用在第二行。</p>
+<p>奇异值分解将矩阵写成两次基变换和一次沿各个坐标方向的缩放。若 $C|v_j\rangle=s_j|u_j\rangle$，其中两组向量各自正交归一，$s_j\ge0$，则 $CC^\dagger|u_j\rangle=s_j^2|u_j\rangle$。这说明约化态本征值是奇异值的平方。数值计算也可直接做奇异值分解 $C=U\Sigma V^\dagger$。对角矩阵 $\Sigma$ 的非零元素是施密特系数，A 侧基矢取自 $U$ 的列，B 侧基矢取自 $V$ 的列的复共轭。复共轭来自展开式 $c_{ij}=\sum_k U_{ik}\Sigma_{kk}V_{jk}^*$。</p>
+<p>对上面的四分量例子，振幅矩阵可直接分解为</p>
+<div class="math">$$C=\frac1{2\sqrt2}\begin{pmatrix}\sqrt3&\sqrt3\\1&-1\end{pmatrix}=I\begin{pmatrix}\sqrt3/2&0\\0&1/2\end{pmatrix}\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}.$$</div>
+<p>左边的单位矩阵给出 A 的计算基，中间两项是施密特系数，右边矩阵的两行分别给出 B 的 $|+\rangle$ 和 $|-\rangle$ 在计算基中的坐标。</p>
+<h2>纯化：从局部混合态构造联合纯态</h2>
+<p>给定 $\rho_A=\tfrac34|0\rangle\langle0|+\tfrac14|1\rangle\langle1|$。构造一个更大系统的纯态，使它对 B 取偏迹后恰好给出 $\rho_A$，称为对 $\rho_A$ 的纯化。</p>
+<p>若只把概率开方，写成 $|\chi\rangle=(\sqrt3|0\rangle+|1\rangle)/2$，它的密度矩阵中会多出两个非对角元 $\sqrt3/4$。例如测量 $X$，原混合态得到正结果的概率为 $1/2$，而 $|\chi\rangle$ 给出 $1/2+\sqrt3/4$。</p>
+<p>为两项分别配上正交的辅助态 $|0\rangle_B,|1\rangle_B$，得到</p>
+<div class="math">$$|\Psi\rangle_{AB}=\frac{\sqrt3}{2}|00\rangle+\frac12|11\rangle.$$</div>
+<figure class="plate" data-description="联合纯态的两项为 √3/2 |00⟩ 和 1/2 |11⟩，忽略 B 后 A 的权重为 3/4 和 1/4。"><svg viewBox="0 0 520 166" role="img" aria-label="联合纯态的两项为 √3/2 |00⟩ 和 1/2 |11⟩，忽略 B 后 A 的权重为 3/4 和 1/4。"><text x="92" y="23" text-anchor="middle" font-size="17" fill="#164f4b">联合态分量</text><text x="266" y="23" text-anchor="middle" font-size="17" fill="#164f4b">B 的标签</text><text x="435" y="23" text-anchor="middle" font-size="17" fill="#164f4b">A 的权重</text><text x="92" y="76" text-anchor="middle" font-size="17" fill="#164f4b">√3/2 |00⟩</text><line x1="155" y1="70" x2="225" y2="70" stroke="#568982" stroke-width="2"/><text x="266" y="76" text-anchor="middle" font-size="17" fill="#164f4b">|0⟩</text><line x1="301" y1="70" x2="365" y2="70" stroke="#568982" stroke-width="2"/><text x="435" y="76" text-anchor="middle" font-size="17" fill="#164f4b">3/4 · |0⟩</text><text x="92" y="136" text-anchor="middle" font-size="17" fill="#164f4b">1/2 |11⟩</text><line x1="155" y1="130" x2="225" y2="130" stroke="#568982" stroke-width="2"/><text x="266" y="136" text-anchor="middle" font-size="17" fill="#164f4b">|1⟩</text><line x1="301" y1="130" x2="365" y2="130" stroke="#568982" stroke-width="2"/><text x="435" y="136" text-anchor="middle" font-size="17" fill="#164f4b">1/4 · |1⟩</text></svg><figcaption>图 1.7　正交标签使交叉项在偏迹中消失。</figcaption></figure>
+<p>交叉项在取偏迹时乘以 $\langle1|0\rangle=0$，两项的模平方则保留下来。若将 B 的两个标签换为 $|+\rangle,|-\rangle$，它们仍然正交，得到的 $\rho_A$ 完全相同。这个新的纯化正是前面四个计算基分量的例子。</p>
+<p>一般地，若 $\rho_A=\sum_j\lambda_j|u_j\rangle\langle u_j|$，可选取一组正交归一的辅助态，构造</p>
+<div class="math">$$|\Psi\rangle=\sum_j\sqrt{\lambda_j}\,|u_j\rangle_A|j\rangle_B.$$</div>
+<p>每个非零本征值需要一个正交标签。由施密特秩可知，辅助空间的最小维数等于 $\rho_A$ 的秩。纯化给出了与局部数据一致的一种整体描述，无法从局部数据唯一还原原来的实验装置。</p>
+</template>
