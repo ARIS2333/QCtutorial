@@ -1,7 +1,11 @@
 const $=s=>document.querySelector(s), page=$('article'), nav=$('nav')
-const lessons={"0-0": "intro", "0-1": "vectors", "0-2": "operators", "0-3": "measure", "0-4": "spin", "0-5": "uncertainty", "0-6": "time", "0-7": "pure", "1-0": "qubit", "1-1": "tensor", "1-2": "joint", "1-3": "bell", "1-4": "partial", "1-5": "schmidt", "1-6": "entropy", "1-7": "distance", "1-8": "clone", "1-9": "chsh", "2-0": "circuit", "2-1": "hadamard", "2-2": "rotation", "2-3": "controlled", "2-4": "uncompute", "2-5": "arithmetic", "2-6": "teleport", "2-7": "universal", "2-8": "depth", "2-9": "numpy", "2-10": "multisim", "2-11": "qiskit", "3-0": "models", "3-1": "cost", "3-2": "classes", "3-3": "oracle", "3-4": "deutsch", "3-5": "dj", "3-6": "bv", "3-7": "grover", "3-8": "amplify", "3-9": "qft", "3-10": "qpe", "3-11": "qae", "3-12": "iterative", "3-13": "encoding", "3-14": "hhl", "3-15": "block", "3-16": "qsp", "3-17": "qsvt"}
+const lessons={"0-0": "intro", "0-1": "vectors", "0-2": "operators", "0-3": "measure", "0-4": "spin", "0-5": "uncertainty", "0-6": "time", "0-7": "pure", "1-0": "qubit", "1-1": "tensor", "1-2": "joint", "1-3": "bell", "1-4": "partial", "1-5": "schmidt", "1-6": "entropy", "1-7": "distance", "1-8": "clone", "1-9": "chsh", "2-0": "circuit", "2-1": "hadamard", "2-2": "rotation", "2-3": "controlled", "2-4": "uncompute", "2-5": "arithmetic", "2-6": "teleport", "2-7": "universal", "2-8": "depth", "2-9": "numpy", "2-10": "multisim", "2-11": "qiskit", "3-0": "models", "3-1": "cost", "3-2": "classes", "3-3": "oracle", "3-4": "deutsch", "3-5": "dj", "3-6": "bv", "3-7": "grover", "3-8": "amplify", "3-9": "qft", "3-10": "qpe", "3-11": "qae", "3-12": "iterative", "3-13": "encoding", "3-14": "hhl", "3-15": "block"}
 const order=Object.values(lessons)
 const current=()=>order.includes(location.hash.slice(1).replace(/-app$/,""))?location.hash.slice(1).replace(/-app$/,""):order[0]
+const topics=Object.fromEntries(order.map(id=>{
+ const src=document.getElementById(id).content
+ return [id,[...src.querySelectorAll('h2,.abstract p')].map(el=>el.textContent.toLowerCase())]
+}))
 function catalog(){
  const q=$('#search').value.trim().toLowerCase()
  nav.innerHTML='<small>课程目录</small>'+stages.map(([t,list],i)=>{
@@ -10,8 +14,8 @@ function catalog(){
   const label=groups[i]?.[j]
   if(label){group=label;heading='<h3>'+label+'</h3>'}
   const number=String(i).padStart(2,'0')+'/'+x.slice(0,2)
-  if(![number,t,group,x].some(v=>v.toLowerCase().includes(q)))return ''
   const id=lessons[i+'-'+j]
+  if(![number,t,group,x].some(v=>v.toLowerCase().includes(q)) && !topics[id]?.some(v=>v.includes(q)))return ''
   const row=heading+(id?'<a href="#'+id+'">'+x+'</a>':'<div>'+x+'</div>')
   heading=''
   return row
@@ -98,7 +102,7 @@ function markdownExport(id) {
  const abstractOf=key=>document.getElementById(key).content.querySelector('.abstract p').textContent.trim()
  const catalogLines=['# 量子计算研习录 · '+number+' '+title,'','## 本节摘要','',abstractOf(id),'',
   '## 阅读背景','',
-  '读者有大学物理背景，熟悉微积分、复数与线性代数的基本运算，正在复习量子力学并初学量子计算。讲解当前页时请沿用教材的记号，说明物理含义、关键推导和可手算的例子，避免自测和基础算术讲解。','',
+  '读者有大学物理背景，熟悉微积分、复数与线性代数的基本运算，正在复习量子力学、学习量子计算，并为参与本科与硕士课程设计做准备。重点是理解算法、电路、编码和纠错的工作机制，能独立分析小规模例子。讲解当前页时请沿用教材的记号，说明物理含义、关键推导和可手算的例子，避免自测、基础算术讲解和冗长的一般性证明。','',
   '## 全书目录与前文摘要','',
   '目录中仅为当前页之前已编写的小节附上摘要，说明教材已介绍的知识，不代表读者已掌握。当前页之后仅列标题。']
  stages.forEach(([name,list],a)=>{
