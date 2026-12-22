@@ -1,8 +1,10 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>量子计算研习录</title>
 <link rel="stylesheet" href="assets/katex.min.css"><link rel="stylesheet" href="style.css">
 <body><aside><div class="logo"><b>ψ</b> 量子计算研习录</div><input id="search" placeholder="搜索章节" aria-label="搜索章节"><nav></nav></aside>
-<main><header><button id="menu">☰ 目录</button><span id="crumb"></span></header><article></article></main>
+<main><header><button id="menu">☰ 目录</button><span id="crumb"></span><button id="export-md" type="button" title="导出完整目录与当前小节">导出 Markdown</button></header><article></article></main>
 <template id="intro"><h1>自旋与施特恩–盖拉赫实验</h1>
+<div class="abstract"><strong>摘要</strong><p>施特恩–盖拉赫实验把原子的磁矩投影转化为屏幕上的位置差异。两条分离的束线反映了自旋投影的离散性。连续放置两台分析器，可以区分沿同一方向重复测量与改变方向后重新测量的统计规律。选出 $+z$ 通道后立即复测，仍必得 $+z$。改测 $x$ 分量则正负各半。</p></div>
+<h2>银原子束的分裂</h2>
 <p>一束银原子穿过非均匀磁场，在屏上留下两条分开的痕迹。这是施特恩–盖拉赫实验最引人注目的现象。每个原子只在屏上留下一个斑点，两条痕迹是许多原子逐个到达后形成的。</p>
 
 <p>把原子束前进的方向记为 $y$，屏幕上的竖直方向记为 $z$，水平方向记为 $x$。屏幕直接记录的是原子落在哪里。要从位置读出自旋，需要先把自旋的差别转化为运动方向的差别。</p>
@@ -17,8 +19,8 @@
 <div class="math">$$\text{测量读数}=m\hbar,\qquad m=+\tfrac12\ \text{或}\ -\tfrac12.$$</div>
 <p>这里 $s$ 标记粒子的自旋种类，$m$ 标记沿选定轴的测量结果。同一个电子的 $s$ 固定为 $1/2$，而 $m$ 可以取 $+1/2$ 或 $-1/2$。普朗克常数记为 $h$，$\hbar=h/(2\pi)$ 是约化普朗克常数。两个读数通常称为沿 $z$ 轴自旋向上和向下。下文用 $+z$ 与 $-z$ 标记这两种结果。由于电子带负电，其自旋磁矩与自旋方向相反，图中的通道只按自旋读数标记。</p>
 <h2>连续测量与态的制备</h2>
-<p>将装置理想化为一个能按自旋读数分束的分析器。挡住 $-z$ 通道，只保留 $+z$ 通道，便制备出沿 $z$ 轴自旋向上的粒子。若两次测量之间自旋没有演化，再沿同一方向测量，所有粒子仍从 $+z$ 通道离开。</p>
-<figure class="beam"><svg viewBox="0 0 560 188" role="img" aria-label="同一束沿 z 向上的粒子，沿 z 测量全部向上，沿 x 测量各半">
+<p>将装置理想化为一个能按自旋读数分束的分析器。挡住 $-z$ 通道，只保留 $+z$ 通道，便制备出沿 $z$ 轴自旋向上的粒子。若两次测量之间自旋态保持不变，再沿同一方向测量，所有粒子仍从 $+z$ 通道离开。</p>
+<figure data-description="同样制备 +z。沿 z 测量时正负结果为 100%、0%，沿 x 测量为 50%、50%。" class="beam"><svg viewBox="0 0 560 188" role="img" aria-label="同一束沿 z 向上的粒子，沿 z 测量全部向上，沿 x 测量各半">
 <g stroke="#168075" stroke-width="3" fill="none"><path d="M108 51H247M305 51L380 23H425M108 141H247M305 141L380 113H425M305 141L380 169H425"/><path stroke="#a5baba" stroke-dasharray="5 5" d="M305 51L380 79H425"/></g>
 <g fill="#165c55"><rect x="245" y="28" width="62" height="46" rx="7"/><rect x="245" y="118" width="62" height="46" rx="7"/></g>
 <g font-size="17"><text x="12" y="57">制备 +z</text><text x="12" y="147">制备 +z</text><g fill="white"><text x="261" y="57">z</text><text x="261" y="147">x</text></g><text x="437" y="29">+z　100%</text><text x="437" y="85">−z　0%</text><text x="437" y="119">+x　50%</text><text x="437" y="175">−x　50%</text></g></svg>
@@ -27,6 +29,8 @@
 
 </template>
 <template id="vectors"><h1>希尔伯特空间与狄拉克符号</h1>
+<div class="abstract"><strong>摘要</strong><p>自旋纯态用二维复希尔伯特空间中的单位向量表示。狄拉克记号把基底展开、内积和投影统一起来，玻恩规则将投影振幅与读数概率联系起来。整体相位不影响测量，分量之间的相对相位则可能在换基后显现。在 $z$ 基下，$|\psi\rangle=\alpha|0\rangle+\beta|1\rangle$，沿 $|u\rangle$ 投影的概率为 $|\langle u|\psi\rangle|^2$。</p></div>
+<h2>制备与状态</h2>
 <p>上一节选出沿 $z$ 向上的那束粒子。这个制备过程有两个已知的后果：沿 $z$ 再测，向上的概率为一。改沿 $x$ 测，向上的概率为一半。量子态是对制备结果的数学描述，用它可以计算不同测量的概率。</p>
 <p>能用单个单位向量完整描述的量子态称为纯态。这里的向量用来记录两种可能结果的分量，与实验室里的空间箭头含义不同。</p>
 <h2>从两个通道到两个基矢</h2>
@@ -40,7 +44,7 @@
 
 <h2>内积与归一化</h2>
 
-<p>右矢 $|\psi\rangle$ 的厄米共轭称为左矢（bra），记为 $\langle\psi|=(\alpha^*,\beta^*)$。纯态的归一化条件为</p>
+<p>右矢 $|\psi\rangle$ 的共轭转置称为左矢（bra），记为 $\langle\psi|=(\alpha^*,\beta^*)$。纯态的归一化条件为</p>
 <div class="math">$$\langle\psi|\psi\rangle=|\alpha|^2+|\beta|^2=1.$$</div>
 
 <p>两个基矢的内积 $\langle0|1\rangle=0$，即它们相互正交。由此可得 $\langle0|\psi\rangle=\alpha$ 和 $\langle1|\psi\rangle=\beta$。</p>
@@ -53,6 +57,7 @@
 <p>$I$ 是单位矩阵，作用在任何向量上都保持它不变。这条等式称为完备性关系。换用另一组正交归一基时，只需分别取内积，便能读出同一向量在新基下的坐标。</p>
 <h2>玻恩规则</h2>
 <p>若某一测量结果对应的归一化基矢为 $|u\rangle$，则该结果出现的概率为 $|\langle u|\psi\rangle|^2$。这条规则将态矢量与实验频率联系起来，是量子力学的基本假设。理想投影测量得到这一结果后，粒子处于 $|u\rangle$。因此立即重复测量时，同一结果的概率是 $|\langle u|u\rangle|^2=1$。</p>
+<p>例如 $|\psi\rangle=(\sqrt3|0\rangle+i|1\rangle)/2$。沿 $z$ 轴测量时，两个投影振幅为 $\sqrt3/2$ 和 $i/2$，概率分别为 $3/4$ 和 $1/4$。若把 $i$ 改成 $-i$，这组测量概率完全相同。仅凭这两个概率无法还原原来的复振幅。</p>
 <h2>相位与等概率制备</h2>
 <p>平面上的点也可以用距离和角度表示。从实轴正方向逆时针转过 $\theta$，长度为 $r$ 的箭头有水平分量 $r\cos\theta$ 和竖直分量 $r\sin\theta$。用欧拉公式 $e^{i\theta}=\cos\theta+i\sin\theta$，复数可写成 $r e^{i\theta}=r(\cos\theta+i\sin\theta)$，其中 $r$ 为模，$\theta$ 为相位。态矢量整体乘以 $e^{i\theta}$ 时，每一个投影振幅都乘以同一因子，其模平方不变。因此整体相位不影响任何测量概率。</p>
 <p>第 1 节中，选出 $+x$ 通道的粒子后再测量 $z$ 分量，两种读数各占一半。由玻恩规则，描述这束粒子的两个系数满足 $|\alpha|=|\beta|=1/\sqrt2$。利用整体相位的自由度令 $\alpha$ 为正实数，便得到</p>
@@ -61,9 +66,11 @@
 
 </template>
 <template id="operators"><h1>线性算符与谱分解</h1>
+<div class="abstract"><strong>摘要</strong><p>可观测量的本征值给出可能的测量结果，谱分解将每个读数与对应的投影联系起来。以自旋算符为例，在本征基中计算矩阵的迹和指数，可以直接看出相位变换为何保持归一化。若 $A|u_j\rangle=a_j|u_j\rangle$，则 $e^A$ 在同一方向上的本征值为 $e^{a_j}$。</p></div>
+<h2>从基矢写出矩阵</h2>
 <p>沿 $z$ 轴测量时，两个通道对应不同读数。把通道与读数一同写进一个矩阵，便得到自旋算符 $S_z$。它对上态乘以 $+\hbar/2$，对下态乘以 $-\hbar/2$。</p>
 
-<h2>从基矢写出矩阵</h2>
+
 <p>算符是一条把向量变成另一个向量的规则。所谓线性，是指先把向量相加再作用，与分别作用后再相加结果相同，数乘的系数也可以直接提出。因此</p>
 <div class="math">$$A(\alpha|0\rangle+\beta|1\rangle)=\alpha A|0\rangle+\beta A|1\rangle.$$</div>
 <p>线性算符对一组基矢的作用完全决定了它对任意向量的作用。矩阵的第一列是 $A|0\rangle$ 的坐标，第二列是 $A|1\rangle$ 的坐标。矩阵乘积 $AB$ 表示先作用 $B$，再作用 $A$。</p>
@@ -88,6 +95,8 @@
 
 </template>
 <template id="measure"><h1>量子测量与期望值</h1>
+<div class="abstract"><strong>摘要</strong><p>投影向量的长度平方给出某一结果的概率，归一化后的投影向量描述选出该结果后的状态。以两个通道的计数比为 3∶1 的自旋测量为例，推导期望值和方差，并区分单次读数与统计平均。本例中单次读数为 $\pm\hbar/2$，平均值为 $\hbar/4$，标准差为 $\sqrt3\,\hbar/4$。</p></div>
+<h2>同一制备下的读数分布</h2>
 <p>设一束粒子的自旋态为 $|\psi\rangle=(\sqrt3/2)|0\rangle+(1/2)|1\rangle$。沿 $z$ 轴测量，每次只会得到 $+\hbar/2$ 或 $-\hbar/2$。第一个系数的模平方为 $(\sqrt3/2)^2=3/4$，第二个为 $(1/2)^2=1/4$。每次重新制备相同的态，再测量一次。大量重复后，两个通道的计数之比趋近于 $3:1$。</p>
 
 <h2>选出一个通道</h2>
@@ -103,16 +112,18 @@
 <h2>读数的分散程度</h2>
 <p>每个读数减去平均值后称为偏差。将偏差平方再取平均得到方差，方差的平方根称为标准差 $\Delta A$。其中 $\langle A^2\rangle$ 表示把每次的读数先平方再平均，$\langle A\rangle^2$ 则是先平均再平方。例如 $+1$ 和 $-1$ 各占一半时，前者为 1，后者为 0。展开偏差的平方，利用概率之和为一，得到</p>
 <div class="math">$$(\Delta A)^2=\sum_a p_a(a-\langle A\rangle)^2=\langle A^2\rangle-\langle A\rangle^2.$$</div>
-<p>两个自旋读数的平方都是 $\hbar^2/4$，所以本例的标准差为 $\sqrt{\hbar^2/4-\hbar^2/16}=\sqrt3\,\hbar/4$。若只收集上通道的粒子，再立即测量 $S_z$，所有结果相同，标准差降为零。</p>
+<p>这里 $\langle A^2\rangle$ 等于读数平方的平均值，因为 $A^2$ 与 $A$ 有共同的本征基，本征值逐项平方。两个自旋读数的平方都是 $\hbar^2/4$，所以本例的标准差为 $\sqrt{\hbar^2/4-\hbar^2/16}=\sqrt3\,\hbar/4$。若只收集上通道的粒子，再立即测量 $S_z$，所有结果相同，标准差降为零。</p>
 
 </template>
 <template id="spin"><h1>自旋算符与泡利矩阵</h1>
+<div class="abstract"><strong>摘要</strong><p>以 z 轴自旋本征态为基，由分束概率、相位约定和角动量对易关系确定三个自旋矩阵及其测量基。提出共同因子后得到泡利矩阵，可据此表示任意方向的自旋分量。升降算符给出另一条推导路径。采用 $S_k=\hbar\sigma_k/2$，沿 $y$ 向上的态为 $(|0\rangle+i|1\rangle)/\sqrt2$。</p></div>
+<h2>从分束结果确定测量基</h2>
 <p>同一束粒子可以沿不同方向接受测量。为了比较这些测量，固定有序基 $(|0\rangle,|1\rangle)$，把三个自旋分量 $S_z,S_x,S_y$ 都写在这组基下。</p>
 
-<h2>从分束结果确定测量基</h2>
+
 <p>对沿 $x$ 轴自旋向上的粒子测量 $S_z$，得到 $+\hbar/2$ 和 $-\hbar/2$ 的概率均为 $1/2$。根据玻恩规则，该态在 $z$ 基下的两个分量的模均为 $1/\sqrt2$。两个 $z$ 基矢各自的相位可以自由选取。约定它们的相位，使这个态的两个分量都为正实数。沿 $x$ 向下的态必须与它正交，因而可以取</p>
 <div class="math">$$|+\rangle=\frac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix},\qquad |-\rangle=\frac1{\sqrt2}\begin{pmatrix}1\\-1\end{pmatrix}.$$</div>
-<p>两列的内积为 $(1-1)/2=0$。用第 3 节的谱分解，把两个投影分别乘上它们的读数，得到</p>
+<p>标签 $j,l$ 对应的两列的内积为 $(1-1)/2=0$。用第 3 节的谱分解，把两个投影分别乘上它们的读数，得到</p>
 <div class="math">$$\begin{aligned}S_x&=\frac{\hbar}{2}(|+\rangle\langle+|-|-\rangle\langle-|)\\
 &=\frac{\hbar}{4}\left[\begin{pmatrix}1&1\\1&1\end{pmatrix}-\begin{pmatrix}1&-1\\-1&1\end{pmatrix}\right]
 =\frac{\hbar}{2}\begin{pmatrix}0&1\\1&0\end{pmatrix}.\end{aligned}$$</div>
@@ -158,7 +169,7 @@ P(+y)&=\left|\frac{1-ie^{i\varphi}}2\right|^2=\frac{1+\sin\varphi}2.
 <div class="math">$$[S_z,S_+]=i\hbar S_y+i(-i\hbar S_x)=\hbar S_+.$$</div>
 <p>同理 $[S_z,S_-]=-\hbar S_-$。若 $S_z|m\rangle=m\hbar|m\rangle$，则 $S_z S_\pm-S_\pm S_z=\pm\hbar S_\pm$。把第二项移到右边，两边都作用在 $|m\rangle$ 上。右边第一项 $S_\pm S_z|m\rangle$ 等于 $m\hbar S_\pm|m\rangle$。合并后得到</p>
 <div class="math">$$S_z S_\pm|m\rangle=(m\pm1)\hbar S_\pm|m\rangle.$$</div>
-<p>这里 $|m\rangle$ 按磁量子数标记。只要结果非零，$S_+$ 就把 $m$ 提高一单位，$S_-$ 则降低一单位，故称升、降算符。对自旋 $1/2$，只有 $m=\pm1/2$ 两种取值。因此升算符作用于上态只能给出零，作用于下态则给出上态的倍数。</p>
+<p>这里 $|m\rangle$ 按磁量子数标记，$|m=+1/2\rangle$ 对应计算基的 $|0\rangle$，$|m=-1/2\rangle$ 对应 $|1\rangle$。只要结果非零，$S_+$ 就把 $m$ 提高一单位，$S_-$ 则降低一单位，故称升、降算符。对自旋 $1/2$，只有 $m=\pm1/2$ 两种取值。因此升算符作用于上态只能给出零，作用于下态则给出上态的倍数。</p>
 <h2>升降算符的系数</h2>
 <p>回到基矢标号 $0,1$，写作 $S_+|0\rangle=0$、$S_+|1\rangle=c|0\rangle$。由于 $S_x,S_y$ 均为厄米算符，$S_-=S_+^\dagger$，故</p>
 <div class="math">$$S_+=\begin{pmatrix}0&c\\0&0\end{pmatrix},\qquad S_-=\begin{pmatrix}0&0\\c^*&0\end{pmatrix}.$$</div>
@@ -175,9 +186,11 @@ S_y&=\frac{S_+-S_-}{2i}=\frac{\hbar}{2i}\begin{pmatrix}0&1\\-1&0\end{pmatrix}\\
 <p>因 $1/i=-i$，$S_y$ 的右上元带负号，左下元带正号。两者互为复共轭，符合厄米条件。</p>
 </template>
 <template id="uncertainty"><h1>对易关系与不确定性原理</h1>
+<div class="abstract"><strong>摘要</strong><p>对易关系决定两个可观测量能否共用一组本征基。由偏差向量的内积推导罗伯逊不确定性关系，并以自旋为例说明标准差乘积的下界如何随制备状态改变。对 $|0\rangle$，$\Delta S_x\Delta S_y=\hbar^2/4$，恰好达到下界。</p></div>
+<h2>测量次序与共同本征态</h2>
 <p>把沿 $z$ 向上的粒子分成两组。第一组测 $S_z$，读数完全相同，$\Delta S_z=0$。第二组测 $S_x$，正负读数各半，平均为零，标准差为 $\hbar/2$。即使仪器完全理想，这种分散仍然存在。</p>
 
-<h2>测量次序与共同本征态</h2>
+
 <p>第 1 节的连续测量中，先选出 $+z$ 再选出 $+x$，最终得到 $|+\rangle$。交换次序，最终得到 $|0\rangle$。两个筛选次序留下的状态不同。</p>
 <p>算符乘积的差 $[A,B]=AB-BA$ 称为对易子，和 $\{A,B\}=AB+BA$ 称为反对易子。例如 $[X,Y]=2iZ$，而 $\{X,Y\}=0$。</p>
 <p>例如 $S_z$ 与 $S_z^2$ 对易。同一束粒子若处于 $|0\rangle$，测量前者必得 $\hbar/2$，测量后者必得 $\hbar^2/4$。这两个量可以同时具有确定的读数。</p>
@@ -197,9 +210,11 @@ S_y&=\frac{S_+-S_-}{2i}=\frac{\hbar}{2i}\begin{pmatrix}0&1\\-1&0\end{pmatrix}\\
 
 </template>
 <template id="time"><h1>薛定谔方程与时间演化</h1>
+<div class="abstract"><strong>摘要</strong><p>对不随时间变化的哈密顿量，薛定谔方程使各能量分量以不同速率积累相位。单个能量本征态的测量概率保持不变，叠加态的相对相位则随能量差变化，表现为磁场中的自旋进动。时间演化算符为 $U(t)=e^{-iHt/\hbar}$。当 $H=\omega S_z$ 时，两个自旋分量的相对相位增加 $\omega t$。</p></div>
+<h2>能量决定相位变化的快慢</h2>
 <p>在制备装置和分析器之间加一段沿 $z$ 轴的均匀磁场。粒子进入时沿 $x$ 向上。即使中途没有测量，离开时沿 $x$ 向上的概率也会随停留时间改变。这个变化来自两个自旋分量积累的相位差。</p>
 
-<h2>能量决定相位变化的快慢</h2>
+
 <p>表示系统能量的算符称为哈密顿算符 $H$。封闭系统的态随时间的变化遵循薛定谔方程</p>
 <div class="math">$$i\hbar\frac{d}{dt}|\psi(t)\rangle=H|\psi(t)\rangle.$$</div>
 
@@ -220,9 +235,11 @@ S_y&=\frac{S_+-S_-}{2i}=\frac{\hbar}{2i}\begin{pmatrix}0&1\\-1&0\end{pmatrix}\\
 
 </template>
 <template id="pure"><h1>纯态、混合态与密度矩阵</h1>
+<div class="abstract"><strong>摘要</strong><p>相干叠加与随机制备可以在一个测量基中给出相同的概率。由不同制备的概率加权导出密度矩阵，用纯度区分纯态和混合态，并说明同一密度矩阵的不同制备方式、期望值计算和幺正演化。单比特纯态的 $\operatorname{Tr}(\rho^2)=1$，最大混合态 $I/2$ 的纯度为 $1/2$。</p></div>
+<h2>相干叠加与统计混合</h2>
 <p>若一个量子态可由单个归一化态矢量完整描述，则称其为纯态（pure state）。无法用单个态矢量完整描述的量子态称为混合态（mixed state）。纯态在给定测量下也可能产生随机结果。</p>
 
-<h2>相干叠加与统计混合</h2>
+
 <p>考虑两种电子自旋的制备方法。制备 A 使每个电子都处于 $|+\rangle=(|0\rangle+|1\rangle)/\sqrt2$。制备 B 以相等的概率选择 $|0\rangle$ 或 $|1\rangle$，且不保留选择记录。</p>
 <p>对于 A，每次制备得到同一个向量。对于 B，可以想象用一次抛硬币决定制备哪个态，随后丢弃记录。两种方式的差别要通过重复实验的统计结果来判断。比较不同测量方向时，每个方向都使用新制备的粒子。</p>
 <p>两种制备沿 $z$ 轴测得自旋向上的概率均为 $1/2$。沿 $x$ 轴测量时，制备 A 中的两个分量都对 $+x$ 结果有贡献。以第一项为例，初态中 $|0\rangle$ 的系数为 $1/\sqrt2$，而 $\langle+|0\rangle=1/\sqrt2$，相乘为 $1/2$。第二项贡献也为 $1/2$。先把振幅相加，再取模平方，得到</p>
@@ -250,7 +267,7 @@ $$</div>
 <p>代入 $P(u)=\langle u|\rho|u\rangle$，制备 B 对任意归一化 $|u\rangle$ 都给出 $1/2$，因为 $\rho_B=I/2$，其中 $I$ 是单位矩阵。制备 A 则满足 $\rho_A|+\rangle=|+\rangle$、$\rho_A|-\rangle=0$，所以在 $x$ 基下也呈对角形式。仅凭非对角元是否为零不能判定纯态。</p>
 <h2>纯度判据</h2>
 <p>矩阵的迹 $\operatorname{Tr}$ 是对角元之和。对归一化列向量而言，外积的迹就是各分量模平方之和，等于 $1$，因而 $\operatorname{Tr}\rho=\sum_i p_i=1$。</p>
-<p>密度矩阵是厄米矩阵。根据谱定理，它在自身的正交归一本征基下是对角矩阵，对角元为相应的本征值。若 $|u_j\rangle$ 为其归一化本征矢，则本征值 $\lambda_j=\langle u_j|\rho|u_j\rangle$ 恰为相应测量结果的概率。因此两个本征值均非负，且和为 $1$。</p>
+<p>密度矩阵是厄米矩阵。根据谱定理，它在自身的正交归一本征基下是对角矩阵，对角元为相应的本征值。若 $|u_j\rangle$ 为其归一化本征矢，则本征值 $\lambda_j=\langle u_j|\rho|u_j\rangle$ 恰为相应测量结果的概率。因此两个本征值均非负，且和为 $1$。本征值均非负的厄米矩阵称为半正定矩阵。</p>
 <p>两种制备都满足迹为一。要区分它们，可以先把矩阵和自身相乘，再取迹。制备 A 的矩阵乘积中，每个位置都是 $1/4+1/4=1/2$，所以平方后矩阵不变。制备 B 的平方只有两个非零对角元，各为 $1/4$。这就给出了两个不同的数：$1$ 和 $1/2$。</p>
 <p>定义纯度为 $\mathcal P=\operatorname{Tr}(\rho^2)$。由于 $\operatorname{Tr}(AB)=\sum_{jk}A_{jk}B_{kj}=\operatorname{Tr}(BA)$，换基时互逆的变换矩阵可在迹内相消，故可在本征基中计算纯度。</p>
 <div class="math">$$\mathcal P=\lambda_1^2+\lambda_2^2=1-2\lambda_1\lambda_2.$$</div>
@@ -271,8 +288,10 @@ $$</div>
 
 </template>
 <template id="qubit"><h1>量子比特与布洛赫球</h1>
-<p>电子自旋、光子的两个正交偏振态，都可以用来承载一个量子比特（qubit）。从物理系统中选定两个正交归一的态，依次标记为 $|0\rangle$ 和 $|1\rangle$，便规定了计算基。对于自旋，沿用 $S_z$ 的两个本征态作为计算基。</p>
+<div class="abstract"><strong>摘要</strong><p>三个正交方向的自旋测量概率确定布洛赫向量。纯态位于球面，统计混合对应向量的加权平均。由测量频率重建密度矩阵的算例展示了向量长度、纯度和非对角元之间的关系。三个坐标满足 $r_k=2P(+k)-1$，纯度为 $(1+|\mathbf r|^2)/2$。</p></div>
 <h2>从三个测量概率到一个空间点</h2>
+<p>电子的两个自旋态或光子的两个正交偏振态都可以用来承载一个量子比特（qubit）。在物理系统的二维状态空间中选定两个正交归一的态，依次标记为 $|0\rangle$ 和 $|1\rangle$，便规定了计算基。对于自旋，沿用 $S_z$ 的两个本征态作为计算基。</p>
+
 <p>设有许多以相同方式制备的量子比特。把它们分成三组，分别沿 $x,y,z$ 轴测量。每组中正、负两种结果的概率差记为</p>
 <div class="math">$$r_k=P(+k)-P(-k)=2P(+k)-1,\qquad k=x,y,z.$$</div>
 <p>三个实数构成布洛赫向量 $\mathbf r=(r_x,r_y,r_z)$。沿某一轴的分量为 $1$ 表示必得正结果，为 $-1$ 表示必得负结果，为零则表示两种结果等可能。</p>
@@ -282,7 +301,7 @@ $$</div>
 <p>利用<a href="#spin">三个方向的测量基</a>，沿 $x$ 轴的概率差为</p>
 <div class="math">$$r_x=\frac{|\alpha+\beta|^2-|\alpha-\beta|^2}{2}
 =2\operatorname{Re}(\alpha^*\beta).$$</div>
-<p>沿 $y$ 轴的正、负投影振幅为 $(\alpha\mp i\beta)/\sqrt2$，故 $r_y=2\operatorname{Im}(\alpha^*\beta)$。沿 $z$ 轴则有 $r_z=|\alpha|^2-|\beta|^2$。代入角度表示得到</p>
+<p>这里 $\operatorname{Re}$ 和 $\operatorname{Im}$ 分别表示实部和虚部。沿 $y$ 轴的正、负投影振幅为 $(\alpha\mp i\beta)/\sqrt2$，故 $r_y=2\operatorname{Im}(\alpha^*\beta)$。沿 $z$ 轴则有 $r_z=|\alpha|^2-|\beta|^2$。代入角度表示得到</p>
 <div class="math">$$\mathbf r=(\sin\theta\cos\varphi,\ \sin\theta\sin\varphi,\ \cos\theta).$$</div>
 <p>这正是单位球面的球坐标表示。振幅中出现半角，是因为测量概率含有模平方，例如 $\cos^2(\theta/2)-\sin^2(\theta/2)=\cos\theta$。计算基的两个态分别位于北极和南极。</p>
 <h2>赤道上的相位变化</h2>
@@ -295,5 +314,806 @@ $$</div>
 <p>将纯态的外积写成上述三个分量的函数，再利用<a href="#pure">密度矩阵的加权规则</a>，得到适用于纯态和混合态的统一表示</p>
 <div class="math">$$\rho=\frac12\begin{pmatrix}1+r_z&r_x-ir_y\\r_x+ir_y&1-r_z\end{pmatrix}.$$</div>
 <p>矩阵平方后取迹，得到 $\operatorname{Tr}(\rho^2)=(1+|\mathbf r|^2)/2$。因此球面对应纯态，球心对应最大混合态。三个方向的测量概率足以重建单个量子比特的密度矩阵，这一过程称为量子态层析。</p>
+<h2> 从测量频率重建一个态</h2>
+<p>三组同样制备的粒子分别沿 $x,y,z$ 轴测量，每组 100 次，向上的次数依次为 80、50 和 70。以频率估计概率，三个分量分别为 $2(0.8)-1=0.6$、$0$ 和 $2(0.7)-1=0.4$。代入上式得到</p>
+<div class="math">$$\rho=\frac12\begin{pmatrix}1.4&0.6\\0.6&0.6\end{pmatrix}=\begin{pmatrix}0.7&0.3\\0.3&0.3\end{pmatrix}.$$</div>
+<p>对角元给出了沿 $z$ 的两个概率。若只保留对角元，沿 $x$ 向上的概率就会变成 $1/2$。保留非对角元后，$\langle+|\rho|+\rangle=(0.7+0.3+0.3+0.3)/2=0.8$，恰好还原了第一组频率。本例中的三个频率给出了球内一点。有限次抽样也可能使估计的向量长度大于 1，此时直接代入得到的矩阵有负本征值，不能作为物理态。实际重建可在布洛赫球内拟合观测数据。本例重建态的纯度为 $(1+0.6^2+0.4^2)/2=0.76$，对应球内的一点。</p>
+</template>
+<template id="tensor"><h1>张量积与多比特计算基</h1>
+<div class="abstract"><strong>摘要</strong><p>张量积把单比特基矢组合成多比特计算基。双比特算例说明振幅的排列顺序、乘积态的展开，以及只作用于一个粒子的算符如何写成联合空间中的矩阵。按 $|AB\rangle$ 记位，基序为 $00,01,10,11$，$X\otimes I$ 翻转左位。</p></div>
+<h2>联合记录与态空间</h2>
+<p>两台分析器分别测量粒子 A 和 B 的自旋。一次实验记录一对读数。若每台仪器都有两个通道，联合记录就有四种可能。描述这对粒子的态空间也需要四个基矢。</p>
+<p>两台仪器分别有自己的空间坐标与测量方向，联合态的四个坐标则对应四种可能的结果对。若两边都用计算基测量，约定结果 0 表示自旋向上，1 表示向下。若记录的是泡利算符的本征值，同一对通道就分别标为 $+1$ 和 $-1$。</p>
+<h2>两个系统的基矢</h2>
+<p>约定左边的数字表示 A，右边的数字表示 B。符号 $\otimes$ 表示张量积（tensor product）。例如 $|01\rangle=|0\rangle_A\otimes|1\rangle_B$，表示 A 沿 $z$ 向上、B 沿 $z$ 向下。全章按 $00,01,10,11$ 排列坐标。</p>
+<figure data-description="00、01、10、11 分别对应第 1 至 4 分量。" class="plate"><svg viewBox="0 0 520 208" role="img" aria-label="左位标记 A，右位标记 B。固定 A 后，B 依次取 0 和 1。"><text x="48" y="60" text-anchor="middle" fill="#234843" font-size="18">A = 0</text><line x1="87" y1="54" x2="136" y2="25" stroke="#87aaa5" stroke-width="2"/><line x1="87" y1="54" x2="136" y2="74" stroke="#87aaa5" stroke-width="2"/><text x="175" y="30" text-anchor="middle" fill="#234843" font-size="18">B = 0</text><line x1="212" y1="24" x2="262" y2="24" stroke="#87aaa5" stroke-width="2"/><rect x="262" y="6" width="84" height="37" rx="7" fill="#087267"/><text x="304" y="30" text-anchor="middle" fill="white" font-size="18">|00⟩</text><text x="430" y="30" text-anchor="middle" fill="#234843" font-size="18">第 1 分量</text><text x="175" y="79" text-anchor="middle" fill="#234843" font-size="18">B = 1</text><line x1="212" y1="73" x2="262" y2="73" stroke="#87aaa5" stroke-width="2"/><rect x="262" y="55" width="84" height="37" rx="7" fill="#087267"/><text x="304" y="79" text-anchor="middle" fill="white" font-size="18">|01⟩</text><text x="430" y="79" text-anchor="middle" fill="#234843" font-size="18">第 2 分量</text><text x="48" y="158" text-anchor="middle" fill="#234843" font-size="18">A = 1</text><line x1="87" y1="152" x2="136" y2="123" stroke="#87aaa5" stroke-width="2"/><line x1="87" y1="152" x2="136" y2="172" stroke="#87aaa5" stroke-width="2"/><text x="175" y="128" text-anchor="middle" fill="#234843" font-size="18">B = 0</text><line x1="212" y1="122" x2="262" y2="122" stroke="#87aaa5" stroke-width="2"/><rect x="262" y="104" width="84" height="37" rx="7" fill="#087267"/><text x="304" y="128" text-anchor="middle" fill="white" font-size="18">|10⟩</text><text x="430" y="128" text-anchor="middle" fill="#234843" font-size="18">第 3 分量</text><text x="175" y="177" text-anchor="middle" fill="#234843" font-size="18">B = 1</text><line x1="212" y1="171" x2="262" y2="171" stroke="#87aaa5" stroke-width="2"/><rect x="262" y="153" width="84" height="37" rx="7" fill="#087267"/><text x="304" y="177" text-anchor="middle" fill="white" font-size="18">|11⟩</text><text x="430" y="177" text-anchor="middle" fill="#234843" font-size="18">第 4 分量</text></svg><figcaption>图 1.2　左位标记 A，右位标记 B。固定 A 后，B 依次取 0 和 1。</figcaption></figure>
+<p>若 A 和 B 分别独立制备在 $|a\rangle=\alpha|0\rangle+\beta|1\rangle$ 和 $|b\rangle=\gamma|0\rangle+\delta|1\rangle$，则联合态称为乘积态。张量积对两个因子分别满足分配律，故</p>
+<div class="math">$$|a\rangle\otimes|b\rangle=\alpha\gamma|00\rangle+\alpha\delta|01\rangle+\beta\gamma|10\rangle+\beta\delta|11\rangle.$$</div>
+<p>例如 $|+\rangle_A|1\rangle_B=(|01\rangle+|11\rangle)/\sqrt2$，对应列向量 $(0,1,0,1)^T/\sqrt2$。两个非零分量的第二位都是 1，所以测量 B 必得 1。</p>
+<h2>一般的联合态</h2>
+<p>乘积基矢的内积等于各自内积的乘积。例如 $\langle01|11\rangle=\langle0|1\rangle\langle1|1\rangle=0$。四个基矢两两正交且长度均为一。任意双比特纯态可写为</p>
+<div class="math">$$|\psi\rangle=\sum_{i,j=0}^1 c_{ij}|ij\rangle,\qquad \sum_{i,j}|c_{ij}|^2=1.$$</div>
+<p>对 $n$ 个比特，每增加一个比特，原来的每一种记录都分成两种。因此需要 $2^n$ 个复振幅。一次计算基测量只产生一个长度为 $n$ 的比特串。</p>
+<h2>只对一个粒子施加操作</h2>
+<p>算符的张量积由 $(M\otimes N)|ab\rangle=(M|a\rangle)\otimes(N|b\rangle)$ 确定，再按线性延拓到所有叠加态。对 A 施加泡利 $X$、保持 B 不动时，</p>
+<div class="math">$$(X\otimes I)|01\rangle=|11\rangle,\qquad (I\otimes X)|01\rangle=|00\rangle.$$</div>
+<p>矩阵表示中，$M$ 的每个元素 $m_{ij}$ 都替换为一块 $m_{ij}N$。例如</p>
+<div class="math">$$X\otimes I=\begin{pmatrix}0&I\\I&0\end{pmatrix}=\begin{pmatrix}0&0&1&0\\0&0&0&1\\1&0&0&0\\0&1&0&0\end{pmatrix}.$$</div>
+<p>这里每个零块都是二阶零矩阵。交换上下两个分块恰好改变第一位，同时保留每个分块内部的顺序。</p>
+</template>
+<template id="joint"><h1>联合测量与条件概率</h1>
+<div class="abstract"><strong>摘要</strong><p>从一个双比特纯态计算联合概率表，按行列求和得到边缘概率，按已知读数筛选并归一化得到条件态。改变第二次测量的基，可以观察到条件态中保留的相位信息。例中 $P(B=0)=1/2$，而 $P(B=0\mid A=0)=2/3$。分属两侧的投影彼此对易。</p></div>
+<h2>联合概率与边缘概率</h2>
+<p>对同一批双比特测量记录，可以统计完整的结果对，也可以只保留第一列，或只统计第一列为 0 的那些记录。这三种统计分别给出联合概率、边缘概率和条件概率。</p>
+
+<p>设每对粒子均制备在</p>
+<div class="math">$$|\psi\rangle=\frac{\sqrt2|00\rangle+|01\rangle+|11\rangle}{2}.$$</div>
+<p>沿 $z$ 轴分别测量两个粒子，得到 $(i,j)$ 的概率是 $p_{ij}=|\langle ij|\psi\rangle|^2$。表中每个格子对应一个互斥结果。</p>
+<figure data-description="联合概率矩阵（行 A、列 B）为 [[1/2,1/4],[0,1/4]]。" class="plate"><svg viewBox="0 0 520 218" role="img" aria-label="每行求和得到 A 的概率，每列求和得到 B 的概率。"><text x="182" y="36" text-anchor="middle" fill="#234843" font-size="18">B 0</text><text x="103" y="82" text-anchor="middle" fill="#234843" font-size="18">A 0</text><rect x="135" y="48" width="93" height="53" rx="7" fill="#087267"/><text x="181" y="82" text-anchor="middle" fill="white" font-size="21">1/2</text><rect x="233" y="48" width="93" height="53" rx="7" fill="#b0dfd2"/><text x="279" y="82" text-anchor="middle" fill="#087267" font-size="21">1/4</text><text x="280" y="36" text-anchor="middle" fill="#234843" font-size="18">B 1</text><text x="103" y="140" text-anchor="middle" fill="#234843" font-size="18">A 1</text><rect x="135" y="106" width="93" height="53" rx="7" fill="#e2eae8"/><text x="181" y="140" text-anchor="middle" fill="#087267" font-size="21">0</text><rect x="233" y="106" width="93" height="53" rx="7" fill="#b0dfd2"/><text x="279" y="140" text-anchor="middle" fill="#087267" font-size="21">1/4</text><text x="389" y="36" text-anchor="middle" fill="#c45b32" font-size="18">A 的概率</text><text x="389" y="82" text-anchor="middle" fill="#c45b32" font-size="18">3/4</text><text x="389" y="140" text-anchor="middle" fill="#c45b32" font-size="18">1/4</text><text x="79" y="198" text-anchor="middle" fill="#c45b32" font-size="18">B 的概率</text><text x="182" y="198" text-anchor="middle" fill="#c45b32" font-size="18">1/2</text><text x="280" y="198" text-anchor="middle" fill="#c45b32" font-size="18">1/2</text></svg><figcaption>图 1.3　每行求和得到 A 的概率，每列求和得到 B 的概率。</figcaption></figure>
+<p>只测量 A 时，结果 0 对应投影 $P_0=|0\rangle\langle0|\otimes I$。它保留第一位为 0 的全部分量。由于 $|00\rangle$ 与 $|01\rangle$ 正交，投影长度的平方为</p>
+<div class="math">$$P(A=0)=\|P_0|\psi\rangle\|^2=p_{00}+p_{01}=\frac34.$$</div>
+<p>这也是表格第一行的和。类似地，第二列的和给出 $P(B=1)=1/2$。</p>
+<h2>已知 A 的读数</h2>
+<p>若只保留 A 的读数为 0 的粒子对，统计范围缩小到原来的 $3/4$。B 的两个条件概率为</p>
+<div class="math">$$P(B=0\mid A=0)=\frac{1/2}{3/4}=\frac23,\qquad P(B=1\mid A=0)=\frac13.$$</div>
+<p>若此时尚未测量 B，归一化后的联合态为</p>
+<div class="math">$$\frac{P_0|\psi\rangle}{\sqrt{3/4}}=|0\rangle_A\otimes\frac{\sqrt2|0\rangle_B+|1\rangle_B}{\sqrt3}.$$</div>
+<p>测量 B 的 $z$ 分量就会得到上面的条件概率。若沿 $x$ 轴测量 B，则应先投影到 $|+\rangle$，得到 $P(+x\mid A=0)=(\sqrt2+1)^2/6$。此时两项振幅通向同一个测量结果，需要先相加再取模平方。</p>
+<h2>测量次序</h2>
+<p>A 上的投影 $P$ 与 B 上的投影 $Q$ 作用于不同因子，因此</p>
+<div class="math">$$(P\otimes I)(I\otimes Q)=P\otimes Q=(I\otimes Q)(P\otimes I).$$</div>
+<p>在两次测量之间没有额外演化时，交换这两次局部测量的次序不改变联合概率。条件概率则取决于选定的条件，例中 $P(A=0\mid B=0)=1$，与 $P(B=0\mid A=0)$ 不同。</p>
+</template>
+<template id="bell"><h1>可分离态、纠缠态与贝尔态</h1>
+<div class="abstract"><strong>摘要</strong><p>双比特纯态能否分解为两个单比特态，可由振幅矩阵的行列式判断。四个贝尔态构成正交归一基。对比贝尔态与共享随机记录产生的混合态，可以说明单一方向上的相关性为何不足以判定纠缠。贝尔态 $|\Phi^+\rangle=(|00\rangle+|11\rangle)/\sqrt2$ 与等概率混合的 00、11 在 $z$ 基下统计相同，在 $x$ 基下则不同。</p></div>
+<h2>纯态能否分解</h2>
+<p>一对粒子沿同一轴测量时，两个读数可以始终相同，而每个读数单独看都各占一半。这样的相关性既可能来自共同的制备记录，也可能来自纠缠。两者在改变测量基后呈现不同的统计规律。</p>
+
+<p>若双比特纯态能写成 $|a\rangle_A|b\rangle_B$，则其振幅矩阵满足</p>
+<div class="math">$$C=\begin{pmatrix}c_{00}&c_{01}\\c_{10}&c_{11}\end{pmatrix}=\begin{pmatrix}\alpha\\\beta\end{pmatrix}(\gamma\ \delta).$$</div>
+<p>两行成比例或有一行为零，故 $\det C=0$。反过来，非零二阶矩阵若行列式为零，就能写成这样的列向量与行向量之积。归一化后得到两个局部态。不能分解的纯态称为纠缠态。</p>
+<p>例如 $|\Phi^+\rangle=(|00\rangle+|11\rangle)/\sqrt2$ 的振幅矩阵为 $I/\sqrt2$，行列式为 $1/2$。虽然各粒子都有两个可能读数，却找不到两个单独的态矢量来表示整个制备。</p>
+<h2> 相同的测量概率，不同的纠缠性质</h2>
+<p>两个态若只在 $|11\rangle$ 项上相差一个负号，在计算基下无法从计数区分。取</p>
+<div class="math">$$|\psi_\pm\rangle=\tfrac12(|00\rangle+|01\rangle+|10\rangle\pm|11\rangle).$$</div>
+<p>四种结果的概率均为 $1/4$。正号对应的态可以提出公因子，写成 $|+\rangle_A|+\rangle_B$。负号对应的态按第一位分组则为</p>
+<div class="math">$$|\psi_-\rangle=\frac{|0\rangle|+\rangle+|1\rangle|-\rangle}{\sqrt2}.$$</div>
+<p>此时 B 的条件态随 A 的读数而改变，无法提出同一个 B 态。相应的两个行列式分别为 $(1-1)/4=0$ 和 $(-1-1)/4=-1/2$。只有后一个态具有纠缠。</p>
+<h2>四个贝尔态</h2>
+<div class="math">$$|\Phi^\pm\rangle=\frac{|00\rangle\pm|11\rangle}{\sqrt2},\qquad |\Psi^\pm\rangle=\frac{|01\rangle\pm|10\rangle}{\sqrt2}.$$</div>
+<p>$\Phi$ 组在 $z$ 基下两位相同，$\Psi$ 组两位相反。同组内的正负号记录相对相位。例如 $\langle\Phi^+|\Phi^-\rangle=(1-1)/2=0$。不同组没有共同的计算基分量。四个态构成一组正交归一基，称为贝尔基。</p>
+<h2>两种相同的计数表</h2>
+<p>若抛硬币决定制备 $|00\rangle$ 或 $|11\rangle$，各占一半，丢弃记录后得到 $\rho_c=(|00\rangle\langle00|+|11\rangle\langle11|)/2$。它与 $|\Phi^+\rangle$ 在 $z$ 基下的计数表完全相同。</p>
+<p>换用 $x$ 基，代入 $|0\rangle=(|+\rangle+|-\rangle)/\sqrt2$ 和 $|1\rangle=(|+\rangle-|-\rangle)/\sqrt2$。在两项相加时，$|+-\rangle$ 与 $|-+\rangle$ 的系数相消，留下</p>
+<div class="math">$$|\Phi^+\rangle=\frac{|++\rangle+|--\rangle}{\sqrt2}.$$</div>
+<p>对 $\rho_c$，每次制备的两个粒子各自沿 $x$ 测得正负的概率均为一半，四种组合各占 $1/4$。</p>
+<figure data-description="按正负排列，贝尔态为 [[1/2,0],[0,1/2]]，统计混合为 [[1/4,1/4],[1/4,1/4]]。" class="plate"><svg viewBox="0 0 520 210" role="img" aria-label="两侧均测 X。深色表示较大的联合概率。"><text x="149" y="24" text-anchor="middle" fill="#234843" font-size="18">贝尔态</text><text x="410" y="24" text-anchor="middle" fill="#234843" font-size="18">统计混合</text><text x="101" y="60" text-anchor="middle" fill="#234843" font-size="18">B +</text><text x="22" y="106" text-anchor="middle" fill="#234843" font-size="18">A +</text><rect x="54" y="72" width="93" height="53" rx="7" fill="#087267"/><text x="100" y="106" text-anchor="middle" fill="white" font-size="21">1/2</text><rect x="152" y="72" width="93" height="53" rx="7" fill="#e2eae8"/><text x="198" y="106" text-anchor="middle" fill="#087267" font-size="21">0</text><text x="199" y="60" text-anchor="middle" fill="#234843" font-size="18">B −</text><text x="22" y="164" text-anchor="middle" fill="#234843" font-size="18">A −</text><rect x="54" y="130" width="93" height="53" rx="7" fill="#e2eae8"/><text x="100" y="164" text-anchor="middle" fill="#087267" font-size="21">0</text><rect x="152" y="130" width="93" height="53" rx="7" fill="#087267"/><text x="198" y="164" text-anchor="middle" fill="white" font-size="21">1/2</text><text x="361" y="60" text-anchor="middle" fill="#234843" font-size="18">B +</text><text x="282" y="106" text-anchor="middle" fill="#234843" font-size="18">A +</text><rect x="314" y="72" width="93" height="53" rx="7" fill="#b0dfd2"/><text x="360" y="106" text-anchor="middle" fill="#087267" font-size="21">1/4</text><rect x="412" y="72" width="93" height="53" rx="7" fill="#b0dfd2"/><text x="458" y="106" text-anchor="middle" fill="#087267" font-size="21">1/4</text><text x="459" y="60" text-anchor="middle" fill="#234843" font-size="18">B −</text><text x="282" y="164" text-anchor="middle" fill="#234843" font-size="18">A −</text><rect x="314" y="130" width="93" height="53" rx="7" fill="#b0dfd2"/><text x="360" y="164" text-anchor="middle" fill="#087267" font-size="21">1/4</text><rect x="412" y="130" width="93" height="53" rx="7" fill="#b0dfd2"/><text x="458" y="164" text-anchor="middle" fill="#087267" font-size="21">1/4</text></svg><figcaption>图 1.4　两侧均测 X。深色表示较大的联合概率。</figcaption></figure>
+<p>一般地，若混合态可写成 $\rho=\sum_k p_k\,\rho_A^{(k)}\otimes\rho_B^{(k)}$，其中 $p_k$ 为概率，就称它是可分离态。编号 $k$ 允许两边共享同一份随机制备记录。不存在这种分解时，混合态也具有纠缠。上面的计数表区分了指定的两种制备，单一方向上的相关性不足以判定纠缠。</p>
+</template>
+<template id="partial"><h1>偏迹与约化密度矩阵</h1>
+<div class="abstract"><strong>摘要</strong><p>偏迹对未观测系统的自由度求和，保留另一侧全部局部测量所需的信息。贝尔态与非等幅叠加态的分块计算说明，哪些交叉项会消失，以及忽略测量记录与按读数筛选有何区别。对 $|\Phi^+\rangle$，$\rho_A=\operatorname{Tr}_B\rho_{AB}=I/2$。若已知 B 测得 0，A 的条件态则为 $|0\rangle$。</p></div>
+<h2>从局部测量得到偏迹</h2>
+<p>贝尔态 $|\Phi^+\rangle$ 由一个态矢量完整描述。只对 A 做实验时，沿任意方向的两个结果却都等可能。把联合态转换为能预测 A 上所有测量结果的密度矩阵，这一运算称为对 B 取偏迹。</p>
+
+<p>设 A 上的一个测量结果对应 $|u\rangle$。B 的读数没有记录，因此对 B 的一组正交归一基求和：</p>
+<div class="math">$$P_A(u)=\sum_{j=0}^1\langle u,j|\rho_{AB}|u,j\rangle=\langle u|\rho_A|u\rangle.$$</div>
+<p>把左右两侧属于 A 的向量提出，得到约化密度矩阵</p>
+<div class="math">$$\rho_A=\operatorname{Tr}_B\rho_{AB}=\sum_j(I\otimes\langle j|)\rho_{AB}(I\otimes|j\rangle).$$</div>
+<p>下标 B 表示被求和消去的系统。对一个矩阵元而言，$\langle i|\rho_A|k\rangle=\sum_j\langle ij|\rho_{AB}|kj\rangle$。行列指标中的 B 必须取同一个值。求和覆盖整个 B 空间，换用另一组正交归一基，由完备性关系得到相同结果。</p>
+<h2>贝尔态的四个分块</h2>
+<p>按 $00,01,10,11$ 排列，$|\Phi^+\rangle$ 的列向量为 $(1,0,0,1)^T/\sqrt2$。它与自身的共轭转置相乘，只有四个角上的元素非零。固定 A 的行列指标，剩下的每个二阶分块都以 B 为指标。对每块取迹就得到一个局部矩阵元。</p>
+<figure data-description="四阶矩阵仅四角为 1/2，按 A 分为四块，各块取迹得到 [[1/2,0],[0,1/2]]。" class="plate"><svg viewBox="0 0 520 250" role="img" aria-label="对 B 取偏迹。每个分块中两个白底元素之和填入右侧对应位置。"><text x="132" y="23" text-anchor="middle" fill="#234843" font-size="18">联合态</text><text x="417" y="23" text-anchor="middle" fill="#234843" font-size="18">A 的约化态</text><line x1="253" y1="135" x2="330" y2="135" stroke="#87aaa5" stroke-width="2"/><text x="291" y="123" text-anchor="middle" fill="#234843" font-size="18">取迹</text><text x="329" y="141" text-anchor="middle" fill="#087267" font-size="24">›</text><rect x="38" y="42" width="94" height="94" rx="7" fill="#b6e2d6"/><rect x="354" y="76" width="60" height="60" rx="7" fill="#b6e2d6"/><text x="384" y="113" text-anchor="middle" fill="#087267" font-size="23">½</text><rect x="46" y="50" width="34" height="34" rx="7" fill="white"/><text x="63" y="74" text-anchor="middle" fill="#087267" font-size="21">½</text><text x="107" y="74" text-anchor="middle" fill="#795850" font-size="21">0</text><text x="63" y="118" text-anchor="middle" fill="#795850" font-size="21">0</text><rect x="90" y="94" width="34" height="34" rx="7" fill="white"/><text x="107" y="118" text-anchor="middle" fill="#087267" font-size="21">0</text><rect x="138" y="42" width="94" height="94" rx="7" fill="#fae4d4"/><rect x="420" y="76" width="60" height="60" rx="7" fill="#fae4d4"/><text x="450" y="113" text-anchor="middle" fill="#087267" font-size="23">0</text><rect x="146" y="50" width="34" height="34" rx="7" fill="white"/><text x="163" y="74" text-anchor="middle" fill="#087267" font-size="21">0</text><text x="207" y="74" text-anchor="middle" fill="#795850" font-size="21">½</text><text x="163" y="118" text-anchor="middle" fill="#795850" font-size="21">0</text><rect x="190" y="94" width="34" height="34" rx="7" fill="white"/><text x="207" y="118" text-anchor="middle" fill="#087267" font-size="21">0</text><rect x="38" y="142" width="94" height="94" rx="7" fill="#fae4d4"/><rect x="354" y="142" width="60" height="60" rx="7" fill="#fae4d4"/><text x="384" y="179" text-anchor="middle" fill="#087267" font-size="23">0</text><rect x="46" y="150" width="34" height="34" rx="7" fill="white"/><text x="63" y="174" text-anchor="middle" fill="#087267" font-size="21">0</text><text x="107" y="174" text-anchor="middle" fill="#795850" font-size="21">0</text><text x="63" y="218" text-anchor="middle" fill="#795850" font-size="21">½</text><rect x="90" y="194" width="34" height="34" rx="7" fill="white"/><text x="107" y="218" text-anchor="middle" fill="#087267" font-size="21">0</text><rect x="138" y="142" width="94" height="94" rx="7" fill="#b6e2d6"/><rect x="420" y="142" width="60" height="60" rx="7" fill="#b6e2d6"/><text x="450" y="179" text-anchor="middle" fill="#087267" font-size="23">½</text><rect x="146" y="150" width="34" height="34" rx="7" fill="white"/><text x="163" y="174" text-anchor="middle" fill="#087267" font-size="21">0</text><text x="207" y="174" text-anchor="middle" fill="#795850" font-size="21">0</text><text x="163" y="218" text-anchor="middle" fill="#795850" font-size="21">0</text><rect x="190" y="194" width="34" height="34" rx="7" fill="white"/><text x="207" y="218" text-anchor="middle" fill="#087267" font-size="21">½</text></svg><figcaption>图 1.5　对 B 取偏迹。每个分块中两个白底元素之和填入右侧对应位置。</figcaption></figure>
+<p>右上角的 $|00\rangle\langle11|$ 项在 B 上给出 $\langle1|0\rangle=0$。左下角同理。于是</p>
+<div class="math">$$\rho_A=\tfrac12|0\rangle\langle0|+\tfrac12|1\rangle\langle1|=I/2.$$</div>
+<p>整体纯度为 1，A 的纯度为 $1/2$。对任意归一化的 $|u\rangle$，都有 $\langle u|I/2|u\rangle=1/2$。</p>
+<h2> 偏迹保留哪些非对角元</h2>
+<p>第 3 节的态 $|\psi\rangle=(\sqrt2|00\rangle+|01\rangle+|11\rangle)/2$ 在 B 的两个通道上分别留下</p>
+<div class="math">$$|v_0\rangle_A=\frac{|0\rangle}{\sqrt2},\qquad |v_1\rangle_A=\frac{|0\rangle+|1\rangle}{2}.$$</div>
+<p>这两个向量的长度平方都是 $1/2$，已经包含各通道的概率。对 B 取偏迹时，将两个外积直接相加：</p>
+<div class="math">$$\begin{aligned}\rho_A&=|v_0\rangle\langle v_0|+|v_1\rangle\langle v_1|\\&=\begin{pmatrix}1/2&0\\0&0\end{pmatrix}+\begin{pmatrix}1/4&1/4\\1/4&1/4\end{pmatrix}\\&=\begin{pmatrix}3/4&1/4\\1/4&1/4\end{pmatrix}.\end{aligned}$$</div>
+<p>$|01\rangle$ 和 $|11\rangle$ 的第二位相同，所以它们之间的交叉项保留在 $\rho_A$ 中。第一行第一列的 $3/4$ 与第 3 节的边缘概率一致。两个非对角元则使 $P_A(+x)=1/2+1/4=3/4$。对贝尔态取偏迹时这两项为零，原因在于那两个分量的第二位不同。</p>
+<h2>忽略记录与按结果筛选</h2>
+<p>即使没有对 B 做任何测量，A 的局部统计也由 $I/2$ 给出。若测量 B 的 $z$ 分量，并只保留 B 为 0 的记录，A 的条件态为 $|0\rangle$。保留 B 为 1 的记录则得到 $|1\rangle$。两组重新合并又得到 $I/2$。</p>
+<p>第 4 节的统计混合 $\rho_c$ 也有相同的约化态。单独观察 A 无法区分这两种制备，区别保存在联合测量的相关性中。</p>
+</template>
+<template id="schmidt"><h1>施密特分解</h1>
+<div class="abstract"><strong>摘要</strong><p>双系统纯态在合适的局部基下可写成正交配对项之和。施密特系数是约化态非零本征值的平方根，也是振幅矩阵的非零奇异值。两个算例分别展示需要换基和可以直接分组的情形。例如 $(|00\rangle+|1+\rangle)/\sqrt2$ 的两项并非施密特配对，换基后系数约为 0.924 和 0.383。</p></div>
+<h2>两项展开为何还要换基</h2>
+<p>同一个态在不同基下展开，非零项数可以不同。例如 $|+\rangle_A|+\rangle_B$ 在计算基下有四项，在 $x$ 基下只有一项。施密特分解（Schmidt decomposition）通过分别选择 A 和 B 的基，把双系统纯态写成尽可能少的成对分量。</p>
+
+<p>考虑 $|\chi\rangle=(|0\rangle|0\rangle+|1\rangle|+\rangle)/\sqrt2$。A 侧的两个向量正交，B 侧却有 $\langle0|+\rangle=1/\sqrt2$。若直接把两个 $1/\sqrt2$ 当成施密特系数，就会误以为它与贝尔态具有相同的纠缠程度。</p>
+<p>由偏迹得到</p>
+<div class="math">$$\rho_A=\frac12\begin{pmatrix}1&1/\sqrt2\\1/\sqrt2&1\end{pmatrix}.$$</div>
+<p>矩阵的两行互为倒序。它作用在 $(1,1)^T$ 上时，两行分别给出相同的和。作用在 $(1,-1)^T$ 上时，两行给出相反的差。因此本征矢为 $|+\rangle,|-\rangle$，对应本征值为 $\lambda_\pm=(1\pm1/\sqrt2)/2$。</p>
+<p>将 A 侧的 $|0\rangle,|1\rangle$ 换成这组基，B 侧的系数随之重新组合：</p>
+<div class="math">$$|\chi\rangle=|+\rangle_A\frac{|0\rangle_B+|+\rangle_B}{2}+|-\rangle_A\frac{|0\rangle_B-|+\rangle_B}{2}.$$</div>
+<p>两个分式的内积为 $(1-1/\sqrt2+1/\sqrt2-1)/4=0$。它们的长度平方恰为 $\lambda_+$ 与 $\lambda_-$。将各自的长度提出，剩下的就是 B 侧的两个正交单位向量。真正的施密特系数为 $\sqrt{\lambda_+}\approx0.924$ 和 $\sqrt{\lambda_-}\approx0.383$。</p>
+<h2>由约化态构造施密特基</h2>
+<p>在 A 上选取约化密度矩阵 $\rho_A$ 的正交归一本征基 $|u_k\rangle$，对应本征值为 $\lambda_k$。沿这组基展开联合态：</p>
+<div class="math">$$|\psi\rangle=\sum_k |u_k\rangle_A|w_k\rangle_B,\qquad |w_k\rangle=(\langle u_k|\otimes I)|\psi\rangle.$$</div>
+<p>向量 $|w_k\rangle$ 暂未归一化。它包含 A 得到结果 $k$ 的概率信息。将展开式代入 $|\psi\rangle\langle\psi|$ 并对 B 取偏迹，得到</p>
+<div class="math">$$\rho_A=\sum_{k,l}\langle w_l|w_k\rangle\,|u_k\rangle\langle u_l|.$$</div>
+<p>由于这组基已使 $\rho_A$ 对角化，非对角元为零。因此不同的 $|w_k\rangle$ 彼此正交，且 $\|w_k\|^2=\lambda_k$。舍去零向量，令 $|v_k\rangle=|w_k\rangle/\sqrt{\lambda_k}$，就得到</p>
+<div class="math">$$|\psi\rangle=\sum_{k=1}^r\sqrt{\lambda_k}\,|u_k\rangle_A|v_k\rangle_B.$$</div>
+<p>非负数 $\sqrt{\lambda_k}$ 称为施密特系数，非零系数的个数 $r$ 称为施密特秩。任意含 $m$ 个乘积项的展开在 A 侧最多张成 $m$ 维空间，所以 $m$ 不可能小于 $\rho_A$ 的秩 $r$。这也说明 $r=1$ 恰好对应乘积态。</p>
+<h2>四个分量缩成两项</h2>
+<p>考虑计算基中的态</p>
+<div class="math">$$|\psi\rangle=\frac{\sqrt3|00\rangle+\sqrt3|01\rangle+|10\rangle-|11\rangle}{2\sqrt2}.$$</div>
+<p>按第一位分组，第二位出现的两组振幅分别正比于 $(1,1)$ 和 $(1,-1)$。它们已经正交，因此</p>
+<div class="math">$$|\psi\rangle=\frac{\sqrt3}{2}|0\rangle|+\rangle+\frac12|1\rangle|-\rangle.$$</div>
+<figure data-description="A=0 与 B=+ 的配对权重为 3/4，A=1 与 B=− 为 1/4。" class="plate"><svg viewBox="0 0 520 180" role="img" aria-label="施密特基中的两组配对。线宽表示联合概率。"><text x="80" y="22" text-anchor="middle" fill="#234843" font-size="18">A 测 Z</text><text x="440" y="22" text-anchor="middle" fill="#234843" font-size="18">B 测 X</text><line x1="110" y1="75" x2="410" y2="75" stroke="#087267" stroke-width="12"/><text x="260" y="60" text-anchor="middle" fill="#234843" font-size="18">3/4</text><text x="80" y="82" text-anchor="middle" fill="#234843" font-size="18">0</text><text x="440" y="82" text-anchor="middle" fill="#234843" font-size="18">+</text><line x1="110" y1="150" x2="410" y2="150" stroke="#087267" stroke-width="4"/><text x="260" y="135" text-anchor="middle" fill="#234843" font-size="18">1/4</text><text x="80" y="157" text-anchor="middle" fill="#234843" font-size="18">1</text><text x="440" y="157" text-anchor="middle" fill="#234843" font-size="18">−</text></svg><figcaption>图 1.6　施密特基中的两组配对。线宽表示联合概率。</figcaption></figure>
+<p>在 A 侧测 $Z$、B 侧测 $X$，只可能出现 $(0,+)$ 与 $(1,-)$。对任何一侧取偏迹，另一侧的非零本征值都是 $3/4,1/4$，但本征矢分别属于不同的基。</p>
+<h2>从振幅矩阵计算</h2>
+<p>若振幅矩阵为 $C=(c_{ij})$，则 $(\rho_A)_{ik}=\sum_j c_{ij}c_{kj}^*$，即 $\rho_A=CC^\dagger$。例如第一行与自身做内积就给出 A 的读数为 0 的概率。非对角元 $(\rho_A)_{01}$ 则是 $\sum_j c_{0j}c_{1j}^*$，复共轭作用在第二行。</p>
+<p>奇异值分解将矩阵写成两次基变换和一次沿各个坐标方向的缩放。若 $C|v_j\rangle=s_j|u_j\rangle$，其中两组向量各自正交归一，$s_j\ge0$，则 $CC^\dagger|u_j\rangle=s_j^2|u_j\rangle$。这说明约化态本征值是奇异值的平方。数值计算也可直接做奇异值分解 $C=U\Sigma V^\dagger$。对角矩阵 $\Sigma$ 的非零元素是施密特系数，A 侧基矢取自 $U$ 的列，B 侧基矢取自 $V$ 的列的复共轭。复共轭来自展开式 $c_{ij}=\sum_k U_{ik}\Sigma_{kk}V_{jk}^*$。</p>
+<p>对上面的四分量例子，振幅矩阵可直接分解为</p>
+<div class="math">$$C=\frac1{2\sqrt2}\begin{pmatrix}\sqrt3&\sqrt3\\1&-1\end{pmatrix}=I\begin{pmatrix}\sqrt3/2&0\\0&1/2\end{pmatrix}\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}.$$</div>
+<p>左边的单位矩阵给出 A 的计算基，中间两项是施密特系数，右边矩阵的两行分别给出 B 的 $|+\rangle$ 和 $|-\rangle$ 在计算基中的坐标。</p>
+</template>
+<template id="entropy"><h1>冯诺依曼熵与纠缠熵</h1>
+<div class="abstract"><strong>摘要</strong><p>冯诺依曼熵由密度矩阵的本征值分布决定。双系统整体为纯态时，任一侧的约化熵都等于纠缠熵。对比测量结果熵、局部熵和整体熵，可以辨明这一结论对整体纯态条件的依赖。全章以 2 为对数底。贝尔对的整体熵为零，任一侧的约化熵为一比特。</p></div>
+<h2>从概率分布到密度矩阵</h2>
+<p>乘积态、上一节的两项叠加态和贝尔态，在 A 上的本征值分别为 $(1,0)$、$(3/4,1/4)$ 和 $(1/2,1/2)$。后两者的施密特秩相同，权重却不同。熵给出了区分这种差异的连续尺度。</p>
+
+<p>概率为 $p$ 的事件发生时，信息量定义为 $-\log_2 p$ 比特。两个独立事件的联合概率是乘积，取对数后信息量相加。对所有结果取平均，得到香农熵 $H(p)=-\sum_k p_k\log_2 p_k$。必然事件的信息量为零，两个等可能结果的平均信息量为一比特。</p>
+<p>对密度矩阵 $\rho$，取其本征值为概率分布，定义冯诺依曼熵</p>
+<div class="math">$$S(\rho)=-\operatorname{Tr}(\rho\log_2\rho)=-\sum_k\lambda_k\log_2\lambda_k.$$</div>
+<p>在本征基中，矩阵函数逐个作用于本征值。零本征值对熵的贡献按极限 $-x\log_2 x\to0$ 处理。纯态的本征值只有一个 1，故熵为零。纯态 $|+\rangle$ 沿 $z$ 测量却有一比特的结果熵。测量结果的随机性还取决于所选基。</p>
+<h2>双系统纯态的纠缠熵</h2>
+<p>若 AB 整体为纯态，两个约化态有相同的非零本征值。因此只计算一侧即可定义纠缠熵 $E(|\psi\rangle)=S(\rho_A)=S(\rho_B)$。对于</p>
+<div class="math">$$|\psi_p\rangle=\sqrt p\,|00\rangle+\sqrt{1-p}\,|11\rangle,$$</div>
+<p>约化态的本征值为 $p,1-p$，因而 $E=-p\log_2 p-(1-p)\log_2(1-p)$。</p>
+<figure data-description="曲线关于 p=1/2 对称，两端为零，中点达到 1 比特。" class="plate"><svg viewBox="0 0 520 240" role="img" aria-label="双比特纯态的纠缠熵随施密特权重变化。"><line x1="50" y1="38" x2="470" y2="38" stroke="#d1ddda" stroke-width="2"/><line x1="50" y1="203" x2="470" y2="203" stroke="#87aaa5" stroke-width="2"/><line x1="50" y1="24" x2="50" y2="203" stroke="#87aaa5" stroke-width="2"/><text x="28" y="44" text-anchor="middle" fill="#234843" font-size="18">1</text><text x="50" y="226" text-anchor="middle" fill="#234843" font-size="18">0</text><text x="260" y="226" text-anchor="middle" fill="#234843" font-size="18">½</text><text x="470" y="226" text-anchor="middle" fill="#234843" font-size="18">1</text><text x="495" y="207" text-anchor="middle" fill="#234843" font-size="18">p</text><text x="110" y="21" text-anchor="middle" fill="#234843" font-size="18">熵（比特）</text><polyline points="50.00,203.00 54.20,189.67 58.40,179.66 62.60,170.93 66.80,163.02 71.00,155.74 75.20,148.97 79.40,142.62 83.60,136.64 87.80,130.98 92.00,125.62 96.20,120.51 100.40,115.66 104.60,111.02 108.80,106.60 113.00,102.38 117.20,98.34 121.40,94.48 125.60,90.79 129.80,87.26 134.00,83.88 138.20,80.66 142.40,77.57 146.60,74.63 150.80,71.82 155.00,69.14 159.20,66.59 163.40,64.16 167.60,61.85 171.80,59.66 176.00,57.59 180.20,55.63 184.40,53.78 188.60,52.04 192.80,50.40 197.00,48.88 201.20,47.46 205.40,46.14 209.60,44.92 213.80,43.81 218.00,42.79 222.20,41.88 226.40,41.06 230.60,40.34 234.80,39.72 239.00,39.19 243.20,38.76 247.40,38.43 251.60,38.19 255.80,38.05 260.00,38.00 264.20,38.05 268.40,38.19 272.60,38.43 276.80,38.76 281.00,39.19 285.20,39.72 289.40,40.34 293.60,41.06 297.80,41.88 302.00,42.79 306.20,43.81 310.40,44.92 314.60,46.14 318.80,47.46 323.00,48.88 327.20,50.40 331.40,52.04 335.60,53.78 339.80,55.63 344.00,57.59 348.20,59.66 352.40,61.85 356.60,64.16 360.80,66.59 365.00,69.14 369.20,71.82 373.40,74.63 377.60,77.57 381.80,80.66 386.00,83.88 390.20,87.26 394.40,90.79 398.60,94.48 402.80,98.34 407.00,102.38 411.20,106.60 415.40,111.02 419.60,115.66 423.80,120.51 428.00,125.62 432.20,130.98 436.40,136.64 440.60,142.62 444.80,148.97 449.00,155.74 453.20,163.02 457.40,170.93 461.60,179.66 465.80,189.67 470.00,203.00" stroke="#087267" fill="none" stroke-width="3"/><circle cx="365" cy="69" r="6" fill="#c45b32" id="entropyDot"/></svg><label>第一项权重 p<input type="range" min="0" max="100" value="75" id="weight"></label><output class="values" for="weight"></output><figcaption>图 1.7　双比特纯态的纠缠熵随施密特权重变化。</figcaption></figure>
+<p>$p=3/4$ 时，$E\approx0.811$ 比特。$p=1/2$ 时，两项等权，纠缠熵达到双比特纯态的最大值 1。此时 $S(\rho_{AB})=0$，而 $S(\rho_A)=1$。整体制备完全确定，局部却是最大混合态。</p>
+<h2> 计算基下各占一半的两种情形</h2>
+<p>第 6 节中，$|\chi\rangle$ 的约化态对角元都是 $1/2$。沿 $z$ 测量 A，结果熵为 1 比特。计算纠缠熵时，取的是约化态的本征值 $0.8536$ 和 $0.1464$，所以</p>
+<div class="math">$$E\approx-0.8536\log_2(0.8536)-0.1464\log_2(0.1464)\approx0.601\ \text{比特}.$$</div>
+<p>贝尔态在同一测量下也给出各半的结果，纠缠熵却为 1 比特。两者的区别在于，前一个态换到 $x$ 基后出现了明显偏向，而贝尔态的局部统计在任何方向都保持均匀。</p>
+<h2>整体纯态的条件</h2>
+<p>第 4 节的 $\rho_c$ 是两个乘积态的统计混合，按定义可分离。它的局部熵同样为 1。对于整体混合态，局部熵中可能包含来自随机制备的不确定性，不能直接把它解释为纠缠量。</p>
+</template>
+<template id="distance"><h1>量子态的可区分性、迹距离与保真度</h1>
+<div class="abstract"><strong>摘要</strong><p>当两种制备等可能时，迹距离决定一次测量所能达到的最高判别成功率。通过最优投影、布洛赫球弦长和两个混合态的算例，比较迹距离与平方形式保真度的数值及含义。等先验下 $P_{\rm opt}=(1+D)/2$。对 $|0\rangle$ 和 $|+\rangle$，迹距离为 $1/\sqrt2$，保真度为 $1/2$。</p></div>
+<h2>测量结果的概率差</h2>
+<p>一台装置以相等概率制备 $\rho$ 或 $\sigma$。每次只交付一个样本，测量者根据一次测量判断制备了哪一个态。即使两种制备都准确已知，判断成功率也可能达不到一。</p>
+
+<p>对任一测量，记两种制备得到结果 $k$ 的概率为 $p_k,q_k$。若 $p_k>q_k$，出现该结果时猜 $\rho$ 更有利。逐项选择概率较大者，成功率为</p>
+<div class="math">$$P_{\rm succ}=\frac12\sum_k\max(p_k,q_k)=\frac12\left(1+\frac12\sum_k|p_k-q_k|\right).$$</div>
+<p>如果两种分布完全相同，成功率只有 $1/2$。若它们没有共同的可能结果，就能完全区分。</p>
+<h2> 一次读数的判断规则</h2>
+<p>设两台制备装置输出的态分别为 $\rho=\operatorname{diag}(0.9,0.1)$ 和 $\sigma=\operatorname{diag}(0.4,0.6)$。每次随机选一台，两台被选中的机会相同。沿 $z$ 测量，读到 0 时判断为 $\rho$，读到 1 时判断为 $\sigma$。</p>
+<p>若样本来自第一台，判断正确的概率为 $0.9$。若来自第二台，正确率为 $0.6$。合并两种情况得到 $P_{\rm succ}=(0.9+0.6)/2=0.75$。</p>
+<h2>迹距离与最优测量</h2>
+<p>对厄米矩阵 $\Delta=\rho-\sigma$，记其本征值为 $d_j$。迹距离定义为</p>
+<div class="math">$$D(\rho,\sigma)=\tfrac12\operatorname{Tr}|\Delta|=\tfrac12\sum_j|d_j|.$$</div>
+<p>这里 $|\Delta|$ 在本征基中将每个本征值替换为绝对值。由于 $\operatorname{Tr}\Delta=0$，正本征值之和恰好等于 $D$。</p>
+<p>把所有猜 $\rho$ 的结果合并，记相应测量算符为 $M$。一般的二结果测量可用 $M$ 和 $I-M$ 表示，两者均为半正定矩阵，即本征值非负。猜 $\rho$ 的概率为 $\operatorname{Tr}(M\rho)$ 或 $\operatorname{Tr}(M\sigma)$。等先验下的成功率为</p>
+<div class="math">$$P_{\rm succ}=\tfrac12[1+\operatorname{Tr}(M\Delta)].$$</div>
+<p>在 $\Delta$ 的本征基中，$\operatorname{Tr}(M\Delta)=\sum_j d_j M_{jj}$，其中 $0\le M_{jj}\le1$。取正本征值方向上的投影，正项全部保留、负项全部舍去，达到最大值。因此 $P_{\rm opt}=(1+D)/2$。</p>
+<p>对上例，$\Delta=\operatorname{diag}(0.5,-0.5)$，正本征值对应 $|0\rangle$。因此 $M=|0\rangle\langle0|$，恰好对应读到 0 时选择第一台装置。迹距离为 $(|0.5|+|-0.5|)/2=0.5$，最优成功率为 $(1+0.5)/2=0.75$。换测量方向也无法提高正确率。</p>
+<h2>单比特的几何图像</h2>
+<p>由第 1 节的布洛赫表示，$\Delta=(\mathbf r-\mathbf s)\cdot\boldsymbol\sigma/2$。泡利矩阵的反对易关系给出 $\Delta^2=|\mathbf r-\mathbf s|^2 I/4$。两个本征值互为相反数，故迹距离等于两点间弦长的一半。</p>
+<figure data-description="两点夹角为 θ 时，迹距离为 sin(θ/2)。" class="plate"><svg viewBox="0 0 520 272" role="img" aria-label="布洛赫球的 xz 截面。两点重合时无法区分，对径时可完全区分。"><line x1="38" y1="144" x2="268" y2="144" stroke="#87aaa5" stroke-width="2"/><line x1="153" y1="29" x2="153" y2="259" stroke="#87aaa5" stroke-width="2"/><text x="280" y="149" text-anchor="middle" fill="#234843" font-size="18">x</text><text x="153" y="24" text-anchor="middle" fill="#234843" font-size="18">z</text><circle cx="153" cy="144" r="100" fill="none" stroke="#82aaa5"/><circle cx="153" cy="44" r="6" fill="#087267" /><text x="121" y="64" text-anchor="middle" fill="#234843" font-size="18">|0⟩</text><line id="chord" x1="153" y1="44" x2="253" y2="144" stroke="#c45b32" stroke-width="3"/><circle cx="253" cy="144" r="6" fill="#c45b32" id="stateDot"/><text x="390" y="102" text-anchor="middle" fill="#087267" font-size="18">绿色　固定态</text><text x="390" y="144" text-anchor="middle" fill="#c45b32" font-size="18">橙色　比较态</text><text x="390" y="192" text-anchor="middle" fill="#234843" font-size="18">弦长 = 2D</text></svg><label>两向量夹角<input type="range" min="0" max="180" value="90" id="separation"></label><output class="values" for="separation"></output><figcaption>图 1.8　布洛赫球的 xz 截面。两点重合时无法区分，对径时可完全区分。</figcaption></figure>
+<p>对 $|0\rangle$ 与 $|+\rangle$，沿 $z$ 测量时，结果为 0 就猜前者，为 1 就猜后者，成功率为 $3/4$。沿 $(\hat z-\hat x)/\sqrt2$ 测量则达到 $(1+1/\sqrt2)/2\approx85.4\%$。</p>
+<h2>保真度的约定</h2>
+<p>本书采用平方形式的保真度</p>
+<div class="math">$$F(\rho,\sigma)=\left(\operatorname{Tr}\sqrt{\sqrt\rho\,\sigma\sqrt\rho}\right)^2.$$</div>
+<p>半正定矩阵的平方根保留本征矢，并将本征值逐个开方。若 $\rho=|\psi\rangle\langle\psi|$，则 $\sqrt\rho=\rho$，且 $\rho\sigma\rho=\langle\psi|\sigma|\psi\rangle\rho$。代入得 $F=\langle\psi|\sigma|\psi\rangle$，即在目标态方向上投影成功的概率。两个纯态的保真度为内积的模平方，例中为 $1/2$。有些文献把本式的平方根称为保真度，比较数值时需核对定义。</p>
+<p>对前面两台装置的输出，两矩阵在同一基下对角化，矩阵开方可以逐项完成：</p>
+<div class="math">$$\begin{aligned}\sqrt\rho\,\sigma\sqrt\rho&=\operatorname{diag}(0.9\times0.4,\ 0.1\times0.6)\\&=\operatorname{diag}(0.36,0.06),\\F&=(\sqrt{0.36}+\sqrt{0.06})^2\approx0.714.\end{aligned}$$</div>
+<p>同一对态的保真度约为 $0.714$，最优判断成功率为 $0.75$。两种数值的变化方向也不同。若两台装置输出完全相同的态，保真度达到 1，而判断来源的成功率降为 $1/2$。</p>
+</template>
+<template id="clone"><h1>不可克隆定理</h1>
+<div class="abstract"><strong>摘要</strong><p>受控非门能复制计算基标签，对叠加输入却可能产生纠缠。利用幺正演化保持内积的性质，即使允许复制装置保留额外信息，也能证明它无法确定性地完美复制两个不同的非正交纯态。若两个输入的内积模为 $s$，完美复制要求 $s\le s^2$，因此排除了 $0&lt;s&lt;1$ 的情形。</p></div>
+<h2>复制两个基矢</h2>
+<p>沿 $z$ 轴自旋向上与向下的态彼此正交。测量 $S_z$ 就能确定是哪一个态，据此可以再制备一份。若输入还可能是 $|+\rangle$，同一次测量就可能改变输入。不可克隆定理说明，任何确定性的物理过程都无法完美复制任意未知纯态。</p>
+
+<p>设 A 保存输入，B 初始为 $|0\rangle$。定义一个变换，若 A 为 1 就翻转 B，否则保持 B 不动。这是受控非门，它把 $|00\rangle,|01\rangle$ 留在原处，交换 $|10\rangle,|11\rangle$，所以保持内积。</p>
+<p>对输入 $|0\rangle$ 与 $|1\rangle$，输出分别为 $|00\rangle$ 和 $|11\rangle$。若 A 处于叠加态，线性决定了输出：</p>
+<div class="math">$$U(|+\rangle|0\rangle)=\frac{|00\rangle+|11\rangle}{\sqrt2}.$$</div>
+<p>两份独立的 $|+\rangle$ 则应当是</p>
+<div class="math">$$|+\rangle|+\rangle=\frac{|00\rangle+|01\rangle+|10\rangle+|11\rangle}{2}.$$</div>
+<p>两者在 $z$ 基下的联合统计不同。实际输出中两位永远相同，理想的两份拷贝只有一半概率相同。取偏迹也可见，实际输出的每一侧都是 $I/2$。</p>
+<h2>任意复制装置的限制</h2>
+<p>设装置还包含初始状态为 $|m\rangle$ 的内部系统。把环境也计入后，封闭整体按幺正变换演化。若能复制两个可能输入，允许装置最终状态随输入改变，则</p>
+<div class="math">$$\begin{aligned}|\psi\rangle|0\rangle|m\rangle&\longmapsto|\psi\rangle|\psi\rangle|m_\psi\rangle,\\|\phi\rangle|0\rangle|m\rangle&\longmapsto|\phi\rangle|\phi\rangle|m_\phi\rangle.\end{aligned}$$</div>
+<p>完美拷贝要求输出的两份态均为纯态，因此由施密特分解，它们与装置之间不能仍有纠缠。上式的乘积形式不限制装置保留额外信息。</p>
+<p>幺正演化保持两个输入之间的内积。对等式两边取模，记 $s=|\langle\psi|\phi\rangle|$，则</p>
+<div class="math">$$s=s^2|\langle m_\psi|m_\phi\rangle|\le s^2.$$</div>
+<p>若 $0 &lt; s &lt; 1$，则 $s^2 &lt; s$，矛盾。$s=0$ 对应可以完全区分的正交态，$s=1$ 对应同一物理态。已知一份制备方法时，独立重复该方法可以得到任意多份样本。定理限制的是仅凭未知输入本身进行的普适、确定、精确复制。</p>
+<p>以 $|0\rangle$ 和 $|+\rangle$ 为例，输入的内积模为 $1/\sqrt2$。两份完美拷贝的内积模却只有 $1/2$。即使装置最终处于完全相同的状态，输出整体的内积模也至多为 $1/2$，无法保持输入的 $1/\sqrt2$。</p>
+</template>
+<template id="chsh"><h1>贝尔不等式与 CHSH 不等式</h1>
+<div class="abstract"><strong>摘要</strong><p>两侧各选两个测量方向，四组相关系数组成 CHSH 统计量。在测量选择独立于共享信息的局域模型中，其绝对值至多为 2。贝尔态在特定夹角下可达到 2√2，同时各侧的局部读数仍然均匀。采用 $S=E_{00}+E_{01}+E_{10}-E_{11}$，每组相关系数是两侧读数乘积的平均值。</p></div>
+<h2>四组独立的测量记录</h2>
+<p>贝尔态沿同一方向测得相同读数的现象，在某些方向上可以用两侧预先共享的一份记录来解释。贝尔不等式限制了这类局域模型在多组测量方向上能够同时产生的相关性。CHSH 不等式采用每侧两个方向，每次实验只选其中一个。</p>
+
+<p>每轮向两侧各发送一个粒子。A 侧独立选择 $A_0$ 或 $A_1$，B 侧选择 $B_0$ 或 $B_1$。把自旋读数除以 $\hbar/2$，两边的结果 $a,b$ 都是 $\pm1$。对固定的设置对 $(i,j)$，定义</p>
+<div class="math">$$E_{ij}=\langle ab\rangle_{ij}=P(a=b\mid i,j)-P(a\ne b\mid i,j).$$</div>
+<p>例如某组中 85% 的读数相同，其余相反，则 $E_{ij}=0.70$。四组统计各自产生一个平均值，按约定组合成 $S=E_{00}+E_{01}+E_{10}-E_{11}$。</p>
+<h2>局域模型的上限</h2>
+<p>假定每轮有一份共享信息 $\lambda$，其分布独立于两侧的设置选择。给定 $\lambda$ 后，每侧结果只由本侧设置与本地随机性决定。把产生随机结果所需的随机数也并入 $\lambda$，即可为该轮的四种本地选择分别指定 $a_0,a_1,b_0,b_1$。</p>
+<p>对每一份这样的记录，组合值为</p>
+<div class="math">$$s=a_0(b_0+b_1)+a_1(b_0-b_1).$$</div>
+<p>若 $b_0=b_1$，第二个括号为零，第一个为 $\pm2$。若两者相反，两个括号的角色互换。因此每份记录都有 $s=\pm2$。四组实验抽取同一分布的共享信息，取平均后必有 $|S|\le2$。</p>
+<h2>贝尔态的预测</h2>
+<p>取 $|\Phi^+\rangle$。在 $xz$ 平面中从 $z$ 轴向 $x$ 轴量角，角度 $\theta$ 对应的测量算符为 $M(\theta)=Z\cos\theta+X\sin\theta$。选择</p>
+<div class="math">$$A_0=Z,\quad A_1=X,\quad B_0=\frac{Z+X}{\sqrt2},\quad B_1=\frac{Z-X}{\sqrt2}.$$</div>
+<figure data-description="A₀、A₁、B₀、B₁ 相对 z 轴的角度分别为 0°、90°、45°、−45°。" class="plate"><svg viewBox="0 0 520 264" role="img" aria-label="两侧使用相同的坐标方向。B 的两条测量轴分别偏离 z 轴 ±45°。"><line x1="15" y1="144" x2="235" y2="144" stroke="#87aaa5" stroke-width="2"/><line x1="125" y1="34" x2="125" y2="254" stroke="#87aaa5" stroke-width="2"/><text x="247" y="149" text-anchor="middle" fill="#234843" font-size="18">x</text><text x="125" y="29" text-anchor="middle" fill="#234843" font-size="18">z</text><line x1="276" y1="144" x2="496" y2="144" stroke="#87aaa5" stroke-width="2"/><line x1="386" y1="34" x2="386" y2="254" stroke="#87aaa5" stroke-width="2"/><text x="508" y="149" text-anchor="middle" fill="#234843" font-size="18">x</text><text x="386" y="29" text-anchor="middle" fill="#234843" font-size="18">z</text><line x1="125" y1="144" x2="125" y2="60" stroke="#087267" stroke-width="4"/><circle cx="125" cy="60" r="6" fill="#087267" /><text x="148" y="47" text-anchor="middle" fill="#087267" font-size="18">A₀</text><line x1="125" y1="144" x2="209" y2="144" stroke="#087267" stroke-width="4"/><circle cx="209" cy="144" r="6" fill="#087267" /><text x="209" y="131" text-anchor="middle" fill="#087267" font-size="18">A₁</text><line x1="386" y1="144" x2="446" y2="84" stroke="#c45b32" stroke-width="4"/><circle cx="446" cy="84" r="6" fill="#c45b32" /><text x="446" y="71" text-anchor="middle" fill="#c45b32" font-size="18">B₀</text><line x1="386" y1="144" x2="326" y2="84" stroke="#c45b32" stroke-width="4"/><circle cx="326" cy="84" r="6" fill="#c45b32" /><text x="326" y="71" text-anchor="middle" fill="#c45b32" font-size="18">B₁</text></svg><figcaption>图 1.9　两侧使用相同的坐标方向。B 的两条测量轴分别偏离 z 轴 ±45°。</figcaption></figure>
+<p>$Z\otimes Z$ 保持 $|00\rangle,|11\rangle$ 不变，$X\otimes X$ 交换两项，所以二者在 $|\Phi^+\rangle$ 中的期望值均为 1。交叉项 $Z\otimes X$ 与 $X\otimes Z$ 将态映到 $|01\rangle,|10\rangle$ 张成的正交空间，期望值为零。展开两个测量算符的张量积得</p>
+<div class="math">$$E(\alpha,\beta)=\cos\alpha\cos\beta+\sin\alpha\sin\beta=\cos(\alpha-\beta).$$</div>
+<p>前三组夹角均为 $45^\circ$，最后一组为 $135^\circ$，所以</p>
+<div class="math">$$S=\frac1{\sqrt2}+\frac1{\sqrt2}+\frac1{\sqrt2}-\left(-\frac1{\sqrt2}\right)=2\sqrt2.$$</div>
+<p>这个值超过局域模型的上限。每一侧的约化态仍为 $I/2$，单独记录的正负结果始终各占一半。只有双方交换设置和读数、对齐相应的实验轮次后，才能计算上述相关性。任一方都无法靠改变自己的测量方向向另一方传递信息。</p>
+</template>
+<template id="circuit"><h1>幺正变换与电路记号</h1>
+<div class="abstract"><strong>摘要</strong><p>电路横向的时间顺序对应矩阵连乘，独立线路上的并行操作对应张量积。用相位变换比较重复施门、执行逆门和测量读出，可以区分幺正操作与产生经典记录的测量。同一条线上先执行 $U$ 再执行 $V$，总变换为 $VU$，逆变换为 $U^\dagger V^\dagger$。</p></div>
+<h2>时间顺序与矩阵顺序</h2>
+<p>量子电路规定了量子态的制备方式、操作顺序和测量方式。第 00 章中，自旋经过一段均匀磁场后积累相对相位。电路图用一个方框表示这段演化，框内的符号指定输入态与输出态之间的变换。</p>
+
+<figure data-description="输入 A=|ψ⟩，B=|0⟩。先对 A 做 U，再并行做 V(A) 和 W(B)。" class="quantum"><svg viewBox="0 0 268 140" style="width:268px" role="img" aria-label="上方的比特先经过 U 再经过 V。下方的 W 与 V 可以同时执行。"><text x="39" y="44" text-anchor="middle" font-size="17">A  |ψ⟩</text><path d="M76 38H253" stroke="#305663" stroke-width="2" fill="none"/><text x="39" y="108" text-anchor="middle" font-size="17">B  |0⟩</text><path d="M76 102H253" stroke="#305663" stroke-width="2" fill="none"/><rect x="87" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="110" y="44" text-anchor="middle" font-size="17">U</text><rect x="161" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="184" y="44" text-anchor="middle" font-size="17">V</text><rect x="161" y="83" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="184" y="108" text-anchor="middle" font-size="17">W</text></svg><figcaption>图 2.1　上方的比特先经过 U 再经过 V。下方的 W 与 V 可以同时执行。</figcaption></figure>
+<p>横线从左向右表示同一个比特在不同时刻的状态。空白线段表示恒等变换。若输入为 $|\psi\rangle_A|0\rangle_B$，则两列操作的结果为</p>
+<div class="math">$$|\psi_{\rm out}\rangle=(V\otimes W)(U\otimes I)|\psi,0\rangle=(VU|\psi\rangle)\otimes(W|0\rangle).$$</div>
+<p>电路中最靠左的门在矩阵乘积中最靠右。上下两条线按 A、B 的顺序取张量积，沿用第 01 章的坐标顺序 $00,01,10,11$。</p>
+<h2>幺正门的逆</h2>
+<p>理想封闭系统中的门满足 $U^\dagger U=I$。矩阵的两列分别为 $U|0\rangle$ 和 $U|1\rangle$，仍是一组正交单位向量。因此反向执行 $U^\dagger$ 能恢复输入。连续多个门的逆还需要颠倒顺序，$(VU)^\dagger=U^\dagger V^\dagger$。</p>
+<p>设 $U=\operatorname{diag}(1,i)$，输入为 $|+\rangle$。第一次通过 $U$ 后得到 $(|0\rangle+i|1\rangle)/\sqrt2$。再通过同一个门，第二项变为 $i^2=-1$ 倍，输出 $|-\rangle$。若第二次改用 $U^\dagger=\operatorname{diag}(1,-i)$，则 $(-i)i=1$，恢复 $|+\rangle$。</p>
+<h2>测量与经典记录</h2>
+<figure data-description="|+⟩ → U → 测量" class="quantum"><svg viewBox="0 0 268 76" style="width:268px" role="img" aria-label="仪表表示计算基测量。双线承载经典读数。"><text x="39" y="44" text-anchor="middle" font-size="17">A  |+⟩</text><path d="M76 38H184" stroke="#305663" stroke-width="2" fill="none"/><path d="M184 36H253M184 40H253" stroke="#ab542f" stroke-width="2" fill="none"/><rect x="87" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="110" y="44" text-anchor="middle" font-size="17">U</text><rect x="161" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><path d="M170 45a14 14 0 0 1 28 0M184 45l10 -20" stroke="#305663" stroke-width="2" fill="none"/></svg><figcaption>图 2.2　仪表表示计算基测量。双线承载经典读数。</figcaption></figure>
+<p>上图的 $U$ 仍取 $\operatorname{diag}(1,i)$，两种读数的概率各为 $1/2$。若初态改为 $|-\rangle$，这两个概率也不变。单凭这次读数无法恢复初态的相位，测量步骤不能用逆门撤销。</p>
+</template>
+<template id="hadamard"><h1>Pauli 门与 Hadamard 门</h1>
+<div class="abstract"><strong>摘要</strong><p>泡利门改变计算基分量的顺序或相位。Hadamard 门将两项振幅的和与差分配到不同输出端口，使原本不影响计算基计数的相对负号转化为可区分的读数。典型恒等式为 $HZH=X$，因此在计算基测量前加 $H$ 等效于测量 $X$。</p></div>
+<h2>三种泡利门</h2>
+<p>同一个泡利矩阵可以出现在两种不同的物理过程中。测量 $Z$ 时，仪器给出 $+1$ 或 $-1$。施加 $Z$ 门时，输入的第二个振幅变号，整个过程不产生经典读数。</p>
+
+<p>对输入 $|\psi\rangle=a|0\rangle+b|1\rangle$，由第 00 章的矩阵表示可得</p>
+<div class="math">$$\begin{aligned}X|\psi\rangle&amp;=b|0\rangle+a|1\rangle,\\Y|\psi\rangle&amp;=-ib|0\rangle+ia|1\rangle,\\Z|\psi\rangle&amp;=a|0\rangle-b|1\rangle.\end{aligned}$$</div>
+<p>例如 $X|+\rangle=|+\rangle$，因为两个振幅相同。$Z|+\rangle=|-\rangle$，虽然输出与输入正交，沿 $z$ 测量时却仍各占一半。</p>
+<h2>将相位差转换为读数</h2>
+<p>Hadamard 门把计算基变到 $x$ 基。把 $|+\rangle$ 与 $|-\rangle$ 依次写成矩阵的两列，得到</p>
+<div class="math">$$H=\frac1{\sqrt2}\begin{pmatrix}1&amp;1\\1&amp;-1\end{pmatrix},\qquad H\binom ab=\frac1{\sqrt2}\binom{a+b}{a-b}.$$</div>
+<p>这里 $H$ 是门的名称。它满足 $H^\dagger=H$ 且 $H^2=I$，所以 $H|+\rangle=|0\rangle$，$H|-\rangle=|1\rangle$。在计算基测量前插入 $H$，就能读出原态在 $x$ 基中的分量。</p>
+<figure data-description="|0⟩ → H → Z → H → 测量" class="quantum"><svg viewBox="0 0 416 76" style="width:416px" role="img" aria-label="中间的 Z 使输出从确定的 0 变成确定的 1。"><text x="39" y="44" text-anchor="middle" font-size="17">A  |0⟩</text><path d="M76 38H332" stroke="#305663" stroke-width="2" fill="none"/><path d="M332 36H401M332 40H401" stroke="#ab542f" stroke-width="2" fill="none"/><rect x="87" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="110" y="44" text-anchor="middle" font-size="17">H</text><rect x="161" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="184" y="44" text-anchor="middle" font-size="17">Z</text><rect x="235" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="258" y="44" text-anchor="middle" font-size="17">H</text><rect x="309" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><path d="M318 45a14 14 0 0 1 28 0M332 45l10 -20" stroke="#305663" stroke-width="2" fill="none"/></svg><figcaption>图 2.3　中间的 Z 使输出从确定的 0 变成确定的 1。</figcaption></figure>
+<div class="math">$$|0\rangle\xrightarrow{H}|+\rangle\xrightarrow{Z}|-\rangle\xrightarrow{H}|1\rangle.$$</div>
+<p>最后一个门的上分量为 $(1-1)/2=0$，下分量为 $(1+1)/2=1$。若省略 $Z$，相消与相长的位置恰好交换。对另一个基矢，$HZH|1\rangle=|0\rangle$。两个基矢上的作用共同确定了恒等式 $HZH=X$。</p>
+</template>
+<template id="rotation"><h1>相位门与旋转门</h1>
+<div class="abstract"><strong>摘要</strong><p>两个 Hadamard 门之间的相位差连续调节输出概率。由泡利矩阵的指数推导旋转门，并比较 S、T 与绕 z 轴旋转的关系，说明整体相位在受控操作中何时必须保留。在 $HP(\varphi)H|0\rangle$ 中，读到 1 的概率为 $\sin^2(\varphi/2)$。</p></div>
+<h2>S 门和 T 门</h2>
+<p>在两次 Hadamard 变换之间改变相对相位，输出概率可以从 0 连续变化到 1。相位门 $P(\varphi)=\operatorname{diag}(1,e^{i\varphi})$ 仅改变 $|1\rangle$ 分量的相位。</p>
+
+<p>$S=P(\pi/2)$，$T=P(\pi/4)$。连续施加相位门时角度相加，因此 $T^2=S$、$S^2=Z$。</p>
+<figure data-description="|0⟩ → H → P(φ) → H → 测量" class="quantum"><svg viewBox="0 0 416 76" style="width:416px" role="img" aria-label="两条振幅在第二个 H 门处相加或相减。"><text x="39" y="44" text-anchor="middle" font-size="17">A  |0⟩</text><path d="M76 38H332" stroke="#305663" stroke-width="2" fill="none"/><path d="M332 36H401M332 40H401" stroke="#ab542f" stroke-width="2" fill="none"/><rect x="87" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="110" y="44" text-anchor="middle" font-size="17">H</text><rect x="161" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="184" y="44" text-anchor="middle" font-size="17">P(φ)</text><rect x="235" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="258" y="44" text-anchor="middle" font-size="17">H</text><rect x="309" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><path d="M318 45a14 14 0 0 1 28 0M332 45l10 -20" stroke="#305663" stroke-width="2" fill="none"/></svg><figcaption>图 2.4　两条振幅在第二个 H 门处相加或相减。</figcaption></figure>
+<div class="math">$$HP(\varphi)H|0\rangle=\frac{1+e^{i\varphi}}2|0\rangle+\frac{1-e^{i\varphi}}2|1\rangle.$$</div>
+<p>由 $|1-e^{i\varphi}|^2=2-2\cos\varphi$ 得 $P(1)=\sin^2(\varphi/2)$。中间用 $S$ 门时，读到 1 的概率为 $1/2$。用 $T$ 门时，概率为 $(2-\sqrt2)/4\approx0.1464$。</p>
+<h2>布洛赫球上的旋转</h2>
+<p>取单位向量 $\mathbf n$，令 $N=n_xX+n_yY+n_zZ$。由泡利矩阵的反对易关系，$N^2=I$。把矩阵指数的偶次项和奇次项分别合并，得到</p>
+<div class="math">$$R_{\mathbf n}(\theta)=e^{-i\theta N/2}=\cos(\theta/2)I-i\sin(\theta/2)N.$$</div>
+<p>例如 $Y|0\rangle=i|1\rangle$，故 $R_y(\theta)|0\rangle=\cos(\theta/2)|0\rangle+\sin(\theta/2)|1\rangle$。取 $\theta=\pi/3$，输出为 $(\sqrt3|0\rangle+|1\rangle)/2$，测得 1 的概率为 $1/4$。绕 $x$ 轴转同样角度时第二个系数为 $-i/2$，计算基概率相同，沿 $x$ 测量则可以区分两种制备的统计分布。</p>
+<h2>整体相位的适用范围</h2>
+<p>$R_z(\varphi)=\operatorname{diag}(e^{-i\varphi/2},e^{i\varphi/2})$，因此 $P(\varphi)=e^{i\varphi/2}R_z(\varphi)$。单独施加这两个门只差一个整体相位。若只有叠加态中的一个分支执行该门，这个因子仅乘在该分支上，便可能成为可观测的相对相位。</p>
+</template>
+<template id="controlled"><h1>受控门、SWAP 与贝尔态制备</h1>
+<div class="abstract"><strong>摘要</strong><p>CNOT 将叠加态中的不同分支与目标位关联，配合 Hadamard 门可以制备和识别贝尔态。CZ 通过条件相位产生纠缠，三个方向交替的 CNOT 则实现两条线路的状态交换。从 $|00\rangle$ 出发，先对 A 施加 $H$，再以 A 控制 B 执行 CNOT，得到 $|\Phi^+\rangle$。</p></div>
+<h2>CNOT 的四列</h2>
+<p>受控门把一个比特的计算基取值作为另一个比特的操作条件。控制线处于叠加态时，两个分支按照线性关系同时演化，中途没有读出控制位。</p>
+
+<p>实心圆点表示控制条件为 1，竖线连接同一门涉及的比特。圈加号标记施加 $X$ 的目标位。记 $\oplus$ 为模二加法，则 $\mathrm{CNOT}|a,b\rangle=|a,b\oplus a\rangle$。输入 $00,01,10,11$ 依次变为 $00,01,11,10$。</p>
+<div class="math">$$\mathrm{CNOT}=|0\rangle\langle0|\otimes I+|1\rangle\langle1|\otimes X=\begin{pmatrix}1&amp;0&amp;0&amp;0\\0&amp;1&amp;0&amp;0\\0&amp;0&amp;0&amp;1\\0&amp;0&amp;1&amp;0\end{pmatrix}.$$</div>
+<figure data-description="|00⟩ → H(A) → CNOT(A→B)" class="quantum"><svg viewBox="0 0 268 140" style="width:268px" role="img" aria-label="A 为控制位，B 为目标位。竖线连接同一个双比特门的两个端点。"><text x="39" y="44" text-anchor="middle" font-size="17">A  |0⟩</text><path d="M76 38H253" stroke="#305663" stroke-width="2" fill="none"/><text x="39" y="108" text-anchor="middle" font-size="17">B  |0⟩</text><path d="M76 102H253" stroke="#305663" stroke-width="2" fill="none"/><rect x="87" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="110" y="44" text-anchor="middle" font-size="17">H</text><path d="M184 38V102" stroke="#305663" stroke-width="2" fill="none"/><circle cx="184" cy="38" r="6" fill="#305663"/><circle cx="184" cy="102" r="14" fill="white" stroke="#305663" stroke-width="2"/><path d="M170 102h28M184 88v28" stroke="#305663" stroke-width="2" fill="none"/></svg><figcaption>图 2.5　A 为控制位，B 为目标位。竖线连接同一个双比特门的两个端点。</figcaption></figure>
+<div class="math">$$|00\rangle\xrightarrow{H\otimes I}\frac{|00\rangle+|10\rangle}{\sqrt2}\xrightarrow{\rm CNOT}\frac{|00\rangle+|11\rangle}{\sqrt2}.$$</div>
+<p>两项振幅各为 $1/\sqrt2$。逆向先做 CNOT 再对 A 做 $H$，可把 $|\Phi^+\rangle$ 还原为 $|00\rangle$。若输入 $|\Phi^-\rangle$，则还原为 $|10\rangle$。这组操作把贝尔态的相位差转换为第一位的读数。</p>
+<h2>CZ 与相位</h2>
+<p>把目标门换为 $Z$，图中用竖线相连的两个实心圆点表示这个门，得到 $\mathrm{CZ}=\operatorname{diag}(1,1,1,-1)$。只有 $|11\rangle$ 变号，因此两条线的地位对称。作用在 $|++\rangle$ 上得到 $(|00\rangle+|01\rangle+|10\rangle-|11\rangle)/2$，正是第 01 章中四项等概率的纠缠态。</p>
+<h2>交换两条线的状态</h2>
+<figure data-description="SWAP(A,B) = 依次 CNOT(A→B)、CNOT(B→A)、CNOT(A→B)。" class="quantum"><svg viewBox="0 0 490 140" style="width:490px" role="img" aria-label="左侧为 SWAP 记号，右侧为等价的三个 CNOT。等号分隔两种画法。"><text x="39" y="44" text-anchor="middle" font-size="17">A  |a⟩</text><path d="M76 38H475" stroke="#305663" stroke-width="2" fill="none"/><text x="39" y="108" text-anchor="middle" font-size="17">B  |b⟩</text><path d="M76 102H475" stroke="#305663" stroke-width="2" fill="none"/><path d="M110 38V102" stroke="#305663" stroke-width="2" fill="none"/><path d="M101 29l18 18M119 29l-18 18" stroke="#305663" stroke-width="2" fill="none"/><path d="M101 93l18 18M119 93l-18 18" stroke="#305663" stroke-width="2" fill="none"/><rect x="163" width="42" height="140" fill="#f1f7f6"/><text x="184" y="76.0" text-anchor="middle" font-size="17">=</text><path d="M258 38V102" stroke="#305663" stroke-width="2" fill="none"/><circle cx="258" cy="38" r="6" fill="#305663"/><circle cx="258" cy="102" r="14" fill="white" stroke="#305663" stroke-width="2"/><path d="M244 102h28M258 88v28" stroke="#305663" stroke-width="2" fill="none"/><path d="M332 38V102" stroke="#305663" stroke-width="2" fill="none"/><circle cx="332" cy="38" r="14" fill="white" stroke="#305663" stroke-width="2"/><path d="M318 38h28M332 24v28" stroke="#305663" stroke-width="2" fill="none"/><circle cx="332" cy="102" r="6" fill="#305663"/><path d="M406 38V102" stroke="#305663" stroke-width="2" fill="none"/><circle cx="406" cy="38" r="6" fill="#305663"/><circle cx="406" cy="102" r="14" fill="white" stroke="#305663" stroke-width="2"/><path d="M392 102h28M406 88v28" stroke="#305663" stroke-width="2" fill="none"/></svg><figcaption>图 2.6　左侧为 SWAP 记号，右侧为等价的三个 CNOT。等号分隔两种画法。</figcaption></figure>
+<p>从 $(a,b)$ 出发，第一次翻转后为 $(a,a\oplus b)$，第二次为 $(b,a\oplus b)$，第三次为 $(b,a)$。该推导对所有基矢成立，由线性关系可知，它也适用于叠加态。</p>
+</template>
+<template id="uncompute"><h1>Toffoli 门、辅助比特与反计算</h1>
+<div class="abstract"><strong>摘要</strong><p>Toffoli 门可将逻辑与写入辅助位。施加条件相位后逆向撤销计算，能够保留所需的相位并清除临时记录。比较两种处理方式下的联合测量概率，可以看出直接丢弃辅助位对干涉的影响。写入逻辑与、对辅助位施加 $Z$、再撤销写入，等效于对两个输入位执行 CZ。</p></div>
+<h2>可逆地记录一个条件</h2>
+<p>计算过程中，临时结果可能记录了不同分支的来源。只要这些记录仍然可区分，输入寄存器上的干涉就会受影响。</p>
+
+<p>Toffoli 门有两个控制位，只有两者均为 1 时才翻转目标位。它把 $|a,b,t\rangle$ 映到 $|a,b,t\oplus ab\rangle$。若辅助位 $t$ 初始为零，输出就记录了逻辑与 $ab$。再次施加同一门，辅助位恢复为零。</p>
+<figure data-description="|++0⟩ → Toffoli(A,B→t) → Z(t) → Toffoli(A,B→t)" class="quantum"><svg viewBox="0 0 342 204" style="width:342px" role="img" aria-label="写入条件、施加相位、清除条件。最后一条线恢复到初态。"><text x="39" y="44" text-anchor="middle" font-size="17">A  |+⟩</text><path d="M76 38H327" stroke="#305663" stroke-width="2" fill="none"/><text x="39" y="108" text-anchor="middle" font-size="17">B  |+⟩</text><path d="M76 102H327" stroke="#305663" stroke-width="2" fill="none"/><text x="39" y="172" text-anchor="middle" font-size="17">t  |0⟩</text><path d="M76 166H327" stroke="#305663" stroke-width="2" fill="none"/><path d="M110 38V166" stroke="#305663" stroke-width="2" fill="none"/><circle cx="110" cy="38" r="6" fill="#305663"/><circle cx="110" cy="102" r="6" fill="#305663"/><circle cx="110" cy="166" r="14" fill="white" stroke="#305663" stroke-width="2"/><path d="M96 166h28M110 152v28" stroke="#305663" stroke-width="2" fill="none"/><rect x="161" y="147" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="184" y="172" text-anchor="middle" font-size="17">Z</text><path d="M258 38V166" stroke="#305663" stroke-width="2" fill="none"/><circle cx="258" cy="38" r="6" fill="#305663"/><circle cx="258" cy="102" r="6" fill="#305663"/><circle cx="258" cy="166" r="14" fill="white" stroke="#305663" stroke-width="2"/><path d="M244 166h28M258 152v28" stroke="#305663" stroke-width="2" fill="none"/></svg><figcaption>图 2.7　写入条件、施加相位、清除条件。最后一条线恢复到初态。</figcaption></figure>
+<p>四个输入分支的演化可以逐项表示为</p>
+<div class="math">$$|a,b,0\rangle\longmapsto|a,b,f\rangle\longmapsto(-1)^f|a,b,f\rangle\longmapsto(-1)^f|a,b,0\rangle.$$</div>
+<p>其中 $f=a\cdot b$ 是两位的逻辑与。例如 $|110\rangle$ 依次变为 $|111\rangle$、$-|111\rangle$、$-|110\rangle$。其余三种输入的相位不变。最终 A、B 上实现了 CZ。</p>
+<h2>忽略辅助位的代价</h2>
+<p>把输入改为 $(|00\rangle+|11\rangle)/\sqrt2$。在第二个 Toffoli 之前，三比特态为 $(|000\rangle-|111\rangle)/\sqrt2$。若丢弃辅助位，交叉项因 $\langle0|1\rangle=0$ 消失，A、B 的约化态为</p>
+<div class="math">$$\rho_{AB}=\tfrac12(|00\rangle\langle00|+|11\rangle\langle11|).$$</div>
+<p>完成反计算后，输出为 $|\Phi^-\rangle|0\rangle$。两种情形沿 $z$ 测量结果相同，沿 $x$ 同时测量时，前者两位相反的概率为 $1/2$，后者为 1。</p>
+<p>一般地，若写入临时信息的电路为 $V$，清除这份信息需要按相反次序施加各门的逆，即 $V^\dagger$。上述例子中间的相位操作保留了所有计算基标签，因此逆电路仍能逐项清除记录。</p>
+</template>
+<template id="arithmetic"><h1>可逆逻辑与量子算术</h1>
+<div class="abstract"><strong>摘要</strong><p>用 CNOT 和 Toffoli 门分别计算异或与进位，构造可逆半加器和带输入进位的加法电路。对叠加输入，反计算能清空临时位，但保留下来的结果仍可能与输入寄存器纠缠。半加器将 $|a,b,0\rangle$ 变为 $|a,a\oplus b,ab\rangle$，末位保存进位。</p></div>
+<h2>半加器</h2>
+<p>两个二进制位相加，最低位由异或给出，进位由逻辑与给出。只保留它们的和会使输入 $01$ 和 $10$ 都变成同一结果。幺正门保持正交性，必须保留足够的信息来区分这两种输入。</p>
+
+<figure data-description="|ab0⟩ → Toffoli(A,B→C) → CNOT(A→B)" class="quantum"><svg viewBox="0 0 268 204" style="width:268px" role="img" aria-label="先用原始输入计算进位，再将第二条线改写为和位。"><text x="39" y="44" text-anchor="middle" font-size="17">A  |a⟩</text><path d="M76 38H253" stroke="#305663" stroke-width="2" fill="none"/><text x="39" y="108" text-anchor="middle" font-size="17">B  |b⟩</text><path d="M76 102H253" stroke="#305663" stroke-width="2" fill="none"/><text x="39" y="172" text-anchor="middle" font-size="17">C  |0⟩</text><path d="M76 166H253" stroke="#305663" stroke-width="2" fill="none"/><path d="M110 38V166" stroke="#305663" stroke-width="2" fill="none"/><circle cx="110" cy="38" r="6" fill="#305663"/><circle cx="110" cy="102" r="6" fill="#305663"/><circle cx="110" cy="166" r="14" fill="white" stroke="#305663" stroke-width="2"/><path d="M96 166h28M110 152v28" stroke="#305663" stroke-width="2" fill="none"/><path d="M184 38V102" stroke="#305663" stroke-width="2" fill="none"/><circle cx="184" cy="38" r="6" fill="#305663"/><circle cx="184" cy="102" r="14" fill="white" stroke="#305663" stroke-width="2"/><path d="M170 102h28M184 88v28" stroke="#305663" stroke-width="2" fill="none"/></svg><figcaption>图 2.8　先用原始输入计算进位，再将第二条线改写为和位。</figcaption></figure>
+<div class="math">$$|a,b,0\rangle\longmapsto|a,a\oplus b,ab\rangle.$$</div>
+<p>输入 $110$ 时，Toffoli 把末位翻转得到 $111$，随后 CNOT 把中间位翻转得到 $101$。按“进位、和位”读取末位和中间位，结果为二进制 $10$，即十进制 2。保留的首位使原输入可由 $b=a\oplus(a\oplus b)$ 恢复。</p>
+<h2>含进位的加法</h2>
+<p>若低一位传来的进位为 $c$，则和位为 $s=a\oplus b\oplus c$。产生新进位有两种互斥的情况：$a=b=1$，或 $a,b$ 恰有一个为 1 且 $c=1$。故</p>
+<div class="math">$$c_{\rm out}=ab\oplus c(a\oplus b).$$</div>
+<figure data-description="|abc0⟩ → Toffoli(A,B→D) → CNOT(A→B) → Toffoli(B,C→D) → CNOT(B→C)" class="quantum"><svg viewBox="0 0 416 268" style="width:416px" role="img" aria-label="四条线依次输出原始 a、两位异或、和位与新进位。"><text x="39" y="44" text-anchor="middle" font-size="17">A  |a⟩</text><path d="M76 38H401" stroke="#305663" stroke-width="2" fill="none"/><text x="39" y="108" text-anchor="middle" font-size="17">B  |b⟩</text><path d="M76 102H401" stroke="#305663" stroke-width="2" fill="none"/><text x="39" y="172" text-anchor="middle" font-size="17">C  |c⟩</text><path d="M76 166H401" stroke="#305663" stroke-width="2" fill="none"/><text x="39" y="236" text-anchor="middle" font-size="17">D  |0⟩</text><path d="M76 230H401" stroke="#305663" stroke-width="2" fill="none"/><path d="M110 38V230" stroke="#305663" stroke-width="2" fill="none"/><circle cx="110" cy="38" r="6" fill="#305663"/><circle cx="110" cy="102" r="6" fill="#305663"/><circle cx="110" cy="230" r="14" fill="white" stroke="#305663" stroke-width="2"/><path d="M96 230h28M110 216v28" stroke="#305663" stroke-width="2" fill="none"/><path d="M184 38V102" stroke="#305663" stroke-width="2" fill="none"/><circle cx="184" cy="38" r="6" fill="#305663"/><circle cx="184" cy="102" r="14" fill="white" stroke="#305663" stroke-width="2"/><path d="M170 102h28M184 88v28" stroke="#305663" stroke-width="2" fill="none"/><path d="M258 102V230" stroke="#305663" stroke-width="2" fill="none"/><circle cx="258" cy="102" r="6" fill="#305663"/><circle cx="258" cy="166" r="6" fill="#305663"/><circle cx="258" cy="230" r="14" fill="white" stroke="#305663" stroke-width="2"/><path d="M244 230h28M258 216v28" stroke="#305663" stroke-width="2" fill="none"/><path d="M332 102V166" stroke="#305663" stroke-width="2" fill="none"/><circle cx="332" cy="102" r="6" fill="#305663"/><circle cx="332" cy="166" r="14" fill="white" stroke="#305663" stroke-width="2"/><path d="M318 166h28M332 152v28" stroke="#305663" stroke-width="2" fill="none"/></svg><figcaption>图 2.9　四条线依次输出原始 a、两位异或、和位与新进位。</figcaption></figure>
+<p>例如输入 $a=1,b=0,c=1$，第一项 $ab=0$，第二项 $c(a\oplus b)=1$，输出 $s=0,c_{\rm out}=1$。若输入是多个数的叠加，每一项按同一规则变换，振幅保留。若后续只需和与进位，可将这两个计算基标签用 CNOT 写入空白寄存器，再逆序撤销加法电路。对每个计算基分支，输入位恢复原值，临时位清零。对于叠加输入，保留的结果寄存器仍可能与输入纠缠。例如以等幅叠加输入 $000$ 和 $100$，按“和、进位”保留结果后，忽略已清零的临时位，联合态为</p>
+<div class="math">$$\frac{|000\rangle|00\rangle+|100\rangle|10\rangle}{\sqrt2}.$$</div>
+<p>两个输出标签彼此正交，因此单独观察输入寄存器时，它已成为混合态。</p>
+</template>
+<template id="teleport"><h1>测量反馈与量子隐形传态</h1>
+<div class="abstract"><strong>摘要</strong><p>共享贝尔对、发送端的贝尔测量与两个经典比特共同实现未知态的传送。逐项展开三比特态可得到四种等概率分支及其修正门，并解释接收者在获得读数前为何无法恢复原态。按 Q、A 顺序读到 $m,n$ 时，B 的态为 $X^nZ^m|\psi\rangle$，先按 $n$ 修正 $X$，再按 $m$ 修正 $Z$。</p></div>
+<h2>贝尔测量与经典反馈</h2>
+<p>发送者持有一个未知态 $|\psi\rangle_Q=\alpha|0\rangle+\beta|1\rangle$。发送者与接收者还分别持有贝尔对 $|\Phi^+\rangle_{AB}$ 的一半。借助这对纠缠比特和两个经典读数，接收者可以在 B 上恢复原态。</p>
+
+<figure data-description="输入 Q=|ψ⟩，AB=|00⟩。H(A) → CNOT(A→B) → CNOT(Q→A) → H(Q) → 测量 Q、A 得 m、n → 若 n=1 做 X(B) → 若 m=1 做 Z(B)。" class="quantum"><svg viewBox="0 0 638 204" style="width:638px" role="img" aria-label="最初两列制备共享贝尔对。Q 和 A 测量后，双线分别传送读数 m 和 n。方形控制点表示读数为 1 时执行下方的门。"><text x="39" y="44" text-anchor="middle" font-size="17">Q  |ψ⟩</text><path d="M76 38H406" stroke="#305663" stroke-width="2" fill="none"/><path d="M406 36H623M406 40H623" stroke="#ab542f" stroke-width="2" fill="none"/><text x="39" y="108" text-anchor="middle" font-size="17">A  |0⟩</text><path d="M76 102H406" stroke="#305663" stroke-width="2" fill="none"/><path d="M406 100H623M406 104H623" stroke="#ab542f" stroke-width="2" fill="none"/><text x="39" y="172" text-anchor="middle" font-size="17">B  |0⟩</text><path d="M76 166H623" stroke="#305663" stroke-width="2" fill="none"/><rect x="87" y="83" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="110" y="108" text-anchor="middle" font-size="17">H</text><path d="M184 102V166" stroke="#305663" stroke-width="2" fill="none"/><circle cx="184" cy="102" r="6" fill="#305663"/><circle cx="184" cy="166" r="14" fill="white" stroke="#305663" stroke-width="2"/><path d="M170 166h28M184 152v28" stroke="#305663" stroke-width="2" fill="none"/><path d="M258 38V102" stroke="#305663" stroke-width="2" fill="none"/><circle cx="258" cy="38" r="6" fill="#305663"/><circle cx="258" cy="102" r="14" fill="white" stroke="#305663" stroke-width="2"/><path d="M244 102h28M258 88v28" stroke="#305663" stroke-width="2" fill="none"/><rect x="309" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="332" y="44" text-anchor="middle" font-size="17">H</text><rect x="383" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><path d="M392 45a14 14 0 0 1 28 0M406 45l10 -20" stroke="#305663" stroke-width="2" fill="none"/><rect x="383" y="83" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><path d="M392 109a14 14 0 0 1 28 0M406 109l10 -20" stroke="#305663" stroke-width="2" fill="none"/><rect x="475" y="97" width="10" height="10" fill="#ab542f"/><path d="M478 102V166M482 102V166" stroke="#ab542f" stroke-width="2" fill="none"/><rect x="457" y="147" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="480" y="172" text-anchor="middle" font-size="17">X</text><rect x="549" y="33" width="10" height="10" fill="#ab542f"/><path d="M552 38V166M556 38V166" stroke="#ab542f" stroke-width="2" fill="none"/><rect x="531" y="147" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="554" y="172" text-anchor="middle" font-size="17">Z</text></svg><figcaption>图 2.10　最初两列制备共享贝尔对。Q 和 A 测量后，双线分别传送读数 m 和 n。方形控制点表示读数为 1 时执行下方的门。</figcaption></figure>
+<p>贝尔对须在双方分开前制备或预先分发。分发以后，量子门只作用于发送者手中的 Q、A，或者接收者手中的 B。发送者用第 4 节的逆制备电路测量贝尔基：先以 Q 控制 A，再对 Q 施加 $H$，最后测量两位。</p>
+<h2>四个分支的振幅</h2>
+<p>按 Q、A、B 排列，共享贝尔对后的初态为</p>
+<div class="math">$$\frac{\alpha|000\rangle+\alpha|011\rangle+\beta|100\rangle+\beta|111\rangle}{\sqrt2}.$$</div>
+<p>以 Q 控制 A 的 CNOT 只改变后两项，分别得到 $\beta|110\rangle$ 与 $\beta|101\rangle$，整体因子仍为 $1/\sqrt2$。再将 Q 上的 $|0\rangle,|1\rangle$ 分别换成 $|+\rangle,|-\rangle$，按前两位整理：</p>
+<div class="math">$$\begin{aligned}\tfrac12\big[&amp;|00\rangle(\alpha|0\rangle+\beta|1\rangle)\\+&amp;|01\rangle(\beta|0\rangle+\alpha|1\rangle)\\+&amp;|10\rangle(\alpha|0\rangle-\beta|1\rangle)\\+&amp;|11\rangle(-\beta|0\rangle+\alpha|1\rangle)\big].\end{aligned}$$</div>
+<p>每个括号内的向量都已归一化，故每一对读数出现的概率均为 $1/4$。设 Q 的读数为 $m$，A 的读数为 $n$，则 B 的条件态是 $X^n Z^m|\psi\rangle$。逆变换为 $Z^m X^n$，执行顺序为先 $X$ 后 $Z$。</p>
+<table><tr><th>读数 mn</th><th>B 的条件态</th><th>修正顺序</th></tr><tr><td>00</td><td>$|\psi\rangle$</td><td>保持</td></tr><tr><td>01</td><td>$X|\psi\rangle$</td><td>X</td></tr><tr><td>10</td><td>$Z|\psi\rangle$</td><td>Z</td></tr><tr><td>11</td><td>$XZ|\psi\rangle$</td><td>X → Z</td></tr></table>
+<p>以 $|\psi\rangle=(\sqrt3|0\rangle+i|1\rangle)/2$ 为例，若收到 11，B 处于 $(-i|0\rangle+\sqrt3|1\rangle)/2$。施加 $X$ 后得到 $(\sqrt3|0\rangle-i|1\rangle)/2$，再施加 $Z$ 就恢复了原来的复振幅。</p>
+<h2>经典信息的作用</h2>
+<p>在接收者得到读数以前，B 的状态是四个条件态的等权混合。对 $m$ 平均消去非对角元，再对 $n$ 平均使两个对角元相等，结果为 $I/2$。接收者必须等待两个经典比特才能选对修正操作。发送端的 Q 已被测量，原态没有留下第二份拷贝。</p>
+</template>
+<template id="universal"><h1>通用门集与电路分解</h1>
+<div class="abstract"><strong>摘要</strong><p>通过受控门的换基和单比特旋转分解，说明如何核对两个电路对任意输入的作用。连续可调的门集与有限固定门集分别引出精确通用性和近似通用性。单比特门采用 Z–Y–Z 旋转分解，有限门集以 H、T 和 CNOT 为例。</p></div>
+<h2>改变目标位的测量基</h2>
+<p>同一幺正变换往往有多种电路表示。给定一组可用的基本门，电路分解的任务是写出实现目标变换的门序列，并说明是否需要近似。</p>
+
+<figure data-description="CZ(A,B) 等价于 H(B) → CNOT(A→B) → H(B)。" class="quantum"><svg viewBox="0 0 490 140" style="width:490px" role="img" aria-label="左侧为 CZ，右侧在 CNOT 的目标线上前后各施加一次 H。"><text x="39" y="44" text-anchor="middle" font-size="17">A  |a⟩</text><path d="M76 38H475" stroke="#305663" stroke-width="2" fill="none"/><text x="39" y="108" text-anchor="middle" font-size="17">B  |b⟩</text><path d="M76 102H475" stroke="#305663" stroke-width="2" fill="none"/><path d="M110 38V102" stroke="#305663" stroke-width="2" fill="none"/><circle cx="110" cy="38" r="6" fill="#305663"/><circle cx="110" cy="102" r="6" fill="#305663"/><rect x="163" width="42" height="140" fill="#f1f7f6"/><text x="184" y="76.0" text-anchor="middle" font-size="17">=</text><rect x="235" y="83" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="258" y="108" text-anchor="middle" font-size="17">H</text><path d="M332 38V102" stroke="#305663" stroke-width="2" fill="none"/><circle cx="332" cy="38" r="6" fill="#305663"/><circle cx="332" cy="102" r="14" fill="white" stroke="#305663" stroke-width="2"/><path d="M318 102h28M332 88v28" stroke="#305663" stroke-width="2" fill="none"/><rect x="383" y="83" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="406" y="108" text-anchor="middle" font-size="17">H</text></svg><figcaption>图 2.11　左侧为 CZ，右侧在 CNOT 的目标线上前后各施加一次 H。</figcaption></figure>
+<p>当控制位为 0，目标位上的变换为 $HIH=I$。当控制位为 1，目标位上的变换为 $HXH=Z$。因此</p>
+<div class="math">$$(I\otimes H)\,\mathrm{CNOT}\,(I\otimes H)=\mathrm{CZ}.$$</div>
+<p>两个分支的相位都与目标操作一致，等式对叠加输入同样成立。若仅验证四个输入的计算基概率，就无法区分 CZ 和恒等门。</p>
+<h2>单比特旋转的分解</h2>
+<p>除去一个整体相位，任意单比特幺正矩阵可写成 $R_z(\alpha)R_y(\beta)R_z(\gamma)$。令 $c=\cos(\beta/2),s=\sin(\beta/2)$，直接相乘得到</p>
+<div class="math">$$\begin{pmatrix}ce^{-i(\alpha+\gamma)/2}&amp;-se^{-i(\alpha-\gamma)/2}\\se^{i(\alpha-\gamma)/2}&amp;ce^{i(\alpha+\gamma)/2}\end{pmatrix}.$$</div>
+<p>把目标矩阵的行列式调成 1 后，两列正交归一，第一列 $(u,v)^T$ 唯一确定第二列 $(-v^*,u^*)^T$。取 $c=|u|,s=|v|$，再令 $-(\alpha+\gamma)/2=\arg u$、$(\alpha-\gamma)/2=\arg v$，即可匹配第一列。若某一项为零，它的相位约束可以省略。</p>
+<p>例如 $R_z(\pi/2)R_y(\pi/3)|0\rangle=e^{-i\pi/4}(\sqrt3|0\rangle+i|1\rangle)/2$。忽略整体相位，这就是上一节传送的输入。制备单个已知态只需匹配一列，分解整个门还须保证另一列正确。</p>
+<h2>精确通用与近似通用</h2>
+<p>量子电路的通用性定理表明，任意单比特门与 CNOT 组合可精确实现任意有限比特幺正变换。若只允许有限种固定门，可写出的有限电路只有可数多个，而旋转角连续可变。此时通常要求任意精度的近似。</p>
+<p>常用的近似通用门集为 $\{H,T,\mathrm{CNOT}\}$。例如 $P(\pi/2)$ 可用两个 $T$ 精确实现。对一般角度，需指定允许的近似误差。通用性只保证存在相应电路，门数仍可能随比特数迅速增长。</p>
+</template>
+<template id="depth"><h1>电路深度、门数与编译基础</h1>
+<div class="abstract"><strong>摘要</strong><p>门数统计操作总量，电路深度取决于哪些操作可以并行。以三条相邻线路上的远程 CNOT 为例，对比交换路由与直接利用中间位的方案，说明连接限制对编译成本的影响。在双向近邻连接下，跨越一条中间线的 CNOT 可由七门交换方案缩减为四个相邻 CNOT。</p></div>
+<h2>同一层中的独立操作</h2>
+<p>门数统计电路包含多少次操作，深度统计满足依赖关系后最少需要多少个串行层。以下采用单位时长模型，允许不共用比特的门同时执行，暂不计测量和经典通信。</p>
+
+<figure data-description="|0000⟩ → 并行 H(A)、H(C) → 并行 CNOT(A→B)、CNOT(C→D) → CNOT(B→C)" class="quantum"><svg viewBox="0 0 342 268" style="width:342px" role="img" aria-label="前两层分别制备 AB 和 CD 两对贝尔态，第三层由 B 控制 C。"><text x="39" y="44" text-anchor="middle" font-size="17">A  |0⟩</text><path d="M76 38H327" stroke="#305663" stroke-width="2" fill="none"/><text x="39" y="108" text-anchor="middle" font-size="17">B  |0⟩</text><path d="M76 102H327" stroke="#305663" stroke-width="2" fill="none"/><text x="39" y="172" text-anchor="middle" font-size="17">C  |0⟩</text><path d="M76 166H327" stroke="#305663" stroke-width="2" fill="none"/><text x="39" y="236" text-anchor="middle" font-size="17">D  |0⟩</text><path d="M76 230H327" stroke="#305663" stroke-width="2" fill="none"/><rect x="87" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="110" y="44" text-anchor="middle" font-size="17">H</text><rect x="87" y="147" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="110" y="172" text-anchor="middle" font-size="17">H</text><path d="M184 38V102" stroke="#305663" stroke-width="2" fill="none"/><path d="M184 166V230" stroke="#305663" stroke-width="2" fill="none"/><circle cx="184" cy="38" r="6" fill="#305663"/><circle cx="184" cy="102" r="14" fill="white" stroke="#305663" stroke-width="2"/><path d="M170 102h28M184 88v28" stroke="#305663" stroke-width="2" fill="none"/><circle cx="184" cy="166" r="6" fill="#305663"/><circle cx="184" cy="230" r="14" fill="white" stroke="#305663" stroke-width="2"/><path d="M170 230h28M184 216v28" stroke="#305663" stroke-width="2" fill="none"/><path d="M258 102V166" stroke="#305663" stroke-width="2" fill="none"/><circle cx="258" cy="102" r="6" fill="#305663"/><circle cx="258" cy="166" r="14" fill="white" stroke="#305663" stroke-width="2"/><path d="M244 166h28M258 152v28" stroke="#305663" stroke-width="2" fill="none"/></svg><figcaption>图 2.12　前两层分别制备 AB 和 CD 两对贝尔态，第三层由 B 控制 C。</figcaption></figure>
+<p>第一层有两个 $H$，第二层有两个 CNOT，最后一层有一个 CNOT。总门数为 5，双比特门数为 3，深度为 3。最后一个门同时依赖第二层的两对输出，在这一门序列中不能提前。</p>
+<h2>连接限制与路由</h2>
+<p>若设备只允许 A–B、B–C 相邻作用，直接在 A 和 C 之间执行 CNOT 就需要重新安排逻辑比特的位置。一种保持最终顺序的方案如下。</p>
+<figure data-description="SWAP(A,B) → CNOT(B→C) → SWAP(A,B)" class="quantum"><svg viewBox="0 0 342 204" style="width:342px" role="img" aria-label="交换 A、B 后，原来的 A 与 C 相邻。最后一次交换恢复线序。"><text x="39" y="44" text-anchor="middle" font-size="17">A  |a⟩</text><path d="M76 38H327" stroke="#305663" stroke-width="2" fill="none"/><text x="39" y="108" text-anchor="middle" font-size="17">B  |b⟩</text><path d="M76 102H327" stroke="#305663" stroke-width="2" fill="none"/><text x="39" y="172" text-anchor="middle" font-size="17">C  |c⟩</text><path d="M76 166H327" stroke="#305663" stroke-width="2" fill="none"/><path d="M110 38V102" stroke="#305663" stroke-width="2" fill="none"/><path d="M101 29l18 18M119 29l-18 18" stroke="#305663" stroke-width="2" fill="none"/><path d="M101 93l18 18M119 93l-18 18" stroke="#305663" stroke-width="2" fill="none"/><path d="M184 102V166" stroke="#305663" stroke-width="2" fill="none"/><circle cx="184" cy="102" r="6" fill="#305663"/><circle cx="184" cy="166" r="14" fill="white" stroke="#305663" stroke-width="2"/><path d="M170 166h28M184 152v28" stroke="#305663" stroke-width="2" fill="none"/><path d="M258 38V102" stroke="#305663" stroke-width="2" fill="none"/><path d="M249 29l18 18M267 29l-18 18" stroke="#305663" stroke-width="2" fill="none"/><path d="M249 93l18 18M267 93l-18 18" stroke="#305663" stroke-width="2" fill="none"/></svg><figcaption>图 2.13　交换 A、B 后，原来的 A 与 C 相邻。最后一次交换恢复线序。</figcaption></figure>
+<div class="math">$$(a,b,c)\longmapsto(b,a,c)\longmapsto(b,a,c\oplus a)\longmapsto(a,b,c\oplus a).$$</div>
+<p>每个 SWAP 展开为三个 CNOT，共需七个双比特门。这是该方案的代价。借助中间位也可以省去交换。</p>
+<figure data-description="CNOT(A→B) → CNOT(B→C) → CNOT(A→B) → CNOT(B→C)" class="quantum"><svg viewBox="0 0 416 204" style="width:416px" role="img" aria-label="四个相邻 CNOT 实现同一个远程操作，中间位可以是未知态。"><text x="39" y="44" text-anchor="middle" font-size="17">A  |a⟩</text><path d="M76 38H401" stroke="#305663" stroke-width="2" fill="none"/><text x="39" y="108" text-anchor="middle" font-size="17">B  |b⟩</text><path d="M76 102H401" stroke="#305663" stroke-width="2" fill="none"/><text x="39" y="172" text-anchor="middle" font-size="17">C  |c⟩</text><path d="M76 166H401" stroke="#305663" stroke-width="2" fill="none"/><path d="M110 38V102" stroke="#305663" stroke-width="2" fill="none"/><circle cx="110" cy="38" r="6" fill="#305663"/><circle cx="110" cy="102" r="14" fill="white" stroke="#305663" stroke-width="2"/><path d="M96 102h28M110 88v28" stroke="#305663" stroke-width="2" fill="none"/><path d="M184 102V166" stroke="#305663" stroke-width="2" fill="none"/><circle cx="184" cy="102" r="6" fill="#305663"/><circle cx="184" cy="166" r="14" fill="white" stroke="#305663" stroke-width="2"/><path d="M170 166h28M184 152v28" stroke="#305663" stroke-width="2" fill="none"/><path d="M258 38V102" stroke="#305663" stroke-width="2" fill="none"/><circle cx="258" cy="38" r="6" fill="#305663"/><circle cx="258" cy="102" r="14" fill="white" stroke="#305663" stroke-width="2"/><path d="M244 102h28M258 88v28" stroke="#305663" stroke-width="2" fill="none"/><path d="M332 102V166" stroke="#305663" stroke-width="2" fill="none"/><circle cx="332" cy="102" r="6" fill="#305663"/><circle cx="332" cy="166" r="14" fill="white" stroke="#305663" stroke-width="2"/><path d="M318 166h28M332 152v28" stroke="#305663" stroke-width="2" fill="none"/></svg><figcaption>图 2.14　四个相邻 CNOT 实现同一个远程操作，中间位可以是未知态。</figcaption></figure>
+<p>第一次以 B 控制 C 后，末位是 $c\oplus b\oplus a$。第三个门把 B 恢复为 $b$，第四个门抵消末位多出的 $b$。对每个计算基输入，输出都与上图完全相同。两种方案在相邻 CNOT 可双向执行的假设下，深度分别为 7 和 4。</p>
+<h2>编译前后的等价性</h2>
+<p>编译包括将逻辑线分配到物理位置、安排路由和分解成设备支持的门。若编译器允许输出位置改变，核对结果时必须同时记录最终置换。仅比较一组输入的计数可能漏掉相位错误；对于小电路，可以比较完整矩阵，并允许所有列共享一个整体相位。</p>
+</template>
+<template id="numpy"><h1>NumPy 单比特模拟</h1>
+<div class="abstract"><strong>摘要</strong><p>用 NumPy 表示复振幅和门矩阵，复现 S 门与 T 门引起的干涉。归一化、理论概率和有限次抽样分别用于检查态矢量、门序与计数波动。输入为 0 时，两个 H 门之间插入 S 或 T，理论上读到 1 的概率分别为 0.5 和约 0.1464。</p></div>
+<h2>矩阵与振幅</h2>
+<p>态矢量模拟直接保存复振幅。下例保留第 3 节的门顺序，从 $|0\rangle$ 出发，分别在两个 Hadamard 门之间插入 $S$ 和 $T$。</p>
+
+<figure data-description="|0⟩ → H → T → H" class="quantum"><svg viewBox="0 0 342 76" style="width:342px" role="img" aria-label="保留测量前的态矢量，由模平方得到精确模型下的概率。"><text x="39" y="44" text-anchor="middle" font-size="17">A  |0⟩</text><path d="M76 38H327" stroke="#305663" stroke-width="2" fill="none"/><rect x="87" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="110" y="44" text-anchor="middle" font-size="17">H</text><rect x="161" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="184" y="44" text-anchor="middle" font-size="17">T</text><rect x="235" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="258" y="44" text-anchor="middle" font-size="17">H</text></svg><figcaption>图 2.15　保留测量前的态矢量，由模平方得到精确模型下的概率。</figcaption></figure>
+<a href="实验/02/single.py" download>下载 single.py</a><pre><code>import numpy as np
+
+zero = np.array([1, 0], dtype=complex)
+H = np.array([[1, 1], [1, -1]]) / np.sqrt(2)
+
+
+def interference(phi):
+    phase = np.diag([1, np.exp(1j * phi)])
+    return H @ phase @ H @ zero
+
+
+if __name__ == &quot;__main__&quot;:
+    rng = np.random.default_rng(42)
+    for phi in (np.pi / 2, np.pi / 4):
+        state = interference(phi)
+        p = np.abs(state) ** 2
+        assert np.isclose(np.vdot(state, state), 1)
+        assert np.isclose(p[1], np.sin(phi / 2) ** 2)
+        print(p, rng.multinomial(1024, p))
+</code></pre>
+<p>一维数组按 $|0\rangle,|1\rangle$ 排列。表达式中右端的门先作用。对 $T$ 门，理论输出振幅为 $((1+e^{i\pi/4})/2,(1-e^{i\pi/4})/2)$，概率约为 $(0.853553,0.146447)$。对 $S$ 门，两项概率均为 $1/2$。</p>
+<h2>概率与有限次抽样</h2>
+<p>脚本先用内积检查归一化，再从概率分布独立抽取 1,024 次读数。对 $S$ 门，读数 1 的期望次数为 512，标准差为 $\sqrt{1024/4}=16$。模拟计数可以偏离 512，精确态矢量给出的概率仍为 $1/2$。</p>
+</template>
+<template id="multisim"><h1>NumPy 多比特模拟与传态验证</h1>
+<div class="abstract"><strong>摘要</strong><p>用张量积构造多比特门，将传态测量前的八个振幅按两位读数分成四组。逐组计算分支概率、条件态和修正后的保真度，可以分别核对每一条经典反馈路径。按 Q、A、B 排列振幅，重排为四行两列。每行的模平方和应为 $1/4$，修正后保真度应为 1。</p></div>
+<h2>从贝尔对到四个条件态</h2>
+<p>对双比特态，数组第 $2a+b$ 个位置保存 $|ab\rangle$ 的振幅。三比特按 Q、A、B 排列时，下标为 $4q+2a+b$。因此固定前两位后，末位的两个振幅在数组中相邻。</p>
+
+<p>脚本使用第 7 节的复振幅输入。先计算贝尔对，再将输入与贝尔对取张量积。贝尔测量前的八个振幅重排成四行，每行对应一种经典读数。</p>
+<a href="实验/02/teleport.py" download>下载 teleport.py</a><pre><code>import numpy as np
+from single import H, zero
+
+I = np.eye(2)
+X = np.array([[0, 1], [1, 0]])
+Z = np.diag([1, -1])
+CX = np.eye(4)[[0, 1, 3, 2]]
+psi = np.array([np.sqrt(3), 1j]) / 2
+
+
+def before_measurement():
+    bell = CX @ np.kron(H, I) @ np.kron(zero, zero)
+    state = np.kron(psi, bell)
+    state = np.kron(CX, I) @ state
+    return np.kron(H, np.eye(4)) @ state
+
+
+if __name__ == &quot;__main__&quot;:
+    for k, row in enumerate(before_measurement().reshape(4, 2)):
+        m, n = divmod(k, 2)
+        p = np.vdot(row, row).real
+        assert np.isclose(p, 0.25)
+        bob = row / np.sqrt(p)
+        if n:
+            bob = X @ bob
+        if m:
+            bob = Z @ bob
+        fidelity = abs(np.vdot(psi, bob)) ** 2
+        assert np.isclose(fidelity, 1)
+        print(m, n, p, fidelity)
+</code></pre>
+<h2>分支概率与保真度</h2>
+<p>每行的模平方之和给出分支概率。除以其平方根后才得到 B 的条件态。读数 11 对应最后一行，归一化前为 $(-i,\sqrt3)/4$，长度平方为 $1/4$。按先 $X$ 后 $Z$ 的次序修正，各分支与输入的保真度均应为 1。</p>
+<p>这里枚举全部测量分支，因而能够分别检查低概率事件。真实实验每轮只产生一个读数对。显式构造矩阵需要 $4^n$ 个复数，比保存 $2^n$ 个振幅更昂贵，这一实现适合少量比特的逐项核对。</p>
+</template>
+<template id="qiskit"><h1>Qiskit 电路与交叉验证</h1>
+<div class="abstract"><strong>摘要</strong><p>用非对称输入检查 Qiskit 与 NumPy 的比特顺序，再比较单比特干涉、传态测量前的联合态和四种修正结果。态矢量等价性检查允许整体相位不同。Q、A、B 分别对应 Qiskit 的 2、1、0 号位，单独翻转 Q 应使命中下标 4 的概率为 1。</p></div>
+<h2>用非对称输入检查线序</h2>
+<p>同一条电路可以用 NumPy 逐项乘矩阵，也可以在 Qiskit 中按时间顺序添加门。比较两种表示时，必须先统一数组中各比特的位置。</p>
+
+<p>Qiskit 的态矢量按 $|q_2q_1q_0\rangle$ 排列。约定 Q 对应编号 2，A 对应 1，B 对应 0。于是只翻转 Q 应得到 $|100\rangle$，唯一非零振幅位于下标 4。若用 $|000\rangle$ 或对称贝尔态检查，交换线序可能不改变输出。</p>
+<h2>逐项核对</h2>
+<a href="实验/02/verify.py" download>下载 verify.py</a><pre><code>import numpy as np
+from qiskit import QuantumCircuit
+from qiskit.quantum_info import Statevector
+from single import interference
+from teleport import before_measurement, psi
+
+Q, A, B = 2, 1, 0
+check = QuantumCircuit(3)
+check.x(Q)
+assert Statevector.from_instruction(check).equiv(Statevector.from_label(&quot;100&quot;))
+
+for phi in (np.pi / 2, np.pi / 4):
+    circuit = QuantumCircuit(1)
+    circuit.h(0)
+    circuit.p(phi, 0)
+    circuit.h(0)
+    assert Statevector.from_instruction(circuit).equiv(
+        Statevector(interference(phi))
+    )
+
+circuit = QuantumCircuit(3)
+circuit.ry(np.pi / 3, Q)
+circuit.s(Q)
+circuit.h(A)
+circuit.cx(A, B)
+circuit.cx(Q, A)
+circuit.h(Q)
+state = Statevector.from_instruction(circuit)
+assert state.equiv(Statevector(before_measurement()))
+
+for k, row in enumerate(state.data.reshape(4, 2)):
+    m, n = divmod(k, 2)
+    norm = np.linalg.norm(row)
+    assert np.isclose(norm ** 2, 0.25)
+    correction = QuantumCircuit(1)
+    if n:
+        correction.x(0)
+    if m:
+        correction.z(0)
+    out = Statevector(row / norm).evolve(correction)
+    assert out.equiv(Statevector(psi))
+    print(m, n, out.data)
+</code></pre>
+<p>脚本先比较单比特复振幅，再比较传态测量前的完整三比特态。若两个归一化向量只差整体相位，内积模平方仍为 1。最后对四个分支分别用 Qiskit 的门执行修正，与最初输入比较。此处在模拟器中按已知读数选取分支，没有向硬件提交任务。</p>
+<p>三个文件放在同一目录。运行环境需要 Python、NumPy 和 Qiskit。前两个脚本仅依赖 NumPy。所有断言的目标值均来自本章手算。</p>
+</template>
+<template id="models"><h1>经典计算与量子计算模型</h1>
+<div class="abstract"><strong>摘要</strong><p>以四项数据表为例，区分判定、搜索和估计三种任务。比较经典读取与量子可逆查询的输出，说明一次叠加查询为何不能直接读出整张表，以及输入规模如何决定电路族。在四个地址的等幅态上查询唯一的目标，若立即测量，命中概率仍为 $1/4$。</p></div>
+<h2>输入的取得方式</h2>
+<p>同一张表可以对应不同的计算任务。给定四个位置 $00,01,10,11$，分别存放 $0,0,1,0$。判断表中是否有 1，找出 1 的位置，以及估计 1 所占的比例，要求的输出分别是一个判断、一个地址和一个数值。</p>
+
+<p>用 $f(x)$ 表示地址 $x$ 处的值。若表格直接交给算法，读取和存储数据都要计入成本。若只允许调用一个返回 $f(x)$ 的装置，则可以单独比较调用次数。后一种约定称为查询模型。装置内部如何得到答案，需要在实际实现时另行说明。</p>
+<p>经典确定性算法根据已读出的数据决定下一步。随机算法还可以依据随机数选择地址。例如等概率抽取一个位置，命中上表唯一的 1 的概率为 $1/4$。有放回地抽取两次，至少一次命中的概率为 $1-(3/4)^2=7/16$。</p>
+<h2>可逆查询的输出</h2>
+<p>量子电路用一组比特保存地址，这组比特称为地址寄存器。另设一位保存答案。对每个计算基输入，查询装置按 $|x,y\rangle\mapsto|x,y\oplus f(x)\rangle$ 工作。对前述四个地址制备等幅叠加，答案位初始为零，一次查询后得到</p>
+<div class="math">$$\tfrac12(|00,0\rangle+|01,0\rangle+|10,1\rangle+|11,0\rangle).$$</div>
+<p>此刻测量，得到 $10,1$ 的概率仍为 $1/4$。虽然四项都依赖函数值，一次测量只给出一条记录。量子算法还需要使不同分支发生干涉，让所求性质在少数测量结果上表现出来。</p>
+<h2>从小电路到算法</h2>
+<p>一个固定电路只容纳固定长度的输入。讨论输入规模增长时，需要给出随长度 $n$ 构造电路的统一规则。例如对每个地址位施加一次 $H$，无论 $n$ 多大都能从 $|0\rangle^{\otimes n}$ 制备 $2^n$ 项等幅叠加。同一个门重复作用于不同线，记为 $H^{\otimes n}$。描述这一步需要 $n$ 个门，输出也只包含 $n$ 个比特。</p>
+</template>
+<template id="cost"><h1>时间、空间与查询复杂度</h1>
+<div class="abstract"><strong>摘要</strong><p>地址长度和候选数量对应不同的增长尺度。查询次数、基本门数、电路深度和同时占用的比特数分别衡量不同成本。估计任务还需统一误差与失败概率，才能比较资源开销。对 $n$ 位地址，候选数为 $2^n$。独立抽样的标准差随样本量 $M$ 按 $1/\sqrt M$ 下降。</p></div>
+<h2>增长率与计量单位</h2>
+<p>设地址长度为 $n$，候选数为 $N=2^n$。一张含 1,024 个位置的表只需 10 个地址位。以候选数为变量的线性成本，写成地址长度的函数就可能呈指数增长。</p>
+
+<p>$O(g)$ 表示渐近上界，$\Omega(g)$ 表示渐近下界，同时满足二者时记为 $\Theta(g)$。例如逐个扫描 $N$ 项，每次调用的成本固定，最坏情况检查全部位置，耗时 $\Theta(N)$。若每次还要对 $n$ 位数据做串行比较，检查全部位置的耗时可达 $\Theta(nN)$。</p>
+<h2>查询、门数和深度</h2>
+<p>设一轮电路调用一次查询装置，另用 20 个基本门。查询装置分解后含 100 个门。重复 8 轮，查询次数为 8，门数为 $8(100+20)=960$。若每轮深度为 35 且严格串行，深度为 280。用于反计算的调用也要计数。</p>
+<p>空间通常按同时占用的比特数计算。10 位地址、1 位答案和 4 位临时空间共需 15 个量子比特。若临时位在每轮结束时清零并解除纠缠，8 轮仍只需这 4 个临时位。</p>
+<h2>比较所需的精度</h2>
+<p>设单次测量得到 1 的概率为 $a$，独立重复 $M$ 次，频率估计的标准差为 $\sqrt{a(1-a)/M}$。最坏情形 $a=1/2$，标准差降到 $0.01$ 需要 2,500 次。标准差描述重复估计的波动，不能直接读成置信度。比较两个估计算法时，应同时给出容许误差 $\epsilon$ 和超出误差的概率上限 $\delta$。</p>
+<p>若一种算法使用 $\sqrt N$ 次查询，但每次查询都要重新扫描 $N$ 项，光是这部分开销就达到 $N^{3/2}$。从查询次数推到总时间，必须说明数据怎样进入电路。</p>
+</template>
+<template id="classes"><h1>P、NP、BPP 与 BQP</h1>
+<div class="abstract"><strong>摘要</strong><p>P 与 NP 分别从求解和验证的角度刻画判定问题。BPP 与 BQP 允许受限的错误概率，独立重复与多数表决可以提高可靠性。承诺条件限制了查询算法结论的适用范围。教材采用每个合法输入上正确率至少为 $2/3$ 的约定，包含关系为 $\mathrm P\subseteq\mathrm{BPP}\subseteq\mathrm{BQP}$。</p></div>
+<h2>多项式时间与证据</h2>
+<p>复杂度类通常按判定问题定义，即输出为“是”或“否”的问题。给定一张图和两个顶点，判断两点间是否有路径，就是一个判定问题。输入长度按编码后的比特数计算。</p>
+
+<p>若确定性经典算法在输入长度的多项式时间内给出正确答案，问题属于 P。图的可达性可用逐层搜索解决，每个顶点和每条边只需处理常数次。</p>
+<p>NP 要求每个答案为“是”的输入都有长度为多项式的证据，且确定性验证程序能在多项式时间内核实。答案为“否”时，任何证据都不能通过。例如判断一张图能否用三种颜色给顶点着色，使相邻顶点颜色不同。给出一份着色表，逐边核对即可。验证一份表的步骤并没有提供找到这份表的方法。</p>
+<h2>允许小概率出错</h2>
+<p>BPP 允许经典随机算法对每个输入以至少 $2/3$ 的概率答对。BQP 对统一生成的多项式规模量子电路提出同样的正确率要求。概率针对算法内部的随机性或测量结果，每一个合法输入都须满足要求。</p>
+<p>若单次正确率恰为 $2/3$，独立运行三次并取多数票，正确率为</p>
+<div class="math">$$3(2/3)^2(1/3)+(2/3)^3=20/27.$$</div>
+<p>只要正确率与 $1/2$ 之间保持固定正间隔，重复投票即可降低失败概率。这解释了定义中常数 $2/3$ 的作用。</p>
+<h2>包含关系的含义</h2>
+<p>确定性算法可以忽略随机位。量子电路可通过测量 $|+\rangle$ 产生公平随机位，并可逆地模拟经典逻辑，因此 $\mathrm P\subseteq\mathrm{BPP}\subseteq\mathrm{BQP}$。另有 $\mathrm P\subseteq\mathrm{NP}$。这些包含关系不蕴含 NP 中的所有问题都能被量子计算机高效求解。</p>
+<p>某些查询任务只接受满足指定条件的输入，称为承诺问题。在这样的任务上证明一次查询足够，结论只适用于相应承诺和访问模型。</p>
+</template>
+<template id="oracle"><h1>Oracle 模型与相位回踢</h1>
+<div class="abstract"><strong>摘要</strong><p>将答案位制备为 X 的负本征态，异或查询就会把函数值写成地址分支的相位。单比特回踢和双比特标记电路展示了这种等价关系，也区分了查询装置的内部实现与调用成本。当答案位为 $|-\rangle$ 时，地址态 $|x\rangle$ 获得因子 $(-1)^{f(x)}$。</p></div>
+<h2>答案位的两个本征态</h2>
+<p>函数查询装置通常记作 Oracle。对于布尔函数 $f$，标准查询门 $U_f$ 把函数值异或到答案位。改变答案位的初态，同一个电路也可以把函数值写入地址分支的符号。</p>
+
+<p>固定地址 $x$ 后，答案位上的操作为 $X^{f(x)}$。由<a href="#hadamard">泡利门的作用</a> $X|+\rangle=|+\rangle$、$X|-\rangle=-|-\rangle$，得到</p>
+<div class="math">$$U_f|x\rangle|-\rangle=(-1)^{f(x)}|x\rangle|-\rangle.$$</div>
+<p>答案位保持 $|-\rangle$，可以从各项中提出。地址寄存器上的有效操作为 $O_f|x\rangle=(-1)^{f(x)}|x\rangle$，称为相位查询。控制条件使目标态的本征值成为控制分支的相位，这一现象称为相位回踢。</p>
+<figure data-description="|01⟩ → H⊗H → CNOT(A→B) → H(A)" class="quantum"><svg viewBox="0 0 342 140" style="width:342px" role="img" aria-label="取 f(x)=x。答案位先制备为负号态，地址位最终确定为 1。"><text x="39" y="44" text-anchor="middle" font-size="17">A  |0⟩</text><path d="M76 38H327" stroke="#305663" stroke-width="2" fill="none"/><text x="39" y="108" text-anchor="middle" font-size="17">B  |1⟩</text><path d="M76 102H327" stroke="#305663" stroke-width="2" fill="none"/><rect x="87" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="110" y="44" text-anchor="middle" font-size="17">H</text><rect x="87" y="83" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="110" y="108" text-anchor="middle" font-size="17">H</text><path d="M184 38V102" stroke="#305663" stroke-width="2" fill="none"/><circle cx="184" cy="38" r="6" fill="#305663"/><circle cx="184" cy="102" r="14" fill="white" stroke="#305663" stroke-width="2"/><path d="M170 102h28M184 88v28" stroke="#305663" stroke-width="2" fill="none"/><rect x="235" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="258" y="44" text-anchor="middle" font-size="17">H</text></svg><figcaption>图 3.1　取 f(x)=x。答案位先制备为负号态，地址位最终确定为 1。</figcaption></figure>
+<p>对 $f(x)=x$，查询就是 CNOT。查询前为 $|+\rangle|-\rangle$。地址 0 分支不动，地址 1 分支乘以 $-1$，得到 $|-\rangle|-\rangle$。末端的 $H$ 将地址变为 $|1\rangle$。若答案位初始制备成 $|+\rangle$，两个分支都乘以 1，末端地址便为 0。</p>
+<h2>从条件到标记</h2>
+<p>对第 1 节的四项表，$O_f=\operatorname{diag}(1,1,-1,1)$。在第二位前后各加一个 $X$，中间施加 CZ，就把 CZ 原本标记的 $11$ 改为 $10$。</p>
+<figure data-description="X(B) → CZ(A,B) → X(B)" class="quantum"><svg viewBox="0 0 342 140" style="width:342px" role="img" aria-label="只有原始输入为 10 时，进入 CZ 的两位才同时为 1。"><text x="39" y="44" text-anchor="middle" font-size="17">A  |a⟩</text><path d="M76 38H327" stroke="#305663" stroke-width="2" fill="none"/><text x="39" y="108" text-anchor="middle" font-size="17">B  |b⟩</text><path d="M76 102H327" stroke="#305663" stroke-width="2" fill="none"/><rect x="87" y="83" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="110" y="108" text-anchor="middle" font-size="17">X</text><path d="M184 38V102" stroke="#305663" stroke-width="2" fill="none"/><path d="M184 38V102" stroke="#305663" stroke-width="2" fill="none"/><circle cx="184" cy="38" r="6" fill="#305663"/><circle cx="184" cy="102" r="6" fill="#305663"/><rect x="235" y="83" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="258" y="108" text-anchor="middle" font-size="17">X</text></svg><figcaption>图 3.2　只有原始输入为 10 时，进入 CZ 的两位才同时为 1。</figcaption></figure>
+<p>这个电路用于展示一个已知函数的作用。若问题是寻找未知目标，算法收到的是可调用的判定条件，不能预先把答案当作免费的已知信息。</p>
+</template>
+<template id="deutsch"><h1>Deutsch 算法</h1>
+<div class="abstract"><strong>摘要</strong><p>Deutsch 算法用一次相位查询和一次基变换取得两个函数值的异或。四种函数表的振幅演化说明，决定读数的是两项之间的相对符号，整体负号不携带可测信息。单次测量给出 $f(0)\oplus f(1)$，不能据此还原两个函数值。</p></div>
+<h2>两项函数表的判定问题</h2>
+<p>函数 $f$ 只有两个输入 0 和 1。两次经典读取可以确定整张表，但判定两项是否相同只需要得到 $f(0)\oplus f(1)$。Deutsch 算法将这一位信息编码为两个分支的相对相位。</p>
+<figure data-description="|01⟩ → H⊗H → U_f → H(x) → 测量 x" class="quantum"><svg viewBox="0 0 416 140" style="width:416px" role="img" aria-label="矩形 U_f 表示一次联合查询。只测量地址线。"><text x="39" y="44" text-anchor="middle" font-size="17">x  |0⟩</text><path d="M76 38H332" stroke="#305663" stroke-width="2" fill="none"/><path d="M332 36H401M332 40H401" stroke="#ab542f" stroke-width="2" fill="none"/><text x="39" y="108" text-anchor="middle" font-size="17">y  |1⟩</text><path d="M76 102H401" stroke="#305663" stroke-width="2" fill="none"/><rect x="87" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="110" y="44" text-anchor="middle" font-size="17">H</text><rect x="87" y="83" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="110" y="108" text-anchor="middle" font-size="17">H</text><rect x="152" y="17" width="64" height="106" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="184" y="76" text-anchor="middle" font-size="17">U_f</text><rect x="235" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="258" y="44" text-anchor="middle" font-size="17">H</text><rect x="309" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><path d="M318 45a14 14 0 0 1 28 0M332 45l10 -20" stroke="#305663" stroke-width="2" fill="none"/></svg><figcaption>图 3.3　矩形 U_f 表示一次联合查询。只测量地址线。</figcaption></figure>
+<h2>振幅的和与差</h2>
+<p>查询前的联合态是 $|+\rangle|-\rangle$。相位回踢后答案位始终为 $|-\rangle$，省略该因子，地址态为</p>
+<div class="math">$$\frac{(-1)^{f(0)}|0\rangle+(-1)^{f(1)}|1\rangle}{\sqrt2}.$$</div>
+<p>记 $s_j=(-1)^{f(j)}$。最后一个 $H$ 将地址变成</p>
+<div class="math">$$\frac{s_0+s_1}{2}|0\rangle+\frac{s_0-s_1}{2}|1\rangle.$$</div>
+<p>两个符号相同，差为零，必得 0。两个符号相反，和为零，必得 1。读数正好等于两项的异或。</p>
+<h2>四张输入表</h2>
+<table><tr><th>f(0)</th><th>f(1)</th><th>末态</th><th>读数</th></tr><tr><td>0</td><td>0</td><td>|0⟩</td><td>0</td></tr><tr><td>0</td><td>1</td><td>|1⟩</td><td>1</td></tr><tr><td>1</td><td>0</td><td>−|1⟩</td><td>1</td></tr><tr><td>1</td><td>1</td><td>−|0⟩</td><td>0</td></tr></table>
+<p>例如 $f(0)=1,f(1)=0$ 时，地址态从 $|+\rangle$ 变成 $-|-\rangle$，再变成 $-|1\rangle$。另一个非常值函数给出 $|1\rangle$。两者只差整体负号，测量无法区分。这正符合问题只要求判断两项是否相同的条件。</p>
+<p>任一确定性经典算法若只读一个位置，另一个位置仍可与它相同或不同。要求无误判时，经典最坏情况需要两次查询，量子电路需要一次。</p>
+</template>
+<template id="dj"><h1>Deutsch–Jozsa 算法</h1>
+<div class="abstract"><strong>摘要</strong><p>全零输出的振幅等于正负相位项数之差除以输入总数。在常值或平衡的承诺下，一次查询即可准确判别。超出承诺的例子和经典随机抽样说明，查询优势取决于问题条件和误差要求。全零读数的概率对常值函数为 1，对平衡函数为 0。</p></div>
+<h2>零地址的振幅</h2>
+<p>Deutsch–Jozsa 问题把地址扩展到 $n$ 位，承诺函数只有两种可能：全部函数值相同，或恰有一半为 0、一半为 1。后一类称为平衡函数。</p>
+
+<p>各个地址位都从 $|0\rangle$ 经 $H$ 变为 $|+\rangle$。经过相位查询，$N=2^n$ 个地址的振幅分别为 $(-1)^{f(x)}/\sqrt N$。再做 $H^{\otimes n}$，每个地址对全零输出的贡献还要乘上 $\langle0^n|H^{\otimes n}|x\rangle=1/\sqrt N$。因此</p>
+<div class="math">$$A(0^n)=\frac1N\sum_x(-1)^{f(x)}=\frac{N_0-N_1}{N},$$</div>
+<p>其中 $N_0,N_1$ 是两种函数值的个数。常值函数使全零结果的概率为 1，平衡函数使其为 0。</p>
+<h2>两位输入</h2>
+<p>取 $f(x_1,x_2)=x_1\oplus x_2$，按 $00,01,10,11$ 排列，函数表为 $0,1,1,0$。查询后的向量为</p>
+<div class="math">$$\tfrac12(1,-1,-1,1)^T=|-\rangle|-\rangle.$$</div>
+<p>最后两个 $H$ 给出 $|11\rangle$。判断平衡只使用“结果非零”这一事实。若函数表换为 $0,0,0,1$，则全零概率为 $(2/4)^2=1/4$。该输入超出承诺，单次判断失去保证。</p>
+<h2>比较基准</h2>
+<p>确定性经典算法若连续读到 $N/2$ 个相同值，仍有两种可能，最坏需要 $N/2+1$ 次查询。若允许误判，独立均匀有放回抽取 $k$ 次，平衡函数恰好只出现一种读数的概率是 $2^{1-k}$。取 $k=8$ 已低于 1%。这里的巨大查询差距依赖于经典算法必须完全正确这一条件。</p>
+</template>
+<template id="bv"><h1>Bernstein–Vazirani 算法</h1>
+<div class="abstract"><strong>摘要</strong><p>当查询函数是输入与隐藏串的模二点积时，回踢相位可按位分解。末端的 Hadamard 门同时读出所有隐藏位。三位算例说明一次量子查询如何确定整串信息，以及查询次数与门数的区别。对模二函数 $f_s(x)=s\cdot x$，一次量子查询即可精确读出隐藏串，经典精确查询需要 $n$ 次。</p></div>
+<h2>每一位独立积累相位</h2>
+<p>设设备中保存一个固定的 $n$ 位串 $s$。输入 $x$ 后，设备只返回一位 $f_s(x)=s\cdot x$。这里的点积表示逐位相乘后按模二相加，例如 $101\cdot110=1\oplus0\oplus0=1$。目标是确定整个 $s$。</p>
+
+<p>由于 $(-1)^{a\oplus b}=(-1)^a(-1)^b$，地址分支的符号可按位拆开。查询后的等幅态因而可以写成</p>
+<div class="math">$$\frac1{\sqrt{2^n}}\sum_x(-1)^{s\cdot x}|x\rangle=\bigotimes_{j=1}^n\frac{|0\rangle+(-1)^{s_j}|1\rangle}{\sqrt2}.$$</div>
+<p>第 $j$ 项在 $s_j=0$ 时为 $|+\rangle$，在 $s_j=1$ 时为 $|-\rangle$。最后一层 $H$ 逐位将两种符号转换成 0 和 1。</p>
+<figure data-description="|000⟩ → H⊗H⊗H → Z⊗I⊗Z → H⊗H⊗H" class="quantum"><svg viewBox="0 0 342 204" style="width:342px" role="img" aria-label="隐藏串为 101 时相位查询的内部实现。中间一列合起来表示一次查询。"><text x="39" y="44" text-anchor="middle" font-size="17">A  |0⟩</text><path d="M76 38H327" stroke="#305663" stroke-width="2" fill="none"/><text x="39" y="108" text-anchor="middle" font-size="17">B  |0⟩</text><path d="M76 102H327" stroke="#305663" stroke-width="2" fill="none"/><text x="39" y="172" text-anchor="middle" font-size="17">C  |0⟩</text><path d="M76 166H327" stroke="#305663" stroke-width="2" fill="none"/><rect x="87" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="110" y="44" text-anchor="middle" font-size="17">H</text><rect x="87" y="83" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="110" y="108" text-anchor="middle" font-size="17">H</text><rect x="87" y="147" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="110" y="172" text-anchor="middle" font-size="17">H</text><rect x="161" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="184" y="44" text-anchor="middle" font-size="17">Z</text><rect x="161" y="147" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="184" y="172" text-anchor="middle" font-size="17">Z</text><rect x="235" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="258" y="44" text-anchor="middle" font-size="17">H</text><rect x="235" y="83" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="258" y="108" text-anchor="middle" font-size="17">H</text><rect x="235" y="147" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="258" y="172" text-anchor="middle" font-size="17">H</text></svg><figcaption>图 3.4　隐藏串为 101 时相位查询的内部实现。中间一列合起来表示一次查询。</figcaption></figure>
+<p>本例中地址态依次为 $|+++\rangle$、$|-+-\rangle$ 和 $|101\rangle$。电路图展开的是设备内部的作用。算法使用者无需知道哪些位置放置了 $Z$。</p>
+<h2>查询次数与并行门数</h2>
+<p>经典方法分别输入 $100,010,001$ 即可读出三个系数。一般情况下，$k$ 次经典二值查询至多区分 $2^k$ 种回答记录，精确区分 $2^n$ 个串至少需要 $n$ 次。量子方法只调用一次查询装置，仍需前后共 $2n$ 个 Hadamard 门和 $n$ 位读出。</p>
+</template>
+<template id="grover"><h1>Grover 搜索</h1>
+<div class="abstract"><strong>摘要</strong><p>Grover 迭代先翻转目标振幅的符号，再将全部振幅关于均值反射。四选一的逐项计算展示目标概率如何从四分之一升到一，以及重复迭代为何会越过峰值。四个地址中标记 10，扩散按 $a_x\mapsto2\bar a-a_x$ 更新振幅，前两轮后的成功率分别为 1 和 $1/4$。</p></div>
+<h2>关于平均值的反射</h2>
+<p>四个地址中只有 $10$ 被标记。直接测量均匀叠加态，命中概率为 $1/4$。Grover 迭代由两次反射组成，第一步改变目标的符号，第二步把符号差转换为振幅大小的差别。</p>
+
+<p>设 $|s\rangle=\sum_x|x\rangle/\sqrt N$，扩散算符 $D=2|s\rangle\langle s|-I$。沿 $|s\rangle$ 的分量不变，正交分量变号。对振幅为 $a_x$ 的态，$|s\rangle\langle s|$ 在每个位置给出同一个数 $\bar a=\sum_x a_x/N$，所以</p>
+<div class="math">$$a&#x27;_x=2\bar a-a_x.$$</div>
+<p>这里平均的是带符号的振幅。初态四项均为 $1/2$，相位查询后变成 $(1/2,1/2,-1/2,1/2)$，平均为 $1/4$。普通项变成 $2(1/4)-1/2=0$，目标项变为 $2(1/4)+1/2=1$。</p>
+<figure data-description="振幅依次为 (½,½,½,½)、(½,½,−½,½)、(0,0,1,0)。" class="plate"><svg viewBox="0 0 540 226" role="img" aria-label="四个地址按 00、01、10、11 排列。橙色为目标 10 的振幅，横线表示零。"><text x="89" y="21" font-size="16" text-anchor="middle">初态</text><line x1="12" y1="138" x2="166" y2="138" stroke="#7b999a" stroke-width="2"/><rect x="18" y="88.0" width="29" height="50.0" fill="#087267" rx="4"/><text x="32" y="213" font-size="16" text-anchor="middle">00</text><rect x="55" y="88.0" width="29" height="50.0" fill="#087267" rx="4"/><text x="69" y="213" font-size="16" text-anchor="middle">01</text><rect x="92" y="88.0" width="29" height="50.0" fill="#bd512e" rx="4"/><text x="106" y="213" font-size="16" text-anchor="middle">10</text><rect x="129" y="88.0" width="29" height="50.0" fill="#087267" rx="4"/><text x="143" y="213" font-size="16" text-anchor="middle">11</text><text x="269" y="21" font-size="16" text-anchor="middle">标记后</text><line x1="192" y1="138" x2="346" y2="138" stroke="#7b999a" stroke-width="2"/><rect x="198" y="88.0" width="29" height="50.0" fill="#087267" rx="4"/><text x="212" y="213" font-size="16" text-anchor="middle">00</text><rect x="235" y="88.0" width="29" height="50.0" fill="#087267" rx="4"/><text x="249" y="213" font-size="16" text-anchor="middle">01</text><rect x="272" y="138" width="29" height="50.0" fill="#bd512e" rx="4"/><text x="286" y="213" font-size="16" text-anchor="middle">10</text><rect x="309" y="88.0" width="29" height="50.0" fill="#087267" rx="4"/><text x="323" y="213" font-size="16" text-anchor="middle">11</text><text x="449" y="21" font-size="16" text-anchor="middle">扩散后</text><line x1="372" y1="138" x2="526" y2="138" stroke="#7b999a" stroke-width="2"/><rect x="378" y="138" width="29" height="0" fill="#087267" rx="4"/><text x="392" y="213" font-size="16" text-anchor="middle">00</text><rect x="415" y="138" width="29" height="0" fill="#087267" rx="4"/><text x="429" y="213" font-size="16" text-anchor="middle">01</text><rect x="452" y="38" width="29" height="100" fill="#bd512e" rx="4"/><text x="466" y="213" font-size="16" text-anchor="middle">10</text><rect x="489" y="138" width="29" height="0" fill="#087267" rx="4"/><text x="503" y="213" font-size="16" text-anchor="middle">11</text></svg><figcaption>图 3.5　四个地址按 00、01、10、11 排列。橙色为目标 10 的振幅，横线表示零。</figcaption></figure>
+<h2>用基本门实现</h2>
+<p>利用 $H^{\otimes2}|00\rangle=|s\rangle$，可以在两个 Hadamard 层之间只对 $00$ 变号。其中 $X$ 门将 $00$ 映到 $11$，CZ 在这一项上添加负号，第二层 $X$ 恢复地址。该电路实现 $I-2|s\rangle\langle s|=-D$，与上述推导相差整体负号。</p>
+<figure data-description="|00⟩ → H⊗H → X(B) → CZ → X(B) → H⊗H → X⊗X → CZ → X⊗X → H⊗H" class="quantum"><svg viewBox="0 0 786 140" style="width:786px" role="img" aria-label="首列制备均匀态，第 2 至 4 列标记 10，其余各列实现负扩散算符。最终态为负的目标基矢。"><text x="39" y="44" text-anchor="middle" font-size="17">A  |0⟩</text><path d="M76 38H771" stroke="#305663" stroke-width="2" fill="none"/><text x="39" y="108" text-anchor="middle" font-size="17">B  |0⟩</text><path d="M76 102H771" stroke="#305663" stroke-width="2" fill="none"/><rect x="87" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="110" y="44" text-anchor="middle" font-size="17">H</text><rect x="87" y="83" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="110" y="108" text-anchor="middle" font-size="17">H</text><rect x="161" y="83" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="184" y="108" text-anchor="middle" font-size="17">X</text><path d="M258 38V102" stroke="#305663" stroke-width="2" fill="none"/><path d="M258 38V102" stroke="#305663" stroke-width="2" fill="none"/><circle cx="258" cy="38" r="6" fill="#305663"/><circle cx="258" cy="102" r="6" fill="#305663"/><rect x="309" y="83" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="332" y="108" text-anchor="middle" font-size="17">X</text><rect x="383" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="406" y="44" text-anchor="middle" font-size="17">H</text><rect x="383" y="83" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="406" y="108" text-anchor="middle" font-size="17">H</text><rect x="457" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="480" y="44" text-anchor="middle" font-size="17">X</text><rect x="457" y="83" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="480" y="108" text-anchor="middle" font-size="17">X</text><path d="M554 38V102" stroke="#305663" stroke-width="2" fill="none"/><path d="M554 38V102" stroke="#305663" stroke-width="2" fill="none"/><circle cx="554" cy="38" r="6" fill="#305663"/><circle cx="554" cy="102" r="6" fill="#305663"/><rect x="605" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="628" y="44" text-anchor="middle" font-size="17">X</text><rect x="605" y="83" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="628" y="108" text-anchor="middle" font-size="17">X</text><rect x="679" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="702" y="44" text-anchor="middle" font-size="17">H</text><rect x="679" y="83" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="702" y="108" text-anchor="middle" font-size="17">H</text></svg><figcaption>图 3.6　首列制备均匀态，第 2 至 4 列标记 10，其余各列实现负扩散算符。最终态为负的目标基矢。</figcaption></figure>
+<p>四选一恰好一步命中。忽略整体负号，以 $|10\rangle$ 为起点再做一轮时，目标振幅先从 1 变为 $-1$，平均为 $-1/4$，扩散后目标振幅为 $1/2$。命中概率反而回到 $1/4$。</p>
+</template>
+<template id="amplify"><h1>振幅放大</h1>
+<div class="abstract"><strong>摘要</strong><p>把初态分解到成功与失败两个正交方向后，两次反射等价于固定角度的旋转。由此得到任意轮数的成功概率，并估计第一次接近峰值所需的查询次数。初始成功率 $a=\sin^2\theta$ 时，迭代 $k$ 轮后为 $\sin^2((2k+1)\theta)$。</p></div>
+<h2>两次反射产生旋转</h2>
+<p>Grover 搜索只用到两个方向：所有成功分量合成的方向与所有失败分量合成的方向。即使初态振幅不均匀，只要能制备初态并标记成功分量，仍可以在这两个方向张成的平面内分析迭代。</p>
+
+<p>以四选一为例，$|G\rangle=|10\rangle$，$|B\rangle=(|00\rangle+|01\rangle+|11\rangle)/\sqrt3$。原先四项各有振幅 $1/2$。把三个普通项合并成一个单位向量后，它的系数为 $\sqrt3/2$，因为三个互斥结果的总概率为 $3/4$。这两个向量构成的平面位于联合态空间中，与单比特的布洛赫球截面含义不同。</p>
+<p>设制备电路为 $A$，成功概率为 $0&lt;a&lt;1$。把成功与失败部分分别归一化，记为 $|G\rangle$ 与 $|B\rangle$。两者正交，且</p>
+<div class="math">$$|\psi\rangle=A|0\rangle=\cos\theta|B\rangle+\sin\theta|G\rangle,\qquad a=\sin^2\theta,\quad 0&lt;\theta&lt;\pi/2.$$</div>
+<p>横轴取失败方向。相位标记 $S_G$ 把成功分量变号，角度从 $\theta$ 变为 $-\theta$。再关于初态方向反射，角度变成 $2\theta-(-\theta)=3\theta$。这个反射可用 $A(2|0\rangle\langle0|-I)A^\dagger$ 实现，其中 0 表示全零寄存器。</p>
+<figure data-description="横轴为失败方向，纵轴为成功方向。" class="plate"><svg viewBox="0 0 540 226" role="img" aria-label="a = 1/4 时，初态方向为 30°。标记后变为 −30°，再反射到 90°。"><line x1="125" y1="119" x2="425" y2="119" stroke="#7b999a" stroke-width="2"/><text x="455" y="125" font-size="16" text-anchor="middle">失败</text><line x1="125" y1="210" x2="125" y2="22" stroke="#7b999a" stroke-width="2"/><text x="90" y="25" font-size="16" text-anchor="middle">成功</text><line x1="125" y1="119" x2="290" y2="24" stroke="#087267" stroke-width="4"/><text x="332" y="29" font-size="16" text-anchor="middle">初态</text><line x1="125" y1="119" x2="290" y2="214" stroke="#bd512e" stroke-width="4"/><text x="332" y="219" font-size="16" text-anchor="middle">标记后</text><line x1="125" y1="119" x2="125" y2="22" stroke="#087267" stroke-width="4"/><text x="167" y="27" font-size="16" text-anchor="middle">扩散后</text></svg><figcaption>图 3.7　a = 1/4 时，初态方向为 30°。标记后变为 −30°，再反射到 90°。</figcaption></figure>
+<p>对任意入射角 $\varphi$，同一对反射将它变为 $\varphi+2\theta$。定义 $Q=(2|\psi\rangle\langle\psi|-I)S_G$，则迭代 $k$ 轮后的成功概率为</p>
+<div class="math">$$p_k=\sin^2((2k+1)\theta).$$</div>
+<h2>迭代次数</h2>
+<p>当 $a=1/4$ 时，$\theta=\pi/6$，前三个概率为 $1/4,1,1/4$。若 $N=16$ 且只有一个目标，则 $\theta=\arcsin(1/4)$。选取最接近 $\pi/(4\theta)-1/2$ 的整数 3，成功率约为 96.1%。</p>
+<p>当 $a$ 很小时，$\theta\approx\sqrt a$，第一次接近峰值需要 $O(1/\sqrt a)$ 轮。独立抽样到第一次成功的平均次数为 $1/a$。这一比较假定可以相干地执行 $A$、$A^\dagger$ 与标记操作。若 $a$ 未知，固定的轮数可能越过峰值。</p>
+</template>
+<template id="qft"><h1>量子傅里叶变换（QFT）</h1>
+<div class="abstract"><strong>摘要</strong><p>在正指数约定下，量子傅里叶变换把整数标签映为等幅相位序列。四维算例把相位步长与受控旋转、末端交换对应起来，并说明逆变换如何恢复标签。例如 $F_4|01\rangle=(1,i,-1,-i)^T/2$，恢复原地址须用 $F_4^\dagger$。</p></div>
+<h2>四个地址上的波形</h2>
+<p>相邻振幅之间若有固定的相位差，计算基测量可能完全看不到这种结构。本章采用正指数约定，量子傅里叶变换（QFT）把计算基标签变成相位序列，逆变换把序列还原为标签。</p>
+
+<p>采用正指数约定，$N=2^n$，定义</p>
+<div class="math">$$F_N|j\rangle=\frac1{\sqrt N}\sum_{k=0}^{N-1}e^{2\pi i jk/N}|k\rangle.$$</div>
+<p>整数标签沿用二进制顺序，例如四维空间中 $|1\rangle$ 表示地址 $|01\rangle$。当 $N=4$ 时，$j=1$ 表示每前进一个地址，相位增加四分之一圈。因此 $F_4|1\rangle=(1,i,-1,-i)^T/2$。四个输入对应的相位步长分别是 $0,\pi/2,\pi,3\pi/2$。</p>
+<figure data-description="四行的相位步长分别为 0、π/2、π、3π/2。" class="plate"><svg viewBox="0 0 540 226" role="img" aria-label="四列对应四个输出地址。每个圆点相对于圆心的方向表示复振幅的相位。"><text x="59" y="34" font-size="16" text-anchor="middle">j = 0</text><circle cx="146" cy="29" r="19" fill="white" stroke="#aacac8"/><line x1="146" y1="29" x2="165.0" y2="29.0" stroke="#087267" stroke-width="3"/><circle cx="165.0" cy="29.0" r="4" fill="#bd512e"/><circle cx="255" cy="29" r="19" fill="white" stroke="#aacac8"/><line x1="255" y1="29" x2="274.0" y2="29.0" stroke="#087267" stroke-width="3"/><circle cx="274.0" cy="29.0" r="4" fill="#bd512e"/><circle cx="364" cy="29" r="19" fill="white" stroke="#aacac8"/><line x1="364" y1="29" x2="383.0" y2="29.0" stroke="#087267" stroke-width="3"/><circle cx="383.0" cy="29.0" r="4" fill="#bd512e"/><circle cx="473" cy="29" r="19" fill="white" stroke="#aacac8"/><line x1="473" y1="29" x2="492.0" y2="29.0" stroke="#087267" stroke-width="3"/><circle cx="492.0" cy="29.0" r="4" fill="#bd512e"/><text x="59" y="88" font-size="16" text-anchor="middle">j = 1</text><circle cx="146" cy="83" r="19" fill="white" stroke="#aacac8"/><line x1="146" y1="83" x2="165.0" y2="83.0" stroke="#087267" stroke-width="3"/><circle cx="165.0" cy="83.0" r="4" fill="#bd512e"/><circle cx="255" cy="83" r="19" fill="white" stroke="#aacac8"/><line x1="255" y1="83" x2="255.0" y2="64.0" stroke="#087267" stroke-width="3"/><circle cx="255.0" cy="64.0" r="4" fill="#bd512e"/><circle cx="364" cy="83" r="19" fill="white" stroke="#aacac8"/><line x1="364" y1="83" x2="345.0" y2="83.0" stroke="#087267" stroke-width="3"/><circle cx="345.0" cy="83.0" r="4" fill="#bd512e"/><circle cx="473" cy="83" r="19" fill="white" stroke="#aacac8"/><line x1="473" y1="83" x2="473.0" y2="102.0" stroke="#087267" stroke-width="3"/><circle cx="473.0" cy="102.0" r="4" fill="#bd512e"/><text x="59" y="142" font-size="16" text-anchor="middle">j = 2</text><circle cx="146" cy="137" r="19" fill="white" stroke="#aacac8"/><line x1="146" y1="137" x2="165.0" y2="137.0" stroke="#087267" stroke-width="3"/><circle cx="165.0" cy="137.0" r="4" fill="#bd512e"/><circle cx="255" cy="137" r="19" fill="white" stroke="#aacac8"/><line x1="255" y1="137" x2="236.0" y2="137.0" stroke="#087267" stroke-width="3"/><circle cx="236.0" cy="137.0" r="4" fill="#bd512e"/><circle cx="364" cy="137" r="19" fill="white" stroke="#aacac8"/><line x1="364" y1="137" x2="383.0" y2="137.0" stroke="#087267" stroke-width="3"/><circle cx="383.0" cy="137.0" r="4" fill="#bd512e"/><circle cx="473" cy="137" r="19" fill="white" stroke="#aacac8"/><line x1="473" y1="137" x2="454.0" y2="137.0" stroke="#087267" stroke-width="3"/><circle cx="454.0" cy="137.0" r="4" fill="#bd512e"/><text x="59" y="196" font-size="16" text-anchor="middle">j = 3</text><circle cx="146" cy="191" r="19" fill="white" stroke="#aacac8"/><line x1="146" y1="191" x2="165.0" y2="191.0" stroke="#087267" stroke-width="3"/><circle cx="165.0" cy="191.0" r="4" fill="#bd512e"/><circle cx="255" cy="191" r="19" fill="white" stroke="#aacac8"/><line x1="255" y1="191" x2="255.0" y2="210.0" stroke="#087267" stroke-width="3"/><circle cx="255.0" cy="210.0" r="4" fill="#bd512e"/><circle cx="364" cy="191" r="19" fill="white" stroke="#aacac8"/><line x1="364" y1="191" x2="345.0" y2="191.0" stroke="#087267" stroke-width="3"/><circle cx="345.0" cy="191.0" r="4" fill="#bd512e"/><circle cx="473" cy="191" r="19" fill="white" stroke="#aacac8"/><line x1="473" y1="191" x2="473.0" y2="172.0" stroke="#087267" stroke-width="3"/><circle cx="473.0" cy="172.0" r="4" fill="#bd512e"/></svg><figcaption>图 3.8　四列对应四个输出地址。每个圆点相对于圆心的方向表示复振幅的相位。</figcaption></figure>
+<p>两列的内积为 $\sum_k e^{2\pi i(j-l)k/N}/N$。若标签相同，每一项为 1。若不同，令 $r=e^{2\pi i(j-l)/N}$，则 $r\ne1$ 且 $r^N=1$，几何级数之和为 $(1-r^N)/(1-r)=0$。因此 $F_N$ 幺正，逆变换只需把指数改成负号。</p>
+<h2>双比特电路</h2>
+<figure data-description="H(A) → 受控 S(A→B) → H(B) → SWAP(A,B)" class="quantum"><svg viewBox="0 0 416 140" style="width:416px" role="img" aria-label="中间为受控 S 门，末端交换两位。上方输入为高位。"><text x="39" y="44" text-anchor="middle" font-size="17">A  |a⟩</text><path d="M76 38H401" stroke="#305663" stroke-width="2" fill="none"/><text x="39" y="108" text-anchor="middle" font-size="17">B  |b⟩</text><path d="M76 102H401" stroke="#305663" stroke-width="2" fill="none"/><rect x="87" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="110" y="44" text-anchor="middle" font-size="17">H</text><path d="M184 38V102" stroke="#305663" stroke-width="2" fill="none"/><circle cx="184" cy="38" r="6" fill="#305663"/><rect x="161" y="83" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="184" y="108" text-anchor="middle" font-size="17">S</text><rect x="235" y="83" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="258" y="108" text-anchor="middle" font-size="17">H</text><path d="M332 38V102" stroke="#305663" stroke-width="2" fill="none"/><path d="M323 29l18 18M341 29l-18 18" stroke="#305663" stroke-width="2" fill="none"/><path d="M323 93l18 18M341 93l-18 18" stroke="#305663" stroke-width="2" fill="none"/></svg><figcaption>图 3.9　中间为受控 S 门，末端交换两位。上方输入为高位。</figcaption></figure>
+<p>写 $j=2a+b$。第一位经过 $H$ 后的相对相位为 $(-1)^a$，受控 $S$ 再给它乘上 $i^b$。第二位经过 $H$ 得到符号 $(-1)^b$。交换后为</p>
+<div class="math">$$\frac{|0\rangle+(-1)^b|1\rangle}{\sqrt2}\otimes\frac{|0\rangle+i^j|1\rangle}{\sqrt2}.$$</div>
+<p>输入 $01$ 时两因子分别为 $|-\rangle$ 和 $|+y\rangle$，相乘即上面的四分量向量。逆电路先交换，反向通过各门，并把受控 $S$ 换为受控 $S^\dagger$。例如对 $(1,i,-1,-i)^T/2$ 施加 $F_4^\dagger$ 会得到 $|01\rangle$。若误用 $F_4$，输出则是 $|11\rangle$，因为第二次正变换将标签 $j$ 送到 $-j\bmod 4$。</p>
+<p>一般的 $n$ 位电路包含 $n$ 个 Hadamard 门，每对比特之间一次受控相位门，另加线序反转。相隔 $d$ 位的相位角为 $\pi/2^d$。门数为 $O(n^2)$，输出仍是量子态。若要取得全部 $2^n$ 个复振幅，还须考虑输入制备与读出的成本。</p>
+</template>
+<template id="qpe"><h1>量子相位估计（QPE）</h1>
+<div class="abstract"><strong>摘要</strong><p>通过按二进制权重控制幺正算符的不同幂次，控制寄存器积累一列等步长相位。逆傅里叶变换将其转换为读数。网格内外的两个例子说明分辨率、测量概率与调用成本的关系。约定本征值为 $e^{2\pi i\phi}$。用 $m$ 位控制寄存器读到 $j$ 时，估计相位为 $j/2^m$ 圈。</p></div>
+<h2>从一次回踢到相位序列</h2>
+<p>若 $U|u\rangle=e^{2\pi i\phi}|u\rangle$，单独对本征态施加 $U$ 只产生整体相位。相位估计（QPE）通过受控操作把相位转移到另一个寄存器上。用圈数表示相位，约定 $0\le\phi&lt;1$。</p>
+
+<p>一个控制位处于 $|+\rangle$ 时，受控 $U$ 的输出为 $(|0\rangle+e^{2\pi i\phi}|1\rangle)|u\rangle/\sqrt2$。若改用 $U^2$，相位步长加倍。设有 $m$ 个控制位，按二进制权重分别控制 $U^{2^{m-1}},\ldots,U$，地址为 $k$ 的分支总共执行 $U^k$。记 $M=2^m$，控制寄存器成为</p>
+<div class="math">$$\frac1{\sqrt M}\sum_{k=0}^{M-1}e^{2\pi i k\phi}|k\rangle.$$</div>
+<figure data-description="控制位 AB=|00⟩，目标 T=|u⟩。H(A)、H(B) → 受控 U²(A→T) → 受控 U(B→T) → 逆 QFT(AB) → 测量 AB" class="quantum"><svg viewBox="0 0 490 204" style="width:490px" role="img" aria-label="两位相位估计。高位控制平方，低位控制一次操作，联合方框为逆 QFT。"><text x="39" y="44" text-anchor="middle" font-size="17">A  |0⟩</text><path d="M76 38H406" stroke="#305663" stroke-width="2" fill="none"/><path d="M406 36H475M406 40H475" stroke="#ab542f" stroke-width="2" fill="none"/><text x="39" y="108" text-anchor="middle" font-size="17">B  |0⟩</text><path d="M76 102H406" stroke="#305663" stroke-width="2" fill="none"/><path d="M406 100H475M406 104H475" stroke="#ab542f" stroke-width="2" fill="none"/><text x="39" y="172" text-anchor="middle" font-size="17">T  |u⟩</text><path d="M76 166H475" stroke="#305663" stroke-width="2" fill="none"/><rect x="87" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="110" y="44" text-anchor="middle" font-size="17">H</text><rect x="87" y="83" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="110" y="108" text-anchor="middle" font-size="17">H</text><path d="M184 38V166" stroke="#305663" stroke-width="2" fill="none"/><circle cx="184" cy="38" r="6" fill="#305663"/><rect x="161" y="147" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="184" y="172" text-anchor="middle" font-size="17">U²</text><path d="M258 102V166" stroke="#305663" stroke-width="2" fill="none"/><circle cx="258" cy="102" r="6" fill="#305663"/><rect x="235" y="147" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="258" y="172" text-anchor="middle" font-size="17">U</text><rect x="300" y="17" width="64" height="106" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="332" y="76" text-anchor="middle" font-size="17">QFT⁻¹</text><rect x="383" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><path d="M392 45a14 14 0 0 1 28 0M406 45l10 -20" stroke="#305663" stroke-width="2" fill="none"/><rect x="383" y="83" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><path d="M392 109a14 14 0 0 1 28 0M406 109l10 -20" stroke="#305663" stroke-width="2" fill="none"/></svg><figcaption>图 3.10　两位相位估计。高位控制平方，低位控制一次操作，联合方框为逆 QFT。</figcaption></figure>
+<p>对图中的两位地址，$00$ 分支不执行 $U$，$01$ 执行一次，$10$ 执行 $U^2$，$11$ 执行 $U U^2=U^3$。以 $z=e^{2\pi i\phi}$ 记单次回踢因子，四个振幅依次为 $(1,z,z^2,z^3)/2$。这与<a href="#qft">四维傅里叶变换</a>中的相位序列具有相同形式。</p>
+<p>当 $\phi=j/M$ 时，上式恰为 $F_M|j\rangle$。逆变换后必得整数 $j$，相位估计值为 $j/M$。</p>
+<h2>已知门的检验</h2>
+<p>取 $U=S$，$|u\rangle=|1\rangle$。本征值 $i=e^{2\pi i/4}$。两位控制寄存器得到 $(1,i,-1,-i)^T/2$，逆 QFT 输出 $01$，即 $\phi=1/4$。</p>
+<p>若相位不在网格上，输出 $j$ 的振幅为</p>
+<div class="math">$$b_j=\frac1M\sum_{k=0}^{M-1}e^{2\pi i k(\phi-j/M)}.$$</div>
+<p>令 $\Delta=\phi-j/M$。对非网格相位求几何级数并取模平方，利用 $|1-e^{2\pi i x}|=2|\sin(\pi x)|$，得到</p>
+<div class="math">$$P(j)=\frac{\sin^2(\pi M\Delta)}{M^2\sin^2(\pi\Delta)}.$$</div>
+<p>当 $\phi=1/8,M=4$ 时，最近的两个网格点是 0 与 $1/4$。代入几何级数，两个概率均为 $1/[16\sin^2(\pi/8)]\approx0.427$，其余概率落在另外两点。</p>
+<h2>输入与成本</h2>
+<p>若输入为多个正交本征态的叠加，各相位分布按对应系数的模平方混合。例如 $S$ 的输入为 $|+\rangle$，两位估计会各以一半概率输出 00 或 01。</p>
+<p>若高次幂靠重复调用实现，调用次数为 $1+2+\cdots+2^{m-1}=M-1$。增加一个控制位可把网格间距减半，也使最大幂次翻倍。</p>
+</template>
+<template id="qae"><h1>量子振幅估计（QAE）</h1>
+<div class="abstract"><strong>摘要</strong><p>振幅放大算符的两个本征相位都能还原同一个成功概率。由相位读数推导概率估计与误差界，并说明受控迭代中错误的整体符号为何会把目标概率换成它的补数。控制寄存器有 $M$ 个可能读数时，估计值为 $\sin^2(\pi j/M)$。将受控迭代中的 $Q$ 改成 $-Q$ 会使估计目标变为 $1-a$。</p></div>
+<h2>从旋转矩阵到本征相位</h2>
+<p>设一个电路将全零态变成成功概率为 $a$ 的态。测量成功标志并统计频率是一种估计方法。量子振幅估计（QAE）利用第 9 节中迭代角度与 $a$ 的关系，把概率估计转化为相位估计。</p>
+
+<p>按失败、成功的顺序取基，$Q$ 的作用是旋转 $2\theta$，其中 $a=\sin^2\theta$。因此</p>
+<div class="math">$$Q=\begin{pmatrix}\cos2\theta&amp;-\sin2\theta\\\sin2\theta&amp;\cos2\theta\end{pmatrix}.$$</div>
+<p>特征方程为 $\lambda^2-2\lambda\cos2\theta+1=0$，两根为 $e^{\pm2i\theta}$。换成圈数，分别是 $\theta/\pi$ 和 $1-\theta/\pi$。输入 $A|0\rangle$ 一般包含两个本征方向，两个相位都能还原同一个概率。</p>
+<h2>读数的换算</h2>
+<p>在第 11 节的电路中将 $U$ 换成 $Q$，目标寄存器制备成 $A|0\rangle$。若控制寄存器读到 $j$，取</p>
+<div class="math">$$\widehat a=\sin^2(\pi j/M).$$</div>
+<p>例如 $a=1/2$ 时，$\theta=\pi/4$。两位控制寄存器的 $M=4$，输出 $01$ 或 $11$，分别对应 $1/4$ 圈和 $3/4$ 圈。代入上式均得到 $1/2$。直接把两个整数平均再代入会错误地得到 1。</p>
+<h2>一格相位误差的影响</h2>
+<p>若读数与某个真实相位的圆周距离不超过 $1/M$，角度误差满足 $|\eta|\le\pi/M$。由 $\sin^2(\theta+\eta)-\sin^2\theta=\sin(2\theta)\sin\eta\cos\eta+\cos(2\theta)\sin^2\eta$ 得</p>
+<div class="math">$$|\widehat a-a|\le\frac{2\pi\sqrt{a(1-a)}}M+\frac{\pi^2}{M^2}.$$</div>
+<p>这是指定读数范围内的误差界。对非网格相位，最近两点以外仍有测量概率。按圆周距离选取相位两侧相邻的网格点，标准相位估计落在这两点上的总概率至少为 $8/\pi^2$，可用独立重复后取估计值中位数提高可靠性。误差保证见 <a href="https://arxiv.org/pdf/quant-ph/0005055">Brassard 等，定理 12</a>。</p>
+<p>实现受控 $Q$ 时必须核对整体符号。若把 $Q$ 换成 $-Q$，相位会平移半圈，原换算式估计的目标就变成了 $1-a$。第 8 节只测最终搜索结果时可以忽略的符号，在受控电路中会影响答案。</p>
+</template>
+<template id="iterative"><h1>振幅估计的改进方法与误差分析</h1>
+<div class="abstract"><strong>摘要</strong><p>在多种放大深度下采集成功次数，可以减少单一深度反推角度时的歧义。通过比较候选角度的似然与限制单调区间，说明两类估计方法如何利用计数，并核算制备与逆制备的调用量。一次放大后，$\theta=\pi/12$ 和 $\pi/4$ 都给出成功率 $1/2$，需要其他深度的数据来区分。</p></div>
+<h2>一次放大后的歧义</h2>
+<p>相位估计需要额外的控制寄存器以及受控幂次。另一类方法直接制备 $Q^k A|0\rangle$ 并测量成功标志，从多个迭代深度的计数反推同一个角度。</p>
+
+<p>$k=1$ 时成功率为 $\sin^2(3\theta)$。$\theta=\pi/12$ 和 $\theta=\pi/4$ 都给出 $1/2$，但原概率分别约为 $0.067$ 和 $0.5$。若只在这一深度重复测量，再多样本也无法区分二者。</p>
+<figure data-description="横轴为 θ，曲线为 sin²θ 和 sin²(3θ)。" class="plate"><svg viewBox="0 0 540 226" role="img" aria-label="绿色为原概率，橙色为一次放大后的概率。同一橙色高度可对应多个角度。"><line x1="40" y1="185" x2="500" y2="185" stroke="#7b999a" stroke-width="2"/><line x1="40" y1="25" x2="40" y2="185" stroke="#7b999a" stroke-width="2"/><text x="20" y="31" font-size="16" text-anchor="middle">1</text><text x="20" y="191" font-size="16" text-anchor="middle">0</text><polyline points="40.00,185.00 42.56,184.99 45.11,184.95 47.67,184.89 50.22,184.81 52.78,184.70 55.33,184.56 57.89,184.40 60.44,184.22 63.00,184.02 65.56,183.78 68.11,183.53 70.67,183.25 73.22,182.95 75.78,182.62 78.33,182.27 80.89,181.90 83.44,181.50 86.00,181.08 88.56,180.64 91.11,180.18 93.67,179.69 96.22,179.17 98.78,178.64 101.33,178.08 103.89,177.50 106.44,176.90 109.00,176.28 111.56,175.64 114.11,174.97 116.67,174.28 119.22,173.57 121.78,172.84 124.33,172.09 126.89,171.32 129.44,170.53 132.00,169.72 134.56,168.89 137.11,168.04 139.67,167.17 142.22,166.28 144.78,165.38 147.33,164.45 149.89,163.51 152.44,162.55 155.00,161.57 157.56,160.57 160.11,159.56 162.67,158.53 165.22,157.48 167.78,156.42 170.33,155.35 172.89,154.25 175.44,153.15 178.00,152.02 180.56,150.89 183.11,149.74 185.67,148.57 188.22,147.39 190.78,146.20 193.33,145.00 195.89,143.78 198.44,142.56 201.00,141.32 203.56,140.07 206.11,138.81 208.67,137.54 211.22,136.26 213.78,134.97 216.33,133.67 218.89,132.36 221.44,131.05 224.00,129.72 226.56,128.39 229.11,127.05 231.67,125.71 234.22,124.35 236.78,123.00 239.33,121.63 241.89,120.26 244.44,118.89 247.00,117.51 249.56,116.13 252.11,114.75 254.67,113.36 257.22,111.97 259.78,110.58 262.33,109.19 264.89,107.79 267.44,106.40 270.00,105.00 272.56,103.60 275.11,102.21 277.67,100.81 280.22,99.42 282.78,98.03 285.33,96.64 287.89,95.25 290.44,93.87 293.00,92.49 295.56,91.11 298.11,89.74 300.67,88.37 303.22,87.00 305.78,85.65 308.33,84.29 310.89,82.95 313.44,81.61 316.00,80.28 318.56,78.95 321.11,77.64 323.67,76.33 326.22,75.03 328.78,73.74 331.33,72.46 333.89,71.19 336.44,69.93 339.00,68.68 341.56,67.44 344.11,66.22 346.67,65.00 349.22,63.80 351.78,62.61 354.33,61.43 356.89,60.26 359.44,59.11 362.00,57.98 364.56,56.85 367.11,55.75 369.67,54.65 372.22,53.58 374.78,52.52 377.33,51.47 379.89,50.44 382.44,49.43 385.00,48.43 387.56,47.45 390.11,46.49 392.67,45.55 395.22,44.62 397.78,43.72 400.33,42.83 402.89,41.96 405.44,41.11 408.00,40.28 410.56,39.47 413.11,38.68 415.67,37.91 418.22,37.16 420.78,36.43 423.33,35.72 425.89,35.03 428.44,34.36 431.00,33.72 433.56,33.10 436.11,32.50 438.67,31.92 441.22,31.36 443.78,30.83 446.33,30.31 448.89,29.82 451.44,29.36 454.00,28.92 456.56,28.50 459.11,28.10 461.67,27.73 464.22,27.38 466.78,27.05 469.33,26.75 471.89,26.47 474.44,26.22 477.00,25.98 479.56,25.78 482.11,25.60 484.67,25.44 487.22,25.30 489.78,25.19 492.33,25.11 494.89,25.05 497.44,25.01 500.00,25.00" stroke="#087267" stroke-width="3" fill="none"/><polyline points="40.00,185.00 42.56,184.89 45.11,184.56 47.67,184.02 50.22,183.25 52.78,182.27 55.33,181.08 57.89,179.69 60.44,178.08 63.00,176.28 65.56,174.28 68.11,172.09 70.67,169.72 73.22,167.17 75.78,164.45 78.33,161.57 80.89,158.53 83.44,155.35 86.00,152.02 88.56,148.57 91.11,145.00 93.67,141.32 96.22,137.54 98.78,133.67 101.33,129.72 103.89,125.71 106.44,121.63 109.00,117.51 111.56,113.36 114.11,109.19 116.67,105.00 119.22,100.81 121.78,96.64 124.33,92.49 126.89,88.37 129.44,84.29 132.00,80.28 134.56,76.33 137.11,72.46 139.67,68.68 142.22,65.00 144.78,61.43 147.33,57.98 149.89,54.65 152.44,51.47 155.00,48.43 157.56,45.55 160.11,42.83 162.67,40.28 165.22,37.91 167.78,35.72 170.33,33.72 172.89,31.92 175.44,30.31 178.00,28.92 180.56,27.73 183.11,26.75 185.67,25.98 188.22,25.44 190.78,25.11 193.33,25.00 195.89,25.11 198.44,25.44 201.00,25.98 203.56,26.75 206.11,27.73 208.67,28.92 211.22,30.31 213.78,31.92 216.33,33.72 218.89,35.72 221.44,37.91 224.00,40.28 226.56,42.83 229.11,45.55 231.67,48.43 234.22,51.47 236.78,54.65 239.33,57.98 241.89,61.43 244.44,65.00 247.00,68.68 249.56,72.46 252.11,76.33 254.67,80.28 257.22,84.29 259.78,88.37 262.33,92.49 264.89,96.64 267.44,100.81 270.00,105.00 272.56,109.19 275.11,113.36 277.67,117.51 280.22,121.63 282.78,125.71 285.33,129.72 287.89,133.67 290.44,137.54 293.00,141.32 295.56,145.00 298.11,148.57 300.67,152.02 303.22,155.35 305.78,158.53 308.33,161.57 310.89,164.45 313.44,167.17 316.00,169.72 318.56,172.09 321.11,174.28 323.67,176.28 326.22,178.08 328.78,179.69 331.33,181.08 333.89,182.27 336.44,183.25 339.00,184.02 341.56,184.56 344.11,184.89 346.67,185.00 349.22,184.89 351.78,184.56 354.33,184.02 356.89,183.25 359.44,182.27 362.00,181.08 364.56,179.69 367.11,178.08 369.67,176.28 372.22,174.28 374.78,172.09 377.33,169.72 379.89,167.17 382.44,164.45 385.00,161.57 387.56,158.53 390.11,155.35 392.67,152.02 395.22,148.57 397.78,145.00 400.33,141.32 402.89,137.54 405.44,133.67 408.00,129.72 410.56,125.71 413.11,121.63 415.67,117.51 418.22,113.36 420.78,109.19 423.33,105.00 425.89,100.81 428.44,96.64 431.00,92.49 433.56,88.37 436.11,84.29 438.67,80.28 441.22,76.33 443.78,72.46 446.33,68.68 448.89,65.00 451.44,61.43 454.00,57.98 456.56,54.65 459.11,51.47 461.67,48.43 464.22,45.55 466.78,42.83 469.33,40.28 471.89,37.91 474.44,35.72 477.00,33.72 479.56,31.92 482.11,30.31 484.67,28.92 487.22,27.73 489.78,26.75 492.33,25.98 494.89,25.44 497.44,25.11 500.00,25.00" stroke="#bd512e" stroke-width="3" fill="none"/><text x="40.0" y="210" font-size="16" text-anchor="middle">0</text><text x="193.33333333333334" y="210" font-size="16" text-anchor="middle">π/6</text><text x="346.6666666666667" y="210" font-size="16" text-anchor="middle">π/3</text><text x="500.0" y="210" font-size="16" text-anchor="middle">π/2</text></svg><figcaption>图 3.11　绿色为原概率，橙色为一次放大后的概率。同一橙色高度可对应多个角度。</figcaption></figure>
+<h2>合并多组计数</h2>
+<p>在深度 $k$ 独立运行 $N_k$ 次，成功 $h_k$ 次。对给定候选角度，单次成功率 $p_k=\sin^2((2k+1)\theta)$。忽略与角度无关的组合数，各组二项分布的联合似然为</p>
+<div class="math">$$L(\theta)\propto\prod_k p_k^{h_k}(1-p_k)^{N_k-h_k}.$$</div>
+<p>例如 $k=0$ 时 20 次成功 2 次，$k=1$ 时 20 次成功 10 次。两候选角度在第二组得分相同。第一组给出的似然比为</p>
+<div class="math">$$\frac{L(\pi/12)}{L(\pi/4)}=\left(\frac{0.067}{0.5}\right)^2\left(\frac{0.933}{0.5}\right)^{18}\approx1.35\times10^3.$$</div>
+<p>数据更支持第一个候选值。最大似然法在整个 $[0,\pi/2]$ 上寻找最大值，不能只比较两个候选点。</p>
+<h2>迭代区间与资源</h2>
+<p>迭代式估计可先用浅电路得到角度区间，再选择使整个区间落在 $\sin^2((2k+1)\theta)$ 同一单调段内的 $k$。例如 $\theta\in[0.20,0.30]$ 弧度时，取 $k=2$ 得 $[1,1.5]$，仍在第一上升段，测得的概率区间可以单值反解。多轮置信区间需要分配总失败概率。</p>
+<p>一次 $Q^k A$ 含 $k+1$ 次 $A$ 与 $k$ 次 $A^\dagger$。上例共运行 40 次电路，但制备与逆制备合计调用 $20+3\times20=80$ 次。比较方法时应分别报告总调用量、最长电路和统计误差。</p>
+</template>
+<template id="encoding"><h1>量子态制备与数据编码</h1>
+<div class="abstract"><strong>摘要</strong><p>基态、旋转角和振幅编码保留的数据不同。以四个标签的概率分布为例，利用边缘概率与条件旋转制备联合态，再把函数均值编码为标志位的成功概率，分析数据装载的成本。给定分布 $(1/2,1/4,1/4,0)$ 与函数值 $(0,1/2,1,0)$，标志位的成功率为 $3/8$。</p></div>
+<h2>基态、角度与振幅</h2>
+<p>量子算法的输入可以是一个整数、一组振幅或一份概率分布。不同编码保留的信息不同，读出方式和制备成本也随之改变。</p>
+
+<p>整数 5 可写成 $|101\rangle$，从 $|000\rangle$ 出发翻转首尾两位即可。若数据是一个概率 $p$，用 $R_y(2\arcsin\sqrt p)|0\rangle$，便以概率 $p$ 测得 1。若数据是向量 $(3,4)$，归一化后的振幅编码是 $(3|0\rangle+4|1\rangle)/5$。原来的长度 5 须另行保存。</p>
+<h2>两个比特制备三种情景</h2>
+<p>设四个标签 $00,01,10,11$ 的概率分别为 $1/2,1/4,1/4,0$。选择非负振幅，目标态为</p>
+<div class="math">$$|\psi\rangle=\frac{|00\rangle}{\sqrt2}+\frac{|01\rangle}{2}+\frac{|10\rangle}{2}.$$</div>
+<p>第一位为 1 的概率为 $1/4$，先在第一位施加 $R_y(\pi/3)$。已知第一位为 0 时，第二位为 1 的条件概率为 $(1/4)/(3/4)=1/3$。第一位为 1 时第二位保持零。</p>
+<figure data-description="|00⟩ → Ry(π/3)(A) → X(A) → 受控 V(A→B) → X(A)" class="quantum"><svg viewBox="0 0 416 140" style="width:416px" role="img" aria-label="首门角度为 π/3。两次 X 把控制条件改为原始第一位等于 0。V 是第二次旋转。"><text x="39" y="44" text-anchor="middle" font-size="17">A  |0⟩</text><path d="M76 38H401" stroke="#305663" stroke-width="2" fill="none"/><text x="39" y="108" text-anchor="middle" font-size="17">B  |0⟩</text><path d="M76 102H401" stroke="#305663" stroke-width="2" fill="none"/><rect x="87" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="110" y="44" text-anchor="middle" font-size="17">Ry</text><rect x="161" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="184" y="44" text-anchor="middle" font-size="17">X</text><path d="M258 38V102" stroke="#305663" stroke-width="2" fill="none"/><circle cx="258" cy="38" r="6" fill="#305663"/><rect x="235" y="83" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="258" y="108" text-anchor="middle" font-size="17">V</text><rect x="309" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="332" y="44" text-anchor="middle" font-size="17">X</text></svg><figcaption>图 3.12　首门角度为 π/3。两次 X 把控制条件改为原始第一位等于 0。V 是第二次旋转。</figcaption></figure>
+<p>取 $V=R_y(2\arcsin(1/\sqrt3))$。第一分支振幅 $\sqrt3/2$ 乘上 $\sqrt{2/3}$ 和 $1/\sqrt3$，恰好给出 $1/\sqrt2$ 和 $1/2$。另一分支贡献 $|10\rangle/2$。</p>
+<h2>用成功概率表示平均值</h2>
+<p>若每个标签还有一个 $0\le g(x)\le1$ 的数值，可让额外标志位随 $x$ 旋转，使其条件成功率等于 $g(x)$。不同地址彼此正交，因此总成功率为 $\sum_x p_x g(x)$。取 $g=(0,1/2,1,0)$，得到 $1/8+1/4=3/8$。这就构造了第 12 节所需的制备电路。</p>
+<p>任意长度 $N$ 的分布若逐个分支写入条件概率，完整二叉树有 $N-1$ 个内部节点。地址只需 $\log_2 N$ 位，并不能据此推断制备时间也只有对数级。</p>
+</template>
+<template id="hhl"><h1>量子线性系统算法（HHL）</h1>
+<div class="abstract"><strong>摘要</strong><p>HHL 算法在本征基中通过受控旋转实现按本征值倒数加权。二阶对角矩阵的例子展示相位估计、反计算和条件输出的全过程，并揭示输入态、缩放系数和条件数如何影响成功率。对 $A=\operatorname{diag}(1,2)$、输入 $|+\rangle$ 和旋转系数 $C=1$，成功率为 $5/8$，条件输出为 $(2|0\rangle+|1\rangle)/\sqrt5$。</p></div>
+<h2>本征基中的除法</h2>
+<p>线性方程 $A x=b$ 的经典解是一个向量。HHL 算法的输出是与 $A^{-1}|b\rangle$ 成比例的归一化量子态。两者的区别在读出时尤其重要。以下取可逆厄米矩阵，例子中本征值均为正。</p>
+
+<p>设 $A|u_j\rangle=\lambda_j|u_j\rangle$，$|b\rangle=\sum_j\beta_j|u_j\rangle$。由谱分解，解向量为 $\sum_j(\beta_j/\lambda_j)|u_j\rangle$。取</p>
+<div class="math">$$A=\begin{pmatrix}1&amp;0\\0&amp;2\end{pmatrix},\quad |b\rangle=\frac{|0\rangle+|1\rangle}{\sqrt2}.$$</div>
+<p>未归一化的解是 $(1,1/2)^T/\sqrt2$。其长度平方为 $5/8$，目标态为 $(2|0\rangle+|1\rangle)/\sqrt5$。</p>
+<h2>将本征值写入辅助寄存器</h2>
+<p>对 $U=e^{iA\pi/2}$ 做两位相位估计。本征值 1 与 2 对应 $1/4$ 圈和 $1/2$ 圈。保留相位寄存器而不测量，得到 $(|0\rangle|01\rangle+|1\rangle|10\rangle)/\sqrt2$。系数 $\pi/2$ 的选择使两个相位既可区分又恰好落在网格上。</p>
+<p>增加标志位，按本征值控制旋转，使标志位为 1 的振幅为 $C/\lambda_j$。要求 $0&lt;C\le\min_j|\lambda_j|$。本例取 $C=1$，两个分支的旋转分别是 $R_y(\pi)$ 和 $R_y(\pi/3)$。</p>
+<h2>反计算与条件输出</h2>
+<p>逆相位估计清空本征值寄存器。省略清零位，按数据、标志排列的态为</p>
+<div class="math">$$\frac1{\sqrt2}\left[|0\rangle|1\rangle+|1\rangle\left(\frac{\sqrt3}{2}|0\rangle+\frac12|1\rangle\right)\right].$$</div>
+<p>选出标志为 1 的分支，概率为 $5/8$，归一化后正好是目标态。若跳过逆相位估计，不同本征值留下正交记录，丢弃这些记录会破坏解向量的相干性。</p>
+<h2>输出限制</h2>
+<p>在成功分支测量 $Z$，期望值为 $4/5-1/5=3/5$。若需要所有坐标和绝对尺度，仅制备量子态并不够。一般问题还涉及如何模拟 $e^{iAt}$、制备输入、处理负本征值及相位近似。条件数 $\kappa=\max|\lambda_j|/\min|\lambda_j|$ 越大，小本征值上的求逆越敏感，标志位的成功率还取决于输入和旋转系数。对本征值精确可读的理想电路，各本征分支正交，故</p>
+<div class="math">$$p_{\rm succ}=\sum_j|\beta_j|^2\frac{C^2}{|\lambda_j|^2}\geq\frac{C^2}{\max_j|\lambda_j|^2}.$$</div>
+<p>取 $C=\min_j|\lambda_j|$ 时，下界才是 $1/\kappa^2$。本例 $\kappa=2$，若输入为 $|1\rangle$，成功率为 $1/4$。等幅输入给出 $5/8$。若把 $C$ 减半，两种输入的成功率都缩小到原来的四分之一。</p>
+</template>
+<template id="block"><h1>分块编码（Block Encoding）</h1>
+<div class="abstract"><strong>摘要</strong><p>引入辅助比特后，非幺正矩阵可以作为较大幺正矩阵的一个分块出现。四阶矩阵的算例说明如何读取目标分支、计算成功概率，以及组合两个分块编码时独立辅助位的作用。辅助位以 0 输入并投影回 0 时，数据位上的有效变换为 $A/\alpha$，成功概率是该分支的长度平方。</p></div>
+<h2>从一个输出分支读取矩阵</h2>
+<p>矩阵 $B=\operatorname{diag}(1,1/2)$ 把 $|1\rangle$ 的长度缩短一半，不能单独作为幺正门。增加一个辅助比特，便可以将缩短的部分与另一个输出通道联系起来，使整体保持归一化。</p>
+
+<p>令辅助位排在数据位之前。若幺正矩阵 $U$ 满足</p>
+<div class="math">$$(\langle0|\otimes I)U(|0\rangle\otimes I)=A/\alpha,$$</div>
+<p>则称 $U$ 是 $A$ 的一个精确分块编码，$\alpha&gt;0$ 为缩放因子。右边的 $|0\rangle$ 选中输入的前半列，左边的 $\langle0|$ 选中输出的前半行。留下的就是左上角分块。由于投影不能增加长度，$\alpha$ 至少为 $A$ 的最大奇异值。</p>
+<h2>一个完整的四阶矩阵</h2>
+<p>取 $\alpha=1$，$A=B$。当数据位为 0，辅助位保持不变；数据位为 1 时，辅助位绕 $y$ 轴旋转 $2\pi/3$。由半角公式得到</p>
+<div class="math">$$U=\begin{pmatrix}1&amp;0&amp;0&amp;0\\0&amp;1/2&amp;0&amp;-\sqrt3/2\\0&amp;0&amp;1&amp;0\\0&amp;\sqrt3/2&amp;0&amp;1/2\end{pmatrix}.$$</div>
+<figure data-description="左上块为 diag(1,1/2)，左下块为 diag(0,√3/2)。" class="plate"><svg viewBox="0 0 540 226" role="img" aria-label="绿色分块是目标矩阵。第一列分块对应辅助位初始为 0，橙色分块接收剩余振幅。"><rect x="163" y="6" width="162" height="101" fill="#b9e4d9" rx="4"/><rect x="163" y="112" width="162" height="101" fill="#f7decd" rx="4"/><text x="90" y="60" font-size="16" text-anchor="middle">辅助位 0</text><text x="90" y="169" font-size="16" text-anchor="middle">辅助位 1</text><text x="205" y="39" font-size="16" text-anchor="middle">1</text><text x="285" y="39" font-size="16" text-anchor="middle">0</text><text x="365" y="39" font-size="16" text-anchor="middle">0</text><text x="445" y="39" font-size="16" text-anchor="middle">0</text><text x="205" y="91" font-size="16" text-anchor="middle">0</text><text x="285" y="91" font-size="16" text-anchor="middle">1/2</text><text x="365" y="91" font-size="16" text-anchor="middle">0</text><text x="445" y="91" font-size="16" text-anchor="middle">−√3/2</text><text x="205" y="143" font-size="16" text-anchor="middle">0</text><text x="285" y="143" font-size="16" text-anchor="middle">0</text><text x="365" y="143" font-size="16" text-anchor="middle">1</text><text x="445" y="143" font-size="16" text-anchor="middle">0</text><text x="205" y="195" font-size="16" text-anchor="middle">0</text><text x="285" y="195" font-size="16" text-anchor="middle">√3/2</text><text x="365" y="195" font-size="16" text-anchor="middle">0</text><text x="445" y="195" font-size="16" text-anchor="middle">1/2</text></svg><figcaption>图 3.13　绿色分块是目标矩阵。第一列分块对应辅助位初始为 0，橙色分块接收剩余振幅。</figcaption></figure>
+<p>输入 $|0\rangle|+\rangle$ 时，输出为</p>
+<div class="math">$$|0\rangle\frac{|0\rangle+|1\rangle/2}{\sqrt2}+|1\rangle\frac{\sqrt3}{2\sqrt2}|1\rangle.$$</div>
+<p>辅助位为 0 的概率为 $5/8$，条件数据态为 $(2|0\rangle+|1\rangle)/\sqrt5$。这和<a href="#hhl">第 15 节的条件输出</a>相同，因为此处直接给出了那道题的逆矩阵。一般问题中，获得逆矩阵的分块编码本身就需要计算。</p>
+<h2>组合两个分块</h2>
+<p>若两个电路分别编码 $A/\alpha$ 和 $B/\beta$，用两组独立辅助位先执行前者再执行后者。第二个电路不接触第一组辅助位，因此第一组的失败分支无法回到全零。最后同时投影到全零得到 $BA/(\alpha\beta)$。若复用同一个辅助位，失败分支可能重新进入目标通道，不能直接将左上角分块相乘。</p>
+</template>
+<template id="qsp"><h1>量子信号处理（QSP）</h1>
+<div class="abstract"><strong>摘要</strong><p>交替施加信号门和相位门，可以通过路径干涉改变返回振幅。两次调用的算例给出二次多项式，推广到多次调用后可确定多项式的次数、奇偶性和幅值限制。令信号门 $W$ 的对角元为 $x$、非对角元为 $i\sqrt{1-x^2}$，则 $W^2$ 的返回振幅为 $2x^2-1$。</p></div>
+<h2>信号门与相位门</h2>
+<p>量子信号处理（QSP）研究一类相位可调的单比特电路。信号由一个实数 $x\in[-1,1]$ 表示。目标是让电路的某个矩阵元随 $x$ 呈现指定的函数关系。不同文献的信号门和相位约定有所差异，以下固定一种约定。</p>
+
+<p>记 $s=\sqrt{1-x^2}$，定义</p>
+<div class="math">$$W(x)=\begin{pmatrix}x&amp;is\\is&amp;x\end{pmatrix},\qquad D(\phi)=e^{i\phi Z}=\operatorname{diag}(e^{i\phi},e^{-i\phi}).$$</div>
+<p>令 $x=\cos\theta$，$0\le\theta\le\pi$，则 $W(x)=e^{i\theta X}$。一个信号门使 $|0\rangle$ 留在 0 的振幅为 $x$。两次使用之间插入相位，两个返回路径的贡献不同。</p>
+<figure data-description="|0⟩ → W → D(φ) → W" class="quantum"><svg viewBox="0 0 342 76" style="width:342px" role="img" aria-label="中间的相位门对两个分量施加相反相位。W 表示相同的信号门。"><text x="39" y="44" text-anchor="middle" font-size="17">A  |0⟩</text><path d="M76 38H327" stroke="#305663" stroke-width="2" fill="none"/><rect x="87" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="110" y="44" text-anchor="middle" font-size="17">W</text><rect x="161" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="184" y="44" text-anchor="middle" font-size="17">D(φ)</text><rect x="235" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="258" y="44" text-anchor="middle" font-size="17">W</text></svg><figcaption>图 3.14　中间的相位门对两个分量施加相反相位。W 表示相同的信号门。</figcaption></figure>
+<h2>两条返回路径</h2>
+<p>第一条路径始终在 0，贡献 $x^2 e^{i\phi}$。第二条路径经 1 返回，贡献 $(is)^2e^{-i\phi}$。相加得</p>
+<div class="math">$$\langle0|WD(\phi)W|0\rangle=(2x^2-1)\cos\phi+i\sin\phi.$$</div>
+<p>取 $\phi=0$ 得二次多项式 $2x^2-1$。当 $x=1/2$，振幅为 $-1/2$，概率为 $1/4$。相位改为 $\pi/2$，返回振幅恒为 $i$，概率恒为 1。</p>
+<h2>多项式的次数与限制</h2>
+<p>使用 $d$ 次 $W$，在它们之间和两端插入 $D$。从 0 返回 0 的路径经过偶数次翻转，故每一项含 $x^{d-2j}(1-x^2)^j$。相加后次数不超过 $d$，奇偶性与 $d$ 一致。幺正性还要求振幅的模不超过 1。</p>
+<p>所有相位为零时，$W^d=e^{id\theta X}$，左上角为 $\cos(d\arccos x)$，即第一类切比雪夫多项式 $T_d(x)$。例如 $T_3(x)=4x^3-3x$。一般相位的设计还须满足其余矩阵元能够补成幺正矩阵，不能仅凭次数任意指定复振幅。</p>
+</template>
+<template id="qsvt"><h1>量子奇异值变换（QSVT）</h1>
+<div class="abstract"><strong>摘要</strong><p>在分块编码及其逆之间插入反射，可以对各奇异值同时施加多项式变换。二次反射构造和非对称矩阵的三次算例说明输出方向如何随奇偶性改变，以及奇异值变换与普通矩阵乘方的区别。若目标块为 $B$，二次反射构造得到 $2B^\dagger B-I$，三次奇异值变换 $x^3$ 对应 $BB^\dagger B$，一般不同于 $B^3$。</p></div>
+<h2>左右奇异向量</h2>
+<p>量子奇异值变换（QSVT）把单比特信号处理中的标量换成一个矩阵的各个奇异值。它使用分块编码及其逆，在不同奇异方向上同时施加同一个多项式变换。</p>
+
+<p>第 01 章用<a href="#schmidt">奇异值分解</a>求施密特系数。此处把归一化后的矩阵写成 $B=\sum_j\sigma_j|u_j\rangle\langle v_j|$，其中 $0\le\sigma_j\le1$。对输入方向 $|v_j\rangle$，$B$ 输出长度为 $\sigma_j$ 的向量 $\sigma_j|u_j\rangle$，而 $B^\dagger$ 完成反向映射并再次乘以 $\sigma_j$。</p>
+<p>若 $U$ 的全零辅助块是 $B$，就有</p>
+<div class="math">$$U|0,v_j\rangle=\sigma_j|0,u_j\rangle+\sqrt{1-\sigma_j^2}\,|g_j\rangle,$$</div>
+<p>其中 $|g_j\rangle$ 在辅助位全零子空间外，系数为零时可略去该项。投影到全零与其补空间给出了两条路径，与第 17 节中 $x$ 和 $\sqrt{1-x^2}$ 的作用相同。</p>
+<h2>两次调用的精确算例</h2>
+<p>设 $\Pi$ 投影到辅助位全零的子空间，$2\Pi-I$ 保留其中的分量，把其余分量变号。依次执行 $U$、这一反射和 $U^\dagger$，取输入与输出的全零分块，得到</p>
+<div class="math">$$\Pi U^\dagger(2\Pi-I)U\Pi=2\Pi U^\dagger\Pi U\Pi-\Pi.$$</div>
+<p>限制在输入子空间中，右边就是 $2B^\dagger B-I$。每个右奇异向量的系数变为 $2\sigma_j^2-1$。取第 16 节的 $B=\operatorname{diag}(1,1/2)$，得到 $\operatorname{diag}(1,-1/2)$。这也解释了两次调用之间为什么必须明确指定辅助位上的操作。</p>
+<h2>奇偶性决定输出方向</h2>
+<p>偶次变换从右奇异空间返回右奇异空间。奇次变换从右侧到左侧，例如 $p(x)=x^3$ 对应 $BB^\dagger B$。取</p>
+<div class="math">$$B=\begin{pmatrix}0&amp;1\\1/2&amp;0\end{pmatrix},\quad BB^\dagger B=\begin{pmatrix}0&amp;1\\1/8&amp;0\end{pmatrix},\quad B^3=\begin{pmatrix}0&amp;1/2\\1/4&amp;0\end{pmatrix}.$$</div>
+<p>对 $|0\rangle$，奇异值变换将长度 $1/2$ 变为 $1/8$，方向仍为 $|1\rangle$。普通矩阵连乘则反复交换方向，结果不同。</p>
+<h2>从目标函数到电路</h2>
+<p>在标准奇异值变换定理中，满足相应奇偶性、在 $[-1,1]$ 上绝对值不超过一的实多项式，可以通过相位序列和必要的辅助位提取为目标块。实现次数为 $d$ 的变换需要 $O(d)$ 次分块编码或其逆的调用。这里给出的二次构造可直接由矩阵乘法验证，一般情形的条件与构造见 <a href="https://arxiv.org/pdf/1806.01838">Gilyén 等，推论 18</a>。</p>
+<p>完整计算还要计入分块编码的构造成本、缩放因子、近似误差与目标分支的成功概率。即使一个多项式只需要很少的调用次数，输出态也不会自动给出全部矩阵元素。</p>
 </template>
 <script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script><script src="catalog.js"></script><script src="reader.js"></script></body></html>
