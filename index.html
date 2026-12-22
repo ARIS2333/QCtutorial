@@ -1,0 +1,299 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>量子计算研习录</title>
+<link rel="stylesheet" href="assets/katex.min.css"><link rel="stylesheet" href="style.css">
+<body><aside><div class="logo"><b>ψ</b> 量子计算研习录</div><input id="search" placeholder="搜索章节" aria-label="搜索章节"><nav></nav></aside>
+<main><header><button id="menu">☰ 目录</button><span id="crumb"></span></header><article></article></main>
+<template id="intro"><h1>自旋与施特恩–盖拉赫实验</h1>
+<p>一束银原子穿过非均匀磁场，在屏上留下两条分开的痕迹。这是施特恩–盖拉赫实验最引人注目的现象。每个原子只在屏上留下一个斑点，两条痕迹是许多原子逐个到达后形成的。</p>
+
+<p>把原子束前进的方向记为 $y$，屏幕上的竖直方向记为 $z$，水平方向记为 $x$。屏幕直接记录的是原子落在哪里。要从位置读出自旋，需要先把自旋的差别转化为运动方向的差别。</p>
+<h2>磁场如何分开原子束</h2>
+<p>磁矩是描述物体磁性的矢量。以小磁针为例，磁矩的方向由磁针的南极指向北极。磁场能让小磁针转向。如果磁针两端所处的磁场强弱不同，它还会受到使整体移动的力。实验利用的正是后一种效应。</p>
+<p>银原子的磁矩主要来自最外层的一个未配对电子。记磁矩为 $\boldsymbol\mu$，磁场为 $\mathbf B$。磁矩在磁场中具有势能 $U=-\boldsymbol\mu\cdot\mathbf B$。若磁场主要沿竖直的 $z$ 方向，强度又随高度变化，原子所受的竖直力近似为</p>
+<div class="math">$$F_z=-\frac{\partial U}{\partial z}\simeq\mu_z\frac{\partial B_z}{\partial z}.$$</div>
+<p>式中 $\partial B_z/\partial z$ 表示沿竖直方向每移动单位距离，磁场的竖直分量改变多少。若这项为零，上式给出的竖直力也为零。若这项固定为正，$\mu_z$ 符号相反的原子便向相反方向偏转。</p>
+<p>于是，磁矩沿 $z$ 轴的分量决定了原子的偏转。若磁矩像取向任意的经典小磁针那样分布，$\mu_z$ 就可以连续取值，屏上应出现一条展宽的带。实际出现的两束原子对应两个离散的投影值。</p>
+<h2>自旋分量</h2>
+<p>自旋是粒子固有的角动量。它在粒子静止时依然存在，不能按一个小球绕轴自转来理解。电子的自旋量子数为 $s=1/2$。沿任意选定方向测量其自旋分量，都只有两个可能的读数。以 $z$ 轴为例，</p>
+<div class="math">$$\text{测量读数}=m\hbar,\qquad m=+\tfrac12\ \text{或}\ -\tfrac12.$$</div>
+<p>这里 $s$ 标记粒子的自旋种类，$m$ 标记沿选定轴的测量结果。同一个电子的 $s$ 固定为 $1/2$，而 $m$ 可以取 $+1/2$ 或 $-1/2$。普朗克常数记为 $h$，$\hbar=h/(2\pi)$ 是约化普朗克常数。两个读数通常称为沿 $z$ 轴自旋向上和向下。下文用 $+z$ 与 $-z$ 标记这两种结果。由于电子带负电，其自旋磁矩与自旋方向相反，图中的通道只按自旋读数标记。</p>
+<h2>连续测量与态的制备</h2>
+<p>将装置理想化为一个能按自旋读数分束的分析器。挡住 $-z$ 通道，只保留 $+z$ 通道，便制备出沿 $z$ 轴自旋向上的粒子。若两次测量之间自旋没有演化，再沿同一方向测量，所有粒子仍从 $+z$ 通道离开。</p>
+<figure class="beam"><svg viewBox="0 0 560 188" role="img" aria-label="同一束沿 z 向上的粒子，沿 z 测量全部向上，沿 x 测量各半">
+<g stroke="#168075" stroke-width="3" fill="none"><path d="M108 51H247M305 51L380 23H425M108 141H247M305 141L380 113H425M305 141L380 169H425"/><path stroke="#a5baba" stroke-dasharray="5 5" d="M305 51L380 79H425"/></g>
+<g fill="#165c55"><rect x="245" y="28" width="62" height="46" rx="7"/><rect x="245" y="118" width="62" height="46" rx="7"/></g>
+<g font-size="17"><text x="12" y="57">制备 +z</text><text x="12" y="147">制备 +z</text><g fill="white"><text x="261" y="57">z</text><text x="261" y="147">x</text></g><text x="437" y="29">+z　100%</text><text x="437" y="85">−z　0%</text><text x="437" y="119">+x　50%</text><text x="437" y="175">−x　50%</text></g></svg>
+<figcaption>图 0.1　两组粒子制备相同，分析器的方向不同。虚线表示没有粒子通过。</figcaption></figure>
+<p>将第二台分析器转过直角，改沿 $x$ 轴测量，两个通道各有一半的概率接收到粒子。再从中选出 $+x$ 通道，沿 $z$ 轴测量，此时 $+z$ 与 $-z$ 也各占一半。中间一次测量制备了新的自旋态，最初沿 $z$ 轴的确定性随之消失。</p>
+
+</template>
+<template id="vectors"><h1>希尔伯特空间与狄拉克符号</h1>
+<p>上一节选出沿 $z$ 向上的那束粒子。这个制备过程有两个已知的后果：沿 $z$ 再测，向上的概率为一。改沿 $x$ 测，向上的概率为一半。量子态是对制备结果的数学描述，用它可以计算不同测量的概率。</p>
+<p>能用单个单位向量完整描述的量子态称为纯态。这里的向量用来记录两种可能结果的分量，与实验室里的空间箭头含义不同。</p>
+<h2>从两个通道到两个基矢</h2>
+<p>用狄拉克记号 $|\psi\rangle$ 表示态矢量，称为右矢（ket）。选取沿 $z$ 轴向上、向下的两个态为基矢，依次记为 $|0\rangle$ 和 $|1\rangle$。在这组基下，</p>
+<div class="math">$$|0\rangle=\begin{pmatrix}1\\0\end{pmatrix},\qquad |1\rangle=\begin{pmatrix}0\\1\end{pmatrix}.$$</div>
+<p>上下两行依次记录沿第一个和第二个基矢的分量。$|0\rangle$ 的第一个分量是 1，因此它和两个分量都为零的零向量不同。任意自旋纯态都可以写成这两个基矢的线性组合。这种线性组合称为叠加。系数称为概率振幅，可以是复数，其模平方决定测量概率。</p>
+<div class="math">$$|\psi\rangle=\alpha|0\rangle+\beta|1\rangle=\begin{pmatrix}\alpha\\\beta\end{pmatrix}.$$</div>
+
+
+
+
+<h2>内积与归一化</h2>
+
+<p>右矢 $|\psi\rangle$ 的厄米共轭称为左矢（bra），记为 $\langle\psi|=(\alpha^*,\beta^*)$。纯态的归一化条件为</p>
+<div class="math">$$\langle\psi|\psi\rangle=|\alpha|^2+|\beta|^2=1.$$</div>
+
+<p>两个基矢的内积 $\langle0|1\rangle=0$，即它们相互正交。由此可得 $\langle0|\psi\rangle=\alpha$ 和 $\langle1|\psi\rangle=\beta$。</p>
+<h2>从两个分量还原一个态</h2>
+<p>这些二分量复向量组成的空间记为 $\mathbb C^2$。配上上述内积，它就是自旋 $1/2$ 的希尔伯特空间。向量的长度也叫范数，记为 $\|\psi\|=\sqrt{\langle\psi|\psi\rangle}$。纯态用长度为一的向量表示。</p>
+<p>左矢乘右矢得到一个数。交换顺序，列向量乘行向量得到一个矩阵，称为外积。例如</p>
+<div class="math">$$|0\rangle\langle0|=\begin{pmatrix}1\\0\end{pmatrix}(1\ \ 0)=\begin{pmatrix}1&0\\0&0\end{pmatrix}.$$</div>
+<p>投影算符 $|0\rangle\langle0|$ 保留态矢量的 $\alpha|0\rangle$ 分量，$|1\rangle\langle1|$ 保留 $\beta|1\rangle$ 分量。两者之和作用在任意态矢量上都得到原向量，因此</p>
+<div class="math">$$|0\rangle\langle0|+|1\rangle\langle1|=I.$$</div>
+<p>$I$ 是单位矩阵，作用在任何向量上都保持它不变。这条等式称为完备性关系。换用另一组正交归一基时，只需分别取内积，便能读出同一向量在新基下的坐标。</p>
+<h2>玻恩规则</h2>
+<p>若某一测量结果对应的归一化基矢为 $|u\rangle$，则该结果出现的概率为 $|\langle u|\psi\rangle|^2$。这条规则将态矢量与实验频率联系起来，是量子力学的基本假设。理想投影测量得到这一结果后，粒子处于 $|u\rangle$。因此立即重复测量时，同一结果的概率是 $|\langle u|u\rangle|^2=1$。</p>
+<h2>相位与等概率制备</h2>
+<p>平面上的点也可以用距离和角度表示。从实轴正方向逆时针转过 $\theta$，长度为 $r$ 的箭头有水平分量 $r\cos\theta$ 和竖直分量 $r\sin\theta$。用欧拉公式 $e^{i\theta}=\cos\theta+i\sin\theta$，复数可写成 $r e^{i\theta}=r(\cos\theta+i\sin\theta)$，其中 $r$ 为模，$\theta$ 为相位。态矢量整体乘以 $e^{i\theta}$ 时，每一个投影振幅都乘以同一因子，其模平方不变。因此整体相位不影响任何测量概率。</p>
+<p>第 1 节中，选出 $+x$ 通道的粒子后再测量 $z$ 分量，两种读数各占一半。由玻恩规则，描述这束粒子的两个系数满足 $|\alpha|=|\beta|=1/\sqrt2$。利用整体相位的自由度令 $\alpha$ 为正实数，便得到</p>
+<div class="math">$$|\psi\rangle=\frac{|0\rangle+e^{i\varphi}|1\rangle}{\sqrt2}.$$</div>
+<p>这里 $\varphi$ 是第二个系数相对于第一个系数的相位。沿 $z$ 轴的统计结果只能确定两个系数的模，无法单独确定 $\varphi$。要区分不同的相对相位，需要给出其他方向的测量基。</p>
+
+</template>
+<template id="operators"><h1>线性算符与谱分解</h1>
+<p>沿 $z$ 轴测量时，两个通道对应不同读数。把通道与读数一同写进一个矩阵，便得到自旋算符 $S_z$。它对上态乘以 $+\hbar/2$，对下态乘以 $-\hbar/2$。</p>
+
+<h2>从基矢写出矩阵</h2>
+<p>算符是一条把向量变成另一个向量的规则。所谓线性，是指先把向量相加再作用，与分别作用后再相加结果相同，数乘的系数也可以直接提出。因此</p>
+<div class="math">$$A(\alpha|0\rangle+\beta|1\rangle)=\alpha A|0\rangle+\beta A|1\rangle.$$</div>
+<p>线性算符对一组基矢的作用完全决定了它对任意向量的作用。矩阵的第一列是 $A|0\rangle$ 的坐标，第二列是 $A|1\rangle$ 的坐标。矩阵乘积 $AB$ 表示先作用 $B$，再作用 $A$。</p>
+<div class="math">$$S_z=\frac{\hbar}{2}\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad S_z\begin{pmatrix}\alpha\\\beta\end{pmatrix}=\frac{\hbar}{2}\begin{pmatrix}\alpha\\-\beta\end{pmatrix}.$$</div>
+<p>第一项和第二项各自乘上相应的读数。这个矩阵乘法同时保留两个分量，实际测量则只记录一个结果。</p>
+<h2>本征矢与本征值</h2>
+<p>沿 $z$ 轴的自旋分量、能量等可以测量的物理量统称为可观测量。量子力学用厄米算符表示它们。符号 $A^\dagger$ 表示对矩阵转置并取复共轭，厄米条件为 $A^\dagger=A$。例如 $S_z$ 是实对角矩阵，转置与复共轭都不会改变它。</p>
+<p>有些向量经过算符作用，结果恰好是自身的一个倍数。若归一化矢量满足 $A|u\rangle=a|u\rangle$，就称它为本征矢，对应的数 $a$ 称为本征值。由于 $a=\langle u|A|u\rangle$，取复共轭得 $a^*=\langle u|A^\dagger|u\rangle=a$，故本征值为实数。</p>
+<p>理想测量能读出的数就是这些本征值。在对应的本征态上测量，必定得到该值。例如，$|0\rangle$ 是 $S_z$ 的本征矢，本征值为 $\hbar/2$。若几个线性无关的本征矢对应相同的本征值，就称这个本征值简并。单位矩阵就是一个例子，它对所有向量都给出同一个倍数 $1$。</p>
+<h2>谱分解</h2>
+<p>厄米矩阵的谱定理保证可以选取一组正交归一的本征基。设第 $j$ 个基矢为 $|u_j\rangle$，对应本征值为 $a_j$。由完备性关系可得</p>
+<div class="math">$$A=AI=\sum_j A|u_j\rangle\langle u_j|=\sum_j a_j|u_j\rangle\langle u_j|.$$</div>
+<p>这称为谱分解。每个外积都是一个投影算符，只保留沿该基矢的分量。对 $S_z$，这个式子只有两项：</p>
+<div class="math">$$S_z=\frac{\hbar}{2}|0\rangle\langle0|-\frac{\hbar}{2}|1\rangle\langle1|.$$</div>
+<h2>迹与对角矩阵</h2>
+<p>迹 $\operatorname{Tr}$ 是矩阵对角元之和。在本征基下，它等于本征值之和。例如 $S_z$ 的两个本征值相反，迹为零。</p>
+
+<h2>矩阵指数与幺正变换</h2>
+<p>矩阵指数由幂级数 $e^A=I+A+A^2/2!+\cdots$ 定义。由于 $A^n|u_j\rangle=a_j^n|u_j\rangle$，逐项求和可得 $e^A|u_j\rangle=e^{a_j}|u_j\rangle$。例如</p>
+<div class="math">$$\exp\begin{pmatrix}i\theta&0\\0&-i\theta\end{pmatrix}=\begin{pmatrix}e^{i\theta}&0\\0&e^{-i\theta}\end{pmatrix}.$$</div>
+<p>两个对角元的模都为一，这个矩阵只改变相位，保持向量的长度。一般地，满足 $U^\dagger U=I$ 的矩阵称为幺正矩阵。变换后的长度平方为 $\langle\psi|U^\dagger U|\psi\rangle=1$，归一化因而得到保持。</p>
+
+</template>
+<template id="measure"><h1>量子测量与期望值</h1>
+<p>设一束粒子的自旋态为 $|\psi\rangle=(\sqrt3/2)|0\rangle+(1/2)|1\rangle$。沿 $z$ 轴测量，每次只会得到 $+\hbar/2$ 或 $-\hbar/2$。第一个系数的模平方为 $(\sqrt3/2)^2=3/4$，第二个为 $(1/2)^2=1/4$。每次重新制备相同的态，再测量一次。大量重复后，两个通道的计数之比趋近于 $3:1$。</p>
+
+<h2>选出一个通道</h2>
+<p>用 $P_0=|0\rangle\langle0|$ 表示选出上通道的投影。投影后的向量 $P_0|\psi\rangle=(\sqrt3/2)|0\rangle$ 长度小于一。长度的平方 $3/4$ 是通过该通道的概率。只考虑通过的粒子时，需要把向量重新归一化：</p>
+<div class="math">$$\frac{P_0|\psi\rangle}{\sqrt{3/4}}=|0\rangle.$$</div>
+<p>投影前的整束粒子中，大约四分之三通过上通道。把范围限定在已经通过的粒子中，沿 $z$ 轴再测，向上的概率就是一。归一化反映的正是这两个统计范围的变化。</p>
+<p>一般地，把同一读数 $a$ 对应的所有正交本征矢的投影相加，得到 $P_a$。理想投影测量中，$p_a=\langle\psi|P_a|\psi\rangle$。当 $p_a>0$ 时，选出这一读数后的态为 $P_a|\psi\rangle/\sqrt{p_a}$。</p>
+<h2>大量测量的平均值</h2>
+<p>给每个读数乘上出现概率，再把各项相加，得到期望值。本例中</p>
+<div class="math">$$\langle S_z\rangle=\frac34\frac{\hbar}{2}+\frac14\left(-\frac{\hbar}{2}\right)=\frac{\hbar}{4}.$$</div>
+<p>屏上没有对应 $\hbar/4$ 的第三条束线。这个数描述整批读数的平均。一般情形下，利用谱分解 $A=\sum_a aP_a$ 可得</p>
+<div class="math">$$\langle A\rangle=\sum_a a p_a=\langle\psi|A|\psi\rangle.$$</div>
+<h2>读数的分散程度</h2>
+<p>每个读数减去平均值后称为偏差。将偏差平方再取平均得到方差，方差的平方根称为标准差 $\Delta A$。其中 $\langle A^2\rangle$ 表示把每次的读数先平方再平均，$\langle A\rangle^2$ 则是先平均再平方。例如 $+1$ 和 $-1$ 各占一半时，前者为 1，后者为 0。展开偏差的平方，利用概率之和为一，得到</p>
+<div class="math">$$(\Delta A)^2=\sum_a p_a(a-\langle A\rangle)^2=\langle A^2\rangle-\langle A\rangle^2.$$</div>
+<p>两个自旋读数的平方都是 $\hbar^2/4$，所以本例的标准差为 $\sqrt{\hbar^2/4-\hbar^2/16}=\sqrt3\,\hbar/4$。若只收集上通道的粒子，再立即测量 $S_z$，所有结果相同，标准差降为零。</p>
+
+</template>
+<template id="spin"><h1>自旋算符与泡利矩阵</h1>
+<p>同一束粒子可以沿不同方向接受测量。为了比较这些测量，固定有序基 $(|0\rangle,|1\rangle)$，把三个自旋分量 $S_z,S_x,S_y$ 都写在这组基下。</p>
+
+<h2>从分束结果确定测量基</h2>
+<p>对沿 $x$ 轴自旋向上的粒子测量 $S_z$，得到 $+\hbar/2$ 和 $-\hbar/2$ 的概率均为 $1/2$。根据玻恩规则，该态在 $z$ 基下的两个分量的模均为 $1/\sqrt2$。两个 $z$ 基矢各自的相位可以自由选取。约定它们的相位，使这个态的两个分量都为正实数。沿 $x$ 向下的态必须与它正交，因而可以取</p>
+<div class="math">$$|+\rangle=\frac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix},\qquad |-\rangle=\frac1{\sqrt2}\begin{pmatrix}1\\-1\end{pmatrix}.$$</div>
+<p>两列的内积为 $(1-1)/2=0$。用第 3 节的谱分解，把两个投影分别乘上它们的读数，得到</p>
+<div class="math">$$\begin{aligned}S_x&=\frac{\hbar}{2}(|+\rangle\langle+|-|-\rangle\langle-|)\\
+&=\frac{\hbar}{4}\left[\begin{pmatrix}1&1\\1&1\end{pmatrix}-\begin{pmatrix}1&-1\\-1&1\end{pmatrix}\right]
+=\frac{\hbar}{2}\begin{pmatrix}0&1\\1&0\end{pmatrix}.\end{aligned}$$</div>
+<p>上述相位约定固定了 $S_x$ 的矩阵形式。在同一组基矢下，$S_y$ 的矩阵形式由 $S_z$ 与 $S_x$ 的对易关系确定。</p>
+<h2>角动量的对易关系</h2>
+<p>记 $[A,B]=AB-BA$。作用于向量时，第一项先做 $B$ 再做 $A$，第二项次序相反。若两种次序总给出相同的结果，就说两个算符对易。</p>
+<p>仅凭 $S_z$ 的两个读数无法推出另外两个分量。还需要自旋作为角动量所满足的物理规律。在右手坐标系中，角动量的对易关系为</p>
+<div class="math">$$[S_x,S_y]=i\hbar S_z,\quad [S_y,S_z]=i\hbar S_x,\quad [S_z,S_x]=i\hbar S_y.$$</div>
+<p>第二个横向分量可以直接从第三条关系求出。将 $S_z$ 和刚求得的 $S_x$ 按两种次序相乘，得到</p>
+<div class="math">$$S_z S_x=\frac{\hbar^2}{4}\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad S_x S_z=-S_z S_x.$$</div>
+<p>所以两者相减等于第一项的两倍。再除以 $i\hbar$，并用 $1/i=-i$，便有</p>
+<div class="math">$$S_y=\frac{[S_z,S_x]}{i\hbar}=\frac{\hbar}{2}\begin{pmatrix}0&-i\\i&0\end{pmatrix}.$$</div>
+<p>右上角和左下角互为复共轭，因而 $S_y$ 仍是厄米矩阵。</p>
+<h2>沿 $x$ 轴的测量基</h2>
+<p>将本征态写为 $a|0\rangle+b|1\rangle$，则本征方程为</p>
+<div class="math">$$\frac{\hbar}{2}\begin{pmatrix}b\\a\end{pmatrix}=\lambda\begin{pmatrix}a\\b\end{pmatrix}.$$</div>
+<p>令 $t=2\lambda/\hbar$。上面一行给出 $b=ta$，下面一行给出 $a=tb$。把前式代入后式，得到 $a=t^2a$。若 $a=0$，则 $b$ 也为零，不能表示归一化的态。因此 $t^2=1$，即 $\lambda^2=\hbar^2/4$。正、负本征值分别对应 $b=a$ 和 $b=-a$。由归一化条件 $|a|^2+|b|^2=1$，选取 $a$ 为正实数，得到</p>
+<div class="math">$$
+\lambda_\pm=\pm\hbar/2,\qquad
+|\pm\rangle=\frac{|0\rangle\pm|1\rangle}{\sqrt2}.
+$$</div>
+<h2>沿 $y$ 轴的测量基</h2>
+<p>设本征矢的两个分量为 $a,b$。列向量在 $S_y$ 的作用下满足</p>
+<div class="math">$$\frac{\hbar}{2}\begin{pmatrix}-ib\\ia\end{pmatrix}=\lambda\begin{pmatrix}a\\b\end{pmatrix}.$$</div>
+<p>令 $t=2\lambda/\hbar$，则 $-ib=ta$、$ia=tb$。将第一式写成 $b=ita$，代入第二式得 $t^2=1$。因此本征值仍为 $\pm\hbar/2$，但相应的分量关系为 $b=\pm ia$。归一化后得到</p>
+<div class="math">$$|\pm y\rangle=\frac{|0\rangle\pm i|1\rangle}{\sqrt2}.$$</div>
+<p>两个方向的正本征态 $|+\rangle$ 和 $|+y\rangle$ 在 $z$ 基中的相对相位分别为 $0$ 和 $\pi/2$。对第 2 节的等幅叠加态，取左矢时 $i$ 变成 $-i$，因此</p>
+<div class="math">$$\begin{aligned}
+P(+x)&=\left|\frac{1+e^{i\varphi}}2\right|^2=\frac{1+\cos\varphi}2,\\
+P(+y)&=\left|\frac{1-ie^{i\varphi}}2\right|^2=\frac{1+\sin\varphi}2.
+\end{aligned}$$</div>
+<p>例如 $\varphi=\pi/2$ 时，沿 $z$ 和 $x$ 轴测量均得到各半的概率，沿 $y$ 轴却必定得到 $+\hbar/2$。这给出了相对相位可由测量区分的具体例子。</p>
+<h2>泡利矩阵与任意方向的自旋</h2>
+<p>从三个自旋矩阵中提出共同的 $\hbar/2$，剩下的无量纲矩阵称为泡利矩阵，记为 $\sigma_x,\sigma_y,\sigma_z$，也常写作 $X,Y,Z$。</p>
+<div class="math">$$X=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad Y=\begin{pmatrix}0&-i\\i&0\end{pmatrix},\quad Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.$$</div>
+<p>直接相乘可得 $X^2=Y^2=Z^2=I$，且 $XY=iZ$、$YX=-iZ$。循环替换 $X,Y,Z$ 仍成立。</p>
+<p>若分析器沿单位向量 $\mathbf n=(n_x,n_y,n_z)$ 放置，测量的是自旋在该方向的分量</p>
+<div class="math">$$S_{\mathbf n}=n_xS_x+n_yS_y+n_zS_z=\frac{\hbar}{2}\mathbf n\cdot\boldsymbol\sigma.$$</div>
+<p>例如从 $z$ 轴向 $x$ 轴倾斜 $45^\circ$ 时，$S_{\mathbf n}=(S_z+S_x)/\sqrt2$。平方时交叉项因 $ZX+XZ=0$ 消失，仍有 $S_{\mathbf n}^2=\hbar^2 I/4$。</p>
+
+<h2>由对易关系构造升降算符</h2>
+<p>还可以只从 $S_z$ 和三条对易关系出发，同时构造 $S_x$ 和 $S_y$。由于 $S_z$ 与 $S_x$、$S_y$ 的对易子把两个横向分量相互联系，组合 $S_\pm=S_x\pm iS_y$ 可以简化计算。例如</p>
+<div class="math">$$[S_z,S_+]=i\hbar S_y+i(-i\hbar S_x)=\hbar S_+.$$</div>
+<p>同理 $[S_z,S_-]=-\hbar S_-$。若 $S_z|m\rangle=m\hbar|m\rangle$，则 $S_z S_\pm-S_\pm S_z=\pm\hbar S_\pm$。把第二项移到右边，两边都作用在 $|m\rangle$ 上。右边第一项 $S_\pm S_z|m\rangle$ 等于 $m\hbar S_\pm|m\rangle$。合并后得到</p>
+<div class="math">$$S_z S_\pm|m\rangle=(m\pm1)\hbar S_\pm|m\rangle.$$</div>
+<p>这里 $|m\rangle$ 按磁量子数标记。只要结果非零，$S_+$ 就把 $m$ 提高一单位，$S_-$ 则降低一单位，故称升、降算符。对自旋 $1/2$，只有 $m=\pm1/2$ 两种取值。因此升算符作用于上态只能给出零，作用于下态则给出上态的倍数。</p>
+<h2>升降算符的系数</h2>
+<p>回到基矢标号 $0,1$，写作 $S_+|0\rangle=0$、$S_+|1\rangle=c|0\rangle$。由于 $S_x,S_y$ 均为厄米算符，$S_-=S_+^\dagger$，故</p>
+<div class="math">$$S_+=\begin{pmatrix}0&c\\0&0\end{pmatrix},\qquad S_-=\begin{pmatrix}0&0\\c^*&0\end{pmatrix}.$$</div>
+<p>一方面，直接作矩阵乘法得到 $[S_+,S_-]=|c|^2\operatorname{diag}(1,-1)$，其中 $\operatorname{diag}$ 表示按所列元素组成对角矩阵。另一方面，按定义展开得</p>
+<div class="math">$$[S_+,S_-]=-2i[S_x,S_y]=2\hbar S_z=\hbar^2\operatorname{diag}(1,-1).$$</div>
+<p>比较得到 $|c|=\hbar$。两个 $S_z$ 本征矢各自的相位尚可选择。若 $c=\hbar e^{i\gamma}$，把基矢 $|1\rangle$ 改选为 $e^{-i\gamma}|1\rangle$，系数就成为正实数 $\hbar$。以下固定这一约定。</p>
+<h2>横向自旋分量的矩阵</h2>
+<p>将升降算符的定义相加，$S_y$ 项消去。相减则 $S_x$ 项消去，余下 $2iS_y$。分别代入矩阵得</p>
+<div class="math">$$\begin{aligned}
+S_x&=\frac{S_++S_-}{2}=\frac{\hbar}{2}\begin{pmatrix}0&1\\1&0\end{pmatrix},\\[6pt]
+S_y&=\frac{S_+-S_-}{2i}=\frac{\hbar}{2i}\begin{pmatrix}0&1\\-1&0\end{pmatrix}\\
+&=\frac{\hbar}{2}\begin{pmatrix}0&-i\\i&0\end{pmatrix}.
+\end{aligned}$$</div>
+<p>因 $1/i=-i$，$S_y$ 的右上元带负号，左下元带正号。两者互为复共轭，符合厄米条件。</p>
+</template>
+<template id="uncertainty"><h1>对易关系与不确定性原理</h1>
+<p>把沿 $z$ 向上的粒子分成两组。第一组测 $S_z$，读数完全相同，$\Delta S_z=0$。第二组测 $S_x$，正负读数各半，平均为零，标准差为 $\hbar/2$。即使仪器完全理想，这种分散仍然存在。</p>
+
+<h2>测量次序与共同本征态</h2>
+<p>第 1 节的连续测量中，先选出 $+z$ 再选出 $+x$，最终得到 $|+\rangle$。交换次序，最终得到 $|0\rangle$。两个筛选次序留下的状态不同。</p>
+<p>算符乘积的差 $[A,B]=AB-BA$ 称为对易子，和 $\{A,B\}=AB+BA$ 称为反对易子。例如 $[X,Y]=2iZ$，而 $\{X,Y\}=0$。</p>
+<p>例如 $S_z$ 与 $S_z^2$ 对易。同一束粒子若处于 $|0\rangle$，测量前者必得 $\hbar/2$，测量后者必得 $\hbar^2/4$。这两个量可以同时具有确定的读数。</p>
+<p>若两个厄米算符对易，它们可以选取共同的正交归一本征基。原因是对 $A|u\rangle=a|u\rangle$ 有 $A(B|u\rangle)=B(A|u\rangle)=aB|u\rangle$。因此 $B$ 不会把向量带出原来的本征子空间，在其中再将 $B$ 对角化即可。这样的可观测量称为相容的可观测量。</p>
+<h2>两个标准差的乘积</h2>
+<p>这里比较的是两批制备相同的粒子各自的读数分布。$\Delta A$ 和 $\Delta B$ 分别表示这两组读数的标准差。罗伯逊（Robertson）不确定性关系规定了它们的乘积能小到什么程度：</p>
+<div class="math">$$\Delta A\,\Delta B\geq\frac12|\langle[A,B]\rangle|.$$</div>
+<p>例如在 $|0\rangle$ 中，$[S_x,S_y]=i\hbar S_z$，右边等于 $\hbar^2/4$。沿 $x,y$ 两轴的读数均为正负各半，两个标准差都为 $\hbar/2$，乘积恰好达到下界。</p>
+<p>下界依赖于制备的态。对同一个 $|0\rangle$，若改看 $S_z$ 和 $S_x$，由于 $\langle S_y\rangle=0$，下界也为零。这与 $\Delta S_z=0$ 一致。</p>
+<h2>下界的由来</h2>
+<p>把两种偏差分别写成向量 $|a\rangle=(A-\langle A\rangle I)|\psi\rangle$ 和 $|b\rangle=(B-\langle B\rangle I)|\psi\rangle$。例如第一个向量的长度平方为</p>
+<div class="math">$$\langle a|a\rangle=\langle A^2\rangle-2\langle A\rangle^2+\langle A\rangle^2=(\Delta A)^2.$$</div>
+<p>所以两个向量的长度分别是 $\Delta A$ 和 $\Delta B$。</p>
+<p>柯西–施瓦茨不等式说明，内积的模不超过两个向量长度的乘积。一个复数的模又不小于其虚部的绝对值，因此</p>
+<div class="math">$$\Delta A\,\Delta B\geq|\langle a|b\rangle|\geq|\operatorname{Im}\langle a|b\rangle|.$$</div>
+<p>符号 $\operatorname{Im}$ 表示虚部。若 $z=x+iy$，则 $z-z^*=2iy$。这里 $\langle a|b\rangle=\langle AB\rangle-\langle A\rangle\langle B\rangle$。交换 $a,b$，第一项变为 $\langle BA\rangle$，第二项不变。相减便得到 $2i\operatorname{Im}\langle a|b\rangle=\langle a|b\rangle-\langle b|a\rangle=\langle[A,B]\rangle$。代入即得上述下界。</p>
+
+</template>
+<template id="time"><h1>薛定谔方程与时间演化</h1>
+<p>在制备装置和分析器之间加一段沿 $z$ 轴的均匀磁场。粒子进入时沿 $x$ 向上。即使中途没有测量，离开时沿 $x$ 向上的概率也会随停留时间改变。这个变化来自两个自旋分量积累的相位差。</p>
+
+<h2>能量决定相位变化的快慢</h2>
+<p>表示系统能量的算符称为哈密顿算符 $H$。封闭系统的态随时间的变化遵循薛定谔方程</p>
+<div class="math">$$i\hbar\frac{d}{dt}|\psi(t)\rangle=H|\psi(t)\rangle.$$</div>
+
+<p>以下假设哈密顿量 $H$ 不随时间变化。若初态是能量本征态 $|E\rangle$，满足 $H|E\rangle=E|E\rangle$，令 $|\psi(t)\rangle=c(t)|E\rangle$，其中 $c(t)$ 是待求的复数。代入后，左边为 $i\hbar c'(t)|E\rangle$，右边为 $c(t)E|E\rangle$。相同基矢前的系数必须相等，故 $i\hbar c'(t)=Ec(t)$。两边除以 $i\hbar$，得到</p>
+<div class="math">$$\frac{dc}{dt}=-\frac{iE}{\hbar}c,\qquad c(0)=1.$$</div>
+<p>指数函数求导后仍与自身成正比，因此 $c(t)=e^{-iEt/\hbar}$。这个因子的模恒为一，整个态只多出一个整体相位。对任何固定的测量，各个结果的概率均不随时间变化，这种状态称为定态。</p>
+<h2>两个能量分量的叠加</h2>
+<p>若初态为 $\sum_j c_j|E_j\rangle$，由方程的线性，每一项分别按自己的能量演化。利用第 3 节的矩阵指数，可将结果合写为</p>
+<div class="math">$$|\psi(t)\rangle=\sum_j c_j e^{-iE_jt/\hbar}|E_j\rangle=U(t)|\psi(0)\rangle,$$</div>
+<div class="math">$$U(t)=e^{-iHt/\hbar}.$$</div>
+<p>在能量本征基中，$U(t)$ 的对角元都是模为一的相位因子，所以 $U^\dagger U=I$。这说明时间演化保持总概率为一。</p>
+<h2>磁场中的自旋进动</h2>
+<p>由磁矩的势能 $-\boldsymbol\mu\cdot\mathbf B$，当磁矩与自旋成正比、磁场沿 $z$ 轴时，可写成 $H=\omega S_z$。这里 $\omega$ 是带符号的角频率，为便于说明取 $\omega>0$。两个能量分别为 $+\hbar\omega/2$ 和 $-\hbar\omega/2$。从 $|+\rangle$ 出发，经过时间 $t$ 后得到</p>
+<div class="math">$$|\psi(t)\rangle=\frac{e^{-i\omega t/2}}{\sqrt2}\left(|0\rangle+e^{i\omega t}|1\rangle\right).$$</div>
+<p>上态积累的相位角是 $-\omega t/2$，下态积累的相位角是 $+\omega t/2$。下态相对于上态的相位角就是两者之差，即 $\omega t/2-(-\omega t/2)=\omega t$。括号外的相位不影响测量。括号内的相对相位为 $\omega t$，代入第 5 节的结果可得</p>
+<div class="math">$$P(+x)=\frac{1+\cos(\omega t)}2,\qquad P(+z)=\frac12.$$</div>
+<p>经过四分之一周期，$\omega t=\pi/2$，自旋沿 $y$ 向上。经过半个周期，$\omega t=\pi$，自旋沿 $x$ 向下。一个周期后又回到初始方向。这种绕磁场方向的旋转称为拉莫尔进动。</p>
+
+</template>
+<template id="pure"><h1>纯态、混合态与密度矩阵</h1>
+<p>若一个量子态可由单个归一化态矢量完整描述，则称其为纯态（pure state）。无法用单个态矢量完整描述的量子态称为混合态（mixed state）。纯态在给定测量下也可能产生随机结果。</p>
+
+<h2>相干叠加与统计混合</h2>
+<p>考虑两种电子自旋的制备方法。制备 A 使每个电子都处于 $|+\rangle=(|0\rangle+|1\rangle)/\sqrt2$。制备 B 以相等的概率选择 $|0\rangle$ 或 $|1\rangle$，且不保留选择记录。</p>
+<p>对于 A，每次制备得到同一个向量。对于 B，可以想象用一次抛硬币决定制备哪个态，随后丢弃记录。两种方式的差别要通过重复实验的统计结果来判断。比较不同测量方向时，每个方向都使用新制备的粒子。</p>
+<p>两种制备沿 $z$ 轴测得自旋向上的概率均为 $1/2$。沿 $x$ 轴测量时，制备 A 中的两个分量都对 $+x$ 结果有贡献。以第一项为例，初态中 $|0\rangle$ 的系数为 $1/\sqrt2$，而 $\langle+|0\rangle=1/\sqrt2$，相乘为 $1/2$。第二项贡献也为 $1/2$。先把振幅相加，再取模平方，得到</p>
+<div class="math">$$P_A(+x)=\left|\tfrac12+\tfrac12\right|^2=1.$$</div>
+<p>制备 B 中，每次只执行一种制备。选到 $|0\rangle$ 的概率为 $1/2$，在这个条件下测得 $+x$ 的概率也是 $1/2$，这一种情况对总概率贡献 $1/4$。选择 $|1\rangle$ 的情况再贡献 $1/4$。根据全概率公式，各选择下的条件概率按制备概率加权，得到</p>
+<div class="math">$$P_B(+x)=\tfrac12|\langle+|0\rangle|^2+\tfrac12|\langle+|1\rangle|^2=\tfrac12.$$</div>
+<p>两种制备的差异来自相干叠加中的干涉项。统计混合对概率求平均，因而不产生这两个分量之间的干涉项。</p>
+<h2>从测量概率到密度矩阵</h2>
+<p>设第 $i$ 种制备方式在总体中所占的比例为 $p_i$。例如制备 B 有两组，$p_1=p_2=1/2$。在每组中先用玻恩规则计算概率，再按比例相加。</p>
+<p>若以概率 $p_i$ 制备归一化态 $|\psi_i\rangle$，则 $\sum_i p_i=1$。对任一归一化测量基矢 $|u\rangle$，由全概率公式与玻恩规则可得</p>
+<div class="math">$$\begin{aligned}
+P(u)&=\sum_i p_i|\langle u|\psi_i\rangle|^2\\
+&=\sum_i p_i\langle u|\psi_i\rangle\langle\psi_i|u\rangle\\
+&=\langle u|\rho|u\rangle,\qquad
+\rho=\sum_i p_i|\psi_i\rangle\langle\psi_i|.
+\end{aligned}$$</div>
+<p>第二行用到了 $|z|^2=zz^*$。内积取复共轭时，左右两个向量交换位置。第三行把每一项共同的左矢 $\langle u|$ 与右矢 $|u\rangle$ 提到求和号外。留在中间的矩阵只与制备方式有关，称为密度矩阵，记作 $\rho$。外积 $|\psi\rangle\langle\psi|$ 是列向量乘以行向量。它作用于任意矢量 $|v\rangle$ 时给出 $|\psi\rangle\langle\psi|v\rangle$，即沿 $|\psi\rangle$ 的投影。例如，制备 A 对应</p>
+<div class="math">$$|+\rangle\langle+|=\frac12\begin{pmatrix}1\\1\end{pmatrix}\begin{pmatrix}1&1\end{pmatrix}.$$</div>
+<p>制备 B 则将 $|0\rangle\langle0|$ 与 $|1\rangle\langle1|$ 各取一半相加。于是</p>
+<div class="math">$$
+\rho_A=\tfrac12\begin{pmatrix}1&1\\1&1\end{pmatrix},
+\qquad
+\rho_B=\tfrac12\begin{pmatrix}1&0\\0&1\end{pmatrix}.
+$$</div>
+<p>代入 $P(u)=\langle u|\rho|u\rangle$，制备 B 对任意归一化 $|u\rangle$ 都给出 $1/2$，因为 $\rho_B=I/2$，其中 $I$ 是单位矩阵。制备 A 则满足 $\rho_A|+\rangle=|+\rangle$、$\rho_A|-\rangle=0$，所以在 $x$ 基下也呈对角形式。仅凭非对角元是否为零不能判定纯态。</p>
+<h2>纯度判据</h2>
+<p>矩阵的迹 $\operatorname{Tr}$ 是对角元之和。对归一化列向量而言，外积的迹就是各分量模平方之和，等于 $1$，因而 $\operatorname{Tr}\rho=\sum_i p_i=1$。</p>
+<p>密度矩阵是厄米矩阵。根据谱定理，它在自身的正交归一本征基下是对角矩阵，对角元为相应的本征值。若 $|u_j\rangle$ 为其归一化本征矢，则本征值 $\lambda_j=\langle u_j|\rho|u_j\rangle$ 恰为相应测量结果的概率。因此两个本征值均非负，且和为 $1$。</p>
+<p>两种制备都满足迹为一。要区分它们，可以先把矩阵和自身相乘，再取迹。制备 A 的矩阵乘积中，每个位置都是 $1/4+1/4=1/2$，所以平方后矩阵不变。制备 B 的平方只有两个非零对角元，各为 $1/4$。这就给出了两个不同的数：$1$ 和 $1/2$。</p>
+<p>定义纯度为 $\mathcal P=\operatorname{Tr}(\rho^2)$。由于 $\operatorname{Tr}(AB)=\sum_{jk}A_{jk}B_{kj}=\operatorname{Tr}(BA)$，换基时互逆的变换矩阵可在迹内相消，故可在本征基中计算纯度。</p>
+<div class="math">$$\mathcal P=\lambda_1^2+\lambda_2^2=1-2\lambda_1\lambda_2.$$</div>
+<p>当且仅当本征值为 $1$ 和 $0$ 时，纯度等于 $1$。此时密度矩阵就是本征值 $1$ 对应的单个态矢量的投影，描述纯态。两个本征值都非零时，纯度小于 $1$，对应混合态。</p>
+<p>制备 A 满足 $\rho_A^2=\rho_A$，纯度为 $1$。制备 B 满足 $\rho_B^2=I/4$，纯度为 $1/2$。由于 $\mathcal P=1/2+2(\lambda_1-1/2)^2$，这是二能级系统所能达到的最低纯度，故称 B 为最大混合态。</p>
+<h2>同一密度矩阵的不同制备</h2>
+<p>制备 B 在 $z$ 方向的两个本征态之间等概率选择。若改为在 $|+\rangle$ 和 $|-\rangle$ 之间等概率选择，得到</p>
+<div class="math">$$\frac12|+\rangle\langle+|+\frac12|-\rangle\langle-|=\frac14\begin{pmatrix}2&0\\0&2\end{pmatrix}=\frac I2.$$</div>
+<p>两个外积的非对角元大小相同、符号相反，平均后相消。这说明即使知道完整的密度矩阵，也无法唯一还原制备记录。只测量粒子本身，以上两种制备给出的统计结果完全相同。</p>
+<h2>期望值与演化</h2>
+<p>在可观测量 $A$ 的本征基下，密度矩阵的对角元 $\rho_{jj}$ 就是各基矢对应的概率。乘上相应读数再求和，得到</p>
+<div class="math">$$\langle A\rangle=\sum_j a_j\rho_{jj}=\operatorname{Tr}(\rho A).$$</div>
+<p>以第 4 节的粒子束为例，在 $z$ 基下对角元为 $3/4$ 和 $1/4$，因此仍得 $\langle S_z\rangle=\hbar/4$。</p>
+<p>封闭系统中，每个右矢变为 $U|\psi_j\rangle$，对应的左矢变为 $\langle\psi_j|U^\dagger$。将它们代回外积并按原概率相加，得到 $\rho(t)=U(t)\rho(0)U^\dagger(t)$。因此最大混合态在任何幺正演化下都保持不变，因为 $U(I/2)U^\dagger=I/2$。</p>
+<p>对上式使用乘积求导法则。由薛定谔方程，$dU/dt=-iHU/\hbar$，取厄米共轭得 $dU^\dagger/dt=iU^\dagger H/\hbar$。两项合并即得冯诺依曼方程</p>
+<div class="math">$$i\hbar\frac{d\rho}{dt}=H\rho-\rho H=[H,\rho].$$</div>
+<p>当密度矩阵与固定的哈密顿量对易时，密度矩阵保持不变。能量本征态和最大混合态都是这样的例子。</p>
+
+</template>
+<template id="qubit"><h1>量子比特与布洛赫球</h1>
+<p>电子自旋、光子的两个正交偏振态，都可以用来承载一个量子比特（qubit）。从物理系统中选定两个正交归一的态，依次标记为 $|0\rangle$ 和 $|1\rangle$，便规定了计算基。对于自旋，沿用 $S_z$ 的两个本征态作为计算基。</p>
+<h2>从三个测量概率到一个空间点</h2>
+<p>设有许多以相同方式制备的量子比特。把它们分成三组，分别沿 $x,y,z$ 轴测量。每组中正、负两种结果的概率差记为</p>
+<div class="math">$$r_k=P(+k)-P(-k)=2P(+k)-1,\qquad k=x,y,z.$$</div>
+<p>三个实数构成布洛赫向量 $\mathbf r=(r_x,r_y,r_z)$。沿某一轴的分量为 $1$ 表示必得正结果，为 $-1$ 表示必得负结果，为零则表示两种结果等可能。</p>
+<h2>纯态与球面</h2>
+<p>归一化条件 $|\alpha|^2+|\beta|^2=1$ 允许把两个振幅的模写成 $\cos(\theta/2)$ 和 $\sin(\theta/2)$，其中 $0\leq\theta\leq\pi$。略去整体相位后，纯态可写为</p>
+<div class="math">$$|\psi\rangle=\cos\frac{\theta}{2}|0\rangle+e^{i\varphi}\sin\frac{\theta}{2}|1\rangle.$$</div>
+<p>利用<a href="#spin">三个方向的测量基</a>，沿 $x$ 轴的概率差为</p>
+<div class="math">$$r_x=\frac{|\alpha+\beta|^2-|\alpha-\beta|^2}{2}
+=2\operatorname{Re}(\alpha^*\beta).$$</div>
+<p>沿 $y$ 轴的正、负投影振幅为 $(\alpha\mp i\beta)/\sqrt2$，故 $r_y=2\operatorname{Im}(\alpha^*\beta)$。沿 $z$ 轴则有 $r_z=|\alpha|^2-|\beta|^2$。代入角度表示得到</p>
+<div class="math">$$\mathbf r=(\sin\theta\cos\varphi,\ \sin\theta\sin\varphi,\ \cos\theta).$$</div>
+<p>这正是单位球面的球坐标表示。振幅中出现半角，是因为测量概率含有模平方，例如 $\cos^2(\theta/2)-\sin^2(\theta/2)=\cos\theta$。计算基的两个态分别位于北极和南极。</p>
+<h2>赤道上的相位变化</h2>
+<p>固定 $\theta=\pi/2$，两个振幅等模。改变相对相位 $\varphi$，球面上的点便沿赤道移动。由 $P(+k)=(1+r_k)/2$ 得</p>
+<div class="math">$$P(+z)=\frac12,\qquad P(+x)=\frac{1+\cos\varphi}{2}.$$</div>
+<div id="phase-figure"></div>
+<p>当 $\varphi=0$ 时，两个振幅同相，态矢量恰为 $|+\rangle$。当 $\varphi=\pi$ 时，两个振幅在 $|+\rangle$ 方向上的投影相消，测得 $+x$ 的概率降为零。这两个正交态在 $z$ 基下具有相同的概率分布。因此，单一测量基下的概率分布一般不足以确定量子态。</p>
+<h2>球内的点与统计混合</h2>
+<p>按概率混合几种制备时，各方向的测量概率按相同比例加权，布洛赫向量也随之取加权平均。例如以概率 $p$ 制备北极态、以概率 $1-p$ 制备南极态，所得向量为 $(0,0,2p-1)$。当 $p=1/2$ 时，两者的贡献恰好抵消，得到球心。任意球内点都可由同一直径两端的纯态按适当比例混合得到。</p>
+<p>将纯态的外积写成上述三个分量的函数，再利用<a href="#pure">密度矩阵的加权规则</a>，得到适用于纯态和混合态的统一表示</p>
+<div class="math">$$\rho=\frac12\begin{pmatrix}1+r_z&r_x-ir_y\\r_x+ir_y&1-r_z\end{pmatrix}.$$</div>
+<p>矩阵平方后取迹，得到 $\operatorname{Tr}(\rho^2)=(1+|\mathbf r|^2)/2$。因此球面对应纯态，球心对应最大混合态。三个方向的测量概率足以重建单个量子比特的密度矩阵，这一过程称为量子态层析。</p>
+</template>
+<script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script><script src="catalog.js"></script><script src="reader.js"></script></body></html>
