@@ -1,10 +1,11 @@
 <template id="qiskit"><h1>Qiskit 电路与交叉验证</h1>
-<div class="abstract"><strong>摘要</strong><p>用非对称输入检查 Qiskit 与 NumPy 的比特顺序，再比较单比特干涉、传态测量前的联合态和四种修正结果。态矢量等价性检查允许整体相位不同。Q、A、B 分别对应 Qiskit 的 2、1、0 号位，单独翻转 Q 应使命中下标 4 的概率为 1。</p></div>
+<div class="abstract"><strong>摘要</strong><p>将同一批电路在 Qiskit 中按时间顺序搭建，并与前两节的 NumPy 态矢量实现逐项交叉验证：先用非对称输入态对齐两个框架的比特顺序，再依次核对单比特干涉、隐形传态测量前的三比特联合态以及全部四条经典反馈修正路径，其中态矢量等价性检查允许相差一个整体相位。按 Qiskit 的小端位序将 $Q,A,B$ 依次映射为 2、1、0 号位后，单独翻转 $Q$ 应使振幅集中在下标 4（即 $|100\rangle$），对应概率为 $1$。</p></div>
 <h2>用非对称输入检查线序</h2>
-<p>同一条电路可以用 NumPy 逐项乘矩阵，也可以在 Qiskit 中按时间顺序添加门。比较两种表示时，必须先统一数组中各比特的位置。</p>
+<p>同一条量子电路既可以像前两节那样在 NumPy 中通过矩阵乘法逐项展开，也可以在 Qiskit 中按电路从左向右的时间顺序逐门添加。把这两种表示放在一起交叉比对时，动手之前必须先统一数组中各个量子比特的排列顺序，否则即使电路逻辑完全无误，振幅下标也会整体错位。</p>
 
-<p>Qiskit 的态矢量按 $|q_2q_1q_0\rangle$ 排列。约定 Q 对应编号 2，A 对应 1，B 对应 0。于是只翻转 Q 应得到 $|100\rangle$，唯一非零振幅位于下标 4。若用 $|000\rangle$ 或对称贝尔态检查，交换线序可能不改变输出。</p>
+<p>与本书“高位在前”的约定不同，Qiskit 默认采用小端位序，三比特态矢量按 $|q_2q_1q_0\rangle$ 排列，即编号 0 位于最右端的最低位。为了令 Qiskit 态矢量数组与前文 $Q,A,B$（下标 $4q+2a+b$）的排布严格一致，我们在脚本中把 $Q,A,B$ 分别对应到 Qiskit 的 2、1、0 号位。核验这一映射时，务必选用非对称输入：例如从 $|000\rangle$ 出发只对 $Q$ 施加一次 $X$ 门，所得态矢量应精确匹配 $|100\rangle$，唯一非零振幅落在数组下标 4。若误用 $|000\rangle$ 或对称贝尔态做位序检查，即便把高低位完全写反，输出结果也可能毫无察觉地保持不变。</p>
 <h2>逐项核对</h2>
+<p>确认线序一致之后，下面的验证脚本依次完成三组比对：先检验 $S,T$ 门的单比特干涉态矢量，再核对隐形传态测量前的完整三比特态（其中 $Q$ 上的输入态由第 8 节的旋转门序列 <code>ry(pi/3)</code> 接 <code>s</code> 从 $|0\rangle$ 制备），最后按四个测量分支分别构造单比特修正电路并核验复原精度。</p>
 <a href="实验/02/verify.py" download>下载 verify.py</a><pre><code>import numpy as np
 from qiskit import QuantumCircuit
 from qiskit.quantum_info import Statevector
@@ -48,6 +49,6 @@ for k, row in enumerate(state.data.reshape(4, 2)):
     assert out.equiv(Statevector(psi))
     print(m, n, out.data)
 </code></pre>
-<p>脚本先比较单比特复振幅，再比较传态测量前的完整三比特态。若两个归一化向量只差整体相位，内积模平方仍为 1。最后对四个分支分别用 Qiskit 的门执行修正，与最初输入比较。此处在模拟器中按已知读数选取分支，没有向硬件提交任务。</p>
-<p>三个文件放在同一目录。运行环境需要 Python、NumPy 和 Qiskit。前两个脚本仅依赖 NumPy。所有断言的目标值均来自本章手算。</p>
+<p>脚本在每一处断言中都调用了 <code>Statevector.equiv</code>，它检验两个归一化向量是否在相差一个整体相位的意义下等价——因为当两态仅差整体相位时，它们内积的模平方依然严格为 $1$。在传态验证部分，脚本直接从理想态矢量 <code>state.data</code> 中按已知读数 $(m,n)$ 切出四行，核对每行模平方为 $1/4$ 后归一化，再交给 Qiskit 的单比特 <code>correction</code> 电路按先 $X$ 后 $Z$ 演化并与原始输入 <code>psi</code> 比对；整个过程均在本地态矢量模拟器中确定性完成，不涉及向真实硬件提交采样任务。</p>
+<p>运行上述实验时，将 <code>single.py</code>、<code>teleport.py</code> 与 <code>verify.py</code> 三个脚本放在同一目录下即可：前两个脚本仅依赖 Python 与 NumPy，最后一个交叉验证脚本需额外安装 Qiskit。脚本中所有断言的数值基准均直接取自本章前九节的手算推导，通过全部断言即意味着解析推导、NumPy 矩阵模拟与 Qiskit 电路描述三者相互印证、完全一致。</p>
 </template>

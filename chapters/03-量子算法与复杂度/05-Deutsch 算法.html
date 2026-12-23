@@ -1,16 +1,17 @@
 <template id="deutsch"><h1>Deutsch 算法</h1>
-<div class="abstract"><strong>摘要</strong><p>Deutsch 算法用一次相位查询和一次基变换取得两个函数值的异或。四种函数表的振幅演化说明，决定读数的是两项之间的相对符号，整体负号不携带可测信息。单次测量给出 $f(0)\oplus f(1)$，不能据此还原两个函数值。</p></div>
+<div class="abstract"><strong>摘要</strong><p>本节以最简单的单比特判定任务为例，展示量子算法如何结合相位回踢与 Hadamard 干涉提取函数的全局性质：对布尔函数 $f:\{0,1\}\to\{0,1\}$，Deutsch 算法仅需一次相位查询即可确定地读出异或值 $f(0)\oplus f(1)$（即判断 $f$ 是否常值），而无误判的确定性经典算法在最坏情况下必须查询两次。通过对全部四种函数表的末态演化分析，阐明决定测量结果的是两分支之间的相对符号，整体负号不携带可观测信息，因此单次测量不能还原 $f(0)$ 与 $f(1)$ 各自的取值。</p></div>
 <h2>两项函数表的判定问题</h2>
-<p>函数 $f$ 只有两个输入 0 和 1。两次经典读取可以确定整张表，但判定两项是否相同只需要得到 $f(0)\oplus f(1)$。Deutsch 算法将这一位信息编码为两个分支的相对相位。</p>
+<p>上一节的相位回踢把函数值编码进了地址分支的符号之中，接下来需要看到的，是如何通过干涉把这种相对相位转化为可直接测量的比特。Deutsch 算法为此提供了最精炼的原型。考虑一个只有两个合法输入 $0$ 和 $1$ 的单比特布尔函数 $f:\{0,1\}\to\{0,1\}$。经典算法调用两次查询即可完整读出整张函数表，但如果任务并不要求知道 $f(0)$ 与 $f(1)$ 各自等于多少，只要求判断两者是否相等——等价于计算一位全局信息 $f(0)\oplus f(1)$，量子电路便可以在一次查询内给出确定答案。其核心思路正是将两个函数值的异同编码为两分支间的相对相位，再借助 Hadamard 门做干涉读出。</p>
 <figure data-description="|01⟩ → H⊗H → U_f → H(x) → 测量 x" class="quantum"><svg viewBox="0 0 416 140" style="width:416px" role="img" aria-label="矩形 U_f 表示一次联合查询。只测量地址线。"><text x="39" y="44" text-anchor="middle" font-size="17">x  |0⟩</text><path d="M76 38H332" stroke="#305663" stroke-width="2" fill="none"/><path d="M332 36H401M332 40H401" stroke="#ab542f" stroke-width="2" fill="none"/><text x="39" y="108" text-anchor="middle" font-size="17">y  |1⟩</text><path d="M76 102H401" stroke="#305663" stroke-width="2" fill="none"/><rect x="87" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="110" y="44" text-anchor="middle" font-size="17">H</text><rect x="87" y="83" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="110" y="108" text-anchor="middle" font-size="17">H</text><rect x="152" y="17" width="64" height="106" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="184" y="76" text-anchor="middle" font-size="17">U_f</text><rect x="235" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="258" y="44" text-anchor="middle" font-size="17">H</text><rect x="309" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><path d="M318 45a14 14 0 0 1 28 0M332 45l10 -20" stroke="#305663" stroke-width="2" fill="none"/></svg><figcaption>图 3.5　矩形 U_f 表示一次联合查询。只测量地址线。</figcaption></figure>
 <h2>振幅的和与差</h2>
-<p>查询前的联合态是 $|+\rangle|-\rangle$。相位回踢后答案位始终为 $|-\rangle$，省略该因子，地址态为</p>
+<p>如图 3.5 所示，电路从 $|01\rangle$ 出发，先由一层 $H\otimes H$ 将联合态制备为 $|+\rangle|-\rangle$。随后调用一次标准查询门 $U_f$：根据相位回踢机制，答案位始终保持在 $|-\rangle$ 且与地址位分离；略去这一独立的答案位因子后，地址比特的量子态变为</p>
 <div class="math">$$\frac{(-1)^{f(0)}|0\rangle+(-1)^{f(1)}|1\rangle}{\sqrt2}.$$</div>
-<p>记 $s_j=(-1)^{f(j)}$。最后一个 $H$ 将地址变成</p>
+<p>此时若直接测量计算基，得到 $0$ 或 $1$ 的概率均为 $1/2$，尚无法提取任何信息。为此在末端对地址比特再施加一次 Hadamard 门。记两个分支的符号因子为 $s_j=(-1)^{f(j)}$（$j=0,1$），利用 $H|0\rangle=(|0\rangle+|1\rangle)/\sqrt2$ 与 $H|1\rangle=(|0\rangle-|1\rangle)/\sqrt2$，整理系数即得末态</p>
 <div class="math">$$\frac{s_0+s_1}{2}|0\rangle+\frac{s_0-s_1}{2}|1\rangle.$$</div>
-<p>两个符号相同，差为零，必得 0。两个符号相反，和为零，必得 1。读数正好等于两项的异或。</p>
+<p>干涉的作用在这里一目了然：当 $f(0)=f(1)$ 时，两个符号相同（$s_0=s_1$），$|1\rangle$ 的振幅相消为零，$|0\rangle$ 的振幅相长至 $\pm1$，测量必得 $0$；当 $f(0)\ne f(1)$ 时，两个符号相反（$s_0=-s_1$），$|0\rangle$ 的振幅相消为零，$|1\rangle$ 的振幅相长至 $\pm1$，测量必得 $1$。因此，最终读数严格等于 $f(0)\oplus f(1)$。</p>
 <h2>四张输入表</h2>
+<p>将全部四种可能的单比特布尔函数逐一代入，可核对各自的末态与测量读数如下表所示。</p>
 <table><tr><th>f(0)</th><th>f(1)</th><th>末态</th><th>读数</th></tr><tr><td>0</td><td>0</td><td>|0⟩</td><td>0</td></tr><tr><td>0</td><td>1</td><td>|1⟩</td><td>1</td></tr><tr><td>1</td><td>0</td><td>−|1⟩</td><td>1</td></tr><tr><td>1</td><td>1</td><td>−|0⟩</td><td>0</td></tr></table>
-<p>例如 $f(0)=1,f(1)=0$ 时，地址态从 $|+\rangle$ 变成 $-|-\rangle$，再变成 $-|1\rangle$。另一个非常值函数给出 $|1\rangle$。两者只差整体负号，测量无法区分。这正符合问题只要求判断两项是否相同的条件。</p>
-<p>任一确定性经典算法若只读一个位置，另一个位置仍可与它相同或不同。要求无误判时，经典最坏情况需要两次查询，量子电路需要一次。</p>
+<p>以 $f(0)=1,f(1)=0$ 为例，地址态在相位查询后从 $|+\rangle$ 变为 $(-|0\rangle+|1\rangle)/\sqrt2=-|-\rangle$，再经末端 $H$ 映为 $-|1\rangle$；而另一张非常值表 $f(0)=0,f(1)=1$ 对应的末态为 $|1\rangle$。两者仅相差一个整体负号 $-1$，在测量概率上完全不可区分。两张常值表 $|0\rangle$ 与 $-|0\rangle$ 的情形亦然。这从量子力学的相位不可观性直接印证了一个关键事实：Deutsch 算法并非“一次读出了两个函数值”，而是以舍弃个别取值信息为代价，将两次求值的全局关联压缩进单个可测比特之中。</p>
+<p>与经典情形对照，任何确定性经典算法在仅读取一个输入位置之后，另一个位置的值既可能与之相同、也可能与之相反，因此无法排除任一结论。在要求零误判的条件下，经典算法在最坏情形下必须进行两次查询，而量子电路凭借相干干涉将查询次数压缩为一次。</p>
 </template>

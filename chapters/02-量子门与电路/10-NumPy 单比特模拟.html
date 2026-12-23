@@ -1,9 +1,10 @@
 <template id="numpy"><h1>NumPy 单比特模拟</h1>
-<div class="abstract"><strong>摘要</strong><p>用 NumPy 表示复振幅和门矩阵，复现 S 门与 T 门引起的干涉。归一化、理论概率和有限次抽样分别用于检查态矢量、门序与计数波动。输入为 0 时，两个 H 门之间插入 S 或 T，理论上读到 1 的概率分别为 0.5 和约 0.1464。</p></div>
+<div class="abstract"><strong>摘要</strong><p>利用 NumPy 直接存储复振幅与门矩阵，可以数值复现 $S$ 门与 $T$ 门在双 Hadamard 干涉回路中引起的概率变化；其中归一化检验、解析概率比对与有限次抽样分别用于核对态矢量完整性、门序正确性与统计涨落。从 $|0\rangle$ 出发在两个 $H$ 门之间插入 $S$ 门或 $T$ 门时，理论上测得 $1$ 的概率分别为 $0.5$ 和约 $0.1464$。</p></div>
 <h2>矩阵与振幅</h2>
-<p>态矢量模拟直接保存复振幅。下例保留第 3 节的门顺序，从 $|0\rangle$ 出发，分别在两个 Hadamard 门之间插入 $S$ 和 $T$。</p>
+<p>前九节通过手算建立了量子门、多比特电路与隐形传态协议的理论框架。本章最后三节转向编程验证：先用纯 NumPy 实现透明的态矢量模拟，再引入 Qiskit 进行交叉核对，借代码把电路记号、门序和振幅概率逐一落到实处。</p>
+<p>态矢量模拟的核心做法是直接用复数数组保存测量前的量子态，再通过矩阵乘法依次施加各个量子门。下面回到第 3 节的干涉电路，从 $|0\rangle$ 出发，在两个 Hadamard 门之间分别插入 $S=P(\pi/2)$ 与 $T=P(\pi/4)$，检验输出振幅与概率分布是否与手算结果吻合。</p>
 
-<figure data-description="|0⟩ → H → T → H" class="quantum"><svg viewBox="0 0 342 76" style="width:342px" role="img" aria-label="保留测量前的态矢量，由模平方得到精确模型下的概率。"><text x="39" y="44" text-anchor="middle" font-size="17">A  |0⟩</text><path d="M76 38H327" stroke="#305663" stroke-width="2" fill="none"/><rect x="87" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="110" y="44" text-anchor="middle" font-size="17">H</text><rect x="161" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="184" y="44" text-anchor="middle" font-size="17">T</text><rect x="235" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="258" y="44" text-anchor="middle" font-size="17">H</text></svg><figcaption>图 2.18　保留测量前的态矢量，由模平方得到精确模型下的概率。</figcaption></figure>
+<figure data-description="|0⟩ → H → T → H" class="quantum"><svg viewBox="0 0 342 76" style="width:342px" role="img" aria-label="保留测量前的态矢量，由模平方得到精确模型下的概率。"><text x="39" y="44" text-anchor="middle" font-size="17">A  |0⟩</text><path d="M76 38H327" stroke="#305663" stroke-width="2" fill="none"/><rect x="87" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="110" y="44" text-anchor="middle" font-size="17">H</text><rect x="161" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="184" y="44" text-anchor="middle" font-size="17">T</text><rect x="235" y="19" width="46" height="38" rx="6" fill="white" stroke="#087267" stroke-width="2"/><text x="258" y="44" text-anchor="middle" font-size="17">H</text></svg><figcaption>图 2.18　单比特干涉模拟电路：保留测量前的完整态矢量，直接由振幅模平方得到精确模型下的理论概率。</figcaption></figure>
 <a href="实验/02/single.py" download>下载 single.py</a><pre><code>import numpy as np
 
 zero = np.array([1, 0], dtype=complex)
@@ -24,7 +25,7 @@ if __name__ == &quot;__main__&quot;:
         assert np.isclose(p[1], np.sin(phi / 2) ** 2)
         print(p, rng.multinomial(1024, p))
 </code></pre>
-<p>一维数组按 $|0\rangle,|1\rangle$ 排列。表达式中右端的门先作用。对 $T$ 门，理论输出振幅为 $((1+e^{i\pi/4})/2,(1-e^{i\pi/4})/2)$，概率约为 $(0.853553,0.146447)$。对 $S$ 门，两项概率均为 $1/2$。</p>
+<p>代码中一维复数组 <code>zero</code> 按 $(|0\rangle,|1\rangle)$ 的顺序排列，<code>interference(phi)</code> 里的矩阵乘积 <code>H @ phase @ H @ zero</code> 严格对应第 1 节的约定——位于最右端的门最先作用于初态。对照第 3 节的解析公式，当中间插入 $T$ 门（$\varphi=\pi/4$）时，理论输出振幅为 $((1+e^{i\pi/4})/2,(1-e^{i\pi/4})/2)$，模平方给出的概率约为 $(0.853553,0.146447)$；而插入 $S$ 门（$\varphi=\pi/2$）时，两个计算基结果的概率恰好各为 $1/2$。</p>
 <h2>概率与有限次抽样</h2>
-<p>脚本先用内积检查归一化，再从概率分布独立抽取 1,024 次读数。对 $S$ 门，读数 1 的期望次数为 512，标准差为 $\sqrt{1024/4}=16$。模拟计数可以偏离 512，精确态矢量给出的概率仍为 $1/2$。</p>
+<p>在主程序循环中，脚本对每个相位角执行两层检查：首先利用共轭内积 <code>np.vdot(state, state)</code> 验证态矢量保持归一化，并将数值概率 <code>p[1]</code> 与解析式 $\sin^2(\varphi/2)$ 逐项断言比对；随后调用 <code>rng.multinomial(1024, p)</code> 从该精确分布中独立抽取 1,024 次读数，用以模拟真实量子实验的有限次采样计数。以 $S$ 门为例，1,024 次测量中读出 $1$ 的期望次数为 512，二项分布的标准差为 $\sqrt{1024/4}=16$；因此每次模拟得到的抽样计数都会在 512 附近出现合理的统计涨落，但这并不影响底层精确态矢量所给出的理论概率仍严格等于 $1/2$。</p>
 </template>

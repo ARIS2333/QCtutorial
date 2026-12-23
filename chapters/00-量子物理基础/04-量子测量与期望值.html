@@ -1,33 +1,31 @@
 <template id="measure"><h1>量子测量与期望值</h1>
-<div class="abstract"><strong>摘要</strong><p>投影测量用投影长度的平方确定概率。一般测量用测量算符描述结果和状态更新，POVM 保留预测读数所需的信息。自旋测量的算例区分了单次读数、期望值和标准差。</p></div>
+<div class="abstract"><strong>摘要</strong><p>本节将可观测量的谱分解与实验统计结合起来：在理想投影测量中，结果概率由投影矢量的模平方 $p_a=\langle\psi|P_a|\psi\rangle$ 给出，测后态随之归一化更新；对更一般的非理想测量，测量算符 $M_m$ 同时决定读数概率与测后态，而正算符值测度（POVM）$E_m=M_m^\dagger M_m$ 仅保留预测概率所需的信息。通过具体自旋态算例，清晰区分了单次读数、期望值 $\langle A\rangle=\langle\psi|A|\psi\rangle$ 与标准差 $\Delta A$。</p></div>
 <h2>同一制备下的读数分布</h2>
-<p>设一束粒子的自旋态为 $|\psi\rangle=(\sqrt3/2)|0\rangle+(1/2)|1\rangle$。沿 $z$ 轴测量，每次只会得到 $+\hbar/2$ 或 $-\hbar/2$。第一个系数的模平方为 $(\sqrt3/2)^2=3/4$，第二个为 $(1/2)^2=1/4$。每次重新制备相同的态，再测量一次。大量重复后，两个通道的计数之比趋近于 $3:1$。</p>
-
+<p>有了厄米算符与谱分解之后，便能系统地讨论测量的统计结果与状态更新。设一束粒子的自旋态为 $|\psi\rangle=(\sqrt3/2)|0\rangle+(1/2)|1\rangle$，沿 $z$ 轴测量时，单次测量只会给出 $+\hbar/2$ 或 $-\hbar/2$ 两个离散值之一。按玻恩规则，两个系数的模平方分别为 $(\sqrt3/2)^2=3/4$ 与 $(1/2)^2=1/4$；因此，只要每次都重新制备相同的态再做测量，大量重复后两个通道的计数之比便会趋近于 $3:1$。</p>
 <h2>选出一个通道</h2>
-<p>用 $P_0=|0\rangle\langle0|$ 表示选出上通道的投影。投影后的向量 $P_0|\psi\rangle=(\sqrt3/2)|0\rangle$ 长度小于一。长度的平方 $3/4$ 是通过该通道的概率。只考虑通过的粒子时，需要把向量重新归一化：</p>
+<p>为了把“筛选出特定通道”这一物理操作写成算符形式，引入对应上通道的投影算符 $P_0=|0\rangle\langle0|$。将其作用在初态上，得到未归一化的向量 $P_0|\psi\rangle=(\sqrt3/2)|0\rangle$，其模平方 $3/4$ 恰为粒子通过上通道的概率。若后续只考察已经通过该通道的粒子，必须把投影后的向量重新归一化为单位向量：</p>
 <div class="math">$$\frac{P_0|\psi\rangle}{\sqrt{3/4}}=|0\rangle.$$</div>
-<p>投影前的整束粒子中，大约四分之三通过上通道。把范围限定在已经通过的粒子中，沿 $z$ 轴再测，向上的概率就是一。归一化反映的正是这两个统计范围的变化。</p>
-<p>一般地，把同一读数 $a$ 对应的所有正交本征矢的投影相加，得到 $P_a$。理想投影测量中，$p_a=\langle\psi|P_a|\psi\rangle$。当 $p_a>0$ 时，选出这一读数后的态为 $P_a|\psi\rangle/\sqrt{p_a}$。</p>
+<p>这一步归一化并非单纯的代数修饰，而是对应着统计范围的切换：对投影前的整束粒子而言，约有四分之三能进入上通道；一旦将研究对象限定在已经通过上通道的子系综内，紧接着沿 $z$ 轴复测，得到自旋向上的概率就变为 $1$。</p>
+<p>将这一规则推广到一般可观测量（包括本征值简并的情形）：把同一读数 $a$ 对应的全部正交本征矢的投影相加，构成该读数的总投影算符 $P_a$。在理想投影测量下，读数 $a$ 出现的概率为 $p_a=\langle\psi|P_a|\psi\rangle$；只要 $p_a&gt;0$，筛选出该结果后的态矢量便更新为 $P_a|\psi\rangle/\sqrt{p_a}$。</p>
 <h2>大量测量的平均值</h2>
-<p>给每个读数乘上出现概率，再把各项相加，得到期望值。本例中</p>
+<p>单次测量只能读出一个本征值，而对大批相同制备的粒子重复测量后，可以用期望值来概括读数的平均水平，即将每个可能读数乘以其出现概率再求和。对本节开头的自旋态，沿 $z$ 轴测量的期望值为</p>
 <div class="math">$$\langle S_z\rangle=\frac34\frac{\hbar}{2}+\frac14\left(-\frac{\hbar}{2}\right)=\frac{\hbar}{4}.$$</div>
-<p>屏上没有对应 $\hbar/4$ 的第三条束线。这个数描述整批读数的平均。一般情形下，利用谱分解 $A=\sum_a aP_a$ 可得</p>
+<p>屏幕上并不会因此出现一条对应 $\hbar/4$ 的第三条束线，这个数值刻画的是整批实验读数的算术平均。一般地，借助谱分解 $A=\sum_a aP_a$，任意可观测量在态 $|\psi\rangle$ 中的期望值均可简洁地写作夹心形式：</p>
 <div class="math">$$\langle A\rangle=\sum_a a p_a=\langle\psi|A|\psi\rangle.$$</div>
 <h2>读数的分散程度</h2>
-<p>每个读数减去平均值后称为偏差。将偏差平方再取平均得到方差，方差的平方根称为标准差 $\Delta A$。其中 $\langle A^2\rangle$ 表示把每次的读数先平方再平均，$\langle A\rangle^2$ 则是先平均再平方。例如 $+1$ 和 $-1$ 各占一半时，前者为 1，后者为 0。展开偏差的平方，利用概率之和为一，得到</p>
+<p>仅仅知道平均值，尚不足以判断各次读数是紧密聚集在均值附近，还是在较大范围内剧烈涨落。为此，将每次读数与平均值之差称为偏差，把偏差平方的平均值称为方差，方差的算术平方根则称为标准差 $\Delta A$。计算时须注意区分 $\langle A^2\rangle$ 与 $\langle A\rangle^2$：前者是先把每次读数平方再取平均，后者则是先取平均再平方——例如 $+1$ 与 $-1$ 各占一半时，$\langle A^2\rangle=1$，而 $\langle A\rangle^2=0$。展开偏差平方并利用总概率 $\sum_a p_a=1$，便得到方差的常用计算式：</p>
 <div class="math">$$(\Delta A)^2=\sum_a p_a(a-\langle A\rangle)^2=\langle A^2\rangle-\langle A\rangle^2.$$</div>
-<p>这里 $\langle A^2\rangle$ 等于读数平方的平均值，因为 $A^2$ 与 $A$ 有共同的本征基，本征值逐项平方。两个自旋读数的平方都是 $\hbar^2/4$，所以本例的标准差为 $\sqrt{\hbar^2/4-\hbar^2/16}=\sqrt3\,\hbar/4$。若只收集上通道的粒子，再立即测量 $S_z$，所有结果相同，标准差降为零。</p>
-
+<p>之所以能把读数平方的平均值写作 $\langle A^2\rangle$，是因为算符 $A^2$ 与 $A$ 共享同一组本征基，而对应的本征值恰好逐项平方。对 $S_z$ 而言，两个可能读数的平方均为 $\hbar^2/4$，故本例的标准差为 $\sqrt{\hbar^2/4-\hbar^2/16}=\sqrt3\,\hbar/4$。作为对照，若只收集通过上通道的粒子并立即复测 $S_z$，所有读数毫无例外都是 $+\hbar/2$，标准差随之降为零。</p>
 <h2>分辨能力有限的测量</h2>
-<p>理想的自旋分析器能完全区分两个正交基态。若仪器对上态有 90% 的概率亮绿灯，对下态也有 20% 的概率亮绿灯，绿灯就不再对应某一个态的投影。一种实现方式是先测量自旋，再根据读数随机点亮指示灯。</p>
-<p>对输入 $\alpha|0\rangle+\beta|1\rangle$，绿灯概率为 $0.9|\alpha|^2+0.2|\beta|^2$。把两种颜色的条件概率排成对角矩阵，得到</p>
+<p>理想自旋分析器能够以 $100\%$ 的准确率区分两个正交基态，但实际实验装置的分辨能力往往有限。设想一台带红绿指示灯的仪器：输入上态 $|0\rangle$ 时有 $90\%$ 的概率亮绿灯，输入下态 $|1\rangle$ 时也有 $20\%$ 的概率亮绿灯（例如仪器先做一次自旋测量，再按读数以不同概率随机点亮指示灯）。此时，绿灯亮起不再唯一对应某一个基态的投影。</p>
+<p>对一般输入态 $\alpha|0\rangle+\beta|1\rangle$，按条件概率相加可知亮绿灯的总概率为 $0.9|\alpha|^2+0.2|\beta|^2$。若把两种颜色在两个基态下的条件概率排成对角矩阵，即得</p>
 <div class="math">$$E_{\text{绿}}=\begin{pmatrix}0.9&amp;0\\0&amp;0.2\end{pmatrix},\qquad E_{\text{红}}=I-E_{\text{绿}}.$$</div>
-<figure class="plate" data-description="上态亮绿灯的概率为 90%，下态为 20%。其余概率亮红灯。"><svg viewBox="0 0 520 176" role="img" aria-label="上态亮绿灯的概率为 90%，下态为 20%。其余概率亮红灯。"><text x="55" y="54" text-anchor="middle" font-size="17" fill="#164f4b">上态</text><line x1="108" y1="48" x2="414.0" y2="48" stroke="#087267" stroke-width="36"/><text x="261.0" y="53" text-anchor="middle" font-size="17" fill="white">90%</text><line x1="414.0" y1="48" x2="448.0" y2="48" stroke="#b44a28" stroke-width="36"/><text x="431.0" y="53" text-anchor="middle" font-size="17" fill="white">10%</text><text x="55" y="121" text-anchor="middle" font-size="17" fill="#164f4b">下态</text><line x1="108" y1="115" x2="176.0" y2="115" stroke="#087267" stroke-width="36"/><text x="142.0" y="120" text-anchor="middle" font-size="17" fill="white">20%</text><line x1="176.0" y1="115" x2="448.0" y2="115" stroke="#b44a28" stroke-width="36"/><text x="312.0" y="120" text-anchor="middle" font-size="17" fill="white">80%</text><text x="210" y="163" text-anchor="middle" font-size="17" fill="#087267">绿灯</text><text x="350" y="163" text-anchor="middle" font-size="17" fill="#b44a28">红灯</text></svg><figcaption>图 0.3　每行给出同一输入态下的两种指示灯概率。</figcaption></figure>
-<p>本节开头的输入使绿灯概率为 $0.9\times3/4+0.2\times1/4=0.725$。矩阵 $E_{\text{绿}}$ 满足 $E_{\text{绿}}^2\ne E_{\text{绿}}$，所以它不是投影算符。</p>
+<figure class="plate" data-description="上态亮绿灯的概率为 90%，下态为 20%。其余概率亮红灯。"><svg viewBox="0 0 520 176" role="img" aria-label="上态亮绿灯的概率为 90%，下态为 20%。其余概率亮红灯。"><text x="55" y="54" text-anchor="middle" font-size="17" fill="#164f4b">上态</text><line x1="108" y1="48" x2="414.0" y2="48" stroke="#087267" stroke-width="36"/><text x="261.0" y="53" text-anchor="middle" font-size="17" fill="white">90%</text><line x1="414.0" y1="48" x2="448.0" y2="48" stroke="#b44a28" stroke-width="36"/><text x="431.0" y="53" text-anchor="middle" font-size="17" fill="white">10%</text><text x="55" y="121" text-anchor="middle" font-size="17" fill="#164f4b">下态</text><line x1="108" y1="115" x2="176.0" y2="115" stroke="#087267" stroke-width="36"/><text x="142.0" y="120" text-anchor="middle" font-size="17" fill="white">20%</text><line x1="176.0" y1="115" x2="448.0" y2="115" stroke="#b44a28" stroke-width="36"/><text x="312.0" y="120" text-anchor="middle" font-size="17" fill="white">80%</text><text x="210" y="163" text-anchor="middle" font-size="17" fill="#087267">绿灯</text><text x="350" y="163" text-anchor="middle" font-size="17" fill="#b44a28">红灯</text></svg><figcaption>图 0.3　同一输入态下红绿两种指示灯出现的概率分布。</figcaption></figure>
+<p>将本节开头的输入态代入，测得绿灯的概率为 $0.9\times3/4+0.2\times1/4=0.725$。与理想投影算符满足 $P^2=P$ 不同，这里的 $E_{\text{绿}}$ 满足 $E_{\text{绿}}^2\ne E_{\text{绿}}$，可见它已超出了投影测量的框架。</p>
 <h2>读数概率与测量后的态</h2>
-<p>一般测量的每个结果 $m$ 对应一个半正定算符 $E_m$，满足 $\sum_m E_m=I$。这组算符称为正算符值测度（POVM）。概率为 $p_m=\langle\psi|E_m|\psi\rangle$。半正定性保证概率非负，求和条件保证总概率为一。</p>
-<p>若一次具体测量对每个读数只有一个测量算符 $M_m$，则</p>
+<p>为了统一描述这类一般测量，对每个可能读数 $m$ 引入一个半正定算符 $E_m$，并要求所有算符满足完备条件 $\sum_m E_m=I$；这样一组算符称为正算符值测度（POVM）。读数 $m$ 的出现概率仍由夹心式 $p_m=\langle\psi|E_m|\psi\rangle$ 给出：半正定性保证了任意输入态下的概率皆非负，而求和等于单位矩阵则保证了全部结果的概率之和恒为 $1$。</p>
+<p>然而，若不仅想知道各结果的概率，还需跟踪测量后系统的状态，就必须进一步指明具体的测量算符 $M_m$。当每个读数仅对应单个测量算符 $M_m$ 时，POVM 元与测后态由下式联系起来：</p>
 <div class="math">$$E_m=M_m^\dagger M_m,\qquad |\psi_m\rangle=\frac{M_m|\psi\rangle}{\sqrt{p_m}}\quad(p_m&gt;0).$$</div>
-<p>例如另一台仪器可取 $M_{\text{绿}}=\operatorname{diag}(\sqrt{0.9},\sqrt{0.2})$，红灯算符同样取对应的非负平方根。输入 $|+\rangle$ 时绿灯概率为 $0.55$，绿灯对应的态为 $(3|0\rangle+\sqrt2|1\rangle)/\sqrt{11}$。若仪器在亮绿灯后额外施加 $Z$，第二项变号，绿灯概率却完全不变，因为 $Z^\dagger Z=I$。</p>
-<p>因此仅知道 POVM 不能唯一确定测量后的状态。若同一读数合并多个未记录的过程，它可以对应多个测量算符，此时还须对这些过程作统计混合。</p>
+<p>以前述红绿灯概率分布为例，另一台实现同一概率统计的仪器可取 $M_{\text{绿}}=\operatorname{diag}(\sqrt{0.9},\sqrt{0.2})$，红灯算符同样取相应对角元的非负平方根。当输入态为 $|+\rangle$ 时，亮绿灯的概率为 $0.55$，测后态则变为 $(3|0\rangle+\sqrt2|1\rangle)/\sqrt{11}$。但如果仪器在亮绿灯后额外对粒子施加一次 $Z$ 变换，测后态的第二项便会变号，而绿灯概率却丝毫不受影响——因为 $Z^\dagger Z=I$ 使得乘积 $M_{\text{绿}}^\dagger M_{\text{绿}}$ 保持不变。</p>
+<p>由此可见，仅凭 POVM 只能唯一确定各读数的统计概率，却不足以唯一还原测量后的量子态；此外，若同一个宏观读数合并了多种未被记录的微观过程，它便会对应多个测量算符，此时测量后的状态还须对这些过程作统计混合，相关工具将在第 8 节的密度矩阵中引入。</p>
 </template>

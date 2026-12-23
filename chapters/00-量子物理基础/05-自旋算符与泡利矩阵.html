@@ -1,50 +1,47 @@
 <template id="spin"><h1>自旋算符与泡利矩阵</h1>
-<div class="abstract"><strong>摘要</strong><p>以 z 轴自旋本征态为基，由分束概率、相位约定和角动量对易关系确定三个自旋矩阵及其测量基。提出共同因子后得到泡利矩阵，可据此表示任意方向的自旋分量。采用 $S_k=\hbar\sigma_k/2$，沿 $y$ 向上的态为 $(|0\rangle+i|1\rangle)/\sqrt2$。</p></div>
+<div class="abstract"><strong>摘要</strong><p>本节固定 $z$ 轴自旋本征态 $(|0\rangle,|1\rangle)$ 为基底，结合分束概率、相位约定与右手坐标系中的角动量对易关系，依次导出三个自旋算符 $S_z,S_x,S_y$ 及其测量基（其中沿 $y$ 轴向上的本征态为 $(|0\rangle+i|1\rangle)/\sqrt2$），由此表明第 2 节留下的相对相位可在换基测量中被实际区分。提出公共因子 $\hbar/2$ 后得到无量纲的泡利矩阵 $X,Y,Z$（即 $S_k=\hbar\sigma_k/2$），并据此构造沿空间任意方向 $\mathbf n$ 的自旋分量算符。</p></div>
 <h2>从分束结果确定测量基</h2>
-<p>同一束粒子可以沿不同方向接受测量。为了比较这些测量，固定有序基 $(|0\rangle,|1\rangle)$，把三个自旋分量 $S_z,S_x,S_y$ 都写在这组基下。</p>
-
-
-<p>对沿 $x$ 轴自旋向上的粒子测量 $S_z$，得到 $+\hbar/2$ 和 $-\hbar/2$ 的概率均为 $1/2$。根据玻恩规则，该态在 $z$ 基下的两个分量的模均为 $1/\sqrt2$。两个 $z$ 基矢各自的相位可以自由选取。约定它们的相位，使这个态的两个分量都为正实数。沿 $x$ 向下的态必须与它正交，因而可以取</p>
+<p>前几节已经在 $z$ 轴本征态下写出了 $S_z$ 的矩阵，但同一束粒子还可以沿 $x$、$y$ 等其他方向接受测量。为了在同一套坐标中比较不同方向的测量结果，下面固定有序基 $(|0\rangle,|1\rangle)$，将三个自旋分量 $S_z,S_x,S_y$ 全部写在这组基下。</p>
+<p>回忆第 1 节的实验事实：对沿 $x$ 轴自旋向上的粒子测量 $S_z$，得到 $+\hbar/2$ 与 $-\hbar/2$ 的概率各为 $1/2$。按照玻恩规则，该态在 $z$ 基下的两个分量模长必均为 $1/\sqrt2$。由于基底 $|0\rangle$ 与 $|1\rangle$ 各自的相位可以自由约定，不妨选取它们的相位，使沿 $x$ 轴向上的态 $|+\rangle$ 的两个分量均为正实数；而沿 $x$ 轴向下的态 $|-\rangle$ 必须与 $|+\rangle$ 正交，因此在相差一个整体相位的意义下可以取为</p>
 <div class="math">$$|+\rangle=\frac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix},\qquad |-\rangle=\frac1{\sqrt2}\begin{pmatrix}1\\-1\end{pmatrix}.$$</div>
-<p>标签 $j,l$ 对应的两列的内积为 $(1-1)/2=0$。用第 3 节的谱分解，把两个投影分别乘上它们的读数，得到</p>
+<p>容易检验，这两个态矢量的内积为 $(1-1)/2=0$，确实彼此正交。套用第 3 节的谱分解，把两个本征态的投影算符分别乘上各自对应的读数 $\pm\hbar/2$ 并相加，立即可得 $S_x$ 的矩阵：</p>
 <div class="math">$$\begin{aligned}S_x&=\frac{\hbar}{2}(|+\rangle\langle+|-|-\rangle\langle-|)\\
 &=\frac{\hbar}{4}\left[\begin{pmatrix}1&1\\1&1\end{pmatrix}-\begin{pmatrix}1&-1\\-1&1\end{pmatrix}\right]
 =\frac{\hbar}{2}\begin{pmatrix}0&1\\1&0\end{pmatrix}.\end{aligned}$$</div>
-<p>上述相位约定固定了 $S_x$ 的矩阵形式。在同一组基矢下，$S_y$ 的矩阵形式由 $S_z$ 与 $S_x$ 的对易关系确定。</p>
+<p>值得注意的是，一旦上述相位约定固定了 $S_x$ 的矩阵形式，基底的相位自由度便已用尽，剩下的第三个分量 $S_y$ 不能再随意指定，而是完全由 $S_z$ 与 $S_x$ 所满足的角动量对易关系唯一确定。</p>
 <h2>角动量的对易关系</h2>
-<p>记 $[A,B]=AB-BA$。作用于向量时，第一项先做 $B$ 再做 $A$，第二项次序相反。若两种次序总给出相同的结果，就说两个算符对易。</p>
-<p>仅凭 $S_z$ 的两个读数无法推出另外两个分量。还需要自旋作为角动量所满足的物理规律。在右手坐标系中，角动量的对易关系为</p>
+<p>对于任意两个算符 $A$ 与 $B$，定义其对易子为 $[A,B]=AB-BA$。作用于态矢量时，乘积 $AB$ 表示先作用 $B$ 再作用 $A$，而 $BA$ 则将次序颠倒；若无论输入何种向量两种次序都给出相同结果（即 $[A,B]=0$），便称这两个算符对易。</p>
+<p>仅凭 $S_z$ 具有两个离散读数这一点，并不足以从纯数学上推出另外两个横向分量，还必须引入自旋作为角动量所遵循的基本物理规律。在右手坐标系中，角动量的三个分量满足循环对易关系：</p>
 <div class="math">$$[S_x,S_y]=i\hbar S_z,\quad [S_y,S_z]=i\hbar S_x,\quad [S_z,S_x]=i\hbar S_y.$$</div>
-<p>第二个横向分量可以直接从第三条关系求出。将 $S_z$ 和刚求得的 $S_x$ 按两种次序相乘，得到</p>
+<p>借助第三条等式，可以直接由已知的 $S_z$ 与 $S_x$ 算出 $S_y$。将两者按两种相反次序相乘，得到</p>
 <div class="math">$$S_z S_x=\frac{\hbar^2}{4}\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad S_x S_z=-S_z S_x.$$</div>
-<p>所以两者相减等于第一项的两倍。再除以 $i\hbar$，并用 $1/i=-i$，便有</p>
+<p>由此可见 $[S_z,S_x]=S_zS_x-S_xS_z=2S_zS_x$。两端同除以 $i\hbar$ 并利用 $1/i=-i$，便求得 $S_y$ 的矩阵：</p>
 <div class="math">$$S_y=\frac{[S_z,S_x]}{i\hbar}=\frac{\hbar}{2}\begin{pmatrix}0&-i\\i&0\end{pmatrix}.$$</div>
-<p>右上角和左下角互为复共轭，因而 $S_y$ 仍是厄米矩阵。</p>
+<p>矩阵右上角的 $-i$ 与左下角的 $i$ 互为复共轭，说明 $S_y$ 同样满足厄米条件 $S_y^\dagger=S_y$，可以作为合法的可观测量。</p>
 <h2>沿 $x$ 轴的测量基</h2>
-<p>将本征态写为 $a|0\rangle+b|1\rangle$，则本征方程为</p>
+<p>为了熟悉由矩阵反求测量基的一般步骤，也可以直接从 $S_x$ 的矩阵出发求解其本征方程。将待求本征态写作 $a|0\rangle+b|1\rangle$，则 $S_x$ 的本征方程为</p>
 <div class="math">$$\frac{\hbar}{2}\begin{pmatrix}b\\a\end{pmatrix}=\lambda\begin{pmatrix}a\\b\end{pmatrix}.$$</div>
-<p>令 $t=2\lambda/\hbar$。上面一行给出 $b=ta$，下面一行给出 $a=tb$。把前式代入后式，得到 $a=t^2a$。若 $a=0$，则 $b$ 也为零，不能表示归一化的态。因此 $t^2=1$，即 $\lambda^2=\hbar^2/4$。正、负本征值分别对应 $b=a$ 和 $b=-a$。由归一化条件 $|a|^2+|b|^2=1$，选取 $a$ 为正实数，得到</p>
+<p>引入无量纲记号 $t=2\lambda/\hbar$，上述方程组的上下两行分别给出 $b=ta$ 与 $a=tb$，代入消元得 $a=t^2a$。由于 $a=0$ 会迫使 $b=0$，无法构成归一化的非零态矢量，故必有 $t^2=1$，从而 $\lambda^2=\hbar^2/4$。正、负本征值依次对应 $b=a$ 与 $b=-a$；结合归一化条件 $|a|^2+|b|^2=1$ 并取 $a$ 为正实数，便重新得到沿 $x$ 轴的本征值与测量基：</p>
 <div class="math">$$
 \lambda_\pm=\pm\hbar/2,\qquad
 |\pm\rangle=\frac{|0\rangle\pm|1\rangle}{\sqrt2}.
 $$</div>
 <h2>沿 $y$ 轴的测量基</h2>
-<p>设本征矢的两个分量为 $a,b$。列向量在 $S_y$ 的作用下满足</p>
+<p>采用完全相同的步骤求解 $S_y$ 的本征问题。设本征矢的两个分量为 $a,b$，列向量在 $S_y$ 作用下的本征方程写作</p>
 <div class="math">$$\frac{\hbar}{2}\begin{pmatrix}-ib\\ia\end{pmatrix}=\lambda\begin{pmatrix}a\\b\end{pmatrix}.$$</div>
-<p>令 $t=2\lambda/\hbar$，则 $-ib=ta$、$ia=tb$。将第一式写成 $b=ita$，代入第二式得 $t^2=1$。因此本征值仍为 $\pm\hbar/2$，但相应的分量关系为 $b=\pm ia$。归一化后得到</p>
+<p>仍令 $t=2\lambda/\hbar$，得到 $-ib=ta$ 与 $ia=tb$；由第一式解出 $b=ita$ 后代入第二式，同样得出 $t^2=1$。因此沿 $y$ 轴的测量读数依然是 $\pm\hbar/2$，但两分量之间的相位关系变为 $b=\pm ia$，归一化后即得 $y$ 轴测量基：</p>
 <div class="math">$$|\pm y\rangle=\frac{|0\rangle\pm i|1\rangle}{\sqrt2}.$$</div>
-<p>两个方向的正本征态 $|+\rangle$ 和 $|+y\rangle$ 在 $z$ 基中的相对相位分别为 $0$ 和 $\pi/2$。对第 2 节的等幅叠加态，取左矢时 $i$ 变成 $-i$，因此</p>
+<p>至此，第 2 节末尾提出的相对相位问题有了明确的实验解答：沿 $x$ 轴和 $y$ 轴向上的本征态 $|+\rangle$ 与 $|+y\rangle$ 在 $z$ 基下具有完全相同的分量模长，差别仅在于相对相位分别为 $0$ 和 $\pi/2$。将第 2 节的等幅叠加态 $(|0\rangle+e^{i\varphi}|1\rangle)/\sqrt2$ 分别投影到这两个基矢上——注意取左矢 $\langle+y|$ 时虚数单位 $i$ 会变为 $-i$——便得到</p>
 <div class="math">$$\begin{aligned}
 P(+x)&=\left|\frac{1+e^{i\varphi}}2\right|^2=\frac{1+\cos\varphi}2,\\
 P(+y)&=\left|\frac{1-ie^{i\varphi}}2\right|^2=\frac{1+\sin\varphi}2.
 \end{aligned}$$</div>
-<p>例如 $\varphi=\pi/2$ 时，沿 $z$ 和 $x$ 轴测量均得到各半的概率，沿 $y$ 轴却必定得到 $+\hbar/2$。这给出了相对相位可由测量区分的具体例子。</p>
+<p>例如当 $\varphi=\pi/2$ 时，沿 $z$ 轴与 $x$ 轴测量得到的正负概率都各占一半，但改沿 $y$ 轴测量却必然以 $100\%$ 的概率读出 $+\hbar/2$。这一算例清楚地表明，相对相位并非可有可无的数学冗余，而是可以通过更换测量基在实验中明确区分的物理量。</p>
 <h2>泡利矩阵与任意方向的自旋</h2>
-<p>从三个自旋矩阵中提出共同的 $\hbar/2$，剩下的无量纲矩阵称为泡利矩阵，记为 $\sigma_x,\sigma_y,\sigma_z$，也常写作 $X,Y,Z$。</p>
+<p>从三个自旋算符矩阵中提出公共的量纲因子 $\hbar/2$，剩下的三个无量纲矩阵称为泡利矩阵，在物理中常记为 $\sigma_x,\sigma_y,\sigma_z$，在量子计算中也习惯直接写作 $X,Y,Z$：</p>
 <div class="math">$$X=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad Y=\begin{pmatrix}0&-i\\i&0\end{pmatrix},\quad Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.$$</div>
-<p>直接相乘可得 $X^2=Y^2=Z^2=I$，且 $XY=iZ$、$YX=-iZ$。循环替换 $X,Y,Z$ 仍成立。</p>
-<p>若分析器沿单位向量 $\mathbf n=(n_x,n_y,n_z)$ 放置，测量的是自旋在该方向的分量</p>
+<p>直接进行矩阵乘法即可验证它们具有极为简洁的代数性质：$X^2=Y^2=Z^2=I$，且 $XY=iZ$、$YX=-iZ$，对 $X,Y,Z$ 作循环替换后各关系式依然成立。</p>
+<p>借助泡利矩阵，还能方便地写出沿空间任意方向的自旋算符。若将分析器沿单位向量 $\mathbf n=(n_x,n_y,n_z)$ 摆放，所测量的便是自旋在该方向上的分量：</p>
 <div class="math">$$S_{\mathbf n}=n_xS_x+n_yS_y+n_zS_z=\frac{\hbar}{2}\mathbf n\cdot\boldsymbol\sigma.$$</div>
-<p>例如从 $z$ 轴向 $x$ 轴倾斜 $45^\circ$ 时，$S_{\mathbf n}=(S_z+S_x)/\sqrt2$。平方时交叉项因 $ZX+XZ=0$ 消失，仍有 $S_{\mathbf n}^2=\hbar^2 I/4$。</p>
-
+<p>以从 $z$ 轴向 $x$ 轴倾斜 $45^\circ$ 的方向为例，此时 $S_{\mathbf n}=(S_z+S_x)/\sqrt2$。计算其平方时，交叉项恰好因 $ZX+XZ=0$ 而相互抵消，从而仍有 $S_{\mathbf n}^2=\hbar^2 I/4$，这从代数上保证了沿该倾斜方向测得的自旋读数依然只能是 $\pm\hbar/2$。</p>
 </template>

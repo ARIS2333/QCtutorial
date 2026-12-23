@@ -1,18 +1,19 @@
 <template id="block"><h1>分块编码（Block Encoding）</h1>
-<div class="abstract"><strong>摘要</strong><p>引入辅助比特后，非幺正矩阵可以作为较大幺正矩阵的一个分块出现。四阶矩阵的算例说明如何读取目标分支、计算成功概率，以及组合两个分块编码时独立辅助位的作用。辅助位以 0 输入并投影回 0 时，数据位上的有效变换为 $A/\alpha$，成功概率是该分支的长度平方。</p></div>
-<h2>从一个输出分支读取矩阵</h2>
-<p>矩阵 $B=\operatorname{diag}(1,1/2)$ 把 $|1\rangle$ 的长度缩短一半，不能单独作为幺正门。增加一个辅助比特，便可以将缩短的部分与另一个输出通道联系起来，使整体保持归一化。</p>
-
-<p>令辅助位排在数据位之前。若幺正矩阵 $U$ 满足</p>
+<div class="abstract"><strong>摘要</strong><p>分块编码（Block Encoding）把 HHL 中借辅助比特实现非幺正变换的技巧提炼为统一的矩阵表示：在更大的希尔伯特空间中构造幺正算符 $U$，使其满足 $(\langle0|\otimes I)U(|0\rangle\otimes I)=A/\alpha$（$\alpha&gt;0$ 不小于 $A$ 的最大奇异值），从而当辅助位以 $|0\rangle$ 输入并投影回 $|0\rangle$ 时，数据位上的有效作用恰好为 $A/\alpha$，成功概率等于该分支的长度平方。通过 $B=\operatorname{diag}(1,1/2)$ 的四阶幺正嵌入算例，可见其作用在 $|0\rangle|+\rangle$ 上以概率 $5/8$ 给出条件态 $(2|0\rangle+|1\rangle)/\sqrt5$；此外，串联两个分块编码以实现矩阵乘积 $BA/(\alpha\beta)$ 时，必须各自使用独立的辅助寄存器，以防前一步的失败振幅重新泄漏回目标通道。</p></div>
+<h2>从一个输出分支读取非幺正矩阵</h2>
+<p>在上一节的 HHL 算法中，为了对态矢量实施非幺正的逆矩阵加权，我们借助了一个辅助标志比特，把无法被目标通道吸收的“多余振幅”分流到辅助位的另一正交状态中，从而让整条线路依然保持幺正。将这一思路抽象出来，便得到现代量子线性代数与量子模拟中最核心的接口——分块编码（block encoding）。</p>
+<p>以一个最简单的非幺正算符 $B=\operatorname{diag}(1,1/2)$ 为例：它保持 $|0\rangle$ 不变，却将 $|1\rangle$ 的模长缩短一半，破坏了态矢量的归一化，因此不可能单独作为单比特幺正门来实现。但只要在数据比特旁增加一个辅助比特，把缩短 $|1\rangle$ 时“损失”的振幅转入辅助位等于 $1$ 的正交通道，总概率便能守恒，非幺正矩阵 $B$ 也就自然地作为更大幺正矩阵的一个子块被嵌入到了量子电路之中。</p>
+<p>为统一记号，约定辅助寄存器排在数据寄存器之前。若一个作用于联合空间的幺正矩阵 $U$ 满足</p>
 <div class="math">$$(\langle0|\otimes I)U(|0\rangle\otimes I)=A/\alpha,$$</div>
-<p>则称 $U$ 是 $A$ 的一个精确分块编码，$\alpha&gt;0$ 为缩放因子。右边的 $|0\rangle$ 选中输入的前半列，左边的 $\langle0|$ 选中输出的前半行。留下的就是左上角分块。由于投影不能增加长度，$\alpha$ 至少为 $A$ 的最大奇异值。</p>
-<h2>一个完整的四阶矩阵</h2>
-<p>取 $\alpha=1$，$A=B$。当数据位为 0，辅助位保持不变；数据位为 1 时，辅助位绕 $y$ 轴旋转 $2\pi/3$。由半角公式得到</p>
+<p>则称 $U$ 是矩阵 $A$ 的一个精确分块编码，其中常数 $\alpha&gt;0$ 称为缩放因子。在按辅助位分块的矩阵视角下，这一定义十分直观：右侧的 $|0\rangle\otimes I$ 选取了 $U$ 对应“输入辅助位为 $0$”的前半部分列（即左半列块），左侧的 $\langle0|\otimes I$ 则进一步选取对应“输出辅助位为 $0$”的前半部分行（即上半行块），两者交集留下的恰好就是 $U$ 的左上角分块 $A/\alpha$。由于幺正变换保持向量长度不变，而正交投影只能缩短或保持长度、绝不能拉长向量，故对任意单位输入态 $|\phi\rangle$ 必有 $\|(A/\alpha)|\phi\rangle\|\le 1$；这意味着缩放因子 $\alpha$ 至少要大于或等于 $A$ 的最大奇异值（即算符谱范数）。</p>
+<h2>四阶幺正矩阵的显式构造</h2>
+<p>现在将上述定义具体落到 $A=B=\operatorname{diag}(1,1/2)$ 上，其最大奇异值为 $1$，故可取最小的缩放因子 $\alpha=1$。要构造左上角分块恰好为 $\operatorname{diag}(1,1/2)$ 的四阶幺正矩阵 $U$，只需用数据位反向控制辅助位的旋转：当数据位为 $|0\rangle$ 时，辅助位保持不变（对应左上角元素 $1$）；当数据位为 $|1\rangle$ 时，对辅助位施加绕 $y$ 轴转角为 $2\pi/3$ 的旋转门 $R_y(2\pi/3)$。由半角公式 $\cos(\pi/3)=1/2$ 与 $\sin(\pi/3)=\sqrt3/2$，按“辅助位、数据位”的基序 $|00\rangle,|01\rangle,|10\rangle,|11\rangle$ 写出完整的四阶幺正矩阵为</p>
 <div class="math">$$U=\begin{pmatrix}1&amp;0&amp;0&amp;0\\0&amp;1/2&amp;0&amp;-\sqrt3/2\\0&amp;0&amp;1&amp;0\\0&amp;\sqrt3/2&amp;0&amp;1/2\end{pmatrix}.$$</div>
 <figure data-description="左上块为 diag(1,1/2)，左下块为 diag(0,√3/2)。" class="plate"><svg viewBox="0 0 540 226" role="img" aria-label="绿色分块是目标矩阵。第一列分块对应辅助位初始为 0，橙色分块接收剩余振幅。"><rect x="163" y="6" width="162" height="101" fill="#b9e4d9" rx="4"/><rect x="163" y="112" width="162" height="101" fill="#f7decd" rx="4"/><text x="90" y="60" font-size="16" text-anchor="middle">辅助位 0</text><text x="90" y="169" font-size="16" text-anchor="middle">辅助位 1</text><text x="205" y="39" font-size="16" text-anchor="middle">1</text><text x="285" y="39" font-size="16" text-anchor="middle">0</text><text x="365" y="39" font-size="16" text-anchor="middle">0</text><text x="445" y="39" font-size="16" text-anchor="middle">0</text><text x="205" y="91" font-size="16" text-anchor="middle">0</text><text x="285" y="91" font-size="16" text-anchor="middle">1/2</text><text x="365" y="91" font-size="16" text-anchor="middle">0</text><text x="445" y="91" font-size="16" text-anchor="middle">−√3/2</text><text x="205" y="143" font-size="16" text-anchor="middle">0</text><text x="285" y="143" font-size="16" text-anchor="middle">0</text><text x="365" y="143" font-size="16" text-anchor="middle">1</text><text x="445" y="143" font-size="16" text-anchor="middle">0</text><text x="205" y="195" font-size="16" text-anchor="middle">0</text><text x="285" y="195" font-size="16" text-anchor="middle">√3/2</text><text x="365" y="195" font-size="16" text-anchor="middle">0</text><text x="445" y="195" font-size="16" text-anchor="middle">1/2</text></svg><figcaption>图 3.16　绿色分块是目标矩阵。第一列分块对应辅助位初始为 0，橙色分块接收剩余振幅。</figcaption></figure>
-<p>输入 $|0\rangle|+\rangle$ 时，输出为</p>
+<p>对照图 3.16 的分块结构，将辅助位初始化为 $|0\rangle$、数据位制备为 $|+\rangle$，即输入 $|0\rangle|+\rangle=(|00\rangle+|01\rangle)/\sqrt2$。经 $U$ 作用后，$|00\rangle$ 留在 $|00\rangle$，而 $|01\rangle$ 被旋转为 $\frac12|01\rangle+\frac{\sqrt3}{2}|11\rangle$，整体输出态为</p>
 <div class="math">$$|0\rangle\frac{|0\rangle+|1\rangle/2}{\sqrt2}+|1\rangle\frac{\sqrt3}{2\sqrt2}|1\rangle.$$</div>
-<p>辅助位为 0 的概率为 $5/8$，条件数据态为 $(2|0\rangle+|1\rangle)/\sqrt5$。这和<a href="#hhl">第 15 节的条件输出</a>相同，因为此处直接给出了那道题的逆矩阵。一般问题中，获得逆矩阵的分块编码本身就需要计算。</p>
-<h2>组合两个分块</h2>
-<p>若两个电路分别编码 $A/\alpha$ 和 $B/\beta$，用两组独立辅助位先执行前者再执行后者。第二个电路不接触第一组辅助位，因此第一组的失败分支无法回到全零。最后同时投影到全零得到 $BA/(\alpha\beta)$。若复用同一个辅助位，失败分支可能重新进入目标通道，不能直接将左上角分块相乘。</p>
+<p>测量辅助比特得到 $0$ 的成功概率等于目标分支的长度平方 $(1+1/4)/2=5/8$，归一化后的条件数据态为 $(2|0\rangle+|1\rangle)/\sqrt5$，而其余 $3/8$ 的概率则由左下角橙色分块送入了辅助位为 $1$ 的分支。这一结果与<a href="#hhl">第 15 节的条件输出</a>完全一致，因为本节的矩阵 $B$ 正是上一节 $A=\operatorname{diag}(1,2)$ 的逆矩阵 $A^{-1}$。不过必须清醒区分两者：这里看似一步到位，是因为我们事先直接给出了 $A^{-1}$ 的矩阵元素来构造分块编码；在一般的高维线性系统问题中，已知的只是原矩阵 $A$（或其分块编码），如何高效地从 $A$ 的分块编码构造出 $A^{-1}$ 或其他矩阵函数的分块编码，本身就是需要动用量子算法去完成的核心计算任务。</p>
+<h2>组合两个分块编码：为何必须独立使用辅助位</h2>
+<p>分块编码的真正威力在于模块化组合——例如连续实施两次线性变换，求取乘积矩阵 $BA/(\alpha\beta)$ 的分块编码。假设已有幺正电路 $U_A$ 与 $U_B$ 分别分块编码了 $A/\alpha$ 与 $B/\beta$，直观上或许会想在同一个辅助寄存器上依次执行 $U_A$ 和 $U_B$，但这其实会导致错误。将两个分块矩阵直接相乘便能看出破绽：记 $U_A=\begin{pmatrix}A/\alpha &amp; * \\ C_A &amp; *\end{pmatrix}$ 与 $U_B=\begin{pmatrix}B/\beta &amp; D_B \\ * &amp; *\end{pmatrix}$，如果共用同一个辅助寄存器，乘积 $U_B U_A$ 的左上角分块将是 $(B/\beta)(A/\alpha)+D_B C_A$。多出来的交叉项 $D_B C_A$ 物理意义十分明确：第一步进入失败通道（辅助位变为非零状态）的振幅 $C_A$，会在第二步经由右上角分块 $D_B$ 重新泄漏回辅助位为 $|0\rangle$ 的目标通道，从而污染真正想要的矩阵乘积。</p>
+<p>正确的组合方式是为两次分块编码分配两组彼此独立的辅助寄存器，先在“第一组辅助位 + 数据位”上执行 $U_A$，再在“第二组辅助位 + 数据位”上执行 $U_B$。由于第二个电路完全不接触第一组辅助位，第一步进入失败分支的振幅便永远被隔离在第一组辅助位的非零子空间中，绝无可能再折返到全零状态。最终同时把两组辅助寄存器投影到全零态 $|0\rangle|0\rangle$，数据寄存器上留下的有效算符便是纯粹的乘积 $BA/(\alpha\beta)$，其缩放因子也随之相乘为 $\alpha\beta$。这种以独立辅助位隔离失败分支、在扩大空间中实现非幺正矩阵加乘与多项式变换的框架，不仅统一了线性方程求解的思路，也为下一章的哈密顿量模拟与多体量子算法奠定了基础。</p>
 </template>

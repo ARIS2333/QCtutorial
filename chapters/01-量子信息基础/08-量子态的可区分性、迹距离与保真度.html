@@ -1,31 +1,29 @@
 <template id="distance"><h1>量子态的可区分性、迹距离与保真度</h1>
-<div class="abstract"><strong>摘要</strong><p>等先验下，迹距离 D 决定单次最优判别成功率 $(1+D)/2$。用第 00 章的二结果 POVM 推导最优测量，并以两种混合态和布洛赫球上的两个纯态区分迹距离与平方形式的保真度。</p></div>
+<div class="abstract"><strong>摘要</strong><p>本节研究等先验条件下对两个已知量子态 $\rho,\sigma$ 进行单次判别的极限问题：借助第 00 章的二结果 POVM 推导最优测量，证明最高判别成功率为 $P_{\rm opt}=(1+D)/2$，其中迹距离 $D(\rho,\sigma)=\tfrac12\operatorname{Tr}|\rho-\sigma|$ 在单比特布洛赫球中等于两点间弦长的一半。文末进一步引入平方形式的保真度 $F(\rho,\sigma)=(\operatorname{Tr}\sqrt{\sqrt\rho\,\sigma\sqrt\rho})^2$，并以对角混合态与布洛赫球上的纯态算例辨析二者的数值表现与物理侧重。</p></div>
 <h2>测量结果的概率差</h2>
-<p>一台装置以相等概率制备 $\rho$ 或 $\sigma$。每次只交付一个样本，测量者根据一次测量判断制备了哪一个态。即使两种制备都准确已知，判断成功率也可能达不到一。</p>
-
-<p>对任一测量，记两种制备得到结果 $k$ 的概率为 $p_k,q_k$。若 $p_k>q_k$，出现该结果时猜 $\rho$ 更有利。逐项选择概率较大者，成功率为</p>
+<p>前面几节围绕单个复合态的结构与纠缠展开讨论；而在量子通信、算法输出验证与噪声评估中，另一类基础问题频繁出现：两个量子态究竟有多“接近”，实验上又能在多大程度上把它们区分开？设想一台装置以相等的先验概率制备 $\rho$ 或 $\sigma$，每次仅向测量者交付一个样本，要求凭借单次测量判断样本究竟来自哪一种制备。即便两种制备方式都准确已知，只要两态并非正交，单次判断的成功率在原则上就无法达到 $1$。</p>
+<p>先固定某一种具体测量方案，记制备 $\rho$ 与 $\sigma$ 时测得结果 $k$ 的概率分别为 $p_k$ 和 $q_k$。一旦观测到结果 $k$，若 $p_k&gt;q_k$，猜测样品为 $\rho$ 显然更为有利；反之则猜 $\sigma$。对每个结果都按较大概率作出决策，利用恒等式 $\max(p_k,q_k)=(p_k+q_k+|p_k-q_k|)/2$ 并对全部结果求和，即得该测量下的判别成功率：</p>
 <div class="math">$$P_{\rm succ}=\frac12\sum_k\max(p_k,q_k)=\frac12\left(1+\frac12\sum_k|p_k-q_k|\right).$$</div>
-<p>如果两种分布完全相同，成功率只有 $1/2$。若它们没有共同的可能结果，就能完全区分。</p>
-<h2> 一次读数的判断规则</h2>
-<p>设两台制备装置输出的态分别为 $\rho=\operatorname{diag}(0.9,0.1)$ 和 $\sigma=\operatorname{diag}(0.4,0.6)$。每次随机选一台，两台被选中的机会相同。沿 $z$ 测量，读到 0 时判断为 $\rho$，读到 1 时判断为 $\sigma$。</p>
-<p>若样本来自第一台，判断正确的概率为 $0.9$。若来自第二台，正确率为 $0.6$。合并两种情况得到 $P_{\rm succ}=(0.9+0.6)/2=0.75$。</p>
+<p>这一表达的边界情况一目了然：若两种制备在当前测量下产生完全相同的概率分布，成功率便退化为瞎猜的 $1/2$；而若两套分布的可能结果互不重叠，总变差距离达到 $1$，两态便可被无误区分。</p>
+<h2>一次读数的判断规则</h2>
+<p>通过一个简单的混合态例子即可直观感受上述公式。设两台制备装置分别输出对角混合态 $\rho=\operatorname{diag}(0.9,0.1)$ 与 $\sigma=\operatorname{diag}(0.4,0.6)$，每次以等概率随机选定一台交付样本。若沿 $z$ 轴测量并采用“读到 $0$ 判为 $\rho$、读到 $1$ 判为 $\sigma$”的规则，那么当样本来自第一台装置时判对的概率为 $0.9$，来自第二台时判对的概率为 $0.6$，合起来平均成功率为 $P_{\rm succ}=(0.9+0.6)/2=0.75$。一个紧随其后的问题是：换用其他方向的测量，有没有可能把正确率提得更高？</p>
 <h2>迹距离与最优测量</h2>
-<p>对厄米矩阵 $\Delta=\rho-\sigma$，记其本征值为 $d_j$。迹距离定义为</p>
-<div class="math">$$D(\rho,\sigma)=\tfrac12\operatorname{Tr}|\Delta|=\tfrac12\sum_j|d_j|.$$</div>
-<p>这里 $|\Delta|$ 在本征基中将每个本征值替换为绝对值。由于 $\operatorname{Tr}\Delta=0$，正本征值之和恰好等于 $D$。</p>
-<p>把所有猜 $\rho$ 的结果合并，记相应测量算符为 $M$。依据<a href="#measure">一般测量与 POVM</a>，二结果测量可用 $M$ 和 $I-M$ 表示，两者均为半正定矩阵，即本征值非负。猜 $\rho$ 的概率为 $\operatorname{Tr}(M\rho)$ 或 $\operatorname{Tr}(M\sigma)$。等先验下的成功率为</p>
-<div class="math">$$P_{\rm succ}=\tfrac12[1+\operatorname{Tr}(M\Delta)].$$</div>
-<p>在 $\Delta$ 的本征基中，$\operatorname{Tr}(M\Delta)=\sum_j d_j M_{jj}$，其中 $0\le M_{jj}\le1$。取正本征值方向上的投影，正项全部保留、负项全部舍去，达到最大值。因此 $P_{\rm opt}=(1+D)/2$。</p>
-<p>对上例，$\Delta=\operatorname{diag}(0.5,-0.5)$，正本征值对应 $|0\rangle$。因此 $M=|0\rangle\langle0|$，恰好对应读到 0 时选择第一台装置。迹距离为 $(|0.5|+|-0.5|)/2=0.5$，最优成功率为 $(1+0.5)/2=0.75$。换测量方向也无法提高正确率。</p>
+<p>要回答这一问题，需要遍历所有物理允许的测量方案，寻找能使成功率最大化的极限值。为此先考察差矩阵 $\Delta=\rho-\sigma$：它是一个厄米矩阵，记其全部实本征值为 $d_j$，定义两态之间的迹距离（trace distance）为</p>
+<div class="math">$$D(\rho,\sigma)=\tfrac12\operatorname{Tr}|\Delta|=\tfrac12\sum_j|d_j|,$$</div>
+<p>其中算符绝对值 $|\Delta|$ 是指在 $\Delta$ 的本征基中把每个本征值替换为其绝对值。因为 $\operatorname{Tr}\rho=\operatorname{Tr}\sigma=1$，必然有 $\operatorname{Tr}\Delta=\sum_j d_j=0$，即正本征值之和与负本征值的绝对值之和相等，所以所有正本征值之和恰好等于迹距离 $D$。</p>
+<p>现在考察任意测量方案下的判别过程：可以把所有使观察者猜 $\rho$ 的结果合并为一个总结果，记相应的测量算符为 $M$。依据<a href="#measure">一般测量与 POVM</a>，这种二结果测量可由一对半正定算符 $M$ 与 $I-M$（二者本征值均非负）完整刻画。制备 $\rho$ 或 $\sigma$ 时猜中 $\rho$ 的概率分别为 $\operatorname{Tr}(M\rho)$ 和 $\operatorname{Tr}(M\sigma)$，于是等先验下的总成功率为</p>
+<div class="math">$$P_{\rm succ}=\tfrac12\bigl[\operatorname{Tr}(M\rho)+\operatorname{Tr}((I-M)\sigma)\bigr]=\tfrac12[1+\operatorname{Tr}(M\Delta)].$$</div>
+<p>在 $\Delta$ 的本征基中展开这一迹，有 $\operatorname{Tr}(M\Delta)=\sum_j d_j M_{jj}$。由于 $M$ 与 $I-M$ 均半正定，每个对角元都受限于 $0\le M_{jj}\le1$。显然，为了让求和尽可能大，最优选择是在 $d_j&gt;0$ 的方向上取 $M_{jj}=1$、在 $d_j&lt;0$ 的方向上取 $M_{jj}=0$——也就是说，最优测量正是向 $\Delta$ 的正本征子空间做投影，把正项全部保留而负项全部舍去。由此便得到等先验单次态判别的最高成功率 $P_{\rm opt}=(1+D)/2$。</p>
+<p>回到上一小节的两台装置，差矩阵为 $\Delta=\operatorname{diag}(0.5,-0.5)$，唯一的正本征值对应 $|0\rangle$，因此最优测量算符恰为 $M=|0\rangle\langle0|$，与“读到 $0$ 选第一台”的直观规则分毫不差。此时迹距离为 $D=(|0.5|+|-0.5|)/2=0.5$，最优成功率为 $(1+0.5)/2=0.75$，这便严格证明了换用任何其他测量方向都无法突破 $75\%$ 的上限。</p>
 <h2>单比特的几何图像</h2>
-<p>由第 1 节的布洛赫表示，$\Delta=(\mathbf r-\mathbf s)\cdot\boldsymbol\sigma/2$。泡利矩阵的反对易关系给出 $\Delta^2=|\mathbf r-\mathbf s|^2 I/4$。两个本征值互为相反数，故迹距离等于两点间弦长的一半。</p>
-<figure data-description="两点夹角为 θ 时，迹距离为 sin(θ/2)。" class="plate"><svg viewBox="0 0 520 272" role="img" aria-label="布洛赫球的 xz 截面。两点重合时无法区分，对径时可完全区分。"><line x1="38" y1="144" x2="268" y2="144" stroke="#87aaa5" stroke-width="2"/><line x1="153" y1="29" x2="153" y2="259" stroke="#87aaa5" stroke-width="2"/><text x="280" y="149" text-anchor="middle" fill="#234843" font-size="18">x</text><text x="153" y="24" text-anchor="middle" fill="#234843" font-size="18">z</text><circle cx="153" cy="144" r="100" fill="none" stroke="#82aaa5"/><circle cx="153" cy="44" r="6" fill="#087267" /><text x="121" y="64" text-anchor="middle" fill="#234843" font-size="18">|0⟩</text><line id="chord" x1="153" y1="44" x2="253" y2="144" stroke="#c45b32" stroke-width="3"/><circle cx="253" cy="144" r="6" fill="#c45b32" id="stateDot"/><text x="390" y="102" text-anchor="middle" fill="#087267" font-size="18">绿色　固定态</text><text x="390" y="144" text-anchor="middle" fill="#c45b32" font-size="18">橙色　比较态</text><text x="390" y="192" text-anchor="middle" fill="#234843" font-size="18">弦长 = 2D</text></svg><label>两向量夹角<input type="range" min="0" max="180" value="90" id="separation"></label><output class="values" for="separation"></output><figcaption>图 1.9　布洛赫球的 xz 截面。两点重合时无法区分，对径时可完全区分。</figcaption></figure>
-<p>对 $|0\rangle$ 与 $|+\rangle$，沿 $z$ 测量时，结果为 0 就猜前者，为 1 就猜后者，成功率为 $3/4$。沿 $(\hat z-\hat x)/\sqrt2$ 测量则达到 $(1+1/\sqrt2)/2\approx85.4\%$。</p>
+<p>对于单个量子比特，迹距离在布洛赫球上有着异常简洁的几何解释。将第 1 节的密度矩阵表示代入 $\Delta=\rho-\sigma$，得 $\Delta=(\mathbf r-\mathbf s)\cdot\boldsymbol\sigma/2$。利用泡利矩阵的反对易关系直接平方，可得 $\Delta^2=|\mathbf r-\mathbf s|^2 I/4$，说明 $\Delta$ 的两个本征值互为相反数 $\pm|\mathbf r-\mathbf s|/2$。代回定义立即发现：两个单比特态之间的迹距离恰好等于它们在布洛赫球中对应点之间欧氏弦长的一半，如图 1.9 所示。</p>
+<figure data-description="两点夹角为 θ 时，迹距离为 sin(θ/2)。" class="plate"><svg viewBox="0 0 520 272" role="img" aria-label="布洛赫球的 xz 截面。两点重合时无法区分，对径时可完全区分。"><line x1="38" y1="144" x2="268" y2="144" stroke="#87aaa5" stroke-width="2"/><line x1="153" y1="29" x2="153" y2="259" stroke="#87aaa5" stroke-width="2"/><text x="280" y="149" text-anchor="middle" fill="#234843" font-size="18">x</text><text x="153" y="24" text-anchor="middle" fill="#234843" font-size="18">z</text><circle cx="153" cy="144" r="100" fill="none" stroke="#82aaa5"/><circle cx="153" cy="44" r="6" fill="#087267" /><text x="121" y="64" text-anchor="middle" fill="#234843" font-size="18">|0⟩</text><line id="chord" x1="153" y1="44" x2="253" y2="144" stroke="#c45b32" stroke-width="3"/><circle cx="253" cy="144" r="6" fill="#c45b32" id="stateDot"/><text x="390" y="102" text-anchor="middle" fill="#087267" font-size="18">绿色　固定态</text><text x="390" y="144" text-anchor="middle" fill="#c45b32" font-size="18">橙色　比较态</text><text x="390" y="192" text-anchor="middle" fill="#234843" font-size="18">弦长 = 2D</text></svg><label>两向量夹角<input type="range" min="0" max="180" value="90" id="separation"></label><output class="values" for="separation"></output><figcaption>图 1.9　布洛赫球的 xz 截面：两点重合时迹距离为零而无法区分，处于直径两端时迹距离为一而可完全区分。</figcaption></figure>
+<p>这一几何图像还能直接指导最优测量方向的选取——最优轴正是沿着两布洛赫向量之差 $\mathbf r-\mathbf s$ 的方向。例如要区分两个非正交纯态 $|0\rangle$ 与 $|+\rangle$，若简单地沿 $z$ 轴测量（读到 $0$ 猜前者、读到 $1$ 猜后者），成功率只有 $3/4$；但若将测量轴旋转到两向量之差的方向 $(\hat z-\hat x)/\sqrt2$，即可达到理论上限 $(1+1/\sqrt2)/2\approx85.4\%$。</p>
 <h2>保真度的约定</h2>
-<p>本书采用平方形式的保真度</p>
-<div class="math">$$F(\rho,\sigma)=\left(\operatorname{Tr}\sqrt{\sqrt\rho\,\sigma\sqrt\rho}\right)^2.$$</div>
-<p>半正定矩阵的平方根保留本征矢，并将本征值逐个开方。若 $\rho=|\psi\rangle\langle\psi|$，则 $\sqrt\rho=\rho$，且 $\rho\sigma\rho=\langle\psi|\sigma|\psi\rangle\rho$。代入得 $F=\langle\psi|\sigma|\psi\rangle$，即在目标态方向上投影成功的概率。两个纯态的保真度为内积的模平方，例中为 $1/2$。有些文献把本式的平方根称为保真度，比较数值时需核对定义。</p>
-<p>对前面两台装置的输出，两矩阵在同一基下对角化，矩阵开方可以逐项完成：</p>
+<p>除了以“可区分性”为核心的迹距离外，量子信息中还常用另一个反映两态“相似程度”的量——保真度（fidelity）。本书统一采用平方形式的保真度定义：</p>
+<div class="math">$$F(\rho,\sigma)=\left(\operatorname{Tr}\sqrt{\sqrt\rho\,\sigma\sqrt\rho}\right)^2,$$</div>
+<p>其中半正定矩阵的平方根运算保持本征矢不变，并将每个非负本征值逐个开平方。当其中一个态为纯态 $\rho=|\psi\rangle\langle\psi|$ 时，由于投影满足 $\sqrt\rho=\rho$ 且 $\rho\sigma\rho=\langle\psi|\sigma|\psi\rangle\rho$，代入即得 $F=\langle\psi|\sigma|\psi\rangle$，它直接表示混合态 $\sigma$ 通过目标纯态 $|\psi\rangle$ 检验的概率；若两者皆为纯态，保真度便化为内积的模平方 $|\langle\psi|\phi\rangle|^2$（例如 $|0\rangle$ 与 $|+\rangle$ 之间的保真度为 $1/2$）。阅读其他教材或论文时应留意约定差异：不少文献将上式的平方根称为保真度，比较具体数值前务必先核对定义。</p>
+<p>回到前面那两台输出对角混合态的装置，由于 $\rho=\operatorname{diag}(0.9,0.1)$ 与 $\sigma=\operatorname{diag}(0.4,0.6)$ 在同一基下已经对角化，矩阵开方只需逐项进行：</p>
 <div class="math">$$\begin{aligned}\sqrt\rho\,\sigma\sqrt\rho&=\operatorname{diag}(0.9\times0.4,\ 0.1\times0.6)\\&=\operatorname{diag}(0.36,0.06),\\F&=(\sqrt{0.36}+\sqrt{0.06})^2\approx0.714.\end{aligned}$$</div>
-<p>同一对态的保真度约为 $0.714$，最优判断成功率为 $0.75$。两种数值的变化方向也不同。若两台装置输出完全相同的态，保真度达到 1，而判断来源的成功率降为 $1/2$。</p>
+<p>对比同一对态的两个指标可见：它们的保真度约为 $0.714$，单次最优判别成功率则为 $0.75$。两者刻画的物理倾向恰恰相反——当两台装置的输出趋于完全一致时，衡量相似度的保真度升至最大值 $1$，而衡量可区分性的迹距离归零，判断样本来源的最优成功率也随之降为最低值 $1/2$。</p>
 </template>
