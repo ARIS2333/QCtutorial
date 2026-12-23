@@ -1,0 +1,166 @@
+<template id="spin-angle"><h1>任意方向的自旋测量与半角公式</h1>
+<div class="abstract"><strong>摘要</strong><p>沿单位向量 $\mathbf n$ 的自旋分量为 $S_{\mathbf n}=\mathbf n\cdot\mathbf S$。求解其本征方程可以得到自旋 $1/2$ 系统的半角关系。若初态为 $|+z\rangle$，正、负自旋的测量概率分别为 $\cos^2(\theta/2)$ 和 $\sin^2(\theta/2)$。</p></div>
+<blockquote>为什么沿任意方向测量时，本征向量中会出现 $\theta/2$？</blockquote>
+<h2>6.1 构造任意方向的自旋算符</h2>
+<p>定义自旋矢量算符</p>
+<div class="math">$$\mathbf S=(S_x,S_y,S_z)$$</div>
+<p>对于任意单位方向向量</p>
+<div class="math">$$\mathbf n=(n_x,n_y,n_z)$$</div>
+<p>沿该方向的自旋分量算符为</p>
+<div class="math">$$\boxed{
+S_{\mathbf n}=\mathbf n\cdot\mathbf S
+}$$</div>
+<p>假设 $\mathbf n$ 位于 $xz$ 平面内，与 $+z$ 方向的夹角为 $\theta$，并取 $n_x\geq0$。</p>
+<p>则</p>
+<div class="math">$$\mathbf n=(\sin\theta,0,\cos\theta)$$</div>
+<p>因此</p>
+<div class="math">$$S_{\mathbf n}
+=\sin\theta S_x+\cos\theta S_z$$</div>
+<p>代入泡利矩阵</p>
+<div class="math">$$\boxed{
+S_{\mathbf n}=
+\frac{\hbar}{2}
+\begin{pmatrix}
+\cos\theta&amp;\sin\theta\\
+\sin\theta&amp;-\cos\theta
+\end{pmatrix}
+}$$</div>
+<p>特别注意，此时改变了物理空间中的测量方向，矩阵表示仍然采用 $z$ 基底。</p>
+<h2>6.2 求解本征值</h2>
+<p>令</p>
+<div class="math">$$A=\frac2\hbar S_{\mathbf n}$$</div>
+<p>求解特征方程</p>
+<div class="math">$$\det(A-\lambda I)=0$$</div>
+<p>得到</p>
+<div class="math">$$\lambda^2-\cos^2\theta-\sin^2\theta=0$$</div>
+<p>即</p>
+<div class="math">$$\lambda=\pm1$$</div>
+<p>恢复自旋算符的量纲，本征值为</p>
+<div class="math">$$\boxed{\lambda_\pm=\pm\frac{\hbar}{2}}$$</div>
+<p>无论选择哪个方向测量，自旋分量的两个可能读数始终相同。</p>
+<h2>6.3 求解本征向量</h2>
+<p>设正本征向量为</p>
+<div class="math">$$|+\mathbf n\rangle=
+\begin{pmatrix}a\\b\end{pmatrix}$$</div>
+<p>满足</p>
+<div class="math">$$\begin{pmatrix}
+\cos\theta&amp;\sin\theta\\
+\sin\theta&amp;-\cos\theta
+\end{pmatrix}
+\begin{pmatrix}a\\b\end{pmatrix}
+=
+\begin{pmatrix}a\\b\end{pmatrix}$$</div>
+<p>第一行给出</p>
+<div class="math">$$a\cos\theta+b\sin\theta=a$$</div>
+<p>当 $0&lt;\theta&lt;\pi$ 时，$\sin\theta\ne0$，且非零本征向量必有 $a\ne0$。</p>
+<p>整理得</p>
+<div class="math">$$\frac ba=\frac{1-\cos\theta}{\sin\theta}$$</div>
+<p>利用半角公式</p>
+<div class="math">$$\frac ba=
+\frac{2\sin^2(\theta/2)}
+{2\sin(\theta/2)\cos(\theta/2)}
+=\tan\frac\theta2$$</div>
+<p>结合归一化条件</p>
+<div class="math">$$|a|^2+|b|^2=1$$</div>
+<p>选择适当的整体相位，得到</p>
+<div class="math">$$\boxed{
+|+\mathbf n\rangle=
+\begin{pmatrix}
+\cos\frac\theta2\\
+\sin\frac\theta2
+\end{pmatrix}
+}$$</div>
+<p>类似地，</p>
+<div class="math">$$\boxed{
+|-\mathbf n\rangle=
+\begin{pmatrix}
+-\sin\frac\theta2\\
+\cos\frac\theta2
+\end{pmatrix}
+}$$</div>
+<p>这里可以看到，<strong>半角 $\theta/2$ 直接来源于本征方程中两个分量的比值。</strong></p>
+<p>在端点 $\theta=0,\pi$，不能直接除以 $\sin\theta$。分别代入原来的矩阵，得到 $S_z$ 和 $-S_z$，对应的正本征态分别为 $|+z\rangle$ 和 $|-z\rangle$。上述结果在两个端点同样成立。</p>
+<h2>6.4 半角关系的几何意义</h2>
+<p>在当前实系数的二维截面内，物理空间中的测量方向转过 $\theta$，相应的正本征向量转过 $\theta/2$。</p>
+<p>若考虑整体相位的任意性，两个归一化态所对应的射线夹角可定义为 $\arccos|\langle u|v\rangle|$。</p>
+<table>
+<tr><th>物理空间方向夹角</th><th>对应量子态夹角</th><th>两个正自旋态的内积模</th></tr>
+<tr><td>$0^\circ$</td><td>$0^\circ$</td><td>$1$</td></tr>
+<tr><td>$60^\circ$</td><td>$30^\circ$</td><td>$\sqrt3/2$</td></tr>
+<tr><td>$90^\circ$</td><td>$45^\circ$</td><td>$1/\sqrt2$</td></tr>
+<tr><td>$120^\circ$</td><td>$60^\circ$</td><td>$1/2$</td></tr>
+<tr><td>$180^\circ$</td><td>$90^\circ$</td><td>$0$</td></tr>
+</table>
+<p>因此</p>
+<div class="math">$$\boxed{
+|\langle+\mathbf n|+z\rangle|
+=\cos\frac\theta2
+}$$</div>
+<p>例如，物理空间中的 $x$ 轴和 $z$ 轴相互垂直，而 $|+x\rangle$ 和 $|+z\rangle$ 对应的态夹角为 $45^\circ$。</p>
+<p>这就解释了第二节中两个不同空间的内积关系。</p>
+<h2>6.5 任意方向的测量概率</h2>
+<p>假设初始态为</p>
+<div class="math">$$|\psi\rangle=|+z\rangle$$</div>
+<p>沿与 $z$ 轴成 $\theta$ 角的方向测量。</p>
+<p>根据玻恩规则</p>
+<div class="math">$$\begin{aligned}
+P(+\mathbf n)
+&amp;=|\langle+\mathbf n|+z\rangle|^2\\
+&amp;=\cos^2\frac\theta2
+\end{aligned}$$</div>
+<p>同理</p>
+<div class="math">$$P(-\mathbf n)=\sin^2\frac\theta2$$</div>
+<p>得到</p>
+<div class="math">$$\boxed{
+\begin{aligned}
+P(+\mathbf n)&amp;=\cos^2\frac\theta2
+=\frac{1+\cos\theta}{2}\\
+P(-\mathbf n)&amp;=\sin^2\frac\theta2
+=\frac{1-\cos\theta}{2}
+\end{aligned}
+}$$</div>
+<figure class="plate spin-angles" data-description="入射为 +z。左图中分析器从 +z 向 +x 转 θ，右图中正出口态在实坐标平面内从第一个基矢转 θ/2。两个出口的概率分别为 cos²(θ/2) 和 sin²(θ/2)。">
+<svg viewBox="0 0 440 218" role="img" aria-label="左为分析器方向，右为正出口态的两个实坐标">
+<g text-anchor="middle" font-size="16"><text x="105" y="20">仪器方向</text><text x="328" y="20">正出口态</text></g>
+<g fill="none" stroke="#99b9b5" stroke-width="1.5"><path d="M95 38V206M77 122H185M253 56V190H397"/><path d="M95 50A72 72 0 0 1 95 194M253 70A120 120 0 0 1 373 190" stroke-dasharray="4 4"/></g>
+<g font-size="14"><text x="63" y="47">+z</text><text x="61" y="207">−z</text><text x="183" y="116">+x</text><text x="235" y="53">b</text><text x="401" y="195">a</text></g>
+<g fill="none" stroke="#087267" stroke-width="3"><line id="axis-ray" x1="95" y1="122" x2="157.35" y2="86"/><path id="axis-arc" d="M95 94A28 28 0 0 1 119.25 108" stroke-width="2"/></g>
+<g fill="none" stroke="#bb592e" stroke-width="3"><line id="state-ray" x1="253" y1="190" x2="356.92" y2="130"/><path id="state-arc" d="M293 190A40 40 0 0 0 287.64 170" stroke-width="2"/></g>
+<circle id="axis-end" cx="157.35" cy="86" r="5"/><circle id="state-end" cx="356.92" cy="130" r="5" fill="#bb592e"/>
+<g font-size="16"><text x="164" y="53" text-anchor="middle" id="axis-label">60°</text><text x="355" y="56" text-anchor="middle" fill="#a54921" id="half-label">30°</text></g>
+</svg>
+<label for="spin-angle-input">分析器与 +z 的夹角 θ</label>
+<input id="spin-angle-input" type="range" min="0" max="180" value="60" step="1">
+<output class="values" for="spin-angle-input"></output>
+<figcaption>图 0.3　拖动滑块。左图转过 90° 时，右图只转了 45°。要让正出口态与初态正交，左图要一直转到反向。</figcaption></figure>
+<h3>特殊角度</h3>
+<table>
+<tr><th>测量方向夹角</th><th>正自旋概率</th><th>负自旋概率</th></tr>
+<tr><td>$0^\circ$</td><td>100%</td><td>0%</td></tr>
+<tr><td>$30^\circ$</td><td>93.3%</td><td>6.7%</td></tr>
+<tr><td>$60^\circ$</td><td>75%</td><td>25%</td></tr>
+<tr><td>$90^\circ$</td><td>50%</td><td>50%</td></tr>
+<tr><td>$120^\circ$</td><td>25%</td><td>75%</td></tr>
+<tr><td>$150^\circ$</td><td>6.7%</td><td>93.3%</td></tr>
+<tr><td>$180^\circ$</td><td>0%</td><td>100%</td></tr>
+</table>
+<h2>6.6 方位角与相对相位</h2>
+<p>对于三维空间中的任意单位向量</p>
+<div class="math">$$\mathbf n=(\sin\theta\cos\varphi,\sin\theta\sin\varphi,\cos\theta)$$</div>
+<p>令 $\boldsymbol\sigma=(X,Y,Z)$，则</p>
+<div class="math">$$\frac2\hbar[S_{\mathbf n}]_z=\mathbf n\cdot\boldsymbol\sigma
+=\begin{pmatrix}\cos\theta&e^{-i\varphi}\sin\theta\\
+e^{i\varphi}\sin\theta&-\cos\theta\end{pmatrix}.$$</div>
+<p>正本征向量的两个分量满足</p>
+<div class="math">$$e^{-i\varphi}b\sin\theta=(1-\cos\theta)a$$</div>
+<p>因此，在 $0&lt;\theta&lt;\pi$ 时</p>
+<div class="math">$$\frac ba=e^{i\varphi}\tan\frac\theta2$$</div>
+<p>归一化后得到</p>
+<div class="math">$$\boxed{|+\mathbf n\rangle=\cos\frac\theta2|0\rangle+e^{i\varphi}\sin\frac\theta2|1\rangle}$$</div>
+<p>特别地，当 $\theta=\pi/2$，$\varphi=\pi/2$ 时</p>
+<div class="math">$$|+\mathbf n\rangle=\frac{|0\rangle+i|1\rangle}{\sqrt2}=|+y\rangle$$</div>
+<p>对于初态 $|+z\rangle$，测量概率只与极角 $\theta$ 有关。</p>
+<p>如果初态为 $|+x\rangle$，则</p>
+<div class="math">$$\begin{aligned}P(+\mathbf n)&amp;=|\langle+\mathbf n|+x\rangle|^2\\&amp;=\frac12\left|\cos\frac\theta2+e^{-i\varphi}\sin\frac\theta2\right|^2\\&amp;=\frac{1+\sin\theta\cos\varphi}{2}\end{aligned}$$</div>
+<p>此时方位角 $\varphi$ 也会影响测量概率。</p>
+</template>

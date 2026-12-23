@@ -1,31 +1,100 @@
 <template id="vectors"><h1>希尔伯特空间与狄拉克符号</h1>
-<div class="abstract"><strong>摘要</strong><p>自旋 $1/2$ 系统的纯态由二维复希尔伯特空间 $\mathbb C^2$ 中的单位向量表示，狄拉克记号将基底展开、内积与投影算符统一在同一套形式体系内。在 $z$ 基下，任一纯态写作 $|\psi\rangle=\alpha|0\rangle+\beta|1\rangle$，按玻恩规则沿归一化态 $|u\rangle$ 投影测得该结果的概率为 $|\langle u|\psi\rangle|^2$；态矢量的整体相位不影响任何测量统计，而各分量之间的相对相位则会在更换测量基后显现出来。</p></div>
-<h2>制备与状态</h2>
-<p>上一节通过挡住 $-z$ 通道制备出了沿 $z$ 轴自旋向上的粒子束，并观察到这一制备同时蕴含两条统计规律：沿 $z$ 轴复测时，向上的概率为 $1$；改沿 $x$ 轴测量时，向上的概率则为 $1/2$。所谓量子态，正是对特定制备过程的数学编码，借助它能够统一预测粒子在任意测量方向下的结果概率。</p>
-<p>凡是能由单个单位向量完整刻画的量子态，均称为纯态。需要区分的是，这里的态矢量并非实验室三维空间里的几何箭头，而是记录两种互斥测量结果所对应分量的抽象数学对象。</p>
-<h2>从两个通道到两个基矢</h2>
-<p>量子力学通常采用狄拉克记号 $|\psi\rangle$ 来书写态矢量，称为右矢（ket）。针对施特恩–盖拉赫实验中的两个分束通道，选取沿 $z$ 轴向上与向下的两个态作为基底，依次记为 $|0\rangle$ 与 $|1\rangle$；在这组基下，它们对应的列向量为</p>
-<div class="math">$$|0\rangle=\begin{pmatrix}1\\0\end{pmatrix},\qquad |1\rangle=\begin{pmatrix}0\\1\end{pmatrix}.$$</div>
-<p>列向量的上下两行分别给出态矢量沿第一个与第二个基矢的分量；特别地，$|0\rangle$ 的第一个分量为 $1$，代表一个确定的物理状态，因此它与两个分量皆为零的零向量截然不同。任意自旋纯态都可表示为这两个基矢的线性组合，这种组合称为叠加，</p>
-<div class="math">$$|\psi\rangle=\alpha|0\rangle+\beta|1\rangle=\begin{pmatrix}\alpha\\\beta\end{pmatrix}.$$</div>
-<p>组合系数 $\alpha$ 与 $\beta$ 称为概率振幅，它们一般取复数，而各自模的平方决定了相应测量结果出现的概率。</p>
-<h2>内积与归一化</h2>
-<p>为了从态矢量中提取分量并表述总概率为 $1$ 的约束，需要在向量空间中引入内积。将右矢 $|\psi\rangle$ 取共轭转置，即得到与之对偶的左矢（bra），记为 $\langle\psi|=(\alpha^*,\beta^*)$。左矢与自身右矢相乘给出向量的模平方，纯态的归一化条件据此写作</p>
-<div class="math">$$\langle\psi|\psi\rangle=|\alpha|^2+|\beta|^2=1.$$</div>
-<p>两个基矢满足 $\langle0|1\rangle=0$，说明它们彼此正交；再结合各自长度为 $1$ 的性质，直接作内积便可读出态矢量的分量，即 $\langle0|\psi\rangle=\alpha$ 与 $\langle1|\psi\rangle=\beta$。</p>
-<h2>从两个分量还原一个态</h2>
-<p>由所有二分量复向量构成的线性空间记作 $\mathbb C^2$，配上上述内积之后，它便成为描述自旋 $1/2$ 系统的希尔伯特空间。向量的长度又称范数，定义为 $\|\psi\|=\sqrt{\langle\psi|\psi\rangle}$，纯态对应的正是范数为 $1$ 的单位向量。</p>
-<p>在狄拉克记号中，乘积次序不同会得到完全不同的数学对象：左矢乘右矢得到一个复数，而将次序颠倒、以列向量乘行向量则得到一个矩阵，称为外积。例如，基矢 $|0\rangle$ 的外积为</p>
-<div class="math">$$|0\rangle\langle0|=\begin{pmatrix}1\\0\end{pmatrix}(1\ \ 0)=\begin{pmatrix}1&0\\0&0\end{pmatrix}.$$</div>
-<p>将外积 $|0\rangle\langle0|$ 作用在 $|\psi\rangle$ 上，恰好滤出其沿 $|0\rangle$ 的分量 $\alpha|0\rangle$；同理，$|1\rangle\langle1|$ 滤出分量 $\beta|1\rangle$，它们都是投影算符。把两个投影分量重新相加便还原出原来的态矢量，既然这对任意 $|\psi\rangle$ 都成立，便有算符恒等式</p>
-<div class="math">$$|0\rangle\langle0|+|1\rangle\langle1|=I.$$</div>
-<p>式中的 $I$ 为单位矩阵，作用在任何向量上都保持其不变。这条等式称为完备性关系，它意味着任一组正交归一基都足以完整重构整个空间中的态矢量；当需要改用另一组正交归一基描述同一物理状态时，只需分别与新基矢取内积，即可读出该向量在新基下的全部坐标。</p>
-<h2>玻恩规则</h2>
-<p>态矢量的数学结构最终必须与实验计数相联系。若某一测量结果对应的归一化基矢为 $|u\rangle$，则系统处于 $|\psi\rangle$ 时测得该结果的概率等于投影振幅的模平方，即 $|\langle u|\psi\rangle|^2$。这条联系振幅与频率的法则称为玻恩规则，是量子力学的基本假设之一。同时，一次理想投影测量在获得该读数后会将粒子置于态 $|u\rangle$，因此立即重复同一测量时，再次得到该结果的概率必然是 $|\langle u|u\rangle|^2=1$。</p>
-<p>以具体态 $|\psi\rangle=(\sqrt3|0\rangle+i|1\rangle)/2$ 为例：沿 $z$ 轴测量时，两个通道的投影振幅分别为 $\sqrt3/2$ 与 $i/2$，对应的测量概率依次为 $3/4$ 与 $1/4$。然而，倘若将系数中的 $i$ 换成 $-i$，沿 $z$ 轴测得的这组概率丝毫不变。这说明仅凭单一方向上的测量概率，并不能唯一还原态矢量的复振幅，复数相位的作用必须进一步考察。</p>
-<h2>相位与等概率制备</h2>
-<p>在复平面上，每个复数都可用模长与辐角来表征：从实轴正方向逆时针转过角度 $\theta$、长度为 $r$ 的有向线段，其水平与竖直分量分别为 $r\cos\theta$ 和 $r\sin\theta$。借助欧拉公式 $e^{i\theta}=\cos\theta+i\sin\theta$，复数可写为极坐标形式 $re^{i\theta}=r(\cos\theta+i\sin\theta)$，其中 $r$ 为模，$\theta$ 为相位。若将整个态矢量乘以一个公共相位因子 $e^{i\theta}$，则对任意测量基矢 $|u\rangle$，投影振幅都会同步乘上 $e^{i\theta}$，其模平方却完全不变；因此，整体相位不产生任何可观测效应。</p>
-<p>回头审视第 1 节中的串联实验：先选出 $+x$ 通道的粒子，再沿 $z$ 轴测量，两种读数各占一半。由玻恩规则可知，描述这束粒子的两个分量必满足 $|\alpha|=|\beta|=1/\sqrt2$。利用整体相位的自由度将 $\alpha$ 选为正实数后，该态可普遍写作</p>
-<div class="math">$$|\psi\rangle=\frac{|0\rangle+e^{i\varphi}|1\rangle}{\sqrt2}.$$</div>
-<p>式中的 $\varphi$ 是第二个分量相对于第一个分量的相对相位。单靠沿 $z$ 轴的统计分布，只能定出两个分量的模，无法把不同 $\varphi$ 对应的物理态区分开来；要让相对相位在实验中显现，就需要借助其他方向上的测量基，下文将从线性算符出发逐步确立这些测量基。</p>
+<div class="abstract"><strong>摘要</strong><p>自旋 $1/2$ 系统的纯态可以用二维复希尔伯特空间中的单位向量表示。狄拉克符号中的内积给出概率振幅，外积可以构造投影算符。整体相位不影响测量概率，相对相位则能够通过其他基底下的测量加以区分。</p></div>
+<h2>2.1 两个不同的空间</h2>
+<table>
+<tr><th></th><th>物理空间</th><th>自旋希尔伯特空间</th></tr>
+<tr><td>英文</td><td>Physical space</td><td>Hilbert space</td></tr>
+<tr><td>数学结构</td><td>$\mathbb R^3$</td><td>$\mathbb C^2$</td></tr>
+<tr><td>维数</td><td>3</td><td>2（复维数）</td></tr>
+<tr><td>基底</td><td>$\mathbf e_x,\mathbf e_y,\mathbf e_z$</td><td>$\lvert+z\rangle,\lvert-z\rangle$</td></tr>
+<tr><td>描述对象</td><td>空间方向</td><td>量子态</td></tr>
+<tr><td>内积意义</td><td>几何投影</td><td>概率振幅</td></tr>
+</table>
+<p>物理空间中的 $x,y,z$ 表示测量装置可以选择的方向。</p>
+<p>希尔伯特空间中的向量表示粒子的量子态。</p>
+<p><strong>物理空间中的方向与希尔伯特空间中的状态向量不能直接等同。</strong></p>
+<p>例如，我们用 $|+z\rangle$ 和 $|-z\rangle$ 分别表示沿 $z$ 方向自旋向上和向下的状态。</p>
+<p>物理空间中方向相反的 $+z$ 和 $-z$，对应着两个正交的量子态。</p>
+<div class="math">$$\langle+z|-z\rangle=0$$</div>
+<p>而对于物理空间中相互垂直的 $x$ 轴和 $z$ 轴，我们将在引入概率振幅后看到，$|+x\rangle$ 和 $|+z\rangle$ 并不正交。</p>
+<h2>2.2 量子态（Quantum state）</h2>
+<p>希尔伯特空间（Hilbert space）是完备的内积空间。本章讨论有限维复向量空间，完备性自动满足。</p>
+<p>能够用一个归一化态矢量描述的量子态称为<strong>纯态（Pure state）</strong>。</p>
+<p>自旋 $1/2$ 系统的任意纯态可以表示为</p>
+<div class="math">$$\boxed{
+|\psi\rangle=\alpha|+z\rangle+\beta|-z\rangle
+}$$</div>
+<p>其中</p>
+<div class="math">$$\alpha,\beta\in\mathbb C$$</div>
+<p>满足归一化条件</p>
+<div class="math">$$|\alpha|^2+|\beta|^2=1$$</div>
+<p>在量子计算中，我们通常定义</p>
+<div class="math">$$|0\rangle\equiv|+z\rangle$$</div>
+<div class="math">$$|1\rangle\equiv|-z\rangle$$</div>
+<p>于是得到单量子比特最基本的数学表示</p>
+<div class="math">$$\boxed{|\psi\rangle=\alpha|0\rangle+\beta|1\rangle}$$</div>
+<p>其中 $\alpha,\beta$ 称为概率振幅（Probability amplitude）。</p>
+<p>$|0\rangle$ 和 $|1\rangle$ 构成量子比特的计算基（Computational basis）。</p>
+<h2>2.3 狄拉克符号（Dirac notation）</h2>
+<h3>右矢（Ket）</h3>
+<p>选取有序正交归一基 $\mathcal B_z=(|0\rangle,|1\rangle)$。</p>
+<p>在这组基底下，右矢 $|\psi\rangle$ 的坐标为</p>
+<div class="math">$$[|\psi\rangle]_{\mathcal B_z}=\begin{pmatrix}\alpha\\\beta\end{pmatrix}$$</div>
+<h3>左矢（Bra）</h3>
+<p>对右矢取共轭转置，得到对应的左矢</p>
+<div class="math">$$\langle\psi|=(|\psi\rangle)^\dagger$$</div>
+<p>在同一组基底下，其坐标为</p>
+<div class="math">$$[\langle\psi|]_{\mathcal B_z}=\begin{pmatrix}\alpha^*&amp;\beta^*\end{pmatrix}$$</div>
+<h3>内积（Inner product）</h3>
+<p>设 $|\phi\rangle=a|0\rangle+b|1\rangle$，则</p>
+<div class="math">$$\boxed{\langle\phi|\psi\rangle=a^*\alpha+b^*\beta}$$</div>
+<p>特别地，</p>
+<div class="math">$$\langle\psi|\psi\rangle=|\alpha|^2+|\beta|^2=1$$</div>
+<p>这就是态矢量的归一化条件。</p>
+<h2>2.4 概率振幅与测量概率</h2>
+<p>由于 $|0\rangle$ 和 $|1\rangle$ 正交归一，我们有</p>
+<div class="math">$$\begin{aligned}\langle0|\psi\rangle&amp;=\alpha\langle0|0\rangle+\beta\langle0|1\rangle=\alpha,\\ \langle1|\psi\rangle&amp;=\alpha\langle1|0\rangle+\beta\langle1|1\rangle=\beta.\end{aligned}$$</div>
+<p>根据玻恩规则，测量概率等于相应概率振幅的模平方。</p>
+<div class="math">$$\boxed{P(+z)=|\alpha|^2,\qquad P(-z)=|\beta|^2}$$</div>
+<p>例如</p>
+<div class="math">$$|\psi\rangle=\frac{\sqrt3}{2}|0\rangle+\frac i2|1\rangle$$</div>
+<p>则</p>
+<div class="math">$$P(+z)=\frac34,\qquad P(-z)=\frac14$$</div>
+<p>现在回到前面讨论的两个空间。</p>
+<p>在物理空间中</p>
+<div class="math">$$\mathbf e_x\cdot\mathbf e_z=0$$</div>
+<p>而根据第一节的实验结果</p>
+<div class="math">$$|\langle+x|+z\rangle|^2=\frac12$$</div>
+<p>因此</p>
+<div class="math">$$\boxed{|\langle+x|+z\rangle|=\frac1{\sqrt2}\neq0}$$</div>
+<p>物理上相互垂直的测量方向，对应的正自旋态并不正交。</p>
+<h2>2.5 外积与投影算符</h2>
+<p>将左矢和右矢的顺序交换，得到的数学对象也随之改变。</p>
+<table>
+<tr><th>数学表达</th><th>运算</th><th>结果</th></tr>
+<tr><td>$\langle u\vert\psi\rangle$</td><td>内积</td><td>复数</td></tr>
+<tr><td>$\lvert\psi\rangle\langle u\rvert$</td><td>外积</td><td>线性算符</td></tr>
+</table>
+<p>例如，在 $z$ 基底下</p>
+<div class="math">$$P_{+z}=|0\rangle\langle0|=\begin{pmatrix}1\\0\end{pmatrix}\begin{pmatrix}1&amp;0\end{pmatrix}=\begin{pmatrix}1&amp;0\\0&amp;0\end{pmatrix}$$</div>
+<p>作用于任意态 $|\psi\rangle$，得到</p>
+<div class="math">$$P_{+z}|\psi\rangle=|0\rangle\langle0|\psi\rangle=\alpha|0\rangle$$</div>
+<p>同理</p>
+<div class="math">$$P_{-z}|\psi\rangle=\beta|1\rangle$$</div>
+<p>两式相加，恰好还原原来的态矢量。因此</p>
+<div class="math">$$\boxed{|0\rangle\langle0|+|1\rangle\langle1|=I}$$</div>
+<p>这称为正交归一基的完备性关系。</p>
+<h2>2.6 整体相位与相对相位</h2>
+<p>对于任意测量基矢 $|u\rangle$，都有</p>
+<div class="math">$$|\langle u|e^{i\gamma}|\psi\rangle|^2=|\langle u|\psi\rangle|^2$$</div>
+<p>因此，相差一个整体相位 $e^{i\gamma}$ 的两个态矢量描述同一个物理状态。</p>
+<p>如果沿 $z$ 方向测量，两个结果的概率均为 $1/2$，那么</p>
+<div class="math">$$|\alpha|=|\beta|=\frac1{\sqrt2}$$</div>
+<p>略去整体相位，这一类纯态可以统一表示为</p>
+<div class="math">$$\boxed{|\psi_\varphi\rangle=\frac{|0\rangle+e^{i\varphi}|1\rangle}{\sqrt2}}$$</div>
+<p>其中 $\varphi$ 是两个分量之间的相对相位。</p>
+<p>例如，分别取 $\varphi=0$ 和 $\varphi=\pi$，得到</p>
+<div class="math">$$\frac{|0\rangle+|1\rangle}{\sqrt2},\qquad\frac{|0\rangle-|1\rangle}{\sqrt2}$$</div>
+<p>这两个态在 $z$ 基底下的测量概率完全相同，但它们的内积为 $(1-1)/2=0$。</p>
+<p><strong>仅凭一组基底下的测量概率，通常无法唯一确定量子态。</strong></p>
 </template>

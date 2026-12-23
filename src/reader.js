@@ -3,10 +3,13 @@ const lessons=Object.fromEntries(
  [...document.querySelectorAll('template[data-lesson]')].map(t=>[t.dataset.lesson,t.id])
 )
 const order=Object.values(lessons)
-const current=()=>order.includes(location.hash.slice(1).replace(/-app$/,""))?location.hash.slice(1).replace(/-app$/,""):order[0]
+const current=()=>{
+ const key=location.hash.slice(1).split('/')[0].replace(/-app$/,"")
+ return order.includes(key)?key:order[0]
+}
 const topics=Object.fromEntries(order.map(id=>{
  const src=document.getElementById(id).content
- return [id,[...src.querySelectorAll('h2,.abstract p')].map(el=>el.textContent.toLowerCase())]
+ return [id,[...src.querySelectorAll('h2,h3,blockquote,.abstract p')].map(el=>el.textContent.toLowerCase())]
 }))
 function catalog(){
  const q=$('#search').value.trim().toLowerCase()
@@ -66,11 +69,157 @@ function plot(id,dot,compute){
  }
  slider.oninput()
 }
+function spinAngles(){
+ const slider=$('#spin-angle-input')
+ if(!slider)return
+ const figure=slider.closest('figure')
+ function draw(name,x,y,dx,dy,length,radius,sweep){
+  const ray=figure.querySelector('#'+name+'-ray')
+  const end=figure.querySelector('#'+name+'-end')
+  for(const [axis,value] of [['x',x+length*dx],['y',y+length*dy]]){
+   ray.setAttribute(axis+'2',value)
+   end.setAttribute('c'+axis,value)
+  }
+  const start=sweep?[x,y-radius]:[x+radius,y]
+  figure.querySelector('#'+name+'-arc').setAttribute('d',
+   `M${start.join(' ')}A${radius} ${radius} 0 0 ${sweep} ${x+radius*dx} ${y+radius*dy}`)
+ }
+ slider.oninput=()=>{
+  const degrees=Number(slider.value), t=degrees*Math.PI/180
+  draw('axis',95,122,Math.sin(t),-Math.cos(t),72,28,1)
+  draw('state',253,190,Math.cos(t/2),-Math.sin(t/2),120,40,0)
+  $('#axis-label').textContent=degrees+'°'
+  $('#half-label').textContent=degrees/2+'°'
+  const positive=Math.round(50000*(1+Math.cos(t)))
+  figure.querySelector('output').textContent=
+   `θ = ${degrees}°　θ/2 = ${degrees/2}°　正出口 ${positive/1000}%　负出口 ${(100000-positive)/1000}%`
+ }
+ slider.oninput()
+}
+function spinSpread(){
+ const slider=$('#spread-angle')
+ const figure=slider.closest('figure')
+ slider.oninput=()=>{
+  const angle=Number(slider.value), t=angle*Math.PI/180
+  const z=Math.sin(t), x=Math.cos(t), pos=40+4*angle
+  const guide=$('#spread-guide')
+  guide.setAttribute('x1',pos)
+  guide.setAttribute('x2',pos)
+  for(const [id,value] of [['#spread-z',z],['#spread-x',x]]){
+   $(id).setAttribute('cx',pos)
+   $(id).setAttribute('cy',235-170*value)
+  }
+  figure.querySelector('output').textContent=
+   `θ = ${angle}°　ΔSz = ${z.toFixed(3)} × ℏ/2　ΔSx = ${x.toFixed(3)} × ℏ/2　乘积 = ${(z*x).toFixed(3)} × (ℏ/2)²`
+ }
+ slider.oninput()
+}
+function larmorPrecession(){
+ const slider=$('#larmor-time')
+ const output=slider.closest('figure').querySelector('output')
+ slider.oninput=()=>{
+  const degrees=Number(slider.value), t=degrees*Math.PI/180
+  const x=Math.cos(t), y=Math.sin(t), pos=40+degrees
+  const coord=v=>(Math.abs(v)<0.0005?0:v).toFixed(3)
+  $('#larmor-vector').setAttribute('transform',`rotate(${-degrees} 137 106)`)
+  $('#larmor-proj').setAttribute('d',`M${137+78*x} 106V${106-78*y}H137`)
+  $('#larmor-phi').textContent=`φ = ${degrees}°`
+  $('#larmor-x').textContent='x = '+coord(x)
+  $('#larmor-y').textContent='y = '+coord(y)
+  const cursor=$('#larmor-cursor')
+  cursor.setAttribute('x1',pos)
+  cursor.setAttribute('x2',pos)
+  const readings=[]
+  for(const [axis,v] of [['x',x],['y',y],['z',0]]){
+   const point=$('#larmor-p'+axis)
+   point.setAttribute('cx',pos)
+   point.setAttribute('cy',332-62*v)
+   readings.push(`P(+${axis}) = ${Number((50*(1+v)).toFixed(2))}%`)
+  }
+  const time=({0:'0',45:'T/8',90:'T/4',135:'3T/8',180:'T/2',225:'5T/8',270:'3T/4',315:'7T/8',360:'T'})[degrees]||degrees+'T/360'
+  const label=`t = ${time}　φ = ${degrees}°`
+  slider.setAttribute('aria-valuetext',label)
+  output.textContent=label+'　'+readings.join('　')
+ }
+ slider.oninput()
+}
+function densityDisk(){
+ const angle=$('#pure-angle'), coherence=$('#pure-coherence')
+ const output=angle.closest('figure').querySelector('output')
+ function update(){
+  const phi=Number(angle.value)*Math.PI/180, eta=Number(coherence.value)/100
+  const x=eta*Math.cos(phi), y=eta*Math.sin(phi)
+  const cx=119+92*x, cy=129-92*y
+  $('#pure-proj').setAttribute('d',`M${cx} 129V${cy}H119`)
+  $('#pure-radius').setAttribute('x2',cx)
+  $('#pure-radius').setAttribute('y2',cy)
+  $('#pure-point').setAttribute('cx',cx)
+  $('#pure-point').setAttribute('cy',cy)
+  $('#pure-degrees').textContent=angle.value+'°'
+  $('#pure-eta').textContent=eta.toFixed(2)
+  angle.setAttribute('aria-valuetext',angle.value+'°')
+  coherence.setAttribute('aria-valuetext',eta.toFixed(2))
+  const readings=[`φ = ${angle.value}°`,`η = ${eta.toFixed(2)}`]
+  for(const [key,v] of [['x',x],['y',y],['z',0],['purity',eta*eta]]){
+   const p=(1+v)/2, isPurity=key==='purity'
+   const label=isPurity?'纯度':`P(+${key})`
+   const value=isPurity?String(Number(p.toFixed(5))):Number((100*p).toFixed(2))+'%'
+   $('#pure-bar-'+key).setAttribute('width',153*p)
+   $('#pure-label-'+key).textContent=value
+   readings.push(label+' = '+value)
+  }
+  output.replaceChildren()
+  for(const reading of readings){
+   const item=document.createElement('span')
+   item.style.whiteSpace='nowrap'
+   item.textContent=reading
+   if(output.childElementCount)output.append('　')
+   output.append(item)
+  }
+ }
+ angle.oninput=coherence.oninput=update
+ update()
+}
+function lampMeasurement(){
+ const weight=$('#lamp-q'), phase=$('#lamp-phi')
+ const output=weight.closest('figure').querySelector('output')
+ const percent=p=>Number((100*p).toFixed(1))+'%'
+ function update(){
+  const q=Number(weight.value)/100, phi=Number(phase.value)*Math.PI/180
+  const green=0.9*q+0.2*(1-q)
+  const contrast=Math.sqrt(0.18*q*(1-q))/green
+  $('#lamp-green').setAttribute('width',392*green)
+  $('#lamp-green-label').textContent='绿灯 '+percent(green)
+  $('#lamp-red-label').textContent='红灯 '+percent(1-green)
+  $('#lamp-amount').textContent=percent(q)
+  $('#lamp-degrees').textContent=phase.value+'°'
+  weight.setAttribute('aria-valuetext',percent(q))
+  phase.setAttribute('aria-valuetext',phase.value+'°')
+  const readings=[`q = ${percent(q)}，φ = ${phase.value}°，绿灯 ${percent(green)}，红灯 ${percent(1-green)}`]
+  for(const [axis,shift] of [['x',contrast*Math.cos(phi)],['y',contrast*Math.sin(phi)]]){
+   const probabilities=[0.5+shift,0.5-shift,0.5]
+   probabilities.forEach((p,i)=>{
+    $('#lamp-'+axis+i).setAttribute('width',228*p)
+    $('#lamp-label-'+axis+i).textContent=percent(p)
+   })
+   readings.push(`P(+${axis} | 绿) 依次为 ${probabilities.map(percent).join('、')}`)
+  }
+  output.textContent=readings.join('。')+'。'
+ }
+ weight.oninput=phase.oninput=update
+ update()
+}
 function read(){
  const id=current(),n=order.indexOf(id)
  const [i,j]=Object.keys(lessons)[n].split('-').map(Number)
+ page.classList.toggle('physics-notes',i===0)
  page.innerHTML='<small>'+stages[i][0]+'　 /　 '+String(j+1).padStart(2,'0')+'</small>'+document.getElementById(id).innerHTML
  if(id==='qubit') experiment()
+ if(id==='spin-angle') spinAngles()
+ if(id==='uncertainty') spinSpread()
+ if(id==='time') larmorPrecession()
+ if(id==='pure') densityDisk()
+ if(id==='general-measure') lampMeasurement()
  plot('weight','entropyDot',v=>{
   const p=v/100
   const h=p===0||p===1?0:-p*Math.log2(p)-(1-p)*Math.log2(1-p)
@@ -86,7 +235,9 @@ function read(){
  document.title=$('h1').textContent+' · 量子计算研习录'
  renderMathInElement(page,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})
  mark()
- window.scrollTo(0,0)
+ const target=document.getElementById(location.hash.slice(1))
+ if(target && page.contains(target))target.scrollIntoView()
+ else window.scrollTo(0,0)
 }
 $('#menu').onclick=()=>document.body.classList.toggle('show')
 nav.onclick=e=>{if(e.target.closest('a'))document.body.classList.remove('show')}

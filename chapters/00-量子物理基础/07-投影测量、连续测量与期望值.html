@@ -1,0 +1,190 @@
+<template id="measure"><h1>投影测量、连续测量与期望值</h1>
+<div class="abstract"><strong>摘要</strong><p>玻恩规则给出各种测量结果出现的概率，投影测量公设给出获得某一结果后的量子态。通过简并测量的例子说明测量装置能否分辨子空间内的基态会怎样影响后续测量。再以连续自旋测量为例，分别计算条件概率与联合概率，并区分单次测量读数、期望值和标准差。</p></div>
+<p>量子测量需要回答两个不同的问题。</p>
+<ol><li>测量之前，如何计算各种结果出现的概率？</li><li>测量之后，系统处于什么状态？</li></ol>
+<p>这分别由玻恩规则和投影测量公设回答。</p>
+<h2>7.1 玻恩规则（Born rule）</h2>
+<p>设量子态为</p>
+<div class="math">$$|\psi\rangle=\sum_i c_i|a_i\rangle$$</div>
+<p>其中 $\{|a_i\rangle\}$ 是正交归一测量基底。</p>
+<p>那么</p>
+<div class="math">$$c_i=\langle a_i|\psi\rangle$$</div>
+<p>测量得到相应结果的概率为</p>
+<div class="math">$$\boxed{
+p_i=|\langle a_i|\psi\rangle|^2
+}$$</div>
+<p>即量子态在相应测量基向量上的投影振幅的模平方。</p>
+<h2>7.2 投影算符（Projection operator）</h2>
+<p>对于归一化本征向量 $|a_i\rangle$，定义</p>
+<div class="math">$$\boxed{P_i=|a_i\rangle\langle a_i|}$$</div>
+<p>投影算符满足</p>
+<div class="math">$$P_i^\dagger=P_i$$</div>
+<div class="math">$$P_i^2=P_i$$</div>
+<div class="math">$$P_iP_j=0,\qquad i\neq j$$</div>
+<div class="math">$$\sum_iP_i=I$$</div>
+<p>利用投影算符，玻恩规则可以写为</p>
+<div class="math">$$\boxed{
+p_i=\langle\psi|P_i|\psi\rangle
+}$$</div>
+<h2>7.3 投影测量公设</h2>
+<p>如果实际测量得到了结果 $i$，测量后的归一化状态为</p>
+<div class="math">$$\boxed{
+|\psi'\rangle=
+\frac{P_i|\psi\rangle}
+{\sqrt{\langle\psi|P_i|\psi\rangle}}
+}$$</div>
+<p>对于非简并本征值，测量后的状态就是对应的本征态，允许相差一个整体相位。</p>
+<p>这是经典线性代数中的投影操作与量子测量之间的直接联系。</p>
+<p>这里要求 $p_i&gt;0$。若 $p_i=0$，相应结果不可能出现。</p>
+<p>对于简并本征值 $a$，只需将 $P_i$ 换成对应整个本征子空间的投影 $P_a$。理想投影测量保留该子空间内部各分量的相对振幅。</p>
+<h3>读数相同，测量后的状态也相同吗？</h3>
+<p>回到<a href="#operators/3.8">第三节的三维例子</a>。我们仍然取</p>
+<div class="math">$$\begin{aligned}
+A&amp;=\operatorname{diag}(2,2,5)\\
+|\psi\rangle&amp;=\frac{|e_1\rangle+|e_2\rangle+|e_3\rangle}{\sqrt3}
+\end{aligned}$$</div>
+<p>假设有两台仪器，第一台只能区分本征值 $2$ 和 $5$。第二台可以区分三个基态，但把前两种结果都显示为 $2$。</p>
+<p>两台仪器显示 $2$ 的概率都是 $2/3$。我们只保留显示 $2$ 的那些粒子，再让它们通过同一个筛选装置。这个装置只允许下面这个态通过</p>
+<div class="math">$$|s\rangle=\frac{|e_1\rangle+|e_2\rangle}{\sqrt2},\qquad P_s=|s\rangle\langle s|$$</div>
+<p><strong>第一台仪器进行理想投影测量。</strong>由第三节的计算，测量后的状态恰好就是 $|s\rangle$，因此</p>
+<div class="math">$$p(\text{通过}\mid 2)=|\langle s|s\rangle|^2=1$$</div>
+<p><strong>第二台仪器先分别测出三个基态，再合并读数。</strong>在显示 $2$ 的粒子中，一半处于 $|e_1\rangle$，另一半处于 $|e_2\rangle$。因此</p>
+<div class="math">$$\begin{aligned}
+p(\text{通过}\mid 2)&amp;=\tfrac12|\langle s|e_1\rangle|^2+\tfrac12|\langle s|e_2\rangle|^2\\
+&amp;=\tfrac12\cdot\tfrac12+\tfrac12\cdot\tfrac12=\boxed{\tfrac12}
+\end{aligned}$$</div>
+<p>为什么有这个差别？第一台仪器保留了两个分量之间的相对相位。第二台仪器已经测出了粒子属于哪一个基态，即使随后删去这条记录，也无法使两个分量重新发生干涉。</p>
+<h2>7.4 常用投影算符</h2>
+<p>采用 $z$ 基底</p>
+<div class="math">$$P_{+z}=
+\begin{pmatrix}1&amp;0\\0&amp;0\end{pmatrix}$$</div>
+<div class="math">$$P_{-z}=
+\begin{pmatrix}0&amp;0\\0&amp;1\end{pmatrix}$$</div>
+<div class="math">$$P_{+x}=\frac12
+\begin{pmatrix}1&amp;1\\1&amp;1\end{pmatrix}$$</div>
+<div class="math">$$P_{-x}=\frac12
+\begin{pmatrix}1&amp;-1\\-1&amp;1\end{pmatrix}$$</div>
+<p>也可以统一表示为</p>
+<div class="math">$$\boxed{
+P_{\pm\mathbf n}
+=\frac12(I\pm\mathbf n\cdot\boldsymbol\sigma)
+}$$</div>
+<p>其中</p>
+<div class="math">$$\boldsymbol\sigma=(X,Y,Z)$$</div>
+<p>需要注意，自旋算符与投影算符虽然密切相关，但具有不同的物理作用。</p>
+<div class="math">$$S_z=\frac{\hbar}{2}(P_{+z}-P_{-z})$$</div>
+<p>这里也体现了厄米算符的谱分解。</p>
+<p>其中，$P_{+z}$ 的本征值为 $1$ 和 $0$，分别表示是否属于 $+z$ 本征子空间。$S_z$ 的本征值则是实际的自旋分量读数 $\pm\hbar/2$。</p>
+<h2>7.5 连续测量实验</h2>
+<p>下面回到<a href="#intro">施特恩–盖拉赫实验</a>，假设两次测量之间没有其他演化。</p>
+<h3>实验 A　连续两次测量 $z$</h3>
+<p>第一次测量并筛选得到</p>
+<div class="math">$$|\psi_0\rangle=|+z\rangle$$</div>
+<p>第二次测量 $z$</p>
+<div class="math">$$P(+z)=|\langle+z|+z\rangle|^2=1$$</div>
+<div class="math">$$P(-z)=|\langle-z|+z\rangle|^2=0$$</div>
+<p>在没有其他演化的情况下，理想投影测量具有可重复性。</p>
+<h3>实验 B　先测量 $z$，再测量 $x$</h3>
+<p>初始态</p>
+<div class="math">$$|\psi_0\rangle=|+z\rangle$$</div>
+<p>将其在 $x$ 基底下展开</p>
+<div class="math">$$|\psi_0\rangle=
+\frac{|+x\rangle+|-x\rangle}{\sqrt2}$$</div>
+<p>因此</p>
+<div class="math">$$P(+x)=P(-x)=\frac12$$</div>
+<p>如果只保留 $+x$ 通道，测量后的状态为</p>
+<div class="math">$$|\psi_1\rangle=|+x\rangle$$</div>
+<h3>实验 C　依次测量 $z$、$x$、$z$</h3>
+<p>假设已经制备了 1000 个处于 $|+z\rangle$ 的粒子。</p>
+<p>如<a href="#intro">图 0.1a</a> 所示，中间只保留 $+x$ 通道。</p>
+<blockquote>为什么最初明明是 $+z$，最后重新测量 $z$ 时却不再全部是 $+z$？</blockquote>
+<p>下面通过矩阵运算完整验证。</p>
+<h3>第一步　初始态</h3>
+<div class="math">$$|\psi_0\rangle=
+\begin{pmatrix}1\\0\end{pmatrix}$$</div>
+<h3>第二步　测量 $x$，并选中正本征态</h3>
+<div class="math">$$\begin{aligned}
+P_{+x}|\psi_0\rangle
+&amp;=\frac12
+\begin{pmatrix}1&amp;1\\1&amp;1\end{pmatrix}
+\begin{pmatrix}1\\0\end{pmatrix}\\
+&amp;=\frac12\begin{pmatrix}1\\1\end{pmatrix}
+\end{aligned}$$</div>
+<p>投影后向量的模平方为</p>
+<div class="math">$$\|P_{+x}|\psi_0\rangle\|^2=\frac14+\frac14=\frac12$$</div>
+<p>这意味着 1000 个粒子中，平均有 500 个通过 $+x$ 通道。</p>
+<p>归一化</p>
+<div class="math">$$|\psi_1\rangle
+=\frac{P_{+x}|\psi_0\rangle}
+{\|P_{+x}|\psi_0\rangle\|}$$</div>
+<p>得到</p>
+<div class="math">$$\boxed{
+|\psi_1\rangle=
+\frac1{\sqrt2}
+\begin{pmatrix}1\\1\end{pmatrix}
+=|+x\rangle
+}$$</div>
+<h3>第三步　重新测量 $z$</h3>
+<p>此时测量装置接收到的状态为</p>
+<div class="math">$$|\psi_1\rangle=
+\frac{|+z\rangle+|-z\rangle}{\sqrt2}$$</div>
+<p>因此</p>
+<div class="math">$$\boxed{
+P(+z\mid+x)=P(-z\mid+x)=\frac12
+}$$</div>
+<p>而相对于最初的粒子总数，两个通过筛选并得到最终结果的联合概率分别为</p>
+<div class="math">$$P(+x,+z)=\frac12\times\frac12=\frac14$$</div>
+<div class="math">$$P(+x,-z)=\frac12\times\frac12=\frac14$$</div>
+<p>中间的投影测量已经改变了系统状态。</p>
+<p>这里的 $1/2$ 与 $1/4$ 对应不同的统计范围。</p>
+<table>
+<tr><th>统计范围</th><th>粒子数（期望）</th><th>最终测得 $-z$ 的概率</th></tr>
+<tr><td>已通过 $+x$ 通道的粒子</td><td>500</td><td>$1/2$</td></tr>
+<tr><td>最初制备的全部 $+z$ 粒子</td><td>1000</td><td>$1/4$</td></tr>
+</table>
+<p>因此，最后测得 $-z$ 的粒子数平均为 $500\times1/2=1000\times1/4=250$。</p>
+<h2>7.6 中间测量方向的影响</h2>
+<p>将中间的测量方向由 $x$ 改为与 $+z$ 成 $\theta$ 角的方向 $\mathbf n$，只保留 $+\mathbf n$ 通道。</p>
+<p>根据<a href="#spin-angle">半角公式</a>，当 $0\leq\theta&lt;\pi$ 时</p>
+<div class="math">$$P(+\mathbf n)=\cos^2\frac\theta2,\qquad P(-z\mid+\mathbf n)=\sin^2\frac\theta2$$</div>
+<p>因此联合概率为</p>
+<div class="math">$$\boxed{P(+\mathbf n,-z)=\cos^2\frac\theta2\sin^2\frac\theta2=\frac14\sin^2\theta}$$</div>
+<p>当 $\theta=90^\circ$ 时，联合概率达到最大值 $1/4$。</p>
+<p>当 $\theta=180^\circ$ 时，没有粒子通过中间的正通道，联合概率为零。此时不能定义上述条件概率。</p>
+<h2>7.7 期望值（Expectation value）</h2>
+<p>量子力学中，可观测量的期望值定义为</p>
+<div class="math">$$\boxed{\langle A\rangle=\langle\psi|A|\psi\rangle}$$</div>
+<p>将谱分解 $A=\sum_a aP_a$ 代入，得到</p>
+<div class="math">$$\langle A\rangle=\sum_a a\langle\psi|P_a|\psi\rangle=\sum_a a\,p_a$$</div>
+<p>因此，期望值就是各个可能读数按照出现概率加权得到的平均值。</p>
+<p>假设初始态为 $|+z\rangle$，沿与 $+z$ 成 $\theta$ 角的方向测量，则</p>
+<div class="math">$$\begin{aligned}
+\langle S_{\mathbf n}\rangle
+&amp;=\frac{\hbar}{2}P(+\mathbf n)
+-\frac{\hbar}{2}P(-\mathbf n)\\
+&amp;=\frac{\hbar}{2}
+\left(\cos^2\frac\theta2-\sin^2\frac\theta2\right)\\
+&amp;=\frac{\hbar}{2}\cos\theta
+\end{aligned}$$</div>
+<p>因此</p>
+<div class="math">$$\boxed{
+\langle S_{\mathbf n}\rangle
+=\frac{\hbar}{2}\cos\theta
+}$$</div>
+<p>这里出现了熟悉的经典矢量投影形式。</p>
+<p>例如，当 $\theta=60^\circ$ 时</p>
+<ul><li>单次测量结果为 $+\hbar/2$ 或 $-\hbar/2$。</li><li>对应概率为 75% 和 25%。</li><li>大量测量的平均值为 $\hbar/4$。</li></ul>
+<p><strong>期望值并不一定是单次测量可能得到的读数。</strong></p>
+<h2>7.8 方差与标准差</h2>
+<p>测量结果相对于期望值的离散程度可以用方差表示。</p>
+<div class="math">$$\begin{aligned}
+(\Delta A)^2&=\sum_a p_a(a-\langle A\rangle)^2\\
+&=\langle A^2\rangle-\langle A\rangle^2.
+\end{aligned}$$</div>
+<p>方差的算术平方根 $\Delta A$ 称为标准差（Standard deviation）。</p>
+<p>由于自旋分量的两个可能读数的平方均为 $\hbar^2/4$，因此</p>
+<div class="math">$$\begin{aligned}(\Delta S_{\mathbf n})^2&amp;=\frac{\hbar^2}{4}-\frac{\hbar^2}{4}\cos^2\theta\\&amp;=\frac{\hbar^2}{4}\sin^2\theta\end{aligned}$$</div>
+<p>即</p>
+<div class="math">$$\boxed{\Delta S_{\mathbf n}=\frac{\hbar}{2}|\sin\theta|}$$</div>
+<p>例如，当 $\theta=60^\circ$ 时，$\Delta S_{\mathbf n}=\sqrt3\,\hbar/4$。若只保留正通道并立即沿同一方向复测，则 $\Delta S_{\mathbf n}=0$。</p>
+</template>

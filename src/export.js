@@ -24,10 +24,14 @@ function markdownExport(id) {
  const src=document.getElementById(id).content.cloneNode(true)
  for(const a of src.querySelectorAll('a')){
   const dest=a.getAttribute('href')
-  const key=dest.startsWith('#')&&locationOf(dest.slice(1))
+  const [lesson,section]=dest.slice(1).split('/')
+  const key=dest.startsWith('#')&&locationOf(lesson)
   const ref=key&&key.split('-').map(Number)
-  a.replaceWith(ref?a.textContent+'（见 '+pad(ref[0])+'/'+pad(ref[1]+1)+'）':
+  a.replaceWith(ref?a.textContent+'（见 '+pad(ref[0])+'/'+pad(ref[1]+1)+(section?' 第 '+section+' 节':'')+'）':
    a.hasAttribute('download')?'文件：`'+a.textContent.replace(/^下载 /,'')+'`':'['+a.textContent+']('+dest+')')
+ }
+ for(const strong of src.querySelectorAll('p strong,li strong')){
+  strong.replaceWith('**'+strong.textContent+'**')
  }
  const blocks=[catalogLines.join('\n'),'---','## '+number+' '+title]
  for(const el of src.childNodes){
@@ -39,7 +43,14 @@ function markdownExport(id) {
    const live=el.id==='phase-figure'?fig:el.querySelector('input')&&page.querySelector('#'+el.querySelector('input').id)?.closest('figure')
    if(live)info.push('当前读数：'+(el.id==='phase-figure'?'φ = '+live.querySelector('output').value+'，沿 z 向上 50%，'+live.querySelector('#px').textContent:live.querySelector('output').textContent))
    blocks.push(info.filter(Boolean).map(x=>'> '+x).join('\n>\n'))
+   if(fig.dataset.mermaid)blocks.push('```mermaid\n'+fig.dataset.mermaid.trim()+'\n```')
   }else if(el.nodeName==='H2')blocks.push('### '+t)
+  else if(el.nodeName==='H3')blocks.push('#### '+t)
+  else if(el.nodeName==='BLOCKQUOTE')blocks.push('> '+t)
+  else if(el.matches?.('ul,ol')){
+   blocks.push(Array.from(el.children,(item,k)=>
+    (el.nodeName==='OL'?(k+1)+'. ':'- ')+item.textContent.trim()).join('\n'))
+  }
   else if(el.nodeName==='PRE')blocks.push('```python\n'+t+'\n```')
   else if(el.nodeName==='TABLE'){
    const rows=Array.from(el.rows,r=>'| '+Array.from(r.cells,c=>c.textContent.replaceAll('|\\psi','\\lvert\\psi').replaceAll('|','\\|')).join(' | ')+' |')

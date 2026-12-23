@@ -1,0 +1,1391 @@
+<template id="general-measure"><h1>一般测量与测量算符</h1>
+<div class="abstract"><strong>摘要</strong><p>三台仪器对任意输入态给出的红绿灯概率都相同。只把亮绿灯的粒子送去测量自旋，为什么三台仪器的结果却不同？我们从这组实验推导正算符值测度与测量算符的关系，再用极分解和奇异值分解，找出哪些信息决定读数概率，哪些信息还会影响测后态。</p></div>
+<p>在<a href="#pure">上一节</a>的最后，我们把自旋分析器的两个出口换成了两盏指示灯。每次都送进去一个沿 $z$ 方向自旋向上的粒子，有时绿灯亮，有时红灯亮。</p>
+<p>如果我告诉你这台仪器亮绿灯的概率是 $90\%$，你大概还会追问一句。</p>
+<blockquote>绿灯亮了以后，从仪器里出来的那个粒子，还是自旋向上的吗？</blockquote>
+<p>这就涉及我们之前在讲<strong>投影测量（Projective measurement）</strong>时没有特意分开的两个问题。一个是仪器会显示什么，另一个是粒子出来以后处于什么状态。为了看清它们之间的关系，这一节还会用到两个线性代数工具。</p>
+<ul><li>极分解（Polar decomposition）</li><li>奇异值分解（Singular value decomposition，SVD）</li></ul>
+<p>如果说上一节的密度矩阵扩展了我们描述<strong>量子态</strong>的能力，那么这一节的一般测量就扩展了我们描述<strong>量子测量过程</strong>的能力。</p>
+<p>把这两节的内容放在一起看，会发现它们有很自然的对应关系。</p>
+<table>
+<tr><th>描述对象</th><th>原来的数学框架</th><th>推广后的数学框架</th></tr>
+<tr><td>量子态</td><td>态向量 $\lvert\psi\rangle$</td><td>密度矩阵 $\rho$</td></tr>
+<tr><td>测量概率</td><td>投影算符 $P_i$</td><td>POVM 元 $E_m$</td></tr>
+<tr><td>测量后状态</td><td>投影算符 $P_i$</td><td>测量算符 $M_m$ 或一组 $M_{mk}$</td></tr>
+<tr><td>状态演化</td><td>幺正变换 $U$</td><td>后续将学习的量子信道</td></tr>
+</table>
+<p>现在把刚才的问题问得更彻底一些。</p>
+<blockquote>如果我已经知道一个测量装置对于任意输入量子态产生各种测量结果的概率，是否就能确定这个装置测量后的量子态？</blockquote>
+<p>答案是<strong>一般情况下不能。</strong></p>
+<p>有意思的地方在于，即使我允许你反复更换输入态，做任意多次实验，只要你只看这两盏灯，还是可能分不清两台仪器。可是，在它们后面各放一台自旋分析器，区别马上就出现了。</p>
+<p><a href="#general-measure/11.3">为什么不能直接用 POVM 元更新状态？</a>　<a href="#general-measure/11.4">红绿灯实验的三种实现</a></p>
+<p><a href="#general-measure/11.4-compare">改变输入态，比较三台仪器</a>　<a href="#general-measure/11.5-example">手算极分解</a></p>
+<p><a href="#general-measure/11.7">手算奇异值分解</a>　<a href="#general-measure/11.9">本节知识图谱与核心公式</a></p>
+<h2 id="general-measure/11.1">11.1 为什么需要从投影测量推广到一般测量？</h2>
+<h3>回顾之前的投影测量</h3>
+<p>假设测量可观测量 $A$，其谱分解为</p>
+<div class="math">$$A=\sum_i a_iP_i$$</div>
+<p>其中 $P_i$ 是对应本征子空间的投影算符。回忆<a href="#measure">投影测量</a>中用过的几个性质</p>
+<div class="math">$$P_i^\dagger=P_i$$</div>
+<div class="math">$$P_i^2=P_i$$</div>
+<div class="math">$$P_iP_j=0,\qquad i\neq j$$</div>
+<div class="math">$$\sum_iP_i=I$$</div>
+<p>对于初始纯态 $|\psi\rangle$，测量得到结果 $i$ 的概率为</p>
+<div class="math">$$p_i=\langle\psi|P_i|\psi\rangle$$</div>
+<p>假设 $p_i&gt;0$，选出读数 $a_i$ 对应的粒子，理想投影测量后的状态为</p>
+<div class="math">$$|\psi_i\rangle=
+\frac{P_i|\psi\rangle}{\sqrt{p_i}}$$</div>
+<p>用<a href="#pure/10.7">上一节的密度矩阵</a>来写，概率和相应的条件状态分别为</p>
+<div class="math">$$p_i=\operatorname{Tr}(\rho P_i)$$</div>
+<div class="math">$$\rho_i=\frac{P_i\rho P_i}{p_i}$$</div>
+<p>可以发现，在理想投影测量中，同一个投影算符 $P_i$ 同时承担了两个任务</p>
+<ul><li>计算某个测量结果出现的概率。</li><li>描述得到这个测量结果之后的量子态。</li></ul>
+<p>正是这种特殊性，使得我们之前很容易将二者视为同一个问题。</p>
+<p>但现实中的测量过程可以更加复杂。</p>
+<h3>只让我们看见两盏灯的测量装置</h3>
+<p>假设我们有一个量子比特</p>
+<div class="math">$$|\psi\rangle=\alpha|0\rangle+\beta|1\rangle$$</div>
+<p>现在我告诉你，这台仪器内部是怎样工作的。</p>
+<p>仪器先在计算基下测量 $Z$，把 $|0\rangle$、$|1\rangle$ 两条通道分别记为 $0$、$1$。然后根据通道以不同概率点亮红灯或绿灯。点灯这一步不再改变粒子的自旋。</p>
+<table>
+<tr><th>内部测量结果</th><th>绿灯概率</th><th>红灯概率</th></tr>
+<tr><td>$\lvert0\rangle$</td><td>90%</td><td>10%</td></tr>
+<tr><td>$\lvert1\rangle$</td><td>20%</td><td>80%</td></tr>
+</table>
+<p>我们作为外部观察者，只能看到最后亮的是哪一盏灯。</p>
+<figure class="plate spectrum-figure" data-description="输入态 α|0⟩ + β|1⟩ 先测 Z，内部结果 0、1 的概率分别为 |α|²、|β|²。结果 0 以 90% 亮绿灯、10% 亮红灯，结果 1 以 20% 亮绿灯、80% 亮红灯。外部只报告颜色。" data-mermaid="flowchart TD
+    A[&quot;输入量子态 ψ&quot;] --> B{&quot;内部测量 Z&quot;}
+    B -->|&quot;概率 α 的模平方&quot;| C[&quot;结果 0&quot;]
+    B -->|&quot;概率 β 的模平方&quot;| D[&quot;结果 1&quot;]
+    C -->|&quot;90%&quot;| E[&quot;绿灯&quot;]
+    C -->|&quot;10%&quot;| F[&quot;红灯&quot;]
+    D -->|&quot;20%&quot;| E
+    D -->|&quot;80%&quot;| F
+    style E fill:#d1fae5,stroke:#059669,color:#065f46
+    style F fill:#fee2e2,stroke:#dc2626,color:#991b1b">
+<svg viewBox="0 0 440 296" role="img" aria-label="先沿 Z 测量，再根据内部结果点灯。两条水平色带各自加起来都是 100%，表示给定内部结果以后的条件概率。" font-size="17" text-anchor="middle">
+<defs><marker id="lamp11Arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#527d77"/></marker></defs>
+<g fill="none" stroke="#527d77" stroke-width="1.7" marker-end="url(#lamp11Arrow)"><path d="M220 46V61H112V75"/><path d="M220 61H328V75"/></g>
+<g transform="translate(0 154)"><text x="56" y="22" fill="#194e49">内部结果 0</text><rect x="112" width="310" height="34" fill="#b44a28" rx="4"/><rect x="112" width="279" height="34" fill="#087267" rx="3"/><text x="251.5" y="23" fill="#fff">90%</text><text x="406.5" y="23" fill="#fff" font-size="14">10%</text></g>
+<g transform="translate(0 208)"><text x="56" y="22" fill="#194e49">内部结果 1</text><rect x="112" width="310" height="34" fill="#b44a28" rx="4"/><rect x="112" width="62" height="34" fill="#087267" rx="3"/><text x="143" y="23" fill="#fff">20%</text><text x="298" y="23" fill="#fff" font-size="17">80%</text></g><rect x="114" y="267" width="14" height="14" rx="3" fill="#087267"/><text x="157" y="281" fill="#087267">绿灯</text><rect x="260" y="267" width="14" height="14" rx="3" fill="#b44a28"/><text x="304" y="281" fill="#b44a28">红灯</text>
+<rect x="96" y="4" width="248" height="42" rx="9" fill="#e5f0ff" stroke="#8eafd3"/><text x="220" y="31" fill="#2e567e">输入量子态，内部测量 Z</text>
+<rect x="17" y="78" width="190" height="52" rx="9" fill="#fff" stroke="#86b6ac"/><text x="112" y="110" fill="#194e49">结果 0　概率 |α|²</text>
+<rect x="233" y="78" width="190" height="52" rx="9" fill="#fff" stroke="#86b6ac"/><text x="328" y="110" fill="#194e49">结果 1　概率 |β|²</text>
+</svg>
+<figcaption>图 0.4　先沿 Z 测量，再根据内部结果点灯。两条水平色带各自加起来都是 100%，表示给定内部结果以后的条件概率。</figcaption>
+</figure>
+<p>根据全概率公式</p>
+<div class="math">$$\begin{aligned}
+P(\text{绿})
+&amp;=P(\text{绿}|0)P(0)\\
+&amp;\quad+P(\text{绿}|1)P(1)
+\end{aligned}$$</div>
+<p>代入</p>
+<div class="math">$$\boxed{
+P(\text{绿})=0.9|\alpha|^2+0.2|\beta|^2
+}$$</div>
+<p>同理</p>
+<div class="math">$$\boxed{
+P(\text{红})=0.1|\alpha|^2+0.8|\beta|^2
+}$$</div>
+<p>例如，初始态为</p>
+<div class="math">$$|\psi\rangle=
+\frac{\sqrt3}{2}|0\rangle+
+\frac12|1\rangle$$</div>
+<p>那么</p>
+<div class="math">$$|\alpha|^2=\frac34,\qquad
+|\beta|^2=\frac14$$</div>
+<p>所以</p>
+<div class="math">$$P(\text{绿})=0.9\times\tfrac34+0.2\times\tfrac14=0.725$$</div>
+<div class="math">$$P(\text{红})=0.1\times\tfrac34+0.8\times\tfrac14=0.275$$</div>
+<blockquote>我们以前是用投影算符来计算测量概率的。现在只看灯的颜色，还能不能把这个概率写成玻恩规则那样的矩阵形式？</blockquote>
+<h3>从概率公式构造矩阵</h3>
+<p>我们希望找到一个矩阵 $E_{\text{绿}}$，使得</p>
+<div class="math">$$P(\text{绿})
+=\langle\psi|E_{\text{绿}}|\psi\rangle$$</div>
+<p>观察前面的表达式</p>
+<div class="math">$$0.9|\alpha|^2+0.2|\beta|^2$$</div>
+<p>它可以直接写成二次型</p>
+<div class="math">$$\begin{aligned}
+P(\text{绿})
+&amp;=
+\begin{pmatrix}\alpha^*&amp;\beta^*\end{pmatrix}
+\begin{pmatrix}0.9&amp;0\\0&amp;0.2\end{pmatrix}
+\begin{pmatrix}\alpha\\\beta\end{pmatrix}
+\end{aligned}$$</div>
+<p>因此定义</p>
+<div class="math">$$\boxed{
+E_{\text{绿}}=
+\begin{pmatrix}
+0.9&amp;0\\
+0&amp;0.2
+\end{pmatrix}
+}$$</div>
+<p>类似地</p>
+<div class="math">$$\boxed{
+E_{\text{红}}=
+\begin{pmatrix}
+0.1&amp;0\\
+0&amp;0.8
+\end{pmatrix}
+}$$</div>
+<p>可以看到</p>
+<div class="math">$$E_{\text{绿}}+E_{\text{红}}=I$$</div>
+<p>这保证了所有结果出现的概率之和为 1。</p>
+<p>但是，计算 $E_{\text{绿}}$ 的平方</p>
+<div class="math">$$E_{\text{绿}}^2=
+\begin{pmatrix}
+0.81&amp;0\\
+0&amp;0.04
+\end{pmatrix}$$</div>
+<p>显然</p>
+<div class="math">$$\boxed{
+E_{\text{绿}}^2\neq E_{\text{绿}}
+}$$</div>
+<p>这说明它不再是投影算符。</p>
+<p>然而，我们依然可以使用它正确地计算测量结果的概率。</p>
+<p>这就是引入 POVM 的动机。</p>
+<p>我们刚才直接把矩阵平方了一次。如果换成<a href="#operators/3.5">谱分解</a>的语言，还可以看出这个区别在实验中意味着什么。</p>
+<h3>为什么投影算符的本征值只能是 0 和 1？</h3>
+<p>假设</p>
+<div class="math">$$P|v\rangle=\lambda|v\rangle$$</div>
+<p>由于投影算符满足</p>
+<div class="math">$$P^2=P$$</div>
+<p>因此</p>
+<div class="math">$$P^2|v\rangle=P|v\rangle$$</div>
+<p>即</p>
+<div class="math">$$\lambda^2|v\rangle=\lambda|v\rangle$$</div>
+<p>所以</p>
+<div class="math">$$\lambda^2=\lambda$$</div>
+<p>得到</p>
+<div class="math">$$\boxed{\lambda\in\{0,1\}}$$</div>
+<p>这具有非常明确的物理意义。</p>
+<p>如果输入处于投影算符的本征态，那么对应测量结果的概率只能是</p>
+<ul><li>本征值为 $1$，这个结果一定发生。</li><li>本征值为 $0$，这个结果一定不发生。</li></ul>
+<p>例如</p>
+<div class="math">$$P_0=|0\rangle\langle0|
+=
+\begin{pmatrix}1&amp;0\\0&amp;0\end{pmatrix}$$</div>
+<p>当输入为 $|0\rangle$ 时</p>
+<div class="math">$$P(0|0)=1$$</div>
+<p>当输入为 $|1\rangle$ 时</p>
+<div class="math">$$P(0|1)=0$$</div>
+<h3>一般测量允许介于 0 和 1 之间的本征值</h3>
+<p>现在考虑</p>
+<div class="math">$$E_{\text{绿}}=
+\begin{pmatrix}0.9&amp;0\\0&amp;0.2\end{pmatrix}$$</div>
+<p>它的谱分解为</p>
+<div class="math">$$E_{\text{绿}}
+=0.9|0\rangle\langle0|
++0.2|1\rangle\langle1|$$</div>
+<p>本征值分别为</p>
+<div class="math">$$\lambda_0=0.9,\qquad\lambda_1=0.2$$</div>
+<p>这意味着，即使输入已经是它的本征态，绿灯的出现仍然具有随机性。</p>
+<table>
+<tr><th>输入态</th><th>理想测量 $P(0)$</th><th>指示灯 $P(\text{绿})$</th></tr>
+<tr><td>$\lvert0\rangle$</td><td>100%</td><td>90%</td></tr>
+<tr><td>$\lvert1\rangle$</td><td>0%</td><td>20%</td></tr>
+<tr><td>$\lvert+x\rangle$</td><td>50%</td><td>55%</td></tr>
+</table>
+<p>这里很容易产生一个疑问。投影测量也能得到 $50\%$ 这样的概率，为什么还需要推广呢？</p>
+<p>请看表中的第一行。$|0\rangle$ 同时是 $P_0$ 和 $E_{\text{绿}}$ 的本征态。以它为输入，前一台仪器一定报告 $0$，后一台仪器仍然有 $10\%$ 的机会亮红灯。</p>
+<p>注意，$0.9$ 和 $0.2$ 是相应本征态下亮绿灯的概率。我们从仪器上真正读到的是“绿灯”或“红灯”。</p>
+<h2 id="general-measure/11.2">11.2 正算符值测度（POVM）</h2>
+<p>POVM 的全称是</p>
+<p><strong>Positive Operator-Valued Measure，正算符值测度。</strong></p>
+<p>这个名字虽然比较抽象，但其数学定义非常简洁。</p>
+<p>先考虑结果数有限的情况。对于每一种可能的测量结果 $m$，定义一个算符 $E_m$。</p>
+<p>只需要满足两个条件</p>
+<div class="math">$$\boxed{
+\begin{aligned}
+E_m&amp;\succeq0\\
+\sum_m E_m&amp;=I
+\end{aligned}
+}$$</div>
+<p>这样的一组算符 $\{E_m\}$ 就构成一个 POVM。</p>
+<p>单独的 $E_m$ 称为 POVM 元，也称为效应算符（Effect operator）。</p>
+<h3>第一个条件　半正定性</h3>
+<div class="math">$$E_m\succeq0$$</div>
+<p>意味着对任意向量 $|\psi\rangle$，都有</p>
+<div class="math">$$\langle\psi|E_m|\psi\rangle\geq0$$</div>
+<p>由于我们定义测量概率为</p>
+<div class="math">$$p_m=\langle\psi|E_m|\psi\rangle$$</div>
+<p>所以半正定性保证概率不会是负数。</p>
+<p>和<a href="#pure/10.5">密度矩阵</a>一样，这里的半正定性要求厄米矩阵的所有本征值非负。矩阵里的元素本身可以有负数。例如</p>
+<div class="math">$$P_{-x}=\frac12\begin{pmatrix}1&amp;-1\\-1&amp;1\end{pmatrix}$$</div>
+<p>它的两个非对角元都是负数，但是本征值为 $0$ 和 $1$，当然可以作为一个 POVM 元。</p>
+<h3>第二个条件　完备性</h3>
+<div class="math">$$\sum_mE_m=I$$</div>
+<p>因此，对于归一化的量子态</p>
+<div class="math">$$\begin{aligned}
+\sum_mp_m
+&amp;=\sum_m\langle\psi|E_m|\psi\rangle\\
+&amp;=\langle\psi|\left(\sum_m E_m\right)|\psi\rangle\\
+&amp;=\langle\psi|I|\psi\rangle\\
+&amp;=1
+\end{aligned}$$</div>
+<p>完备性保证所有可能测量结果的概率之和为 1。</p>
+<h3>如果输入的是混合态呢？</h3>
+<p>假设以概率 $q_j$ 制备 $|\psi_j\rangle$，仍然沿用<a href="#pure/10.4">上一节的全概率公式</a>，得到</p>
+<div class="math">$$\begin{aligned}p_m&amp;=\sum_j q_j\langle\psi_j|E_m|\psi_j\rangle\\&amp;=\sum_j q_j\operatorname{Tr}(|\psi_j\rangle\langle\psi_j|E_m)\\&amp;=\operatorname{Tr}(\rho E_m)\end{aligned}$$</div>
+<p>所以纯态和混合态可以共用同一个公式</p>
+<div class="math">$$\boxed{p_m=\operatorname{Tr}(\rho E_m)}$$</div>
+<p>例如，把 $|+x\rangle$ 和最大混合态 $I/2$ 分别送进红绿灯装置。它们在计算基下的两个对角元都是 $1/2$，而 $E_{\text{绿}}$ 在这组基底下恰好是对角矩阵。因此两种输入都会有 $55\%$ 的概率亮绿灯。</p>
+<h3>为什么 POVM 元的本征值都在 $[0,1]$ 内？</h3>
+<p>由于</p>
+<div class="math">$$I-E_m=\sum_{n\neq m}E_n$$</div>
+<p>而右侧是半正定算符之和，因此</p>
+<div class="math">$$I-E_m\succeq0$$</div>
+<p>结合第一个条件</p>
+<div class="math">$$\boxed{0\preceq E_m\preceq I}$$</div>
+<p>所以 $E_m$ 的所有本征值满足</p>
+<div class="math">$$\boxed{0\leq\lambda_i\leq1}$$</div>
+<p>这恰好与概率的取值范围一致。</p>
+<h3>POVM 与投影测量的关系</h3>
+<p>投影测量所对应的一组正交投影算符称为投影值测度（Projection-Valued Measure，PVM）。</p>
+<p>它是 POVM 的特殊情况。</p>
+<table>
+<tr><th>性质</th><th>投影测量 PVM</th><th>一般测量 POVM</th></tr>
+<tr><td>厄米性</td><td>满足</td><td>满足</td></tr>
+<tr><td>半正定性</td><td>满足</td><td>满足</td></tr>
+<tr><td>完备性</td><td>$\sum_iP_i=I$</td><td>$\sum_mE_m=I$</td></tr>
+<tr><td>幂等性</td><td>$P_i^2=P_i$</td><td>不要求</td></tr>
+<tr><td>不同结果相互正交</td><td>$P_iP_j=0$（$i\ne j$）</td><td>不要求</td></tr>
+<tr><td>本征值</td><td>$0,1$</td><td>$[0,1]$</td></tr>
+<tr><td>非零结果数量</td><td>不超过空间维数</td><td>可以超过空间维数</td></tr>
+<tr><td>纯态测量概率</td><td>$\langle\psi\rvert P_i\lvert\psi\rangle$</td><td>$\langle\psi\rvert E_m\lvert\psi\rangle$</td></tr>
+<tr><td>密度矩阵测量概率</td><td>$\operatorname{Tr}(\rho P_i)$</td><td>$\operatorname{Tr}(\rho E_m)$</td></tr>
+</table>
+<h3>一个量子比特只能有两个测量结果吗？</h3>
+<p>二维空间中最多只能找到两个相互正交的非零向量，所以一组正交投影最多有两个非零结果。一般测量却完全可以有三个、四个甚至更多结果。</p>
+<p>例如，还是测量 $Z$，但有 $10\%$ 的概率显示“无读数”，这个概率与输入无关。其余时候如实报告 $0$ 或 $1$。于是</p>
+<div class="math">$$\begin{aligned}E_0&amp;=0.9|0\rangle\langle0|\\E_1&amp;=0.9|1\rangle\langle1|\\E_{?}&amp;=0.1I\end{aligned}$$</div>
+<p>三个算符都半正定，加起来恰好等于 $I$。对于输入 $|+x\rangle$，三个结果出现的概率依次是 $45\%$、$45\%$、$10\%$。这里“无读数”本身就是一个可以记录的结果。</p>
+<p>这也是为什么在后面学习<a href="#distance">量子态的区分</a>、量子通信和量子态重构时，还会反复遇到 POVM。</p>
+<h2 id="general-measure/11.3">11.3 测量算符（Measurement operator）</h2>
+<p>到这里，我们已经能够计算仪器的读数概率。现在把注意力从指示灯移到仪器出口的粒子上。下面凡是讨论选取结果 $m$ 之后的状态，都假设 $p_m&gt;0$。</p>
+<p>假设我们已经知道了所有的 POVM 元</p>
+<div class="math">$$\{E_1,E_2,\ldots,E_n\}$$</div>
+<p>因此，我们可以计算任意初始态下的测量概率</p>
+<div class="math">$$p_m=\langle\psi|E_m|\psi\rangle$$</div>
+<p>接下来，应该如何计算测量后的量子态？</p>
+<p>你可能很自然地想到模仿原来的投影测量公式</p>
+<div class="math">$$|\psi_m\rangle
+\overset{?}{=}
+\frac{E_m|\psi\rangle}{\sqrt{p_m}}$$</div>
+<p>但是这个公式通常是错误的。</p>
+<h3>为什么不能直接使用 $E_m$ 更新量子态？</h3>
+<p>我们来检查这个表达式是否归一化。</p>
+<p>假设</p>
+<div class="math">$$|\psi_m\rangle=
+\frac{E_m|\psi\rangle}{\sqrt{p_m}}$$</div>
+<p>那么</p>
+<div class="math">$$\begin{aligned}
+\langle\psi_m|\psi_m\rangle
+&amp;=\frac{\langle\psi|E_m^\dagger E_m|\psi\rangle}{p_m}\\
+&amp;=\frac{\langle\psi|E_m^2|\psi\rangle}
+{\langle\psi|E_m|\psi\rangle}
+\end{aligned}$$</div>
+<p>由于一般情况下</p>
+<div class="math">$$E_m^2\neq E_m$$</div>
+<p>所以我们无法保证这个比值一定等于 1。具体看一个例子，取输入 $|0\rangle$，选取绿灯这个结果。</p>
+<div class="math">$$\frac{E_{\text{绿}}|0\rangle}{\sqrt{0.9}}=\sqrt{0.9}\,|0\rangle$$</div>
+<p>这个向量的模平方只有 $0.9$。绿灯已经亮了，选出来的粒子当然应该用一个归一化的态来描述。</p>
+<p>如果再把这个向量强行归一化呢？这样当然可以得到一个单位向量，可是用 $E_{\text{绿}}$ 作用得到的未归一化向量的模平方是 $0.81$，实验给出的绿灯概率却是 $0.9$。这两个数对不上。</p>
+<p>之前投影测量之所以能够直接使用 $P_i$ 更新状态，是因为</p>
+<div class="math">$$P_i^\dagger P_i=P_i^2=P_i$$</div>
+<p>一般的 POVM 元不具备这个性质。</p>
+<p>因此，我们需要引入另一种算符。</p>
+<h3>测量算符 $M_m$ 是如何引入的？</h3>
+<p>先从最简单的情况开始。假设每个结果 $m$ 只对应一个线性算符 $M_m$，它描述该测量分支对输入态的作用。稍后我们会看到，有时同一个结果还需要用几个算符共同描述。</p>
+<p>测量前</p>
+<div class="math">$$|\psi\rangle$$</div>
+<p>获得结果 $m$ 后，未归一化的状态为</p>
+<div class="math">$$|\widetilde\psi_m\rangle=M_m|\psi\rangle$$</div>
+<p>我们要求这个向量的模平方恰好等于对应结果出现的概率</p>
+<div class="math">$$p_m=\|M_m|\psi\rangle\|^2$$</div>
+<p>展开</p>
+<div class="math">$$\begin{aligned}
+p_m
+&amp;=(M_m|\psi\rangle)^\dagger(M_m|\psi\rangle)\\
+&amp;=\langle\psi|M_m^\dagger M_m|\psi\rangle
+\end{aligned}$$</div>
+<p>而我们已经知道</p>
+<div class="math">$$p_m=\langle\psi|E_m|\psi\rangle$$</div>
+<p>如果这两个表达式对任意输入态都相等，那么两个厄米算符之差的期望值处处为零。特别地，取这个差的任一本征态，就知道相应的本征值为零。因此</p>
+<div class="math">$$\boxed{E_m=M_m^\dagger M_m}$$</div>
+<p>因此，测量后的归一化量子态为</p>
+<div class="math">$$\boxed{
+|\psi_m\rangle=
+\frac{M_m|\psi\rangle}{\sqrt{p_m}}
+}$$</div>
+<p>测量算符满足完备性关系</p>
+<div class="math">$$\boxed{
+\sum_mM_m^\dagger M_m=I
+}$$</div>
+<p>对于密度矩阵，同样要对 ket 和 bra 分别作用一次，因而得到</p>
+<div class="math">$$\boxed{\rho_m=\frac{M_m\rho M_m^\dagger}{p_m}}$$</div>
+<p>分子的迹是 $\operatorname{Tr}(\rho M_m^\dagger M_m)=p_m$，所以这个式子也恰好归一化。</p>
+<h3>$E_m$ 和 $M_m$ 到底有什么区别？</h3>
+<p>把这两个很容易混淆的算符放在一起比较一下。这里仍然假设每个结果只对应一个测量算符。</p>
+<table>
+<tr><th>比较项目</th><th>POVM 元 $E_m$</th><th>测量算符 $M_m$</th></tr>
+<tr><td>英文</td><td>Effect operator</td><td>Measurement operator</td></tr>
+<tr><td>主要作用</td><td>决定结果出现的概率</td><td>描述相应测量分支的状态变换</td></tr>
+<tr><td>是否必须厄米</td><td>是</td><td>否</td></tr>
+<tr><td>是否必须半正定</td><td>是</td><td>否</td></tr>
+<tr><td>是否必须幺正</td><td>否</td><td>否</td></tr>
+<tr><td>完备性</td><td>$\sum_mE_m=I$</td><td>$\sum_mM_m^\dagger M_m=I$</td></tr>
+<tr><td>测量概率</td><td>$\langle\psi\rvert E_m\lvert\psi\rangle$</td><td>$\Vert M_m\lvert\psi\rangle\Vert^2$</td></tr>
+<tr><td>是否足以确定测后态</td><td>一般不能</td><td>单个分支下可以</td></tr>
+</table>
+<p>二者通过以下公式联系</p>
+<div class="math">$$\boxed{E_m=M_m^\dagger M_m}$$</div>
+<p>对于之前学习的理想投影测量</p>
+<div class="math">$$M_m=P_m$$</div>
+<p>所以</p>
+<div class="math">$$E_m=P_m^\dagger P_m=P_m$$</div>
+<p>这就是为什么之前我们只需要使用一种算符。</p>
+<h3 id="general-measure/11.3-unitary">为什么相同的 POVM 可以对应不同的测后态？</h3>
+<p>我们可以利用上一节讨论过的<a href="#pure/10.8">幺正演化</a>，直接构造出两台这样的仪器。</p>
+<p>假设我们有一组测量算符 $M_m$，对应</p>
+<div class="math">$$E_m=M_m^\dagger M_m$$</div>
+<p>现在，在获得测量结果 $m$ 后，我们额外施加一个幺正变换 $U_m$。</p>
+<p>定义新的测量算符</p>
+<div class="math">$$M'_m=U_mM_m$$</div>
+<p>计算新的 POVM 元</p>
+<div class="math">$$\begin{aligned}
+E'_m
+&amp;={M'_m}^\dagger M'_m\\
+&amp;=(U_mM_m)^\dagger(U_mM_m)\\
+&amp;=M_m^\dagger U_m^\dagger U_mM_m\\
+&amp;=M_m^\dagger M_m\\
+&amp;=E_m
+\end{aligned}$$</div>
+<p>其中使用了</p>
+<div class="math">$$U_m^\dagger U_m=I$$</div>
+<p>因此，对于任意初始态</p>
+<div class="math">$$p'_m=p_m$$</div>
+<p>但是测量后的状态分别为</p>
+<div class="math">$$|\psi_m\rangle=
+\frac{M_m|\psi\rangle}{\sqrt{p_m}}$$</div>
+<p>和</p>
+<div class="math">$$|\psi'_m\rangle=
+\frac{U_mM_m|\psi\rangle}{\sqrt{p_m}}$$</div>
+<p>即</p>
+<div class="math">$$\boxed{|\psi'_m\rangle=U_m|\psi_m\rangle}$$</div>
+<p>如果 $U_m$ 只给这个态乘上一个整体相位，那么两者表示同一个物理状态。如果它改变了两个分量的相对相位，下一次测量就可能看出区别。</p>
+<h3>从几何角度理解</h3>
+<p>考虑一个向量</p>
+<div class="math">$$|v\rangle=M_m|\psi\rangle$$</div>
+<p>它的模平方决定测量概率</p>
+<div class="math">$$p_m=\|v\|^2$$</div>
+<p>幺正变换具有保持长度的性质</p>
+<div class="math">$$\|U_m|v\rangle\|=\||v\rangle\|$$</div>
+<p>但幺正变换可以改变向量在希尔伯特空间中的方向。</p>
+<p>所以</p>
+<ul><li>向量长度决定的测量概率保持不变。</li><li>归一化后的向量方向可以发生改变。</li></ul>
+<p>这正是后面极分解的几何基础。</p>
+<h2 id="general-measure/11.4">11.4 红绿灯实验的三种实现</h2>
+<p>现在我们真的来做一次这样的计算。把三台装置并排放好，分别送入同样制备的粒子。每当绿灯亮起，就让相应的粒子通过一台沿 $x$ 方向放置的自旋分析器。</p>
+<p>三种测量装置拥有完全相同的 POVM</p>
+<div class="math">$$E_{\text{绿}}=
+\begin{pmatrix}
+0.9&amp;0\\
+0&amp;0.2
+\end{pmatrix}$$</div>
+<div class="math">$$E_{\text{红}}=
+\begin{pmatrix}
+0.1&amp;0\\
+0&amp;0.8
+\end{pmatrix}$$</div>
+<p>假设共同的输入态为</p>
+<div class="math">$$|\psi\rangle=|+x\rangle
+=\frac1{\sqrt2}
+\begin{pmatrix}1\\1\end{pmatrix}$$</div>
+<p>那么无论采取哪一种实现，绿灯亮起的概率都是</p>
+<div class="math">$$\begin{aligned}
+P(\text{绿})
+&amp;=\langle+x|E_{\text{绿}}|+x\rangle\\
+&amp;=\frac12(0.9+0.2)\\
+&amp;=0.55
+\end{aligned}$$</div>
+<p>设每台装置都接收 1000 个粒子，那么平均各有 550 个粒子进入下一台分析器。我们接下来要算的是<strong>这 550 个粒子中，有多少会从 $+x$ 通道出来</strong>。</p>
+<h3>实现一　使用半正定平方根作为测量算符</h3>
+<p>第一台装置只按两个分量分别调整概率振幅。仪器报告灯的颜色，内部没有留下区分 $0$ 和 $1$ 的额外记录。我们选取</p>
+<div class="math">$$M_{\text{绿}}=\sqrt{E_{\text{绿}}}$$</div>
+<p>即</p>
+<div class="math">$$M_{\text{绿}}=
+\begin{pmatrix}
+\sqrt{0.9}&amp;0\\
+0&amp;\sqrt{0.2}
+\end{pmatrix}$$</div>
+<p>同理</p>
+<div class="math">$$M_{\text{红}}=
+\begin{pmatrix}
+\sqrt{0.1}&amp;0\\
+0&amp;\sqrt{0.8}
+\end{pmatrix}$$</div>
+<h3>为什么这里需要开平方？</h3>
+<p>因为我们要求</p>
+<div class="math">$$M_{\text{绿}}^\dagger M_{\text{绿}}
+=E_{\text{绿}}$$</div>
+<p>而测量算符作用的是概率振幅。</p>
+<p>如果希望一个分量对应的概率乘以 $0.9$，那么对应的振幅就需要乘以 $\sqrt{0.9}$。</p>
+<p>这与玻恩规则完全一致。</p>
+<h3>第一步　计算未归一化的测后态</h3>
+<div class="math">$$\begin{aligned}
+M_{\text{绿}}|+x\rangle
+&amp;=\frac1{\sqrt2}
+\begin{pmatrix}
+\sqrt{0.9}&amp;0\\
+0&amp;\sqrt{0.2}
+\end{pmatrix}
+\begin{pmatrix}1\\1\end{pmatrix}\\
+&amp;=\frac1{\sqrt2}
+\begin{pmatrix}
+\sqrt{0.9}\\
+\sqrt{0.2}
+\end{pmatrix}
+\end{aligned}$$</div>
+<h3>第二步　归一化</h3>
+<p>除以</p>
+<div class="math">$$\sqrt{P(\text{绿})}=\sqrt{0.55}$$</div>
+<p>得到</p>
+<div class="math">$$\boxed{
+|\psi_1\rangle
+=\frac1{\sqrt{11}}
+\begin{pmatrix}3\\\sqrt2\end{pmatrix}
+}$$</div>
+<p>即</p>
+<div class="math">$$|\psi_1\rangle=
+\frac{3|0\rangle+\sqrt2|1\rangle}{\sqrt{11}}$$</div>
+<p>可以看到，测量装置改变了两个分量之间的振幅比例</p>
+<div class="math">$$1:1\longrightarrow3:\sqrt2$$</div>
+<p>两个分量依然存在，并且保留了相干叠加。</p>
+<h3>第三步　沿 $x$ 方向测量</h3>
+<div class="math">$$P_1(+x|\text{绿})
+=|\langle+x|\psi_1\rangle|^2$$</div>
+<p>代入</p>
+<div class="math">$$\begin{aligned}
+P_1(+x\mid\text{绿})
+&amp;=\left|\frac{1}{\sqrt{22}}\begin{pmatrix}1&amp;1\end{pmatrix}
+\begin{pmatrix}3\\\sqrt2\end{pmatrix}\right|^2\\
+&amp;=\frac{(3+\sqrt2)^2}{22}
+\end{aligned}$$</div>
+<p>得到</p>
+<div class="math">$$\boxed{P_1(+x|\text{绿})\approx88.6\%}$$</div>
+<p>这里很值得注意，测量后的状态依然是一个叠加态。</p>
+<p>一般测量不一定会将系统完全投影到某一组正交基向量上。</p>
+<h3>实现二　绿灯亮起后额外施加 $Z$ 门</h3>
+<p>第二台装置只做一个改动。红灯分支保持不变，在绿灯亮起后额外施加一个 Pauli-$Z$ 门</p>
+<div class="math">$$Z=\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix}$$</div>
+<p>因此新的测量算符为</p>
+<div class="math">$$M'_{\text{绿}}=ZM_{\text{绿}}$$</div>
+<p>即</p>
+<div class="math">$$M'_{\text{绿}}=
+\begin{pmatrix}
+\sqrt{0.9}&amp;0\\
+0&amp;-\sqrt{0.2}
+\end{pmatrix}$$</div>
+<p>我们已经证明过，由于 $Z$ 是幺正矩阵</p>
+<div class="math">$${M'_{\text{绿}}}^\dagger M'_{\text{绿}}
+=E_{\text{绿}}$$</div>
+<p>所以绿灯的出现概率依然是</p>
+<div class="math">$$P(\text{绿})=55\%$$</div>
+<p>但是绿灯亮起后的状态变成</p>
+<div class="math">$$\begin{aligned}
+|\psi_2\rangle
+&amp;=Z|\psi_1\rangle\\
+&amp;=\frac1{\sqrt{11}}
+\begin{pmatrix}3\\-\sqrt2\end{pmatrix}
+\end{aligned}$$</div>
+<p>即</p>
+<div class="math">$$\boxed{
+|\psi_2\rangle=
+\frac{3|0\rangle-\sqrt2|1\rangle}{\sqrt{11}}
+}$$</div>
+<p>这个状态和实现一只相差一个相对负号。</p>
+<p>根据上一节的内容，这相当于第二个分量多积累了一个 $\pi$ 的相对相位。</p>
+<p>重新沿 $x$ 方向测量</p>
+<div class="math">$$\begin{aligned}
+P_2(+x|\text{绿})
+&amp;=|\langle+x|\psi_2\rangle|^2\\
+&amp;=\frac{(3-\sqrt2)^2}{22}
+\end{aligned}$$</div>
+<p>所以</p>
+<div class="math">$$\boxed{P_2(+x|\text{绿})\approx11.4\%}$$</div>
+<p>虽然两台装置的绿灯概率完全一致，但由于相对相位的改变，后续测量结果发生了巨大变化。</p>
+<p>这正是量子干涉。</p>
+<h3>实现三　先测量 $Z$，再控制指示灯</h3>
+<p>这才是本节开头所描述的具体仪器。</p>
+<p>还记得开头那张流程图吗？这台仪器在点灯之前，内部已经完成了一次能够区分 $|0\rangle$ 和 $|1\rangle$ 的投影测量。</p>
+<p>因此，原来的两个分量之间不再保持相干叠加。</p>
+<p>对于初始态</p>
+<div class="math">$$|\psi\rangle=\frac{|0\rangle+|1\rangle}{\sqrt2}$$</div>
+<p>内部测量 $Z$ 后</p>
+<div class="math">$$\begin{cases}
+|0\rangle&amp;50\%\\
+|1\rangle&amp;50\%
+\end{cases}$$</div>
+<p>其中，绿灯亮起可能来自两条不同路径。</p>
+<figure class="plate spectrum-figure" data-description="以 +x 为输入，内部测量 Z 后两种读数各占一半。其中读数 0 且绿灯的概率为 45%，读数 1 且绿灯的概率为 10%。只选绿灯并忽略 Z 读数，两个分支的权重由 45% 和 10% 归一化为 9/11 和 2/11。" data-mermaid="flowchart TD
+    A[&quot;初始态 +x&quot;] --> B{&quot;内部测量 Z&quot;}
+    B -->|&quot;50%&quot;| C[&quot;结果 0&quot;]
+    B -->|&quot;50%&quot;| D[&quot;结果 1&quot;]
+    C -->|&quot;90%&quot;| E[&quot;绿灯，联合概率 45%&quot;]
+    D -->|&quot;20%&quot;| F[&quot;绿灯，联合概率 10%&quot;]
+    E --> G[&quot;观察到绿灯，总概率 55%&quot;]
+    F --> G
+    G --> H[&quot;不知道内部 Z 测量结果&quot;]
+    H --> I[&quot;得到统计混合态&quot;]">
+<svg viewBox="0 0 432 418" role="img" aria-label="两条路径的联合概率相加得到 55%。选出亮绿灯的粒子后，分母从全部粒子数变成亮绿灯的粒子数。" font-size="17" text-anchor="middle">
+<defs><marker id="bayes11Arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#527d77"/></marker></defs>
+<g fill="none" stroke="#527d77" stroke-width="1.7" marker-end="url(#bayes11Arrow)"><path d="M216 48V64H108V77"/><path d="M216 64H324V77"/><path d="M108 128V186"/><path d="M324 128V186"/><path d="M108 246V263H216V277"/><path d="M324 246V263H216V277"/><path d="M216 325V351"/></g>
+<g fill="#126c61"><text x="148" y="164">90%</text><text x="364" y="164">20%</text></g>
+<rect x="100" y="5" width="232" height="43" rx="9" fill="#e5f0ff" stroke="#8eafd3"/><text x="216" y="32.5" fill="#2e567e">输入 +x，内部测量 Z</text>
+<rect x="14.5" y="80" width="187" height="48" rx="9" fill="#fff" stroke="#86b6ac"/><text x="108" y="110" fill="#194e49">结果 0　50%</text>
+<rect x="230.5" y="80" width="187" height="48" rx="9" fill="#fff" stroke="#86b6ac"/><text x="324" y="110" fill="#194e49">结果 1　50%</text>
+<rect x="14.5" y="189" width="187" height="57" rx="9" fill="#126c61" stroke="#126c61"/><text x="108" y="212.5" fill="#fff">结果 0 且亮绿灯</text><text x="108" y="234.5" fill="#fff">联合概率 45%</text>
+<rect x="230.5" y="189" width="187" height="57" rx="9" fill="#126c61" stroke="#126c61"/><text x="324" y="212.5" fill="#fff">结果 1 且亮绿灯</text><text x="324" y="234.5" fill="#fff">联合概率 10%</text>
+<rect x="79" y="280" width="274" height="45" rx="9" fill="#fff6e3" stroke="#d8a451"/><text x="216" y="308.5" fill="#805119">只选绿灯　45% + 10% = 55%</text>
+<rect x="52" y="354" width="328" height="56" rx="9" fill="#e5f0ff" stroke="#8eafd3"/><text x="216" y="377" fill="#2e567e">忽略内部读数，得到混合态</text><text x="216" y="399" fill="#2e567e">0 占 9/11，1 占 2/11</text>
+</svg>
+<figcaption>图 0.4a　两条路径的联合概率相加得到 55%。选出亮绿灯的粒子后，分母从全部粒子数变成亮绿灯的粒子数。</figcaption>
+</figure>
+<p>在 1000 次实验中，平均有 450 次是先得到 $0$ 再亮绿灯，100 次是先得到 $1$ 再亮绿灯。我们只知道绿灯亮了，应该用 $450/1000$ 还是 $450/550$ 描述此时粒子处于 $|0\rangle$ 的概率呢？</p>
+<p>这里实际上可以使用经典概率论中的贝叶斯公式</p>
+<div class="math">$$P(0|\text{绿})
+=\frac{P(\text{绿}|0)P(0)}{P(\text{绿})}$$</div>
+<p>得到</p>
+<div class="math">$$P(0|\text{绿})=
+\frac{0.9\times0.5}{0.55}
+=\frac9{11}$$</div>
+<p>同理</p>
+<div class="math">$$P(1|\text{绿})=
+\frac{0.2\times0.5}{0.55}
+=\frac2{11}$$</div>
+<p>因此，绿灯亮起后，量子态为</p>
+<div class="math">$$\rho_3=
+\frac9{11}|0\rangle\langle0|
++\frac2{11}|1\rangle\langle1|$$</div>
+<p>即</p>
+<div class="math">$$\boxed{
+\rho_3=\frac1{11}
+\begin{pmatrix}
+9&amp;0\\0&amp;2
+\end{pmatrix}
+}$$</div>
+<p>这是一个混合态。</p>
+<p>再次测量 $S_x$</p>
+<div class="math">$$\begin{aligned}
+P_3(+x|\text{绿})
+&amp;=\operatorname{Tr}(\rho_3P_{+x})\\
+&amp;=\frac9{11}\times\frac12
++\frac2{11}\times\frac12\\
+&amp;=\frac12
+\end{aligned}$$</div>
+<p>因此</p>
+<div class="math">$$\boxed{P_3(+x|\text{绿})=50\%}$$</div>
+<h3 id="general-measure/11.4-states">用密度矩阵比较三种实现</h3>
+<p>三台装置里，前两台输出的是纯态，第三台输出的是混合态。有没有办法一眼看出，为什么沿 $x$ 方向测量会得到三个不同的概率呢？</p>
+<p>我们把绿灯亮起后得到的三个状态，都写成计算基下的密度矩阵。</p>
+<h3>实现一</h3>
+<div class="math">$$|\psi_1\rangle=
+\frac1{\sqrt{11}}
+\begin{pmatrix}3\\\sqrt2\end{pmatrix}$$</div>
+<p>因此</p>
+<div class="math">$$\boxed{
+\rho_1=\frac1{11}
+\begin{pmatrix}
+9&amp;3\sqrt2\\
+3\sqrt2&amp;2
+\end{pmatrix}
+}$$</div>
+<h3>实现二</h3>
+<div class="math">$$|\psi_2\rangle=
+\frac1{\sqrt{11}}
+\begin{pmatrix}3\\-\sqrt2\end{pmatrix}$$</div>
+<p>因此</p>
+<div class="math">$$\boxed{
+\rho_2=\frac1{11}
+\begin{pmatrix}
+9&amp;-3\sqrt2\\
+-3\sqrt2&amp;2
+\end{pmatrix}
+}$$</div>
+<h3>实现三</h3>
+<div class="math">$$\boxed{
+\rho_3=\frac1{11}
+\begin{pmatrix}
+9&amp;0\\
+0&amp;2
+\end{pmatrix}
+}$$</div>
+<p>仔细观察这三个矩阵。</p>
+<p>它们的对角元完全相同，区别全部集中在非对角元。所以假如我们把最后一台分析器沿 $z$ 方向放置，即使再测一次，依然分辨不出这三台仪器。</p>
+<p>转到 $x$ 方向，回忆<a href="#pure/10.4">上一节推导过的公式</a></p>
+<div class="math">$$P(+x)=\frac12+\operatorname{Re}(\rho_{12})$$</div>
+<p>分别代入三个绿灯分支的密度矩阵，就有</p>
+<div class="math">$$P_1(+x\mid\text{绿})=\frac12+\frac{3\sqrt2}{11}$$</div>
+<div class="math">$$P_2(+x\mid\text{绿})=\frac12-\frac{3\sqrt2}{11}$$</div>
+<div class="math">$$P_3(+x\mid\text{绿})=\frac12$$</div>
+<p>第三个状态的纯度也可以直接读出来。它已经对角化了，所以</p>
+<div class="math">$$\operatorname{Tr}(\rho_3^2)=\left(\frac9{11}\right)^2+\left(\frac2{11}\right)^2=\frac{85}{121}$$</div>
+<p>也就是大约 $0.7025$。把各个结果放在一起，表中“测后”均指已经选出了亮绿灯的粒子。</p>
+<table>
+<tr><th>比较项目</th><th>实现一</th><th>实现二</th><th>实现三</th></tr>
+<tr><td>绿灯概率</td><td>55%</td><td>55%</td><td>55%</td></tr>
+<tr><td>测后 $P(+z)$</td><td>81.8%</td><td>81.8%</td><td>81.8%</td></tr>
+<tr><td>测后 $P(-z)$</td><td>18.2%</td><td>18.2%</td><td>18.2%</td></tr>
+<tr><td>测后 $P(+x)$</td><td>88.6%</td><td>11.4%</td><td>50%</td></tr>
+<tr><td>非对角元 $\rho_{12}$</td><td>$3\sqrt2/11$</td><td>$-3\sqrt2/11$</td><td>$0$</td></tr>
+<tr><td>纯度</td><td>1</td><td>1</td><td>$85/121$</td></tr>
+<tr><td>状态类型</td><td>纯态</td><td>纯态</td><td>混合态</td></tr>
+<tr><td>相干性</td><td>保留</td><td>相对相位改变</td><td>在 $Z$ 基下消失</td></tr>
+</table>
+<p>现在可以回答前面关于粒子数的问题了。每台装置平均都有 550 个粒子通过绿灯筛选。接着测量 $S_x$，三台装置平均分别有约 <strong>487 个、63 个、275 个</strong> 粒子从 $+x$ 通道出来。</p>
+<p>例如，第一台装置中，既亮绿灯又测得 $+x$ 的联合概率是</p>
+<div class="math">$$\begin{aligned}P_1(\text{绿},+x)&amp;=P(\text{绿})P_1(+x\mid\text{绿})\\&amp;=\frac{11}{20}\cdot\frac{(3+\sqrt2)^2}{22}\\&amp;\approx48.7\%\end{aligned}$$</div>
+<p>这三个数字恰好把前面讨论的几个物理过程联系了起来。</p>
+<ul><li>实现一体现了概率振幅的重新分配。</li><li>实现二体现了幺正演化对相对相位的改变。</li><li>实现三体现了投影测量与忽略内部结果产生的统计混合。</li></ul>
+<p>而三者拥有完全相同的 POVM。</p>
+<p>因此，<strong>仅仅知道 POVM，即使知道它对任意输入态的全部测量概率，也无法唯一确定测量后的状态。</strong></p>
+<h3 id="general-measure/11.4-branches">一个读数为什么可以对应多个测量算符？</h3>
+<p>前面我们假设每个测量结果只对应一个算符</p>
+<div class="math">$$E_m=M_m^\dagger M_m$$</div>
+<p>但是第三种实现告诉我们，一个宏观上可见的结果可能对应多个内部过程。</p>
+<p>例如“绿灯”有两种来源</p>
+<ul><li>内部测得 $0$，然后亮绿灯。</li><li>内部测得 $1$，然后亮绿灯。</li></ul>
+<p>因此，我们为这两个过程分别引入测量算符</p>
+<div class="math">$$M_{\text{绿},0}=\sqrt{0.9}P_0$$</div>
+<div class="math">$$M_{\text{绿},1}=\sqrt{0.2}P_1$$</div>
+<p>对应矩阵</p>
+<div class="math">$$M_{\text{绿},0}=
+\begin{pmatrix}
+\sqrt{0.9}&amp;0\\
+0&amp;0
+\end{pmatrix}$$</div>
+<div class="math">$$M_{\text{绿},1}=
+\begin{pmatrix}
+0&amp;0\\
+0&amp;\sqrt{0.2}
+\end{pmatrix}$$</div>
+<p>此时</p>
+<div class="math">$$\begin{aligned}
+E_{\text{绿}}
+&amp;=M_{\text{绿},0}^\dagger M_{\text{绿},0}\\
+&amp;\quad+M_{\text{绿},1}^\dagger M_{\text{绿},1}\\
+&amp;=0.9P_0+0.2P_1
+\end{aligned}$$</div>
+<p>依然得到</p>
+<div class="math">$$E_{\text{绿}}=
+\begin{pmatrix}0.9&amp;0\\0&amp;0.2\end{pmatrix}$$</div>
+<p>对于红灯，另外两个算符是</p>
+<div class="math">$$\begin{aligned}M_{\text{红},0}&amp;=\sqrt{0.1}P_0\\M_{\text{红},1}&amp;=\sqrt{0.8}P_1\end{aligned}$$</div>
+<p>四个分支加在一起，$P_0$ 前的概率权重为 $0.9+0.1=1$，$P_1$ 前的权重为 $0.2+0.8=1$，因此完备性也满足。</p>
+<h3>能不能把两个绿灯算符直接加起来？</h3>
+<p>如果直接相加，你会得到一个很有意思的结果</p>
+<div class="math">$$\begin{aligned}M_{\text{绿},0}+M_{\text{绿},1}&amp;=\sqrt{0.9}P_0+\sqrt{0.2}P_1\\&amp;=\sqrt{E_{\text{绿}}}\end{aligned}$$</div>
+<p>这不就回到了第一台装置吗？问题出在哪里呢？</p>
+<p>把上面两个算符暂时记作 $A$ 和 $B$。如果先加算符，再计算外积，就得到</p>
+<div class="math">$$\begin{aligned}(A+B)\rho(A+B)^\dagger&amp;=A\rho A^\dagger+B\rho B^\dagger\\&amp;\quad+A\rho B^\dagger+B\rho A^\dagger\end{aligned}$$</div>
+<p>最后两项正是第一台仪器保留下来的相干项。第三台仪器已经把 $0$ 和 $1$ 区分开了。即使我们没有看见内部读数，也应该像<a href="#pure/10.7">上一节忽略测量结果时</a>那样，<strong>把各个分支未归一化的密度矩阵相加</strong>。</p>
+<div class="math">$$\begin{aligned}\widetilde\rho_{\text{绿}}&amp;=A\rho A^\dagger+B\rho B^\dagger\\&amp;=0.45P_0+0.10P_1\end{aligned}$$</div>
+<p>最后一步用的是输入态 $|+x\rangle$。取迹得到 $0.55$，再除以 $0.55$，恰好恢复了贝叶斯公式给出的 $\rho_3$。</p>
+<h3>一般测量的完整公式</h3>
+<p>设 $m$ 表示我们实际观察到的结果，$k$ 标记归在这个结果之下的分支。在红绿灯的例子里，$m$ 是灯的颜色，$k$ 是内部的 $Z$ 测量结果。一般情况下，$k$ 也可以只是数学上的求和指标。</p>
+<p>每个分支贡献一个未归一化的密度矩阵 $M_{mk}\rho M_{mk}^\dagger$。把它们的迹相加，就得到了结果 $m$ 的概率。</p>
+<h3>POVM 元</h3>
+<div class="math">$$\boxed{
+E_m=\sum_kM_{mk}^\dagger M_{mk}
+}$$</div>
+<h3>完备性条件</h3>
+<div class="math">$$\boxed{
+\sum_{m,k}M_{mk}^\dagger M_{mk}=I
+}$$</div>
+<h3>测量概率</h3>
+<div class="math">$$\boxed{
+p_m=\operatorname{Tr}(\rho E_m)
+}$$</div>
+<h3>已知测量结果后的状态（$p_m&gt;0$）</h3>
+<div class="math">$$\boxed{
+\rho_m=
+\frac{\sum_kM_{mk}\rho M_{mk}^\dagger}{p_m}
+}$$</div>
+<h3>完全忽略测量结果后的状态</h3>
+<p>如果连灯的颜色也不看，所有输出粒子都保留，就要把不同颜色对应的状态再按概率混合。将 $\rho_m$ 代入 $\sum_{m:p_m&gt;0}p_m\rho_m$，得到</p>
+<div class="math">$$\boxed{
+\rho'=\sum_{m,k}M_{mk}\rho M_{mk}^\dagger
+}$$</div>
+<p>最后一个公式以后学习量子噪声和量子信道时还会见到，它就是 Kraus 算符表示的基本形式。</p>
+<p>更准确地说，对每一个读数 $m$ 给出相应的映射</p>
+<div class="math">$$\mathcal I_m(\rho)=\sum_k M_{mk}\rho M_{mk}^\dagger$$</div>
+<p>这一组映射称为<strong>量子测量仪器（Quantum instrument）</strong>。取迹得到读数概率，再除以这个概率得到条件状态。前面三台装置对应同一个 POVM，却是三个不同的量子测量仪器。</p>
+<h3 id="general-measure/11.4-compare">改变输入态，三台仪器的读数概率还会一样吗？</h3>
+<p>刚才只送入了 $|+x\rangle$。现在把两个分量的比重和相对相位都放开，令</p>
+<div class="math">$$|\psi\rangle=\sqrt q\,|0\rangle+e^{i\varphi}\sqrt{1-q}\,|1\rangle$$</div>
+<p>这里 $q$ 是输入态在计算基下测得 $0$ 的概率。三台仪器亮绿灯的概率都是</p>
+<div class="math">$$p_{\text{绿}}=0.9q+0.2(1-q)$$</div>
+<p>第一台仪器亮绿灯后，未归一化的两个振幅分别为</p>
+<div class="math">$$a=\sqrt{0.9q},\quad b=e^{i\varphi}\sqrt{0.2(1-q)}$$</div>
+<p>于是，第一台仪器测得 $+x$ 的条件概率为 $|a+b|^2/(2p_{\text{绿}})$，第二台把加号换成减号，第三台把两个模平方相加。记</p>
+<div class="math">$$D=\frac{\sqrt{0.18q(1-q)}}{p_{\text{绿}}}$$</div>
+<p>就得到了</p>
+<div class="math">$$\begin{aligned}P_1(+x\mid\text{绿})&amp;=\tfrac12+D\cos\varphi\\P_2(+x\mid\text{绿})&amp;=\tfrac12-D\cos\varphi\\P_3(+x\mid\text{绿})&amp;=\tfrac12\end{aligned}$$</div>
+<figure class="plate spectrum-figure" data-description="改变输入态中 0 的概率 q 和相对相位 φ。三台仪器的绿灯概率均为 0.9q+0.2(1−q)。当 q=50%、φ=0° 时，亮绿灯后测得 +x 的条件概率依次为 88.6%、11.4%、50%，测得 +y 的条件概率都是 50%。当 φ=90° 时，两组数据互换。">
+<svg viewBox="0 0 432 395" role="img" aria-label="上方是所有粒子的灯色分布。下方两组都只统计亮绿灯的粒子，用两批相同制备的粒子分别测量 x 和 y，虚线标出 50%。" font-size="17" text-anchor="middle">
+<text x="216" y="22" fill="#164e49" font-weight="600">三台仪器的灯色分布</text>
+<rect x="20" y="37" width="392" height="17" rx="4" fill="#b44a28"/><rect x="20" y="37" height="17" rx="4" id="lamp-green" fill="#087267"/>
+<text x="108" y="79" fill="#126c61" id="lamp-green-label"></text><text x="324" y="79" fill="#a23f24" id="lamp-red-label"></text>
+<g transform="translate(0 95)">
+<text x="216" y="17" fill="#164e49" font-weight="600">亮绿灯后，沿 x 方向测得 +x 的概率</text>
+<g transform="translate(0 34)"><text x="56" y="18" fill="#234844">一　平方根</text><rect x="116" y="1" width="228" height="21" rx="3" fill="#e3ede9"/><rect id="lamp-x0" x="116" y="1" height="21" rx="3" fill="#146e60"/><text id="lamp-label-x0" x="391" y="18" fill="#234844"></text></g>
+<g transform="translate(0 69)"><text x="56" y="18" fill="#234844">二　加 Z 门</text><rect x="116" y="1" width="228" height="21" rx="3" fill="#e3ede9"/><rect id="lamp-x1" x="116" y="1" height="21" rx="3" fill="#34689d"/><text id="lamp-label-x1" x="391" y="18" fill="#234844"></text></g>
+<g transform="translate(0 104)"><text x="56" y="18" fill="#234844">三　先测 Z</text><rect x="116" y="1" width="228" height="21" rx="3" fill="#e3ede9"/><rect id="lamp-x2" x="116" y="1" height="21" rx="3" fill="#ad6627"/><text id="lamp-label-x2" x="391" y="18" fill="#234844"></text></g>
+<path d="M230 27V131" stroke="#596966" stroke-dasharray="3 3" /></g>
+<g transform="translate(0 249)">
+<text x="216" y="17" fill="#164e49" font-weight="600">亮绿灯后，沿 y 方向测得 +y 的概率</text>
+<g transform="translate(0 34)"><text x="56" y="18" fill="#234844">一　平方根</text><rect x="116" y="1" width="228" height="21" rx="3" fill="#e3ede9"/><rect id="lamp-y0" x="116" y="1" height="21" rx="3" fill="#146e60"/><text id="lamp-label-y0" x="391" y="18" fill="#234844"></text></g>
+<g transform="translate(0 69)"><text x="56" y="18" fill="#234844">二　加 Z 门</text><rect x="116" y="1" width="228" height="21" rx="3" fill="#e3ede9"/><rect id="lamp-y1" x="116" y="1" height="21" rx="3" fill="#34689d"/><text id="lamp-label-y1" x="391" y="18" fill="#234844"></text></g>
+<g transform="translate(0 104)"><text x="56" y="18" fill="#234844">三　先测 Z</text><rect x="116" y="1" width="228" height="21" rx="3" fill="#e3ede9"/><rect id="lamp-y2" x="116" y="1" height="21" rx="3" fill="#ad6627"/><text id="lamp-label-y2" x="391" y="18" fill="#234844"></text></g>
+<path d="M230 27V131" stroke="#596966" stroke-dasharray="3 3" /></g>
+
+</svg>
+<label for="lamp-q">输入态测得 0 的概率 q　<span id="lamp-amount"></span></label>
+<input id="lamp-q" type="range" min="0" max="100" step="1" value="50">
+<label for="lamp-phi">相对相位 φ　<span id="lamp-degrees"></span></label>
+<input id="lamp-phi" type="range" min="0" max="360" step="1" value="0">
+<output class="values" for="lamp-q lamp-phi"></output>
+<figcaption>图 0.4b　上方是所有粒子的灯色分布。下方两组都只统计亮绿灯的粒子，用两批相同制备的粒子分别测量 x 和 y，虚线标出 50%。</figcaption>
+</figure>
+<p>把 $q$ 固定在 $1/2$，相位调到 $90^\circ$。这一次连 $x$ 方向的测量也给出了三个相同的 $50\%$。难道三个测后态又变得一样了吗？</p>
+<p>还记得<a href="#pure/10.4">密度矩阵非对角元的虚部</a>体现在哪里吗？只要把分析器沿 $y$ 方向放置，上面三个式子中的 $\cos\varphi$ 就换成了 $\sin\varphi$。于是 $88.6\%$、$11.4\%$ 和 $50\%$ 又出现了。</p>
+<h2 id="general-measure/11.5">11.5 极分解（Polar decomposition）</h2>
+<p>前面我们给第一台仪器的绿灯分支乘上一个 $Z$，就得到了第二台仪器。把 $Z$ 换成任意幺正矩阵，绿灯概率仍然不会改变。</p>
+<p>那么反过来呢？如果两台装置的绿灯概率对一切输入态都相同，而且各自的绿灯分支都只用一个方阵描述，它们之间一定只差一个幺正变换吗？</p>
+<p>答案是肯定的。极分解正好可以回答这个问题，也解释了</p>
+<p><strong>为什么知道了测量概率，还不能唯一确定测后态。</strong></p>
+<h3>从复数的极坐标表示理解</h3>
+<p>任意非零复数都可以写成</p>
+<div class="math">$$z=re^{i\theta}$$</div>
+<p>其中</p>
+<div class="math">$$r=|z|=\sqrt{z^*z}$$</div>
+<p>因此</p>
+<div class="math">$$z=\underbrace{e^{i\theta}}_{\text{相位旋转}}
+\underbrace{|z|}_{\text{长度伸缩}}$$</div>
+<p>复数乘法可以分解为两种作用</p>
+<ul><li>对长度进行伸缩。</li><li>对相位进行旋转。</li></ul>
+<p>矩阵的极分解可以看作这一思想向高维复向量空间的推广。</p>
+<p>对于任意方阵 $B$，可以写成</p>
+<div class="math">$$\boxed{B=WP}$$</div>
+<p>其中</p>
+<div class="math">$$\boxed{P=\sqrt{B^\dagger B}}$$</div>
+<p>是半正定厄米矩阵。</p>
+<p>而</p>
+<div class="math">$$W^\dagger W=I$$</div>
+<p>即 $W$ 是幺正矩阵。</p>
+<table>
+<tr><th>复数极分解</th><th>矩阵极分解</th></tr>
+<tr><td>$z$</td><td>$B$</td></tr>
+<tr><td>$z^*$</td><td>$B^\dagger$</td></tr>
+<tr><td>$r=\sqrt{z^*z}$</td><td>$P=\sqrt{B^\dagger B}$</td></tr>
+<tr><td>$e^{i\theta}$</td><td>$W$</td></tr>
+<tr><td>$z=e^{i\theta}r$</td><td>$B=WP$</td></tr>
+</table>
+<p>其中</p>
+<ul><li>$P$ 沿自身的正交本征方向进行非负伸缩。</li><li>$W$ 保持长度和内积，但可以改变向量方向。</li></ul>
+<p>注意，这里的 $P$ 表示半正定因子。它不一定满足 $P^2=P$，要和前面的投影算符 $P_i$ 区分开。</p>
+<h3>为什么 $P=\sqrt{B^\dagger B}$？</h3>
+<p>假设</p>
+<div class="math">$$B=WP$$</div>
+<p>那么</p>
+<div class="math">$$B^\dagger=P^\dagger W^\dagger$$</div>
+<p>由于 $P$ 是厄米矩阵</p>
+<div class="math">$$P^\dagger=P$$</div>
+<p>因此</p>
+<div class="math">$$\begin{aligned}
+B^\dagger B
+&amp;=PW^\dagger WP\\
+&amp;=PIP\\
+&amp;=P^2
+\end{aligned}$$</div>
+<p>所以</p>
+<div class="math">$$\boxed{P=\sqrt{B^\dagger B}}$$</div>
+<p>这里的平方根是矩阵的半正定平方根，根据谱分解构造。</p>
+<p>例如，假设</p>
+<div class="math">$$B^\dagger B=
+V\begin{pmatrix}
+\lambda_1&amp;0\\0&amp;\lambda_2
+\end{pmatrix}V^\dagger$$</div>
+<p>那么</p>
+<div class="math">$$\sqrt{B^\dagger B}=
+V\begin{pmatrix}
+\sqrt{\lambda_1}&amp;0\\0&amp;\sqrt{\lambda_2}
+\end{pmatrix}V^\dagger$$</div>
+<p>这就是<a href="#operators/3.10">算符函数</a>再次发挥作用。我们是对各个本征值开平方，然后用原来的本征基把矩阵写回来。</p>
+<p>当 $B$ 可逆时，可以进一步得到</p>
+<div class="math">$$W=BP^{-1}$$</div>
+<p>代回去检查一下</p>
+<div class="math">$$\begin{aligned}W^\dagger W&amp;=P^{-1}B^\dagger BP^{-1}\\&amp;=P^{-1}P^2P^{-1}\\&amp;=I\end{aligned}$$</div>
+<p>如果 $B$ 不可逆呢？这时不能直接写 $P^{-1}$。不过，对于 $P$ 的任意本征向量 $|v\rangle$，如果 $P|v\rangle=0$，就有</p>
+<div class="math">$$\|B|v\rangle\|^2=\langle v|P^2|v\rangle=0$$</div>
+<p>也就是说，这些方向经过 $P$ 之后已经变成了零向量，后面的 $W$ 怎样作用在这些方向上，都不会改变乘积 $WP$。</p>
+<p>对于其余正交归一的本征向量，设 $P|v_j\rangle=s_j|v_j\rangle$，其中 $s_j&gt;0$。把 $B|v_j\rangle$ 除以 $s_j$，就得到一组正交归一的输出向量，因为</p>
+<div class="math">$$\frac{\langle v_i|B^\dagger B|v_j\rangle}{s_i s_j}=\frac{s_j^2\langle v_i|v_j\rangle}{s_i s_j}=\delta_{ij}$$</div>
+<p>让 $W$ 把相应的输入向量送到这些输出向量，再把两边都补成完整的正交归一基，就得到了幺正矩阵。<strong>半正定因子唯一，幺正因子在零空间上的延拓可以不唯一。</strong></p>
+<h3 id="general-measure/11.5-example">手算矩阵 $B$ 的极分解</h3>
+<p>给定测量算符</p>
+<div class="math">$$B=
+\begin{pmatrix}
+0&amp;1\\
+1/2&amp;0
+\end{pmatrix}$$</div>
+<p>我们希望找到</p>
+<div class="math">$$B=WP$$</div>
+<h3>计算半正定伸缩矩阵</h3>
+<p>首先</p>
+<div class="math">$$B^\dagger=
+\begin{pmatrix}
+0&amp;1/2\\
+1&amp;0
+\end{pmatrix}$$</div>
+<p>因此</p>
+<div class="math">$$\begin{aligned}
+B^\dagger B
+&amp;=
+\begin{pmatrix}
+0&amp;1/2\\
+1&amp;0
+\end{pmatrix}
+\begin{pmatrix}
+0&amp;1\\
+1/2&amp;0
+\end{pmatrix}\\
+&amp;=
+\begin{pmatrix}
+1/4&amp;0\\
+0&amp;1
+\end{pmatrix}
+\end{aligned}$$</div>
+<p>于是</p>
+<div class="math">$$\boxed{
+P=\sqrt{B^\dagger B}
+=
+\begin{pmatrix}
+1/2&amp;0\\
+0&amp;1
+\end{pmatrix}
+}$$</div>
+<h3>计算幺正矩阵 $W$</h3>
+<p>由于 $P$ 可逆</p>
+<div class="math">$$W=BP^{-1}$$</div>
+<p>代入</p>
+<div class="math">$$\begin{aligned}
+W
+&amp;=
+\begin{pmatrix}
+0&amp;1\\
+1/2&amp;0
+\end{pmatrix}
+\begin{pmatrix}
+2&amp;0\\
+0&amp;1
+\end{pmatrix}\\
+&amp;=
+\begin{pmatrix}
+0&amp;1\\
+1&amp;0
+\end{pmatrix}
+\end{aligned}$$</div>
+<p>发现了吗？</p>
+<p>这里的 $W$ 恰好就是 Pauli-X 矩阵。</p>
+<p>因此</p>
+<div class="math">$$\boxed{
+B=
+\underbrace{\begin{pmatrix}
+0&amp;1\\1&amp;0
+\end{pmatrix}}_{W=X}
+\underbrace{\begin{pmatrix}
+1/2&amp;0\\0&amp;1
+\end{pmatrix}}_{P}
+}$$</div>
+<h3>从向量变换角度理解极分解</h3>
+<p>对于任意输入</p>
+<div class="math">$$|\psi\rangle=
+\begin{pmatrix}\alpha\\\beta\end{pmatrix}$$</div>
+<p>首先施加 $P$</p>
+<div class="math">$$P|\psi\rangle=
+\begin{pmatrix}
+\alpha/2\\
+\beta
+\end{pmatrix}$$</div>
+<p>然后施加 $W=X$</p>
+<div class="math">$$WP|\psi\rangle=
+\begin{pmatrix}
+\beta\\
+\alpha/2
+\end{pmatrix}$$</div>
+<p>因此</p>
+<div class="math">$$\begin{pmatrix}\alpha\\\beta\end{pmatrix}
+\xrightarrow{P}
+\begin{pmatrix}\alpha/2\\\beta\end{pmatrix}
+\xrightarrow{W}
+\begin{pmatrix}\beta\\\alpha/2\end{pmatrix}$$</div>
+<figure class="plate" data-description="输入 0 的长度先减半再转到方向 1。输入 1 长度不变，转到方向 0。"><svg viewBox="0 0 520 148" role="img" aria-label="输入 0 的长度先减半再转到方向 1。输入 1 长度不变，转到方向 0。"><text x="80" y="24" text-anchor="middle" font-size="17" fill="#164f4b">输入</text><line x1="40" y1="126" x2="141" y2="126" stroke="#568982" stroke-width="2"/><line x1="40" y1="126" x2="40" y2="39" stroke="#568982" stroke-width="2"/><line x1="40" y1="126" x2="108" y2="126" stroke="#087267" stroke-width="4"/><circle cx="108" cy="126" r="5" fill="#087267"/><text x="124" y="120" text-anchor="middle" font-size="17" fill="#087267">0</text><line x1="40" y1="126" x2="40" y2="58" stroke="#b44a28" stroke-width="4"/><circle cx="40" cy="58" r="5" fill="#b44a28"/><text x="56" y="52" text-anchor="middle" font-size="17" fill="#b44a28">1</text><text x="254" y="24" text-anchor="middle" font-size="17" fill="#164f4b">P · 伸缩</text><line x1="214" y1="126" x2="315" y2="126" stroke="#568982" stroke-width="2"/><line x1="214" y1="126" x2="214" y2="39" stroke="#568982" stroke-width="2"/><line x1="214" y1="126" x2="248" y2="126" stroke="#087267" stroke-width="4"/><circle cx="248" cy="126" r="5" fill="#087267"/><text x="264" y="120" text-anchor="middle" font-size="17" fill="#087267">0</text><line x1="214" y1="126" x2="214" y2="58" stroke="#b44a28" stroke-width="4"/><circle cx="214" cy="58" r="5" fill="#b44a28"/><text x="230" y="52" text-anchor="middle" font-size="17" fill="#b44a28">1</text><text x="428" y="24" text-anchor="middle" font-size="17" fill="#164f4b">W · 换向</text><line x1="388" y1="126" x2="489" y2="126" stroke="#568982" stroke-width="2"/><line x1="388" y1="126" x2="388" y2="39" stroke="#568982" stroke-width="2"/><line x1="388" y1="126" x2="388" y2="92" stroke="#087267" stroke-width="4"/><circle cx="388" cy="92" r="5" fill="#087267"/><text x="404" y="86" text-anchor="middle" font-size="17" fill="#087267">0</text><line x1="388" y1="126" x2="456" y2="126" stroke="#b44a28" stroke-width="4"/><circle cx="456" cy="126" r="5" fill="#b44a28"/><text x="472" y="120" text-anchor="middle" font-size="17" fill="#b44a28">1</text></svg><figcaption>图 0.5　同色线段跟踪同一输入基矢的去向。伸缩矩阵 $P$ 决定长度变化，幺正矩阵 $W$ 交换两个坐标方向。</figcaption></figure>
+<p>对于两个标准基向量</p>
+<table>
+<tr><th>输入</th><th>经过伸缩 $P$</th><th>经过幺正变换 $W$</th><th>结果出现概率</th></tr>
+<tr><td>$\lvert0\rangle$</td><td>$\frac12\lvert0\rangle$</td><td>$\frac12\lvert1\rangle$</td><td>25%</td></tr>
+<tr><td>$\lvert1\rangle$</td><td>$\lvert1\rangle$</td><td>$\lvert0\rangle$</td><td>100%</td></tr>
+</table>
+<p>一般输入下</p>
+<div class="math">$$\begin{aligned}
+p_B
+&amp;=\|B|\psi\rangle\|^2\\
+&amp;=\left\|
+\begin{pmatrix}\beta\\\alpha/2\end{pmatrix}
+\right\|^2\\
+&amp;=|\beta|^2+\frac14|\alpha|^2
+\end{aligned}$$</div>
+<p>我们可以看到，真正决定概率的是前面的伸缩过程。</p>
+<p>后面的幺正矩阵可以改变输出态，却不会改变该分支的概率。</p>
+<h3>为什么还需要另一个测量算符 $C$？</h3>
+<p>我们刚才始终只跟踪了一个结果 $B$。如果整台仪器只有这一个结果，那么不论送进去什么态，这个结果都应该以概率 $1$ 出现。可是</p>
+<div class="math">$$B^\dagger B=
+\begin{pmatrix}
+1/4&amp;0\\0&amp;1
+\end{pmatrix}
+\neq I$$</div>
+<p>对于输入 $|0\rangle$，结果 $B$ 发生的概率只有 25%。</p>
+<p>剩下的 75% 必须由其他测量结果承担。</p>
+<p>所以需要满足</p>
+<div class="math">$$C^\dagger C=I-B^\dagger B$$</div>
+<p>即</p>
+<div class="math">$$C^\dagger C=
+\begin{pmatrix}
+3/4&amp;0\\0&amp;0
+\end{pmatrix}$$</div>
+<p>选择半正定平方根就得到</p>
+<div class="math">$$C=\begin{pmatrix}\sqrt3/2&amp;0\\0&amp;0\end{pmatrix}$$</div>
+<p>于是</p>
+<div class="math">$$B^\dagger B+C^\dagger C=I$$</div>
+<p>对于任意输入态</p>
+<div class="math">$$\begin{aligned}p_C&amp;=\tfrac34|\alpha|^2\\p_B+p_C&amp;=|\beta|^2+\tfrac14|\alpha|^2+\tfrac34|\alpha|^2\\&amp;=1\end{aligned}$$</div>
+<p>这才构成了一个完整的两结果测量。例如输入 $|+x\rangle$，两条分支在归一化之前分别是</p>
+<div class="math">$$\begin{aligned}B|+x\rangle&amp;=\frac1{\sqrt2}\begin{pmatrix}1\\1/2\end{pmatrix}\\[5pt]C|+x\rangle&amp;=\sqrt{\frac38}|0\rangle\end{aligned}$$</div>
+<p>因此有</p>
+<table>
+<tr><th>读数</th><th>概率</th><th>归一化后的状态</th></tr>
+<tr><td>$B$</td><td>$5/8$</td><td>$(2\lvert0\rangle+\lvert1\rangle)/\sqrt5$</td></tr>
+<tr><td>$C$</td><td>$3/8$</td><td>$\lvert0\rangle$</td></tr>
+</table>
+<p>如果改为输入 $|1\rangle$，那么 $C|1\rangle=0$。这时读数 $C$ 根本不会出现，当然也没有一个可以归一化的 $C$ 分支。</p>
+<h3 id="general-measure/11.5-effect">测量算符的极分解与 POVM 有什么关系？</h3>
+<p>回到刚才的问题。假设输入、输出空间的维数相同，并且每个读数只对应一个测量算符。对这个方阵作极分解</p>
+<div class="math">$$M_m=W_mP_m$$</div>
+<p>根据极分解</p>
+<div class="math">$$P_m=\sqrt{M_m^\dagger M_m}$$</div>
+<p>而 POVM 元定义为</p>
+<div class="math">$$E_m=M_m^\dagger M_m$$</div>
+<p>因此</p>
+<div class="math">$$\boxed{
+M_m=W_m\sqrt{E_m}
+}$$</div>
+<p>现在我们可以把测量算符对输入态的作用画出来了。</p>
+<figure class="plate spectrum-figure" data-description="每个结果由一个方阵描述时，先用半正定因子 √Eₘ 作用在输入态上。向量模平方给出结果概率，再施加幺正因子 Wₘ 时这个概率不变。对非零概率分支归一化得到测后态。" data-mermaid="flowchart TD
+    A[&quot;初始量子态 ψ&quot;] --> B[&quot;半正定算符 √Eₘ&quot;]
+    B --> C[&quot;重新分配不同方向的振幅&quot;]
+    C --> D[&quot;模平方决定测量概率&quot;]
+    C --> E[&quot;幺正算符 Wₘ&quot;]
+    E --> F[&quot;改变输出状态并保持长度&quot;]
+    F --> G[&quot;归一化得到条件测后态&quot;]">
+<svg viewBox="0 0 432 335" role="img" aria-label="在伸缩之后就能计算读数概率。沿右边继续计算，还需要知道仪器在这一分支施加的幺正变换。" font-size="17" text-anchor="middle">
+<defs><marker id="polar11Arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#527d77"/></marker></defs>
+<g fill="none" stroke="#527d77" stroke-width="1.7" marker-end="url(#polar11Arrow)"><path d="M216 45V66"/><path d="M216 109V130"/><path d="M216 173V191H108V206"/><path d="M216 191H324V206"/><path d="M324 261V279"/></g>
+
+<rect x="118.5" y="5" width="195" height="40" rx="9" fill="#fff" stroke="#86b6ac"/><text x="216" y="31" fill="#194e49">初始量子态 |ψ⟩</text>
+<rect x="115" y="69" width="202" height="40" rx="9" fill="#126c61" stroke="#126c61"/><text x="216" y="95" fill="#fff">半正定因子 √Eₘ</text>
+<rect x="71" y="133" width="290" height="40" rx="9" fill="#fff" stroke="#86b6ac"/><text x="216" y="159" fill="#194e49">沿各本征方向调整振幅</text>
+<rect x="10" y="209" width="196" height="52" rx="9" fill="#fff6e3" stroke="#d8a451"/><text x="108" y="230" fill="#805119">模平方</text><text x="108" y="252" fill="#805119">得到读数概率 pₘ</text>
+<rect x="226" y="209" width="196" height="52" rx="9" fill="#e5f0ff" stroke="#8eafd3"/><text x="324" y="230" fill="#2e567e">幺正因子 Wₘ</text><text x="324" y="252" fill="#2e567e">保持长度</text>
+<rect x="226" y="282" width="196" height="47" rx="9" fill="#126c61" stroke="#126c61"/><text x="324" y="311.5" fill="#fff">除以 √pₘ 得到测后态</text>
+</svg>
+<figcaption>图 0.5a　在伸缩之后就能计算读数概率。沿右边继续计算，还需要知道仪器在这一分支施加的幺正变换。</figcaption>
+</figure>
+<p>于是</p>
+<div class="math">$$\begin{aligned}
+p_m
+&amp;=\|M_m|\psi\rangle\|^2\\
+&amp;=\|W_m\sqrt{E_m}|\psi\rangle\|^2\\
+&amp;=\|\sqrt{E_m}|\psi\rangle\|^2
+\end{aligned}$$</div>
+<p>由于 $W_m$ 是幺正算符，因此在计算概率时被消去了。</p>
+<p>这也严格解释了为什么已知 POVM 仍然不能确定测后态。</p>
+<p>对于每个结果仅对应一个方阵测量算符的情形</p>
+<ul><li>$E_m$ 唯一确定半正定伸缩部分。</li><li>$E_m$ 无法确定后续的幺正变换部分。</li></ul>
+<p>重新看红绿灯实验。为避免和内部过程的下标混淆，我们用上标标记第几台装置。</p>
+<div class="math">$$M_{\text{绿}}^{(1)}=I\sqrt{E_{\text{绿}}}$$</div>
+<div class="math">$$M_{\text{绿}}^{(2)}=Z\sqrt{E_{\text{绿}}}$$</div>
+<p>二者正好拥有相同的半正定因子，但具有不同的幺正因子。一般地，若 $M=W\sqrt E$，$M'=W'\sqrt E$，就有</p>
+<div class="math">$$M'=(W'W^\dagger)M$$</div>
+<p>括号里的矩阵是幺正矩阵。这就回答了这一小节开头的问题。</p>
+<p>第三台仪器呢？对于输入 $|+x\rangle$，它的绿灯分支输出了纯度为 $85/121$ 的混合态。单个矩阵作用在一个态向量上，只要结果非零，归一化后仍然是纯态。因此不能用同一个 $W\sqrt{E_{\text{绿}}}$ 描述第三台仪器的整个绿灯分支。</p>
+<h2 id="general-measure/11.6">11.6 奇异值分解（SVD）</h2>
+<p>极分解告诉我们，先伸缩，再做幺正变换。接下来很自然会问，沿着哪些方向伸缩？每个方向伸缩多少？最后又被送到哪个方向？</p>
+<p>在<a href="#operators/3.6">厄米矩阵的谱分解</a>中，我们写过</p>
+<div class="math">$$A=VDV^\dagger$$</div>
+<p>其中</p>
+<ul><li>$V$ 由正交归一本征向量构成。</li><li>$D$ 是本征值组成的对角矩阵。</li></ul>
+<p>但是现在的测量算符 $B$ 未必是厄米矩阵，也未必能被幺正对角化。</p>
+<p>奇异值分解（Singular Value Decomposition，SVD）允许我们分别为输入和输出选择一组正交归一基。</p>
+<div class="math">$$\boxed{B=U\Sigma V^\dagger}$$</div>
+<p>这里 $U,V$ 为幺正矩阵，$\Sigma$ 的对角元是非负实数。</p>
+<h3>如何从极分解推导 SVD？</h3>
+<p>我们已经知道</p>
+<div class="math">$$B=WP$$</div>
+<p>其中</p>
+<div class="math">$$P=\sqrt{B^\dagger B}$$</div>
+<p>由于 $P$ 是半正定厄米矩阵，根据谱定理，可以进行幺正对角化</p>
+<div class="math">$$P=V\Sigma V^\dagger$$</div>
+<p>其中</p>
+<div class="math">$$\Sigma=
+\begin{pmatrix}
+s_1&amp;0&amp;\cdots\\
+0&amp;s_2&amp;\cdots\\
+\vdots&amp;\vdots&amp;\ddots
+\end{pmatrix}$$</div>
+<p>并且</p>
+<div class="math">$$s_i\geq0$$</div>
+<p>代入极分解</p>
+<div class="math">$$B=WV\Sigma V^\dagger$$</div>
+<p>令</p>
+<div class="math">$$U=WV$$</div>
+<p>由于两个幺正矩阵相乘依然是幺正矩阵</p>
+<div class="math">$$U^\dagger U=I$$</div>
+<p>所以得到</p>
+<div class="math">$$\boxed{B=U\Sigma V^\dagger}$$</div>
+<p>这就是奇异值分解。</p>
+<p>可以看到，SVD 是极分解与半正定矩阵谱分解自然结合的结果。</p>
+<h3>如何理解左右奇异向量？</h3>
+<p>设</p>
+<div class="math">$$P|v_j\rangle=s_j|v_j\rangle$$</div>
+<p>这里 $|v_j\rangle$ 是 $P$ 的本征向量。</p>
+<p>由于</p>
+<div class="math">$$B=WP$$</div>
+<p>所以</p>
+<div class="math">$$\begin{aligned}
+B|v_j\rangle
+&amp;=WP|v_j\rangle\\
+&amp;=s_jW|v_j\rangle
+\end{aligned}$$</div>
+<p>定义</p>
+<div class="math">$$|u_j\rangle=W|v_j\rangle$$</div>
+<p>于是</p>
+<div class="math">$$\boxed{
+B|v_j\rangle=s_j|u_j\rangle
+}$$</div>
+<p>其中</p>
+<ul><li>$|v_j\rangle$ 称为右奇异向量，描述输入方向。</li><li>$|u_j\rangle$ 称为左奇异向量。当 $s_j&gt;0$ 时，它描述相应的输出方向。</li><li>$s_j$ 称为奇异值，描述伸缩倍数。</li></ul>
+<p>当 $s_j=0$ 时，$B|v_j\rangle=0$，不能靠除以 $s_j$ 求出左奇异向量。我们只需把已有的左奇异向量补成一组正交归一基。</p>
+<p>把奇异值关系和本征值方程放在一起比较一下。</p>
+<h3>本征值方程</h3>
+<div class="math">$$B|w_j\rangle=\lambda_j|w_j\rangle$$</div>
+<h3>奇异值关系</h3>
+<div class="math">$$B|v_j\rangle=s_j|u_j\rangle$$</div>
+<p>区别非常直观。</p>
+<p>本征向量要求算符作用后的非零向量仍然与输入共线。</p>
+<p>奇异向量允许输入和输出采用不同的方向。</p>
+<h3 id="general-measure/11.6-basis">从基底变换的角度理解 SVD</h3>
+<p>回到我们在<a href="#basis-change">基底变换</a>中一直讨论的问题。下面的三个矩阵分别作用在什么坐标上呢？</p>
+<div class="math">$$B=U\Sigma V^\dagger$$</div>
+<p>对于任意输入向量</p>
+<div class="math">$$|\phi\rangle=U\Sigma V^\dagger|\psi\rangle$$</div>
+<p>整个运算可以拆解成三步</p>
+<figure class="plate spectrum-figure" data-description="按矩阵乘法由右向左，V† 取出右奇异基坐标 cⱼ，Σ 将每项变成 sⱼcⱼ，U 以左奇异向量为基合成输出。没有读取中间坐标。" data-mermaid="flowchart TD
+    A[&quot;原始输入向量&quot;] --> B[&quot;V† 转换到右奇异向量基底&quot;]
+    B --> C[&quot;Σ 沿各方向独立伸缩&quot;]
+    C --> D[&quot;U 使用左奇异向量重构输出&quot;]
+    D --> E[&quot;最终输出向量&quot;]">
+<svg viewBox="0 0 426 337" role="img" aria-label="从上往下看，依次作用的是 V†、Σ、U。输入和输出可以使用不同的正交归一基。" font-size="17" text-anchor="middle">
+<defs><marker id="svd11Arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#527d77"/></marker></defs>
+<g fill="none" stroke="#527d77" stroke-width="1.7" marker-end="url(#svd11Arrow)"><path d="M213 46v20"/><path d="M213 113v20"/><path d="M213 180v20"/><path d="M213 247v20"/></g>
+
+<rect x="105" y="6" width="216" height="40" rx="9" fill="#fff" stroke="#86b6ac"/><text x="213" y="32" fill="#194e49">原始输入向量 |ψ⟩</text>
+<rect x="48.5" y="69" width="329" height="44" rx="9" fill="#e5f0ff" stroke="#8eafd3"/><text x="213" y="97" fill="#2e567e">V†　取出右奇异基下的坐标 cⱼ</text>
+<rect x="48.5" y="136" width="329" height="44" rx="9" fill="#fff6e3" stroke="#d8a451"/><text x="213" y="164" fill="#805119">Σ　沿各方向伸缩，得到 sⱼcⱼ</text>
+<rect x="48.5" y="203" width="329" height="44" rx="9" fill="#e5f0ff" stroke="#8eafd3"/><text x="213" y="231" fill="#2e567e">U　沿左奇异向量组合各个分量</text>
+<rect x="105" y="270" width="216" height="48" rx="9" fill="#126c61" stroke="#126c61"/><text x="213" y="300" fill="#fff">输出向量 B|ψ⟩</text>
+</svg>
+<figcaption>图 0.5b　从上往下看，依次作用的是 V†、Σ、U。输入和输出可以使用不同的正交归一基。</figcaption>
+</figure>
+<p>假设输入向量在右奇异向量基底下的第 $j$ 个坐标为 $c_j=\langle v_j|\psi\rangle$。经过 $\Sigma$，这个坐标变成 $s_jc_j$。最后用 $U$ 的各列把它们组合起来，就得到了输出向量</p>
+<div class="math">$$B|\psi\rangle=\sum_j s_jc_j|u_j\rangle$$</div>
+<p>这里是在拆解一次矩阵乘法。中途没有测量 $j$，各分量的相对相位仍然参与最后的叠加。</p>
+<p>这与之前的矩阵对角化非常相似。</p>
+<p>区别在于谱分解使用同一组输入和输出本征基，而 SVD 允许使用不同的输入基和输出基。</p>
+<table>
+<tr><th>比较项目</th><th>厄米矩阵谱分解</th><th>奇异值分解</th></tr>
+<tr><td>表达式</td><td>$A=VDV^\dagger$</td><td>$B=U\Sigma V^\dagger$</td></tr>
+<tr><td>输入基底</td><td>$V$</td><td>$V$</td></tr>
+<tr><td>输出基底</td><td>$V$</td><td>$U$</td></tr>
+<tr><td>对角元素</td><td>实数本征值</td><td>非负实数奇异值</td></tr>
+<tr><td>适用范围</td><td>厄米矩阵</td><td>任意复矩阵</td></tr>
+<tr><td>输入与输出方向</td><td>本征方向保持共线</td><td>可以不同</td></tr>
+</table>
+<p>SVD 对非方阵同样适用。对于一个 $m\times n$ 的矩阵，完整分解中的 $U$ 为 $m\times m$，$V$ 为 $n\times n$，中间的 $\Sigma$ 为 $m\times n$。下面的算例仍然使用方阵。</p>
+<h2 id="general-measure/11.7">11.7 手算矩阵 $B$ 的奇异值分解</h2>
+<p>仍然使用</p>
+<div class="math">$$B=\begin{pmatrix}
+0&amp;1\\
+1/2&amp;0
+\end{pmatrix}$$</div>
+<h3>求解右奇异向量和奇异值</h3>
+<p>我们已经知道</p>
+<div class="math">$$B^\dagger B=
+\begin{pmatrix}
+1/4&amp;0\\
+0&amp;1
+\end{pmatrix}$$</div>
+<p>奇异值是 $B^\dagger B$ 本征值的非负平方根</p>
+<div class="math">$$\boxed{s_j=\sqrt{\lambda_j(B^\dagger B)}}$$</div>
+<p>为了和前面极分解的例子逐列对照，我们按 $|0\rangle,|1\rangle$ 的次序排列，得到</p>
+<div class="math">$$s_1=\frac12,\qquad s_2=1$$</div>
+<p>对应右奇异向量</p>
+<div class="math">$$|v_1\rangle=|0\rangle$$</div>
+<div class="math">$$|v_2\rangle=|1\rangle$$</div>
+<p>所以</p>
+<div class="math">$$V=I$$</div>
+<div class="math">$$\Sigma=
+\begin{pmatrix}
+1/2&amp;0\\
+0&amp;1
+\end{pmatrix}$$</div>
+<h3>求解左奇异向量</h3>
+<p>根据</p>
+<div class="math">$$B|v_j\rangle=s_j|u_j\rangle$$</div>
+<p>对于第一个向量</p>
+<div class="math">$$B|0\rangle=\frac12|1\rangle$$</div>
+<p>所以</p>
+<div class="math">$$|u_1\rangle=|1\rangle$$</div>
+<p>对于第二个向量</p>
+<div class="math">$$B|1\rangle=|0\rangle$$</div>
+<p>所以</p>
+<div class="math">$$|u_2\rangle=|0\rangle$$</div>
+<p>将两个左奇异向量按列排列</p>
+<div class="math">$$U=
+\begin{pmatrix}
+0&amp;1\\
+1&amp;0
+\end{pmatrix}
+=X$$</div>
+<p>因此</p>
+<div class="math">$$\boxed{
+B=
+\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}
+\begin{pmatrix}1/2&amp;0\\0&amp;1\end{pmatrix}
+\begin{pmatrix}1&amp;0\\0&amp;1\end{pmatrix}
+}$$</div>
+<p>这就是该矩阵的一个 SVD。</p>
+<p>如果把奇异值从大到小排列，就要同时交换左右奇异向量的顺序。此时 $U=I$，$V=X$，$\Sigma=\operatorname{diag}(1,1/2)$。把三个矩阵乘起来，得到的仍然是同一个 $B$。</p>
+<h3>为什么奇异值不等于本征值？</h3>
+<p>我们再来计算这个矩阵的本征值。</p>
+<div class="math">$$\det(B-\lambda I)=0$$</div>
+<p>即</p>
+<div class="math">$$\begin{vmatrix}
+-\lambda&amp;1\\
+1/2&amp;-\lambda
+\end{vmatrix}=0$$</div>
+<p>得到</p>
+<div class="math">$$\lambda^2-\frac12=0$$</div>
+<p>所以</p>
+<div class="math">$$\boxed{\lambda_\pm=\pm\frac1{\sqrt2}}$$</div>
+<p>但是奇异值为</p>
+<div class="math">$$\boxed{s_1=\frac12,\qquad s_2=1}$$</div>
+<p>两者确实不同。</p>
+<table>
+<tr><th>比较项目</th><th>本征值</th><th>奇异值</th></tr>
+<tr><td>本例的数值</td><td>$\pm1/\sqrt2$</td><td>$1/2,1$</td></tr>
+<tr><td>求解方法</td><td>求 $B$ 的本征值</td><td>求 $B^\dagger B$ 的本征值再开平方</td></tr>
+<tr><td>对输入方向的要求</td><td>非零输出与输入共线</td><td>输出可以改变方向</td></tr>
+<tr><td>一般取值范围</td><td>复数</td><td>非负实数</td></tr>
+</table>
+<p>对于厄米矩阵 $A$，因为 $A^\dagger A=A^2$，所以奇异值是 $\sqrt{\lambda_j^2}=|\lambda_j|$。</p>
+<p>对于刚才这个矩阵，直接计算就会发现</p>
+<div class="math">$$\begin{aligned}B^\dagger B&amp;=\begin{pmatrix}1/4&amp;0\\0&amp;1\end{pmatrix}\\[4pt]BB^\dagger&amp;=\begin{pmatrix}1&amp;0\\0&amp;1/4\end{pmatrix}\end{aligned}$$</div>
+<p>这两个矩阵不同。我们把不满足 $B^\dagger B=BB^\dagger$ 的矩阵称为非正规矩阵。对这样的矩阵，一般不能把本征值的模直接当作奇异值。</p>
+<h2 id="general-measure/11.8">11.8 为什么 SVD 对量子测量特别有用？</h2>
+<p>先看结果 $m$ 只对应一个测量算符的情况。它的出现概率为</p>
+<div class="math">$$p_m=\|M_m|\psi\rangle\|^2$$</div>
+<p>对测量算符进行奇异值分解</p>
+<div class="math">$$M_m=U\Sigma V^\dagger$$</div>
+<p>假设将输入态在右奇异向量基底下展开</p>
+<div class="math">$$|\psi\rangle=\sum_jc_j|v_j\rangle$$</div>
+<p>那么</p>
+<div class="math">$$\begin{aligned}
+M_m|\psi\rangle
+&amp;=\sum_jc_jM_m|v_j\rangle\\
+&amp;=\sum_jc_js_j|u_j\rangle
+\end{aligned}$$</div>
+<p>现在取模平方。由于左奇异向量之间正交归一，$\langle u_i|u_j\rangle=\delta_{ij}$，不同方向之间的交叉项都消失了。</p>
+<div class="math">$$\begin{aligned}p_m&amp;=\sum_{i,j} c_i^*c_j s_i s_j\langle u_i|u_j\rangle\\&amp;=\sum_j |c_j|^2s_j^2\end{aligned}$$</div>
+<p>于是</p>
+<div class="math">$$\boxed{
+p_m=\sum_j|c_j|^2s_j^2
+}$$</div>
+<p>这就赋予了奇异值一个非常明确的物理意义。</p>
+<p>特别地，如果输入恰好是某个右奇异向量</p>
+<div class="math">$$|\psi\rangle=|v_j\rangle$$</div>
+<p>那么</p>
+<div class="math">$$\boxed{p_m=s_j^2}$$</div>
+<p>当 $s_j&gt;0$ 时，测量后的归一化状态为</p>
+<div class="math">$$\boxed{|\psi_m\rangle=|u_j\rangle}$$</div>
+<p>因此，一个测量算符的 SVD 可以直接告诉我们</p>
+<table>
+<tr><th>SVD 中的对象</th><th>量子测量中的含义</th></tr>
+<tr><td>右奇异向量 $\lvert v_j\rangle$</td><td>输入的特殊正交方向</td></tr>
+<tr><td>奇异值 $s_j$</td><td>该分量的振幅伸缩比例</td></tr>
+<tr><td>奇异值平方 $s_j^2$</td><td>输入该右奇异向量时结果 $m$ 的出现概率</td></tr>
+<tr><td>左奇异向量 $\lvert u_j\rangle$</td><td>对应非零概率分支的输出状态</td></tr>
+</table>
+<p>同时，由于测量概率必须在 0 和 1 之间，因此合法测量算符的所有奇异值满足</p>
+<div class="math">$$\boxed{0\leq s_j\leq1}$$</div>
+<p>反过来，如果一个方阵 $M$ 的奇异值都不超过 $1$，就有 $I-M^\dagger M\succeq0$。和前面补出 $C$ 的做法一样，取</p>
+<div class="math">$$N=\sqrt{I-M^\dagger M}$$</div>
+<p>就得到 $M^\dagger M+N^\dagger N=I$。所以这个条件也足以保证 $M$ 可以作为某个测量的一个分支。</p>
+<p>例如，如果把刚才的 $B$ 整体乘以 $2$，奇异值就变成 $1$ 和 $2$。输入 $|1\rangle$ 时，按模平方算出的“概率”会是 $4$。这说明 $2B$ 无法直接作为一个测量分支。</p>
+<h3>将谱分解、极分解、奇异值分解统一起来</h3>
+<p>现在把刚刚算出的三种分解写在一起。仍然考虑每个读数只对应一个方阵的情形，省略结果下标 $m$，令</p>
+<div class="math">$$M=U\Sigma V^\dagger$$</div>
+<p>那么对应的 POVM 元为</p>
+<div class="math">$$\begin{aligned}
+E
+&amp;=M^\dagger M\\
+&amp;=V\Sigma U^\dagger U\Sigma V^\dagger\\
+&amp;=V\Sigma^2V^\dagger
+\end{aligned}$$</div>
+<p>即</p>
+<div class="math">$$\boxed{E=V\Sigma^2V^\dagger}$$</div>
+<p>因此</p>
+<div class="math">$$\boxed{\sqrt E=V\Sigma V^\dagger}$$</div>
+<p>定义</p>
+<div class="math">$$W=UV^\dagger$$</div>
+<p>那么</p>
+<div class="math">$$\begin{aligned}
+W\sqrt E
+&amp;=UV^\dagger V\Sigma V^\dagger\\
+&amp;=U\Sigma V^\dagger\\
+&amp;=M
+\end{aligned}$$</div>
+<p>于是得到统一关系</p>
+<div class="math">$$\boxed{
+\begin{aligned}
+\text{奇异值分解}\quad&amp;M=U\Sigma V^\dagger\\
+\text{谱分解}\quad&amp;E=V\Sigma^2V^\dagger\\
+\text{极分解}\quad&amp;M=W\sqrt E
+\end{aligned}
+}$$</div>
+<p>这三种分解分别揭示了不同的信息。</p>
+<p>特别值得注意的是</p>
+<p><strong>从 POVM 元可以读出奇异值的平方以及对应的右奇异子空间，通常无法恢复左奇异向量。</strong></p>
+<p>如果奇异值有简并，在相应的子空间里还可以选取不同的正交归一基。例如 $E=I$ 时，每个方向的概率都是 $1$，从中根本看不出装置在输出端做了哪一个幺正变换。</p>
+<p>这就是为什么我们只能根据 POVM 推断读数概率，却无法唯一推断测量后的状态。</p>
+<h2 id="general-measure/11.9">11.9 本节知识图谱与核心公式</h2>
+<figure class="plate spectrum-figure" data-description="可见读数 m 的概率由 POVM 给出。一个读数可对应多个内部过程。单算符方阵分支可分解为 UΣV†。V 与 Σ 决定 E = VΣ²V†，U 与 V 给出 W = UV†。将 W 与 √E 组合，得到测量算符，进而预测下一次测量。" data-mermaid="flowchart TD
+    X[&quot;红绿灯测量装置&quot;] --> Y[&quot;读数概率与 POVM&quot;]
+    X --> Z[&quot;测量算符与测后态&quot;]
+    Y --> R[&quot;三种实现与内部测量分支&quot;]
+    Z --> R
+    R -->|&quot;单个方阵分支&quot;| A
+    A[&quot;测量算符 M&quot;] --> B[&quot;奇异值分解&quot;]
+    B --> C[&quot;右奇异向量 V&quot;]
+    B --> D[&quot;奇异值 Σ&quot;]
+    B --> E[&quot;左奇异向量 U&quot;]
+    C --> F[&quot;构造 POVM 元&quot;]
+    D --> F
+    F --> G[&quot;确定测量概率&quot;]
+    C --> H[&quot;构造极分解的幺正因子&quot;]
+    E --> H
+    H --> I[&quot;确定额外的状态变换&quot;]
+    G --> J[&quot;完整描述单一测量分支&quot;]
+    I --> J">
+<svg viewBox="0 0 452 640" role="group" aria-label="点击节点可跳回推导。左边可以算出灯的颜色分布，右边补上幺正变换。两边合起来才能描述图中这个单算符分支。" font-size="17" text-anchor="middle">
+<defs><marker id="map11Arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#527d77"/></marker></defs>
+<g fill="none" stroke="#527d77" stroke-width="1.7" marker-end="url(#map11Arrow)"><path d="M226 46V61H115V74"/><path d="M226 61H337V74"/><path d="M115 120V135H226V148"/><path d="M337 120V135H226V148"/><path d="M226 195V221"/><path d="M226 268V285H75V300"/><path d="M226 268V300"/><path d="M226 285H377V300"/><path d="M75 362V396"/><path d="M377 362V396"/><path d="M202 362V396"/><path d="M250 362V396"/><path d="M113 457V482"/><path d="M339 457V482"/><path d="M113 528V544H226V557"/><path d="M339 528V544H226V557"/></g>
+
+<a href="#general-measure/11.1" aria-label="红绿灯测量装置"><rect x="117" y="4" width="218" height="42" rx="9" fill="#126c61" stroke="#126c61"/><text x="226" y="31" fill="#fff">红绿灯测量装置</text></a>
+<a href="#general-measure/11.2" aria-label="读数概率与 POVM"><rect x="15" y="77" width="200" height="43" rx="9" fill="#fff" stroke="#86b6ac"/><text x="115" y="104.5" fill="#194e49">读数概率与 POVM</text></a>
+<a href="#general-measure/11.3" aria-label="测量算符与测后态"><rect x="237" y="77" width="200" height="43" rx="9" fill="#e5f0ff" stroke="#8eafd3"/><text x="337" y="104.5" fill="#2e567e">测量算符与测后态</text></a>
+<a href="#general-measure/11.4-branches" aria-label="三种实现与内部测量分支"><rect x="92" y="151" width="268" height="44" rx="9" fill="#fff6e3" stroke="#d8a451"/><text x="226" y="179" fill="#805119">三种实现与内部测量分支</text></a>
+<a href="#general-measure/11.6" aria-label="单个方阵分支 M = UΣV†"><rect x="87" y="224" width="278" height="44" rx="9" fill="#126c61" stroke="#126c61"/><text x="226" y="252" fill="#fff">单个方阵分支 M = UΣV†</text></a>
+<a href="#general-measure/11.7" aria-label="奇异值 Σ振幅伸缩"><rect x="8" y="303" width="134" height="59" rx="9" fill="#fff6e3" stroke="#d8a451"/><text x="75" y="327.5" fill="#805119">奇异值 Σ</text><text x="75" y="349.5" fill="#805119">振幅伸缩</text></a>
+<a href="#general-measure/11.6-basis" aria-label="右奇异向量 V输入方向"><rect x="155" y="303" width="142" height="59" rx="9" fill="#fff" stroke="#86b6ac"/><text x="226" y="327.5" fill="#194e49">右奇异向量 V</text><text x="226" y="349.5" fill="#194e49">输入方向</text></a>
+<a href="#general-measure/11.7" aria-label="左奇异向量 U输出方向"><rect x="310" y="303" width="134" height="59" rx="9" fill="#e5f0ff" stroke="#8eafd3"/><text x="377" y="327.5" fill="#2e567e">左奇异向量 U</text><text x="377" y="349.5" fill="#2e567e">输出方向</text></a>
+<a href="#general-measure/11.8" aria-label="构造 POVM 元E = VΣ²V†"><rect x="11" y="399" width="204" height="58" rx="9" fill="#fff" stroke="#86b6ac"/><text x="113" y="423" fill="#194e49">构造 POVM 元</text><text x="113" y="445" fill="#194e49">E = VΣ²V†</text></a>
+<a href="#general-measure/11.5" aria-label="构造幺正因子W = UV†"><rect x="237" y="399" width="204" height="58" rx="9" fill="#e5f0ff" stroke="#8eafd3"/><text x="339" y="423" fill="#2e567e">构造幺正因子</text><text x="339" y="445" fill="#2e567e">W = UV†</text></a>
+<a href="#general-measure/11.2" aria-label="确定测量概率"><rect x="11" y="485" width="204" height="43" rx="9" fill="#fff" stroke="#86b6ac"/><text x="113" y="512.5" fill="#194e49">确定测量概率</text></a>
+<a href="#general-measure/11.3-unitary" aria-label="确定额外的状态变换"><rect x="237" y="485" width="204" height="43" rx="9" fill="#e5f0ff" stroke="#8eafd3"/><text x="339" y="512.5" fill="#2e567e">确定额外的状态变换</text></a>
+<a href="#general-measure/11.5-effect" aria-label="单一测量分支 M = W√E由输入态求概率与条件状态"><rect x="68" y="560" width="316" height="65" rx="9" fill="#126c61" stroke="#126c61"/><text x="226" y="587.5" fill="#fff">单一测量分支 M = W√E</text><text x="226" y="609.5" fill="#fff">由输入态求概率与条件状态</text></a>
+</svg>
+<figcaption>图 0.5c　点击节点可跳回推导。左边可以算出灯的颜色分布，右边补上幺正变换。两边合起来才能描述图中这个单算符分支。</figcaption>
+</figure>
+<h3>一般测量的公式对照</h3>
+<p>以下条件状态均假设 $p_m&gt;0$。表中单算符公式适用于每个读数对应一个算符的情形，矩阵分解部分仍以方阵为例。</p>
+<table>
+<tr><th>概念</th><th>数学表达</th></tr>
+<tr><td>POVM 半正定性</td><td>$E_m\succeq0$</td></tr>
+<tr><td>POVM 完备性</td><td>$\sum_mE_m=I$</td></tr>
+<tr><td>纯态测量概率</td><td>$p_m=\langle\psi\rvert E_m\lvert\psi\rangle$</td></tr>
+<tr><td>混合态测量概率</td><td>$p_m=\operatorname{Tr}(\rho E_m)$</td></tr>
+<tr><td>单个测量算符与 POVM 的关系</td><td>$E_m=M_m^\dagger M_m$</td></tr>
+<tr><td>测量算符完备性</td><td>$\sum_mM_m^\dagger M_m=I$</td></tr>
+<tr><td>纯态条件更新（单算符）</td><td>$\lvert\psi_m\rangle=M_m\lvert\psi\rangle/\sqrt{p_m}$</td></tr>
+<tr><td>密度矩阵条件更新（单算符）</td><td>$\rho_m=M_m\rho M_m^\dagger/p_m$</td></tr>
+<tr><td>一个结果对应多个过程</td><td>$E_m=\sum_kM_{mk}^\dagger M_{mk}$</td></tr>
+<tr><td>一般条件更新</td><td>$\rho_m=\sum_kM_{mk}\rho M_{mk}^\dagger/p_m$</td></tr>
+<tr><td>忽略结果后的状态</td><td>$\rho'=\sum_{m,k}M_{mk}\rho M_{mk}^\dagger$</td></tr>
+<tr><td>极分解</td><td>$M=W\sqrt{M^\dagger M}$</td></tr>
+<tr><td>奇异值分解</td><td>$M=U\Sigma V^\dagger$</td></tr>
+<tr><td>奇异值</td><td>$s_j=\sqrt{\lambda_j(M^\dagger M)}$</td></tr>
+<tr><td>POVM 元的谱分解</td><td>$E=V\Sigma^2V^\dagger$</td></tr>
+</table>
+<h3>① 投影测量是一般测量的特殊情况</h3>
+<p>投影算符要求</p>
+<div class="math">$$P_i^2=P_i$$</div>
+<p>一般 POVM 元只需要满足半正定性与整体完备性，因此能够描述更加丰富的测量装置。</p>
+<h3>② 测量概率与测量后的状态是两个不同的问题</h3>
+<p>当每个结果只有一个测量算符时</p>
+<div class="math">$$\boxed{E_m=M_m^\dagger M_m}$$</div>
+<p>其中 $E_m$ 负责描述读数统计，完整的测量算符集合进一步描述测量造成的状态变化。</p>
+<h3>③ 极分解解释了为什么概率不能唯一决定测后态</h3>
+<div class="math">$$\boxed{M_m=W_m\sqrt{E_m}}$$</div>
+<p>半正定因子决定向量长度的变化，幺正因子可以进一步改变输出状态，同时保持测量概率不变。</p>
+<h3>④ SVD 揭示了测量算符如何处理每个概率振幅</h3>
+<div class="math">$$\boxed{M_m|v_j\rangle=s_j|u_j\rangle}$$</div>
+<p>当一个结果对应一个测量算符时，输入它的第 $j$ 个右奇异向量，得到这个结果的概率就是 $s_j^2$。</p>
+<h3>回到第 00 章最初的自旋实验</h3>
+<table>
+<tr><th>章节</th><th>核心问题</th><th>核心数学对象</th></tr>
+<tr><td>00/03</td><td>如何描述物理量？</td><td>厄米算符、谱分解</td></tr>
+<tr><td>00/05</td><td>如何改变数学描述？</td><td>基底变换</td></tr>
+<tr><td>00/07</td><td>如何描述理想测量？</td><td>投影算符</td></tr>
+<tr><td>00/08</td><td>为什么某些物理量不相容？</td><td>对易子</td></tr>
+<tr><td>00/09</td><td>量子态如何随时间变化？</td><td>幺正算符</td></tr>
+<tr><td>00/10</td><td>如何描述更加一般的量子状态？</td><td>密度矩阵</td></tr>
+<tr><td>00/11</td><td>如何描述更加一般的测量过程？</td><td>POVM、测量算符</td></tr>
+</table>
+<p>其中，最后三节尤其值得联系起来理解。</p>
+<div class="math">$$\boxed{
+\begin{aligned}
+\text{量子状态}&amp;\longrightarrow\rho\\
+\text{幺正演化}&amp;\longrightarrow U\rho U^\dagger\\
+\text{读数概率}&amp;\longrightarrow\operatorname{Tr}(\rho E_m)\\
+\text{条件状态}&amp;\longrightarrow\frac{\sum_kM_{mk}\rho M_{mk}^\dagger}{p_m}
+\end{aligned}
+}$$</div>
+<p>这套数学语言会一直延续到后面的量子信息、量子噪声和量子纠错课程中。</p>
+<p>现在回到开头那个问题。送入 $|0\rangle$，已知绿灯的概率为 $90\%$，绿灯亮了以后，粒子还是 $|0\rangle$ 吗？</p>
+<p>前面三台仪器恰巧都会给出 $|0\rangle$。可是，只要把第二台装置的 $Z$ 门换成 $X$ 门，绿灯的概率仍然是 $90\%$，亮灯后出来的却一定是 $|1\rangle$。</p>
+<p><strong>第一盏灯的统计完全相同，接下来的测量却可以给出截然相反的结果。</strong></p>
+<p><a href="#interference">下一节</a>我们会把自旋分析器换成两道 Hadamard 门，看看在两道门之间加上一次测量，原来恰好相消的两个概率振幅会发生什么变化。</p>
+</template>

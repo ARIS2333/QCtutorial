@@ -1,0 +1,113 @@
+<template id="spin"><h1>自旋算符与泡利矩阵</h1>
+<div class="abstract"><strong>摘要</strong><p>在 $S_z$ 的本征基底下，自旋算符 $S_x,S_y,S_z$ 的矩阵表示分别为 $\hbar/2$ 乘以泡利矩阵 $X,Y,Z$。通过求解本征值方程，可以得到三个方向的测量基底，并说明相对相位在自旋测量中的物理意义。</p></div>
+<p>在<a href="#operators/3.7">上一节</a>中，知道了 $|\pm x\rangle$ 在 $z$ 基底下的坐标，我们就能利用谱分解写出 $S_x$ 的矩阵。</p>
+<blockquote>可是，实验只告诉我们两个通道的概率各为 $1/2$。为什么写 $|+x\rangle$ 时，两个分量之间恰好可以取加号？</blockquote>
+<p>这个问题涉及基向量的相位约定。我们先固定 $z$ 基底，再看实验究竟确定了哪些量。</p>
+<h2>4.1 选择 $z$ 基底</h2>
+<p>选取有序正交归一基</p>
+<div class="math">$$\mathcal B_z=\{|+z\rangle,|-z\rangle\}$$</div>
+<p>在这组基底下</p>
+<div class="math">$$|+z\rangle=
+\begin{pmatrix}1\\0\end{pmatrix},
+\qquad
+|-z\rangle=
+\begin{pmatrix}0\\1\end{pmatrix}$$</div>
+<p>此处及下文未特别注明时，矩阵均采用 $z$ 基底和标准相位约定。</p>
+<h2>4.2 为什么 $S_z$ 是对角矩阵？</h2>
+<p>因为我们选择的恰好是 $S_z$ 自身的本征向量作为基底。</p>
+<div class="math">$$S_z|+z\rangle=\frac{\hbar}{2}|+z\rangle$$</div>
+<div class="math">$$S_z|-z\rangle=-\frac{\hbar}{2}|-z\rangle$$</div>
+<p>因此根据矩阵列向量的定义</p>
+<div class="math">$$[S_z]_{\mathcal B_z}
+=\frac{\hbar}{2}
+\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix}$$</div>
+<p><strong>一个可对角化算符在自身的本征基底下具有对角矩阵表示。</strong></p>
+<h2>4.3 由测量基底构造 $S_x$</h2>
+<p>根据第一节的连续测量实验，处于 $|+x\rangle$ 的粒子沿 $z$ 方向测量，得到两个结果的概率均为 $1/2$。</p>
+<p>因此只能确定</p>
+<div class="math">$$|+x\rangle=\frac{|+z\rangle+e^{i\delta}|-z\rangle}{\sqrt2}$$</div>
+<p>这里需要区分<strong>基向量的相位约定</strong>和<strong>给定基底下量子态的相对相位</strong>。</p>
+<p>由于 $e^{i\delta}|-z\rangle$ 与 $|-z\rangle$ 表示同一个物理状态，我们可以选取前者作为第二个基向量，并仍记作 $|-z\rangle$。</p>
+<p>在这一约定下</p>
+<div class="math">$$|+x\rangle=\frac{|+z\rangle+|-z\rangle}{\sqrt2}$$</div>
+<p>根据正交归一条件，可以取</p>
+<div class="math">$$|-x\rangle=\frac{|+z\rangle-|-z\rangle}{\sqrt2}$$</div>
+<p>现在就可以理解上一节使用的那两个列向量了。将相应的投影算符相减，得到</p>
+<div class="math">$$[S_x]_{\mathcal B_z}=\frac{\hbar}{2}[P_{+x}-P_{-x}]_{\mathcal B_z}
+=\frac{\hbar}{2}\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}$$</div>
+<p>用这个矩阵乘以 $(1,0)^{\mathsf T}$ 和 $(0,1)^{\mathsf T}$，就得到了上一节计算矩阵元时用到的两个等式。</p>
+<h2>4.4 由角动量对易关系构造 $S_y$</h2>
+<p>在右手坐标系中，角动量算符满足</p>
+<div class="math">$$[S_z,S_x]=i\hbar S_y$$</div>
+<p>其中 $[A,B]=AB-BA$ 称为对易子。算符乘积 $AB$ 表示先作用 $B$，再作用 $A$。</p>
+<p>由已经得到的两个矩阵</p>
+<div class="math">$$S_zS_x=\frac{\hbar^2}{4}\begin{pmatrix}0&amp;1\\-1&amp;0\end{pmatrix},\qquad S_xS_z=-S_zS_x$$</div>
+<p>因此</p>
+<div class="math">$$\boxed{S_y=\frac{S_zS_x-S_xS_z}{i\hbar}=\frac{\hbar}{2}\begin{pmatrix}0&amp;-i\\i&amp;0\end{pmatrix}}$$</div>
+<p>虽然矩阵中出现了虚数，但两个非对角元互为复共轭，仍然满足 $S_y^\dagger=S_y$。</p>
+<h2>4.5 泡利矩阵（Pauli matrices）</h2>
+<p>提取公共系数 $\hbar/2$，得到三个无量纲矩阵</p>
+<div class="math">$$X=\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}$$</div>
+<div class="math">$$Y=\begin{pmatrix}0&amp;-i\\i&amp;0\end{pmatrix}$$</div>
+<div class="math">$$Z=\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix}$$</div>
+<p>对应的自旋算符矩阵为</p>
+<div class="math">$$\boxed{
+S_x=\frac{\hbar}{2}X,\quad
+S_y=\frac{\hbar}{2}Y,\quad
+S_z=\frac{\hbar}{2}Z
+}$$</div>
+<p>由于 $X^2=Y^2=Z^2=I$，因此</p>
+<div class="math">$$\mathbf S^2=S_x^2+S_y^2+S_z^2=\frac34\hbar^2 I$$</div>
+<p>这与自旋量子数 $s=1/2$ 时的结果一致。</p>
+<h2>4.6 求解 $S_x$ 和 $S_y$ 的本征向量</h2>
+<p>上面我们由本征向量构造了算符。现在反过来，已知算符的矩阵表示，求解相应的测量基底。</p>
+<h3>沿 $x$ 方向</h3>
+<p>设 $|\psi\rangle$ 在 $z$ 基底下的坐标为 $(a,b)^{\mathsf T}$，则本征值方程为</p>
+<div class="math">$$\frac{\hbar}{2}\begin{pmatrix}b\\a\end{pmatrix}=\lambda\begin{pmatrix}a\\b\end{pmatrix}$$</div>
+<p>令 $t=2\lambda/\hbar$，得到</p>
+<div class="math">$$b=ta,\qquad a=tb$$</div>
+<p>由于本征向量非零，因此 $t^2=1$。</p>
+<p>得到两个本征值</p>
+<div class="math">$$\lambda_\pm=\pm\frac{\hbar}{2}$$</div>
+<p>以及对应的归一化本征向量</p>
+<div class="math">$$\boxed{
+|+x\rangle=\frac1{\sqrt2}
+\begin{pmatrix}1\\1\end{pmatrix}
+}$$</div>
+<div class="math">$$\boxed{
+|-x\rangle=\frac1{\sqrt2}
+\begin{pmatrix}1\\-1\end{pmatrix}
+}$$</div>
+<p>在量子计算中，通常简记为</p>
+<div class="math">$$|\pm\rangle\equiv|\pm x\rangle=\frac{|0\rangle\pm|1\rangle}{\sqrt2}$$</div>
+<h3>沿 $y$ 方向</h3>
+<p>同理</p>
+<div class="math">$$\frac{\hbar}{2}\begin{pmatrix}-ib\\ia\end{pmatrix}=\lambda\begin{pmatrix}a\\b\end{pmatrix}$$</div>
+<p>得到 $-ib=ta$ 和 $ia=tb$。因此 $t=\pm1$，$b=\pm ia$。</p>
+<p>归一化后</p>
+<div class="math">$$\boxed{|\pm y\rangle=\frac{|0\rangle\pm i|1\rangle}{\sqrt2}}$$</div>
+<h3>三组常用测量基底汇总</h3>
+<table>
+<tr><th>测量方向</th><th>正本征态</th><th>负本征态</th></tr>
+<tr><td>$z$</td><td>$\begin{pmatrix}1\\0\end{pmatrix}$</td><td>$\begin{pmatrix}0\\1\end{pmatrix}$</td></tr>
+<tr><td>$x$</td><td>$\frac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}$</td><td>$\frac1{\sqrt2}\begin{pmatrix}1\\-1\end{pmatrix}$</td></tr>
+<tr><td>$y$</td><td>$\frac1{\sqrt2}\begin{pmatrix}1\\i\end{pmatrix}$</td><td>$\frac1{\sqrt2}\begin{pmatrix}1\\-i\end{pmatrix}$</td></tr>
+</table>
+<p>表中每一行的两个本征向量都构成一组完整的正交归一基。</p>
+<h2>4.7 相对相位的物理意义</h2>
+<p>考虑第二节中的等幅叠加态</p>
+<div class="math">$$|\psi_\varphi\rangle=\frac{|0\rangle+e^{i\varphi}|1\rangle}{\sqrt2}$$</div>
+<p>分别沿三个方向测量，得到</p>
+<div class="math">$$\begin{aligned}P(+z)&amp;=\frac12,\\P(+x)&amp;=\left|\frac{1+e^{i\varphi}}2\right|^2=\frac{1+\cos\varphi}{2},\\P(+y)&amp;=\left|\frac{1-ie^{i\varphi}}2\right|^2=\frac{1+\sin\varphi}{2}.\end{aligned}$$</div>
+<p>注意，$|+y\rangle$ 对应的左矢为 $(\langle0|-i\langle1|)/\sqrt2$。</p>
+<p>例如</p>
+<table>
+<tr><th>相对相位</th><th>量子态</th><th>$P(+x)$</th><th>$P(+y)$</th><th>$P(+z)$</th></tr>
+<tr><td>$0$</td><td>$\lvert+x\rangle$</td><td>1</td><td>1/2</td><td>1/2</td></tr>
+<tr><td>$\pi$</td><td>$\lvert-x\rangle$</td><td>0</td><td>1/2</td><td>1/2</td></tr>
+<tr><td>$\pi/2$</td><td>$\lvert+y\rangle$</td><td>1/2</td><td>1</td><td>1/2</td></tr>
+<tr><td>$-\pi/2$</td><td>$\lvert-y\rangle$</td><td>1/2</td><td>0</td><td>1/2</td></tr>
+</table>
+<p>如果只允许两个系数取实数，等幅叠加态的相对相位就只能为 $0$ 或 $\pi$，无法表示表中的后两个态。</p>
+<p><strong>一旦选定基底及其相位约定，不同的相对相位就可以对应不同的物理状态。</strong></p>
+</template>

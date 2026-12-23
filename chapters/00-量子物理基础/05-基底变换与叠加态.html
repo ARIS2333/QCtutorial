@@ -1,0 +1,91 @@
+<template id="basis-change"><h1>基底变换与叠加态</h1>
+<div class="abstract"><strong>摘要</strong><p>同一个量子态在不同的基底下具有不同的坐标，同一个算符也具有不同的矩阵表示。将 $x$ 基向量在 $z$ 基底下的坐标按列排列，恰好得到 Hadamard 矩阵。通过这一基底变换，可以直接说明叠加态的基底依赖性。</p></div>
+<h2>5.1 从 $z$ 基底转换到 $x$ 基底</h2>
+<p>选取两组有序正交归一基</p>
+<div class="math">$$\mathcal B_z=(|+z\rangle,|-z\rangle),\qquad \mathcal B_x=(|+x\rangle,|-x\rangle)$$</div>
+<p>将 $S_x$ 的两个本征向量在 $z$ 基底下的坐标按列排列</p>
+<div class="math">$$P=\begin{pmatrix}[|+x\rangle]_{\mathcal B_z}&amp;[|-x\rangle]_{\mathcal B_z}\end{pmatrix}$$</div>
+<p>得到</p>
+<div class="math">$$\boxed{
+P=\frac1{\sqrt2}
+\begin{pmatrix}1&amp;1\\1&amp;-1\end{pmatrix}
+}$$</div>
+<p>这恰好是量子计算中的 Hadamard 矩阵</p>
+<div class="math">$$H=P$$</div>
+<p>它具有以下性质</p>
+<div class="math">$$H^\dagger=H,\qquad H^{-1}=H,\qquad H^2=I$$</div>
+<h3>状态向量的基底变换</h3>
+<p>设</p>
+<div class="math">$$|\psi\rangle=c_+|+x\rangle+c_-|-x\rangle$$</div>
+<p>根据矩阵列向量的定义</p>
+<div class="math">$$[|\psi\rangle]_{\mathcal B_z}=P\begin{pmatrix}c_+\\c_-\end{pmatrix}=P[|\psi\rangle]_{\mathcal B_x}$$</div>
+<p>因此</p>
+<div class="math">$$[|\psi\rangle]_{\mathcal B_x}
+=P^{-1}[|\psi\rangle]_{\mathcal B_z}$$</div>
+<p>由于 $P$ 的列向量正交归一，满足</p>
+<div class="math">$$P^\dagger P=I$$</div>
+<p>这样的方阵称为<strong>幺正矩阵（Unitary matrix）</strong>，具有 $P^{-1}=P^\dagger$ 的性质。</p>
+<p>于是</p>
+<div class="math">$$\boxed{[|\psi\rangle]_{\mathcal B_x}=P^\dagger[|\psi\rangle]_{\mathcal B_z}}$$</div>
+<p>例如，假设 $|\psi\rangle=\alpha|0\rangle+\beta|1\rangle$，则</p>
+<div class="math">$$[|\psi\rangle]_{\mathcal B_x}=\frac1{\sqrt2}\begin{pmatrix}\alpha+\beta\\\alpha-\beta\end{pmatrix}$$</div>
+<p>两个分量分别为 $\langle+x|\psi\rangle$ 和 $\langle-x|\psi\rangle$。</p>
+<h3>算符的基底变换</h3>
+<p>设 $|\phi\rangle=A|\psi\rangle$，则</p>
+<div class="math">$$\begin{aligned}{}[|\phi\rangle]_{\mathcal B_x}&amp;=P^\dagger[|\phi\rangle]_{\mathcal B_z}\\&amp;=P^\dagger[A]_{\mathcal B_z}[|\psi\rangle]_{\mathcal B_z}\\&amp;=P^\dagger[A]_{\mathcal B_z}P[|\psi\rangle]_{\mathcal B_x}\end{aligned}$$</div>
+<p>因此</p>
+<div class="math">$$\boxed{[A]_{\mathcal B_x}=P^\dagger[A]_{\mathcal B_z}P}$$</div>
+<figure class="plate" data-description="输入 ψx 经 P 变为 ψz，再经 z 基的 A 矩阵得到输出的 z 坐标，最后经 P† 回到 x 基。直接从输入到输出用 x 基的 A 矩阵。">
+<svg viewBox="0 0 432 194" role="img" aria-label="同一算符在两组基中的输入输出" font-size="16" text-anchor="middle">
+<defs><marker id="basis-tip" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#087267"/></marker></defs>
+<g fill="white" stroke="#88b6af"><rect x="8" y="8" width="124" height="42" rx="7"/><rect x="300" y="8" width="124" height="42" rx="7"/><rect x="8" y="144" width="124" height="42" rx="7"/><rect x="300" y="144" width="124" height="42" rx="7"/></g>
+<g stroke="#087267" stroke-width="2" marker-end="url(#basis-tip)"><path d="M70 55V139"/><path d="M137 165H295"/><path d="M362 139V55"/><path d="M137 29H295" stroke-dasharray="5 4"/></g>
+<text x="70" y="35">输入 · x 基</text><text x="362" y="35">输出 · x 基</text><text x="70" y="171">输入 · z 基</text><text x="362" y="171">输出 · z 基</text>
+<text x="216" y="20">[A]ₓ</text><text x="216" y="155">[A]<tspan baseline-shift="sub" font-size="12">z</tspan></text><text x="90" y="103">P</text><text x="334" y="103">P†</text>
+</svg><figcaption>图 0.2　实线绕行三步，虚线一步。两条路给出同一列输出，矩阵乘法的顺序从右往左读。</figcaption></figure>
+<h2>5.2 更换基底后算符的矩阵表示</h2>
+<p>现在可以回过头来推导<a href="#operators/3.7">第三节表格</a>中给出的结果。</p>
+<p>对于 $S_x$，$P$ 的两列恰好是它的本征向量在 $z$ 基底下的坐标。因此这里的 $P$ 就是<a href="#operators/3.6">矩阵对角化</a>中的 $U$。</p>
+<div class="math">$$\begin{aligned}
+D&amp;=P^\dagger[S_x]_{\mathcal B_z}P=[S_x]_{\mathcal B_x},\\
+[S_x]_{\mathcal B_z}&amp;=PDP^\dagger
+\end{aligned}$$</div>
+<p>从第一行看，我们换到了本征基底。从第二行看，我们用本征值和本征向量重建了原来的矩阵。</p>
+<p>将 $P=H$ 代入，先计算 $S_z$ 在 $x$ 基底下的矩阵。以下省略公共系数 $\hbar/2$。</p>
+<div class="math">$$\begin{aligned}
+H^\dagger ZH&=\frac12
+\begin{pmatrix}1&1\\1&-1\end{pmatrix}
+\begin{pmatrix}1&1\\-1&1\end{pmatrix}\\
+&=\begin{pmatrix}0&1\\1&0\end{pmatrix}=X.
+\end{aligned}$$</div>
+<p>同理</p>
+<div class="math">$$H^\dagger XH=Z$$</div>
+<p>这就是两个算符在不同基底下矩阵形式互换的原因。</p>
+<p>需要注意，$[S_z]_{\mathcal B_x}$ 和 $[S_x]_{\mathcal B_z}$ 的矩阵形式相同，但表示的物理量不同。</p>
+<p><strong>判断一个矩阵表示哪个物理量，还需要知道它采用的基底。</strong></p>
+<h2>5.3 叠加态具有基底依赖性</h2>
+<p>对于同一个量子态</p>
+<div class="math">$$|\psi\rangle=|+z\rangle$$</div>
+<p>在 $z$ 基底下</p>
+<div class="math">$$[|\psi\rangle]_{\mathcal B_z}=\begin{pmatrix}1\\0\end{pmatrix}$$</div>
+<p>在 $x$ 基底下</p>
+<div class="math">$$[|\psi\rangle]_{\mathcal B_x}=\frac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}$$</div>
+<p>即</p>
+<div class="math">$$\boxed{
+|+z\rangle=
+\frac{|+x\rangle+|-x\rangle}{\sqrt2}
+}$$</div>
+<p>同一个量子态可以是某个算符的本征态，同时又是另一个算符本征态的叠加。</p>
+<p><strong>叠加态（Superposition）必须结合具体的基底来讨论。</strong></p>
+<h2>5.4 基底变换中的一个特殊情况</h2>
+<p>对于 Hadamard 矩阵，恰好有 $H^{-1}=H$。这一性质对一般的幺正矩阵并不成立。</p>
+<p>例如，将 $S_y$ 的两个本征向量按列排列，得到</p>
+<div class="math">$$P_y=\frac1{\sqrt2}\begin{pmatrix}1&1\\i&-i\end{pmatrix},\qquad
+P_y^\dagger=\frac1{\sqrt2}\begin{pmatrix}1&-i\\1&i\end{pmatrix}.$$</div>
+<p>将 $|+y\rangle$ 从 $z$ 基底转换到 $y$ 基底，得到</p>
+<div class="math">$$P_y^\dagger\frac1{\sqrt2}\begin{pmatrix}1\\i\end{pmatrix}
+=\frac12\begin{pmatrix}1-i^2\\1+i^2\end{pmatrix}
+=\begin{pmatrix}1\\0\end{pmatrix}.$$</div>
+<p>如果直接左乘 $P_y$，则第一项为 $(1+i)/2$，其模平方为 $1/2$。这显然与 $|+y\rangle$ 是 $S_y$ 的正本征态相矛盾。</p>
+<p>因此，确定基底变换的方向时，首先要明确矩阵各列表示哪一组基向量，以及这些向量是在哪一组基底下表示的。</p>
+</template>

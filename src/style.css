@@ -7,3 +7,28 @@ nav h3{font-size:13px;color:#14685d;margin:16px 0 5px 14px;padding-left:10px;bor
 #export-md{margin-left:auto;color:var(--green);white-space:nowrap;font-weight:600}
 #export-md:hover{border-color:var(--green)}
 @media(max-width:540px){#crumb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}header{gap:6px}header button{flex-shrink:0;padding:9px 6px;font-size:13px}}
+
+/* 第 00 章的推导由短段落和独立公式交替组成。 */
+.physics-notes{line-height:1.8;letter-spacing:normal}
+.physics-notes h2{line-height:1.5;margin:2em 0 .8em}
+.physics-notes :is(h2,h3)[id]{scroll-margin-top:80px}
+.spectrum-figure{padding:16px 6px}
+.spectrum-figure svg{max-width:476px}
+.spectrum-figure figcaption{padding:0 10px}
+.spectrum-figure a:is(:hover,:focus) rect{stroke:#c16b24;stroke-width:3}
+.physics-notes h3{font-size:1.08em;line-height:1.6;margin:1.5em 0 .65em}
+.physics-notes p{margin:.8em 0}
+.physics-notes .abstract p{margin:.25em 0}
+.physics-notes .math{background:none;padding:0;border-radius:0}
+.physics-notes .katex-display{margin:.35em 0}
+.physics-notes blockquote{border-left:3px solid #7f9d99;padding:.25em 1em;margin:1.2em 0;color:#234b49;font-weight:550}
+.physics-notes table{margin:1.2em 0;font-size:.93em;line-height:1.65}
+.physics-notes :is(ol,ul){padding-left:1.5em}
+.physics-notes li{margin:.35em 0}
+@media(max-width:600px){
+ .physics-notes h1{font-size:1.8em}
+ .physics-notes h2{font-size:1.22em}
+ .physics-notes table{display:block;overflow-x:auto}
+ .physics-notes :is(th,td){padding:7px 5px}
+ .physics-notes .spin-angles{padding:12px 5px}
+}

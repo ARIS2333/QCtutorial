@@ -1,36 +1,827 @@
 <template id="operators"><h1>线性算符与谱分解</h1>
-<div class="abstract"><strong>摘要</strong><p>量子力学用线性算符刻画物理量与态的变换：厄米算符表示可观测量，并可借助谱定理在同一组正交归一本征基下展开为谱分解 $A=\sum_j a_j|u_j\rangle\langle u_j|$；幺正算符保持向量范数，常由矩阵指数构造。对于一般矩阵，极分解 $B=WP$ 将半正定伸缩与幺正换向分开，奇异值分解 $B=U\Sigma V^\dagger$ 则分别选取输入与输出正交基，两者共同阐明了矩阵如何改变向量的长度与方向。</p></div>
-<h2>从基矢写出矩阵</h2>
-<p>在上一节确立了态矢量的表示之后，还需要一套数学工具把测量通道与对应的物理读数统一起来，并刻画态矢量经历的各种变换。以沿 $z$ 轴的自旋测量为例，两个通道 $|0\rangle$ 与 $|1\rangle$ 分别对应读数 $+\hbar/2$ 和 $-\hbar/2$；把这两个通道及其读数共同编入一个矩阵，便得到自旋算符 $S_z$——它对上态乘以 $+\hbar/2$，对下态乘以 $-\hbar/2$。</p>
-<p>一般地，算符是将一个向量映射为另一个向量的规则。若该规则对向量加法和数乘都满足分配律——即先相加再作用与分别作用后再相加结果一致，数乘系数也可直接提到算符之外——便称它为线性算符：</p>
-<div class="math">$$A(\alpha|0\rangle+\beta|1\rangle)=\alpha A|0\rangle+\beta A|1\rangle.$$</div>
-<p>得益于线性性质，只要明确算符对一组基矢的作用，它对空间中任意向量的作用便随之完全确定。在矩阵表示下，$A$ 的第一列就是 $A|0\rangle$ 的坐标，第二列是 $A|1\rangle$ 的坐标；而矩阵乘积 $AB$ 作用在向量上时，按从右向左的次序执行，即先作用 $B$，再作用 $A$。由此可直接写出 $S_z$ 的矩阵及其对一般态的作用：</p>
-<div class="math">$$S_z=\frac{\hbar}{2}\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad S_z\begin{pmatrix}\alpha\\\beta\end{pmatrix}=\frac{\hbar}{2}\begin{pmatrix}\alpha\\-\beta\end{pmatrix}.$$</div>
-<p>可以看到，矩阵乘法同时将两个分量分别乘上各自的读数，从而在代数上同时保留了两个分支；而实际单次测量只会按概率记录其中一个具体结果，不可将两者混为一谈。</p>
-<h2>本征矢与本征值</h2>
-<p>沿 $z$ 轴的自旋分量、系统能量这类可在实验中测得的物理量，统称为可观测量。量子力学用厄米算符表示可观测量：记 $A^\dagger$ 为矩阵 $A$ 的转置复共轭（厄米共轭），厄米条件即 $A^\dagger=A$。例如 $S_z$ 是实对角矩阵，转置与取复共轭均不改变它，显然满足厄米性。</p>
-<p>在研究算符的作用时，最值得关注的是那些方向不被改变、只做常数倍伸缩的特殊向量。若归一化向量 $|u\rangle$ 满足 $A|u\rangle=a|u\rangle$，就称 $|u\rangle$ 为 $A$ 的本征矢，数 $a$ 为对应的本征值。对厄米算符而言，由 $a=\langle u|A|u\rangle$ 两端取复共轭可得 $a^*=\langle u|A^\dagger|u\rangle=\langle u|A|u\rangle=a$，因此所有本征值必然为实数，恰好满足物理测量读数必须为实数的要求。</p>
-<p>在物理上，理想测量所能读出的数值正是可观测量的本征值，而系统处于对应本征态时，测量必定确定地给出该本征值；例如 $|0\rangle$ 是 $S_z$ 的本征矢，对应的本征值为 $\hbar/2$。若存在多个线性无关的本征矢共享同一个本征值，则称该本征值是简并的，单位矩阵 $I$ 便是最简单的例子——它将空间中每一个非零向量都映射为自身的 $1$ 倍。</p>
-<h2>谱分解</h2>
-<p>厄米矩阵的谱定理保证，总能在希尔伯特空间中选出一组由其本征矢构成的正交归一基 $\{|u_j\rangle\}$，对应的本征值记为 $a_j$。将第 2 节的完备性关系 $I=\sum_j|u_j\rangle\langle u_j|$ 乘在算符右侧，便得到厄米算符的标准展开：</p>
-<div class="math">$$A=AI=\sum_j A|u_j\rangle\langle u_j|=\sum_j a_j|u_j\rangle\langle u_j|.$$</div>
-<p>这一形式称为谱分解。其中每个外积 $|u_j\rangle\langle u_j|$ 都是向对应本征态的投影算符，只提取态矢量沿该基矢的分量，再乘上该通道对应的物理读数 $a_j$。对自旋算符 $S_z$ 而言，谱分解只有两项：</p>
-<div class="math">$$S_z=\frac{\hbar}{2}|0\rangle\langle0|-\frac{\hbar}{2}|1\rangle\langle1|.$$</div>
-<h2>迹与对角矩阵</h2>
-<p>除了本征值与投影算符之外，另一个在后续测量与密度矩阵分析中频繁出现的量是矩阵的迹 $\operatorname{Tr}$，定义为矩阵所有主对角元之和。在算符的本征基下，矩阵呈对角形式，对角元正是全部本征值，因而迹就等于所有本征值之和；例如 $S_z$ 的两个本征值互为相反数，其迹为零。</p>
-<h2>矩阵指数与幺正变换</h2>
-<p>除表示可观测量的厄米算符外，量子态的连续演化与门操作还需要另一类保持归一化不变的算符，它们往往通过矩阵指数来构造。矩阵指数由与普通指数函数相同的幂级数定义：$e^A=I+A+A^2/2!+\cdots$。若算符 $A$ 可对角化，在其本征基上反复作用有 $A^n|u_j\rangle=a_j^n|u_j\rangle$，逐项求和即得 $e^A|u_j\rangle=e^{a_j}|u_j\rangle$。这意味着对角矩阵取指数只需对每个对角元分别取指数，例如</p>
-<div class="math">$$\exp\begin{pmatrix}i\theta&0\\0&-i\theta\end{pmatrix}=\begin{pmatrix}e^{i\theta}&0\\0&e^{-i\theta}\end{pmatrix}.$$</div>
-<p>上式右侧的两个对角元模长均为 $1$，该矩阵作用在态矢量上只改变各分量的相位，而不改变向量长度。一般地，满足 $U^\dagger U=I$ 的矩阵称为幺正矩阵；经它变换后，态矢量的模平方为 $\langle\psi|U^\dagger U|\psi\rangle=\langle\psi|\psi\rangle=1$，纯态的归一化条件因而严格保持。</p>
-<h2>一般矩阵的伸缩与换向</h2>
-<p>厄米矩阵和幺正矩阵都可以在单一组正交归一基下对角化，但更一般的矩阵（例如后文处理一般测量或非幺正过程时遇到的算符）往往会同时拉伸向量并改变正交方向，使输入基与输出基不再重合。考察矩阵</p>
-<div class="math">$$B=\begin{pmatrix}0&amp;1\\1/2&amp;0\end{pmatrix},\qquad B|0\rangle=\tfrac12|1\rangle,\quad B|1\rangle=|0\rangle.$$</div>
-<p>它先把沿 $|0\rangle$ 的分量长度减半、保持沿 $|1\rangle$ 的分量长度不变，再将两个坐标方向互换。这一几何动作恰好可以拆解为“先伸缩、再换向”的乘积 $B=WP$，其中</p>
-<div class="math">$$P=\begin{pmatrix}1/2&amp;0\\0&amp;1\end{pmatrix},\qquad W=\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}.$$</div>
-<figure class="plate" data-description="输入 0 的长度先减半再转到方向 1。输入 1 长度不变，转到方向 0。"><svg viewBox="0 0 520 148" role="img" aria-label="输入 0 的长度先减半再转到方向 1。输入 1 长度不变，转到方向 0。"><text x="80" y="24" text-anchor="middle" font-size="17" fill="#164f4b">输入</text><line x1="40" y1="126" x2="141" y2="126" stroke="#568982" stroke-width="2"/><line x1="40" y1="126" x2="40" y2="39" stroke="#568982" stroke-width="2"/><line x1="40" y1="126" x2="108" y2="126" stroke="#087267" stroke-width="4"/><circle cx="108" cy="126" r="5" fill="#087267"/><text x="124" y="120" text-anchor="middle" font-size="17" fill="#087267">0</text><line x1="40" y1="126" x2="40" y2="58" stroke="#b44a28" stroke-width="4"/><circle cx="40" cy="58" r="5" fill="#b44a28"/><text x="56" y="52" text-anchor="middle" font-size="17" fill="#b44a28">1</text><text x="254" y="24" text-anchor="middle" font-size="17" fill="#164f4b">P · 伸缩</text><line x1="214" y1="126" x2="315" y2="126" stroke="#568982" stroke-width="2"/><line x1="214" y1="126" x2="214" y2="39" stroke="#568982" stroke-width="2"/><line x1="214" y1="126" x2="248" y2="126" stroke="#087267" stroke-width="4"/><circle cx="248" cy="126" r="5" fill="#087267"/><text x="264" y="120" text-anchor="middle" font-size="17" fill="#087267">0</text><line x1="214" y1="126" x2="214" y2="58" stroke="#b44a28" stroke-width="4"/><circle cx="214" cy="58" r="5" fill="#b44a28"/><text x="230" y="52" text-anchor="middle" font-size="17" fill="#b44a28">1</text><text x="428" y="24" text-anchor="middle" font-size="17" fill="#164f4b">W · 换向</text><line x1="388" y1="126" x2="489" y2="126" stroke="#568982" stroke-width="2"/><line x1="388" y1="126" x2="388" y2="39" stroke="#568982" stroke-width="2"/><line x1="388" y1="126" x2="388" y2="92" stroke="#087267" stroke-width="4"/><circle cx="388" cy="92" r="5" fill="#087267"/><text x="404" y="86" text-anchor="middle" font-size="17" fill="#087267">0</text><line x1="388" y1="126" x2="456" y2="126" stroke="#b44a28" stroke-width="4"/><circle cx="456" cy="126" r="5" fill="#b44a28"/><text x="472" y="120" text-anchor="middle" font-size="17" fill="#b44a28">1</text></svg><figcaption>图 0.2　同色线段跟踪同一输入基矢的去向：伸缩矩阵 $P$ 决定长度变化，幺正矩阵 $W$ 交换两个坐标方向。</figcaption></figure>
-<p>这种将矩阵拆成先伸缩、再做幺正变换的分解方式称为极分解。对任意方阵，$P$ 都是半正定矩阵（即所有本征值均非负的厄米矩阵），而 $W$ 总可选取为幺正矩阵。利用 $W^\dagger W=I$ 消去换向部分，便有 $B^\dagger B=P W^\dagger W P=P^2$，从而唯一确定 $P=\sqrt{B^\dagger B}$——这里的矩阵平方根保持 $B^\dagger B$ 的本征矢不变，仅对每个本征值取非负平方根。</p>
-<h2>奇异值从哪里来</h2>
-<p>在极分解的基础上，进一步对半正定矩阵 $P$ 作谱分解，便自然引出奇异值分解。设 $P$ 的正交归一本征基满足 $P|v_j\rangle=s_j|v_j\rangle$，并令 $|u_j\rangle=W|v_j\rangle$（因 $W$ 幺正，$\{|u_j\rangle\}$ 同样构成一组正交归一基），于是有 $B|v_j\rangle=s_j|u_j\rangle$。将输入基 $\{|v_j\rangle\}$ 与输出基 $\{|u_j\rangle\}$ 分别按列排成幺正矩阵 $V$ 和 $U$，便得到矩阵的奇异值分解（SVD）：</p>
-<div class="math">$$B=U\Sigma V^\dagger,\qquad \Sigma_{jj}=s_j.$$</div>
-<p>回到上面的例子：$B^\dagger B$ 的对角元为 $1/4$ 和 $1$，由此读出 $B$ 的奇异值为 $1/2$ 与 $1$；然而直接求解 $B$ 的特征方程，其本征值却是 $\pm1/\sqrt2$。两者之所以不同，是因为本征值刻画的是“方向保持不变时的伸缩倍数”，而奇异值刻画的是一组正交输入方向经过映射后各自的长度变化率。也正因为 $B$ 存在小于 $1$ 的奇异值、会缩短某些输入向量的长度，它无法保持态矢量的归一化，从而不能单独用来描述封闭量子系统的幺正演化。</p>
+<div class="abstract"><strong>摘要</strong><p>这一节实际上是在为我们之前讨论的施特恩–盖拉赫实验建立更加严格的数学框架。我们从线性算符的矩阵表示出发，推导厄米算符的谱分解，用它重建 $S_z$ 和 $S_x$，再通过一个三维例子说明简并测量为什么可以保留叠加态。</p></div>
+<p>在施特恩–盖拉赫实验中，测量装置的每一个通道都对应一个自旋测量读数，同时也对应一个可以通过筛选制备的量子态。</p>
+<p>例如，沿 $z$ 方向测量时</p>
+<div class="math">$$+\frac{\hbar}{2}\ \longleftrightarrow\ |+z\rangle,\qquad -\frac{\hbar}{2}\ \longleftrightarrow\ |-z\rangle$$</div>
+<p>如果已经知道了这些读数以及相应的本征态，能否反过来构造出整个自旋算符？</p>
+<p>可以。这就是我们这一节要讨论的<strong>谱分解（Spectral decomposition）</strong>。</p>
+<div class="math">$$\boxed{A=\sum_i a_i|a_i\rangle\langle a_i|}$$</div>
+<p>这个公式将线性代数中的矩阵对角化、量子力学中的可观测量和投影测量统一在了一起。</p>
+<p>在前两节的讨论中，有几个问题还没有从数学上解释清楚。</p>
+<ul><li><a href="#operators/3.1">为什么知道一个算符对基向量的作用，就能够确定整个算符？</a></li><li><a href="#operators/3.2">为什么量子力学选择厄米算符描述可观测量？</a></li><li><a href="#operators/3.4">为什么同一物理量的不同读数对应的本征态相互正交？</a></li><li><a href="#operators/3.5">算符、本征值和投影算符之间究竟有什么联系？</a></li><li><a href="#operators/3.9">为什么将自旋算符作用于量子态，并不等于进行一次自旋测量？</a></li></ul>
+<p><a href="#operators/3.11">本节知识图谱与核心公式</a></p>
+<h2 id="operators/3.1">3.1 线性算符（Linear operator）</h2>
+<h3>如何理解算符？</h3>
+<p>我们仍然只考虑有限维希尔伯特空间。</p>
+<p>从线性代数的角度来看，算符就是定义在向量空间上的映射。</p>
+<p>设希尔伯特空间为 $\mathcal H$，那么本节讨论的算符可以表示为</p>
+<div class="math">$$A:\mathcal H\longrightarrow\mathcal H$$</div>
+<p>即输入一个向量，输出另一个向量。</p>
+<div class="math">$$|\psi\rangle\xrightarrow{A}|\phi\rangle$$</div>
+<p>其中</p>
+<div class="math">$$|\phi\rangle=A|\psi\rangle$$</div>
+<p>需要注意，输出向量不一定具有单位长度，因此未必可以直接作为归一化量子态。</p>
+<p>对于任意向量 $|u\rangle,|v\rangle$ 和任意复数 $\alpha,\beta$，如果算符 $A$ 满足</p>
+<div class="math">$$\boxed{
+A(\alpha|u\rangle+\beta|v\rangle)
+=\alpha A|u\rangle+\beta A|v\rangle
+}$$</div>
+<p>那么就称其为线性算符。</p>
+<p>这里包含了两个性质。</p>
+<table>
+<tr><th>性质</th><th>数学表达</th></tr>
+<tr><td>可加性（Additivity）</td><td>$A(u+v)=Au+Av$</td></tr>
+<tr><td>齐次性（Homogeneity）</td><td>$A(\alpha u)=\alpha Au$</td></tr>
+</table>
+<h3>为什么知道对基向量的作用就足够了？</h3>
+<p>假设我们仍采用熟悉的 $z$ 本征基</p>
+<div class="math">$$\mathcal B_z=\{|+z\rangle,|-z\rangle\}$$</div>
+<p>任意自旋纯态都可以写成</p>
+<div class="math">$$|\psi\rangle=\alpha|+z\rangle+\beta|-z\rangle$$</div>
+<p>利用线性性</p>
+<div class="math">$$A|\psi\rangle=
+\alpha A|+z\rangle+\beta A|-z\rangle$$</div>
+<p>因此，只要知道</p>
+<div class="math">$$A|+z\rangle,\qquad A|-z\rangle$$</div>
+<p>我们就可以计算 $A$ 对任意量子态的作用。</p>
+<h3>具体例子　泡利 X 算符</h3>
+<p>假设我们已经知道某个算符 $X$ 具有如下作用</p>
+<div class="math">$$X|+z\rangle=|-z\rangle$$</div>
+<div class="math">$$X|-z\rangle=|+z\rangle$$</div>
+<p>即交换两个基向量。</p>
+<p>那么对于任意输入态</p>
+<div class="math">$$\begin{aligned}
+X|\psi\rangle
+&amp;=X(\alpha|+z\rangle+\beta|-z\rangle)\\
+&amp;=\alpha|-z\rangle+\beta|+z\rangle\\
+&amp;=\beta|+z\rangle+\alpha|-z\rangle
+\end{aligned}$$</div>
+<p>用矩阵表示</p>
+<div class="math">$$\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}
+\begin{pmatrix}\alpha\\\beta\end{pmatrix}
+=
+\begin{pmatrix}\beta\\\alpha\end{pmatrix}$$</div>
+<p>这就是量子计算中 Pauli-X 门的工作方式。</p>
+<p>它交换了两个计算基对应的概率振幅。</p>
+<div class="math">$$\boxed{
+X(\alpha|0\rangle+\beta|1\rangle)
+=\beta|0\rangle+\alpha|1\rangle
+}$$</div>
+<p>这也是为什么在学习一个量子门时，只要知道它对每个计算基向量的作用，就能够确定它对任意叠加态的作用。</p>
+<h2 id="operators/3.2">3.2 可观测量（Observable）</h2>
+<h3>为什么需要算符描述物理量？</h3>
+<p>经典力学中，一个粒子的物理状态通常由位置、动量等变量描述。给定完整的经典状态，原则上就可以计算相应的物理量。</p>
+<p>量子力学中，即使已经完全知道量子态</p>
+<div class="math">$$|\psi\rangle$$</div>
+<p>某个物理量的测量结果依然可能具有随机性。</p>
+<p>例如，我们已经知道粒子处于</p>
+<div class="math">$$|\psi\rangle=|+z\rangle$$</div>
+<p>此时</p>
+<table>
+<tr><th>测量内容</th><th>可能得到的结果</th></tr>
+<tr><td>测量 $S_z$</td><td>确定得到 $+\hbar/2$</td></tr>
+<tr><td>测量 $S_x$</td><td>各有 50% 概率得到 $\pm\hbar/2$</td></tr>
+<tr><td>测量 $S_y$</td><td>各有 50% 概率得到 $\pm\hbar/2$</td></tr>
+</table>
+<p>因此，为了完整描述一个测量问题，我们至少需要两个数学对象</p>
+<div class="math">$$\boxed{|\psi\rangle\quad\text{与}\quad A}$$</div>
+<p>其中</p>
+<ul><li>$|\psi\rangle$ 描述系统处于什么状态。</li><li>$A$ 描述我们希望测量什么物理量。</li></ul>
+<p>两者共同决定测量结果的概率分布。</p>
+<h3>本征值方程的物理意义</h3>
+<p>量子力学中，可观测量由厄米算符（Hermitian operator）描述。考虑它的本征值方程</p>
+<div class="math">$$\boxed{A|a_i\rangle=a_i|a_i\rangle}$$</div>
+<p>从线性代数角度来看，这是一个普通的特征值方程。</p>
+<p>从量子力学角度来看，它具有明确的物理含义。</p>
+<table>
+<tr><th>数学对象</th><th>英文</th><th>物理意义</th></tr>
+<tr><td>$A$</td><td>Operator</td><td>可观测量对应的算符</td></tr>
+<tr><td>$a_i$</td><td>Eigenvalue</td><td>可能的测量读数</td></tr>
+<tr><td>$\lvert a_i\rangle$</td><td>Eigenstate</td><td>能够确定得到该读数的状态</td></tr>
+<tr><td>$\{\lvert a_i\rangle\}$</td><td>Eigenbasis</td><td>一组正交归一的测量基底</td></tr>
+</table>
+<p>例如</p>
+<div class="math">$$S_z|+z\rangle=\frac{\hbar}{2}|+z\rangle$$</div>
+<p>说明当粒子处于 $|+z\rangle$ 时，沿 $z$ 方向测量自旋，必然得到</p>
+<div class="math">$$+\frac{\hbar}{2}$$</div>
+<p>类似地</p>
+<div class="math">$$S_z|-z\rangle=-\frac{\hbar}{2}|-z\rangle$$</div>
+<h3>伴随（Adjoint）与厄米算符</h3>
+<p>对于算符 $A$，其伴随算符 $A^\dagger$ 满足</p>
+<div class="math">$$\langle u|A|v\rangle
+=
+\langle A^\dagger u|v\rangle$$</div>
+<p>在正交归一基底下，伴随运算对应矩阵的共轭转置</p>
+<div class="math">$$A^\dagger=(A^*)^T$$</div>
+<p>这里 $A^*$ 表示对矩阵的每一个元素取复共轭，$T$ 表示转置。</p>
+<p>若一个算符与其伴随相等，即</p>
+<div class="math">$$\boxed{A^\dagger=A}$$</div>
+<p>就称 $A$ 为厄米算符。</p>
+<p>例如</p>
+<div class="math">$$A=
+\begin{pmatrix}
+1&amp;2+i\\
+3i&amp;4
+\end{pmatrix}$$</div>
+<p>首先取复共轭</p>
+<div class="math">$$A^*=
+\begin{pmatrix}
+1&amp;2-i\\
+-3i&amp;4
+\end{pmatrix}$$</div>
+<p>然后转置</p>
+<div class="math">$$A^\dagger=
+\begin{pmatrix}
+1&amp;-3i\\
+2-i&amp;4
+\end{pmatrix}$$</div>
+<p>显然这里 $A^\dagger\neq A$，所以它不是厄米算符。</p>
+<p>对于一般的二维厄米矩阵，其形式可以写成</p>
+<div class="math">$$\boxed{
+A=
+\begin{pmatrix}
+a&amp;c+di\\
+c-di&amp;b
+\end{pmatrix}
+}$$</div>
+<p>其中 $a,b,c,d\in\mathbb R$。</p>
+<p>可以看到，厄米矩阵要求</p>
+<ul><li>主对角线元素为实数。</li><li>关于主对角线对称的元素互为复共轭。</li></ul>
+<p>实对称矩阵是厄米矩阵的一种特殊情况。</p>
+<h3>泡利矩阵的厄米性</h3>
+<p>下面以三个泡利矩阵为例。这里先在 $z$ 基底下给出它们的标准形式，在<a href="#spin">下一节</a>中再从自旋的物理性质推导这些矩阵。</p>
+<div class="math">$$X=\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}$$</div>
+<div class="math">$$Y=\begin{pmatrix}0&amp;-i\\i&amp;0\end{pmatrix}$$</div>
+<div class="math">$$Z=\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix}$$</div>
+<p>均满足</p>
+<div class="math">$$X^\dagger=X,\qquad
+Y^\dagger=Y,\qquad
+Z^\dagger=Z$$</div>
+<p>特别注意 $Y$ 矩阵。</p>
+<p>虽然</p>
+<div class="math">$$Y^T\neq Y$$</div>
+<p>但</p>
+<div class="math">$$Y^\dagger=
+\begin{pmatrix}0&amp;-i\\i&amp;0\end{pmatrix}
+=Y$$</div>
+<p>所以即使矩阵包含虚数元素，也完全可以描述一个具有实数测量读数的物理量。</p>
+<h2 id="operators/3.3">3.3 算符与矩阵表示</h2>
+<blockquote>当我们写出 $S_x$ 的矩阵时，是否已经隐含选择了 $S_z$ 的本征向量作为基底？</blockquote>
+<p>如果指的是通常写下的那个非对角矩阵，答案是肯定的。$S_x$ 中的 $x$ 表示测量方向，而矩阵采用的基底是 $S_z$ 的本征基。</p>
+<p>给定一个抽象算符 $A$，选择一组有序正交归一基</p>
+<div class="math">$$\mathcal B=(|b_1\rangle,\ldots,|b_d\rangle)$$</div>
+<p>那么该算符在这组基底下具有矩阵表示</p>
+<div class="math">$$[A]_{\mathcal B}$$</div>
+<p>选择不同基底，矩阵表示可能不同。</p>
+<h3>如何理解矩阵元公式？</h3>
+<div class="math">$$\boxed{
+([A]_{\mathcal B})_{ij}
+=\langle b_i|A|b_j\rangle
+}$$</div>
+<p>这个公式实际上回答了一个问题。</p>
+<p><strong>算符 $A$ 作用于第 $j$ 个基向量之后，所得向量在第 $i$ 个基向量方向上的坐标是多少？</strong></p>
+<p>假设</p>
+<div class="math">$$A|b_j\rangle=|\phi_j\rangle$$</div>
+<p>由于 $\{|b_i\rangle\}$ 构成完备基，所以</p>
+<div class="math">$$|\phi_j\rangle=\sum_i c_i|b_i\rangle$$</div>
+<p>根据正交归一性</p>
+<div class="math">$$c_i=\langle b_i|\phi_j\rangle$$</div>
+<p>将 $|\phi_j\rangle=A|b_j\rangle$ 代入</p>
+<div class="math">$$c_i=\langle b_i|A|b_j\rangle$$</div>
+<p>因此</p>
+<div class="math">$$\boxed{
+A|b_j\rangle
+=\sum_i |b_i\rangle\langle b_i|A|b_j\rangle
+}$$</div>
+<p>这些坐标排列起来，恰好构成矩阵的第 $j$ 列。</p>
+<p>对于二维系统</p>
+<div class="math">$$[A]_{\mathcal B}
+=
+\begin{pmatrix}
+\langle b_1|A|b_1\rangle&amp;
+\langle b_1|A|b_2\rangle\\
+\langle b_2|A|b_1\rangle&amp;
+\langle b_2|A|b_2\rangle
+\end{pmatrix}$$</div>
+<p>可以按照从右往左的顺序阅读矩阵元</p>
+<div class="math">$$\underbrace{\langle b_i|}_{\text{提取第 }i\text{ 个坐标}}
+\underbrace{A}_{\text{施加算符}}
+\underbrace{|b_j\rangle}_{\text{输入第 }j\text{ 个基向量}}$$</div>
+<h3>手算例子　构造 $S_x$ 的矩阵</h3>
+<p>采用 $z$ 基底，已知在标准相位约定下</p>
+<div class="math">$$S_x|+z\rangle=\frac{\hbar}{2}|-z\rangle$$</div>
+<div class="math">$$S_x|-z\rangle=\frac{\hbar}{2}|+z\rangle$$</div>
+<p>那么矩阵的四个元素分别为</p>
+<div class="math">$$\langle+z|S_x|+z\rangle=0$$</div>
+<div class="math">$$\langle-z|S_x|+z\rangle=\frac{\hbar}{2}$$</div>
+<div class="math">$$\langle+z|S_x|-z\rangle=\frac{\hbar}{2}$$</div>
+<div class="math">$$\langle-z|S_x|-z\rangle=0$$</div>
+<p>因此</p>
+<div class="math">$$\boxed{
+[S_x]_{\mathcal B_z}
+=
+\frac{\hbar}{2}
+\begin{pmatrix}
+0&amp;1\\
+1&amp;0
+\end{pmatrix}
+}$$</div>
+<p>这里我们是从已知算符对基向量的作用构造矩阵。至于为什么 $S_x$ 恰好具有这样的作用，还需要自旋算符的物理结构来确定。</p>
+<h2 id="operators/3.4">3.4 厄米算符的本征值与本征向量</h2>
+<p>现在我们回过头来讨论，为什么量子力学使用厄米算符描述可观测量。</p>
+<h3>性质一　本征值一定是实数</h3>
+<p>设</p>
+<div class="math">$$A|a_i\rangle=a_i|a_i\rangle$$</div>
+<p>其中本征向量已经归一化。</p>
+<p>左右两边同时左乘 $\langle a_i|$</p>
+<div class="math">$$\langle a_i|A|a_i\rangle
+=a_i\langle a_i|a_i\rangle$$</div>
+<p>得到</p>
+<div class="math">$$a_i=\langle a_i|A|a_i\rangle$$</div>
+<p>对等式两侧取复共轭</p>
+<div class="math">$$a_i^*=
+\left(\langle a_i|A|a_i\rangle\right)^*$$</div>
+<p>根据伴随运算的性质</p>
+<div class="math">$$a_i^*=\langle a_i|A^\dagger|a_i\rangle$$</div>
+<p>由于 $A$ 是厄米算符，</p>
+<div class="math">$$A^\dagger=A$$</div>
+<p>所以</p>
+<div class="math">$$a_i^*=\langle a_i|A|a_i\rangle=a_i$$</div>
+<p>因此</p>
+<div class="math">$$\boxed{a_i\in\mathbb R}$$</div>
+<p>量子态的概率振幅可以是复数，算符的矩阵元素也可以是复数。</p>
+<p>但是我们实际读取的自旋、能量等物理量具有实数读数。</p>
+<p>厄米性保证了这一数学要求。</p>
+<h3>性质二　不同本征值对应的本征向量正交</h3>
+<p>设</p>
+<div class="math">$$A|a_i\rangle=a_i|a_i\rangle$$</div>
+<div class="math">$$A|a_j\rangle=a_j|a_j\rangle$$</div>
+<p>并且</p>
+<div class="math">$$a_i\neq a_j$$</div>
+<p>考虑下面这个矩阵元</p>
+<div class="math">$$\langle a_i|A|a_j\rangle$$</div>
+<p>这个表达式可以从两个方向计算。</p>
+<p><strong>方法一　让算符作用于右侧的右矢</strong></p>
+<div class="math">$$\begin{aligned}
+\langle a_i|A|a_j\rangle
+&amp;=\langle a_i|(A|a_j\rangle)\\
+&amp;=a_j\langle a_i|a_j\rangle
+\end{aligned}$$</div>
+<p><strong>方法二　利用伴随运算求出左矢与算符的乘积</strong></p>
+<p>首先对</p>
+<div class="math">$$A|a_i\rangle=a_i|a_i\rangle$$</div>
+<p>两边取伴随</p>
+<div class="math">$$\langle a_i|A^\dagger=a_i^*\langle a_i|$$</div>
+<p>利用厄米性与本征值的实数性质</p>
+<div class="math">$$\langle a_i|A=a_i\langle a_i|$$</div>
+<p>因此</p>
+<div class="math">$$\langle a_i|A|a_j\rangle
+=a_i\langle a_i|a_j\rangle$$</div>
+<p>两种计算方法必须给出相同的结果</p>
+<div class="math">$$a_i\langle a_i|a_j\rangle
+=a_j\langle a_i|a_j\rangle$$</div>
+<p>整理得</p>
+<div class="math">$$(a_i-a_j)\langle a_i|a_j\rangle=0$$</div>
+<p>由于 $a_i\neq a_j$，所以</p>
+<div class="math">$$\boxed{\langle a_i|a_j\rangle=0}$$</div>
+<h3>同一组基底内的正交性与不同基底之间的内积</h3>
+<p>我们之前知道</p>
+<div class="math">$$\langle+z|-z\rangle=0$$</div>
+<p>因为它们是<strong>同一个厄米算符 $S_z$ 对应不同本征值的本征向量</strong>。</p>
+<p>同理</p>
+<div class="math">$$\langle+x|-x\rangle=0$$</div>
+<p>但是，根据第一节的连续测量实验，$|\langle+z|+x\rangle|=1/\sqrt2$。在标准相位约定下</p>
+<div class="math">$$\langle+z|+x\rangle=\frac1{\sqrt2}$$</div>
+<p>这并不违反刚才的定理，因为它们分别属于两个不同算符 $S_z$ 和 $S_x$。</p>
+<table>
+<tr><th>本征态组合</th><th>所属算符</th><th>内积</th></tr>
+<tr><td>$\lvert+z\rangle,\lvert-z\rangle$</td><td>同一个 $S_z$</td><td>$0$</td></tr>
+<tr><td>$\lvert+x\rangle,\lvert-x\rangle$</td><td>同一个 $S_x$</td><td>$0$</td></tr>
+<tr><td>$\lvert+z\rangle,\lvert+x\rangle$</td><td>$S_z,S_x$</td><td>$1/\sqrt2$</td></tr>
+<tr><td>$\lvert-z\rangle,\lvert+x\rangle$</td><td>$S_z,S_x$</td><td>$1/\sqrt2$</td></tr>
+</table>
+<p>这里的关键是，正交性定理讨论的是<strong>同一个厄米算符的不同本征值</strong>。它并不要求不同测量方向上的本征态相互正交。</p>
+<h2 id="operators/3.5">3.5 谱分解（Spectral decomposition）</h2>
+<h3>什么叫谱（Spectrum）？</h3>
+<p>在有限维线性代数中，一个算符所有不同本征值构成的集合称为它的谱。</p>
+<p>例如</p>
+<div class="math">$$S_z=\frac{\hbar}{2}
+\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix}$$</div>
+<p>它的谱为</p>
+<div class="math">$$\operatorname{spec}(S_z)
+=\left\{+\frac{\hbar}{2},-\frac{\hbar}{2}\right\}$$</div>
+<p>对于泡利矩阵</p>
+<div class="math">$$\begin{aligned}
+\operatorname{spec}(X)&amp;=\operatorname{spec}(Y)=\operatorname{spec}(Z)\\
+&amp;=\{1,-1\}
+\end{aligned}$$</div>
+<p>虽然这三个算符具有相同的谱，但它们的本征向量不同，因此描述了不同的测量。</p>
+<p>这说明仅仅知道本征值还不足以确定一个算符。</p>
+<p>我们还需要知道每个本征值对应哪个本征子空间。</p>
+<h3>完备性关系（Completeness relation）</h3>
+<p>在<a href="#vectors">第二节</a>中，我们已经得到 $P_{+z}+P_{-z}=I$。现在将这一结论推广到任意有限维空间。</p>
+<p>假设</p>
+<div class="math">$$\{|a_1\rangle,\ldots,|a_d\rangle\}$$</div>
+<p>构成一组正交归一基。</p>
+<p>任意向量都可以写成</p>
+<div class="math">$$|\psi\rangle=\sum_i c_i|a_i\rangle$$</div>
+<p>其中</p>
+<div class="math">$$c_i=\langle a_i|\psi\rangle$$</div>
+<p>代入得到</p>
+<div class="math">$$|\psi\rangle=
+\sum_i|a_i\rangle\langle a_i|\psi\rangle$$</div>
+<p>将公共的 $|\psi\rangle$ 提取出来</p>
+<div class="math">$$|\psi\rangle=
+\left(\sum_i|a_i\rangle\langle a_i|\right)|\psi\rangle$$</div>
+<p>这个等式对任意向量都成立，所以括号中的算符就是恒等算符</p>
+<div class="math">$$\boxed{
+I=\sum_i|a_i\rangle\langle a_i|
+}$$</div>
+<p>这就是完备性关系，也称为恒等算符的分解（Resolution of identity）。</p>
+<h3>从几何角度理解</h3>
+<p>回忆普通二维实向量空间。</p>
+<p>设</p>
+<div class="math">$$\mathbf v=
+\begin{pmatrix}3\\4\end{pmatrix}$$</div>
+<p>可以将其分别投影到两个坐标轴上</p>
+<div class="math">$$P_x\mathbf v=\begin{pmatrix}3\\0\end{pmatrix}$$</div>
+<div class="math">$$P_y\mathbf v=\begin{pmatrix}0\\4\end{pmatrix}$$</div>
+<p>两个投影相加就恢复了原向量</p>
+<div class="math">$$P_x\mathbf v+P_y\mathbf v=\mathbf v$$</div>
+<figure class="plate spectrum-figure" data-description="向量 v = (3,4) 在横轴和纵轴上的正交投影分别为 (3,0) 和 (0,4)。把两支投影向量首尾相接，就能还原 v。">
+<svg viewBox="0 0 380 254" role="img" aria-label="完备性关系的几何意义。两支投影向量之和恰好等于原向量。" font-size="17" text-anchor="middle">
+<path d="M160 50V210M200 50V210M120 90H240M120 130H240M120 170H240" stroke="#d3e4e1"/>
+<path d="M120 50H240V210" stroke-dasharray="5 4" stroke="#80a6a1" stroke-width="2" fill="none"/>
+<path d="M120 50V210H240" stroke="#c98b36" fill="none" stroke-width="3"/>
+<path d="M120 50l-6 13h12ZM240 210l-13 -6v12Z" fill="#c98b36"/>
+<path d="M120 210L240 50" stroke="#126c61" stroke-width="3.5"/><path d="M240 50l-4 16 -10 -8Z" fill="#126c61"/>
+<circle cx="120" cy="210" r="4"/>
+<text x="101" y="229">O</text><text x="280" y="37">v = (3, 4)</text>
+<text x="60" y="55" fill="#87521e">Pᵧv = (0, 4)</text><text x="240" y="239" fill="#87521e">Pₓv = (3, 0)</text>
+
+</svg>
+<figcaption>图 0.1b　完备性关系的几何意义。两支投影向量之和恰好等于原向量。</figcaption>
+</figure>
+<p>对任意二维向量 $(x,y)^{\mathsf T}$ 都有 $(x,0)^{\mathsf T}+(0,y)^{\mathsf T}=(x,y)^{\mathsf T}$，因此</p>
+<div class="math">$$P_x+P_y=I$$</div>
+<p>量子力学中的完备性关系具有完全相同的几何含义。</p>
+<h3>用两组自旋本征态验证</h3>
+<p>以下矩阵都采用 $z$ 基底。首先考虑 $S_z$ 的两个本征态。</p>
+<div class="math">$$P_{+z}=|+z\rangle\langle+z|
+=\begin{pmatrix}1&amp;0\\0&amp;0\end{pmatrix}$$</div>
+<div class="math">$$P_{-z}=|-z\rangle\langle-z|
+=\begin{pmatrix}0&amp;0\\0&amp;1\end{pmatrix}$$</div>
+<p>相加</p>
+<div class="math">$$\boxed{
+P_{+z}+P_{-z}
+=\begin{pmatrix}1&amp;0\\0&amp;1\end{pmatrix}=I
+}$$</div>
+<p>将第二节末尾的两个正交叠加态分别记作 $|+x\rangle$ 和 $|-x\rangle$。这里采用标准相位约定，其物理依据将在下一节说明。</p>
+<div class="math">$$|\pm x\rangle=\frac{|+z\rangle\pm|-z\rangle}{\sqrt2}$$</div>
+<p>分别计算两个外积，得到</p>
+<div class="math">$$P_{+x}=
+\frac12\begin{pmatrix}1&amp;1\\1&amp;1\end{pmatrix}$$</div>
+<div class="math">$$P_{-x}=
+\frac12\begin{pmatrix}1&amp;-1\\-1&amp;1\end{pmatrix}$$</div>
+<p>于是</p>
+<div class="math">$$\begin{aligned}
+P_{+x}+P_{-x}&amp;=\tfrac12\begin{pmatrix}1&amp;1\\1&amp;1\end{pmatrix}
++\tfrac12\begin{pmatrix}1&amp;-1\\-1&amp;1\end{pmatrix}\\
+&amp;=\begin{pmatrix}1&amp;0\\0&amp;1\end{pmatrix}=I
+\end{aligned}$$</div>
+<p>将两种分解写在一起</p>
+<div class="math">$$\boxed{\begin{aligned}I&amp;=|+z\rangle\langle+z|+|-z\rangle\langle-z|\\&amp;=|+x\rangle\langle+x|+|-x\rangle\langle-x|\end{aligned}}$$</div>
+<p>不同的正交归一基都可以用来分解同一个恒等算符。</p>
+<h3>谱分解的推导</h3>
+<p>有限维谱定理（Spectral theorem）保证</p>
+<p><strong>任意厄米算符都可以找到一组完整的正交归一本征基。</strong></p>
+<p>设这组本征基为</p>
+<div class="math">$$\{|a_1\rangle,\ldots,|a_d\rangle\}$$</div>
+<p>满足</p>
+<div class="math">$$A|a_i\rangle=a_i|a_i\rangle$$</div>
+<p>利用完备性关系</p>
+<div class="math">$$I=\sum_i|a_i\rangle\langle a_i|$$</div>
+<p>在 $A$ 的右侧插入恒等算符</p>
+<div class="math">$$A=AI$$</div>
+<p>代入完备性关系</p>
+<div class="math">$$A=A\left(\sum_i|a_i\rangle\langle a_i|\right)$$</div>
+<p>利用线性性</p>
+<div class="math">$$A=\sum_i A|a_i\rangle\langle a_i|$$</div>
+<p>由于 $|a_i\rangle$ 恰好是 $A$ 的本征向量，</p>
+<div class="math">$$A|a_i\rangle=a_i|a_i\rangle$$</div>
+<p>最终得到</p>
+<div class="math">$$\boxed{
+A=\sum_i a_i|a_i\rangle\langle a_i|
+}$$</div>
+<p>定义投影算符</p>
+<div class="math">$$P_i=|a_i\rangle\langle a_i|$$</div>
+<p>就可以写成</p>
+<div class="math">$$\boxed{A=\sum_i a_iP_i}$$</div>
+<p>这就是谱分解。</p>
+<h3>如何直观理解谱分解？</h3>
+<p>假设一个二维厄米算符具有两个本征值 $a_1,a_2$。</p>
+<p>任意量子态可以展开为</p>
+<div class="math">$$|\psi\rangle=c_1|a_1\rangle+c_2|a_2\rangle$$</div>
+<p>算符作用之后</p>
+<div class="math">$$A|\psi\rangle
+=a_1c_1|a_1\rangle+a_2c_2|a_2\rangle$$</div>
+<p>整个操作可以理解为三个数学步骤。</p>
+<figure class="plate spectrum-figure" data-description="沿两个正交本征方向分别投影得到 P₁ψ 和 P₂ψ，分别乘 a₁、a₂ 再相加。输入 (3,4)，取 a₁ = 2、a₂ = −1，得到 (6,0) + (0,−4) = (6,−4)。" data-mermaid="flowchart TD
+    A[&quot;输入向量 ψ&quot;] --> B[&quot;投影到第一个本征方向&quot;]
+    A --> C[&quot;投影到第二个本征方向&quot;]
+    B --> D[&quot;乘以本征值 a₁&quot;]
+    C --> E[&quot;乘以本征值 a₂&quot;]
+    D --> F[&quot;将两个向量相加&quot;]
+    E --> F
+    F --> G[&quot;输出向量 Aψ&quot;]">
+<svg viewBox="0 0 400 366" role="img" aria-label="谱分解怎样作用于一个向量？两个分量都参与最后的求和。" font-size="17" text-anchor="middle">
+<defs><marker id="spectralFlowArrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#527d77"/></marker></defs>
+<g fill="none" stroke="#527d77" stroke-width="1.7" marker-end="url(#spectralFlowArrow)"><path d="M200 46V60H99V74"/><path d="M200 46V60H301V74"/><path d="M99 136V160"/><path d="M301 136V160"/><path d="M99 222V237H200V251"/><path d="M301 222V237H200V251"/><path d="M200 294V317"/></g>
+
+<rect x="99" y="4" width="202" height="42" rx="9" fill="#126c61" stroke="#126c61"/><text x="200" y="31" fill="#fff">输入 ψ = (3, 4)</text>
+<rect x="10" y="77" width="178" height="59" rx="9" fill="#fff" stroke="#86b6ac"/><text x="99" y="101.5" fill="#194e49">沿第一方向投影</text><text x="99" y="123.5" fill="#194e49">P₁ψ = (3, 0)</text>
+<rect x="212" y="77" width="178" height="59" rx="9" fill="#fff" stroke="#86b6ac"/><text x="301" y="101.5" fill="#194e49">沿第二方向投影</text><text x="301" y="123.5" fill="#194e49">P₂ψ = (0, 4)</text>
+<rect x="10" y="163" width="178" height="59" rx="9" fill="#fff6e3" stroke="#d8a451"/><text x="99" y="187.5" fill="#805119">乘以 a₁ = 2</text><text x="99" y="209.5" fill="#805119">(6, 0)</text>
+<rect x="212" y="163" width="178" height="59" rx="9" fill="#fff6e3" stroke="#d8a451"/><text x="301" y="187.5" fill="#805119">乘以 a₂ = −1</text><text x="301" y="209.5" fill="#805119">(0, −4)</text>
+<rect x="108" y="254" width="184" height="40" rx="9" fill="#fff" stroke="#86b6ac"/><text x="200" y="280" fill="#194e49">将两个向量相加</text>
+<rect x="99" y="320" width="202" height="42" rx="9" fill="#126c61" stroke="#126c61"/><text x="200" y="347" fill="#fff">输出 Aψ = (6, −4)</text>
+</svg>
+<figcaption>图 0.1c　谱分解怎样作用于一个向量？两个分量都参与最后的求和。</figcaption>
+</figure>
+<p>对应公式</p>
+<div class="math">$$A|\psi\rangle
+=
+\underbrace{a_1P_1|\psi\rangle}_{\text{第一个本征分量}}
++
+\underbrace{a_2P_2|\psi\rangle}_{\text{第二个本征分量}}$$</div>
+<p><strong>首先将向量分解到各个正交本征方向上，然后按照对应的实数本征值进行缩放，最后将结果重新组合。</strong></p>
+<p>负本征值还会使相应分量反向。</p>
+<p>这里的投影和重新组合都是数学运算，尚未进行实际的量子测量。</p>
+<p>例如，取 $a_1=2$、$a_2=-1$，将图中的实向量 $(3,4)^{\mathsf T}$ 用作输入，且两个坐标轴恰好是本征方向。则</p>
+<div class="math">$$A\begin{pmatrix}3\\4\end{pmatrix}=2\begin{pmatrix}3\\0\end{pmatrix}-\begin{pmatrix}0\\4\end{pmatrix}=\begin{pmatrix}6\\-4\end{pmatrix}$$</div>
+<p>与前面分解恒等算符相比，唯一的区别在于，每个投影分量分别乘上了对应的本征值。</p>
+<h2 id="operators/3.6">3.6 谱分解与矩阵对角化</h2>
+<p>我们熟悉矩阵对角化公式</p>
+<div class="math">$$A=UDU^{-1}$$</div>
+<p>对于厄米矩阵，可以选择归一化的正交本征向量组成幺正矩阵 $U$。</p>
+<p>这里 $U$ 的列向量两两正交，且长度均为 $1$，所以 $U^\dagger U=I$，即 $U^{-1}=U^\dagger$。</p>
+<p>因此</p>
+<div class="math">$$A=UDU^\dagger$$</div>
+<p>以二维系统为例，在选定的正交归一基底下，用列向量 $u_1,u_2$ 表示两个本征态 $|a_1\rangle,|a_2\rangle$。</p>
+<div class="math">$$U=\begin{pmatrix}u_1&amp;u_2\end{pmatrix},\qquad D=\begin{pmatrix}a_1&amp;0\\0&amp;a_2\end{pmatrix}$$</div>
+<p>将 $U$ 和 $U^\dagger$ 分别按列和按行展开，得到</p>
+<div class="math">$$\begin{aligned}A&amp;=\begin{pmatrix}u_1&amp;u_2\end{pmatrix}\begin{pmatrix}a_1&amp;0\\0&amp;a_2\end{pmatrix}\begin{pmatrix}u_1^\dagger\\u_2^\dagger\end{pmatrix}\\&amp;=\begin{pmatrix}a_1u_1&amp;a_2u_2\end{pmatrix}\begin{pmatrix}u_1^\dagger\\u_2^\dagger\end{pmatrix}\\&amp;=a_1u_1u_1^\dagger+a_2u_2u_2^\dagger\end{aligned}$$</div>
+<p>改用狄拉克符号</p>
+<div class="math">$$\boxed{
+A=a_1|a_1\rangle\langle a_1|
++a_2|a_2\rangle\langle a_2|
+}$$</div>
+<p>这正是谱分解。</p>
+<p>因此</p>
+<div class="math">$$\boxed{
+UDU^\dagger
+=\sum_i a_i|a_i\rangle\langle a_i|
+}$$</div>
+<p>两者表达的是完全相同的数学结构。</p>
+<table>
+<tr><th>线性代数中的表达</th><th>狄拉克符号中的表达</th></tr>
+<tr><td>本征向量 $u_i$</td><td>$\lvert a_i\rangle$</td></tr>
+<tr><td>共轭转置 $u_i^\dagger$</td><td>$\langle a_i\rvert$</td></tr>
+<tr><td>外积 $u_iu_i^\dagger$</td><td>$\lvert a_i\rangle\langle a_i\rvert$</td></tr>
+<tr><td>本征向量矩阵 $U$</td><td>按列排列的本征态</td></tr>
+<tr><td>对角矩阵 $D$</td><td>各个本征值</td></tr>
+<tr><td>$UDU^\dagger$</td><td>$\sum_i a_i\lvert a_i\rangle\langle a_i\rvert$</td></tr>
+</table>
+<p>需要注意，$U^\dagger$ 将输入向量的坐标转换到本征基底，$D$ 对各个本征分量进行缩放，最后 $U$ 将结果转换回原来的基底。</p>
+<p>这里有一个容易忽略的细节。$U^\dagger$ 给出的是一列坐标，其中第 $i$ 个数是 $\langle a_i|\psi\rangle$。它和前面说的投影向量有什么关系？</p>
+<div class="math">$$\underbrace{|a_i\rangle}_{\text{方向}}\underbrace{\langle a_i|\psi\rangle}_{\text{坐标}}=P_i|\psi\rangle$$</div>
+<p>最后左乘 $U$ 时，恰好把经过缩放的各个坐标乘回相应的本征向量，再相加。这也就是流程图里两条支路重新汇合的地方。</p>
+<h2 id="operators/3.7">3.7 两个自旋算符的谱分解</h2>
+<h3>$S_z$ 的谱分解</h3>
+<p>在 $z$ 基底下</p>
+<div class="math">$$S_z=\frac{\hbar}{2}
+\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix}$$</div>
+<p>对应本征值及本征向量为</p>
+<div class="math">$$+\frac{\hbar}{2}
+\longleftrightarrow |+z\rangle$$</div>
+<div class="math">$$-\frac{\hbar}{2}
+\longleftrightarrow |-z\rangle$$</div>
+<p>直接代入谱分解公式</p>
+<div class="math">$$\boxed{
+S_z=
+\frac{\hbar}{2}|+z\rangle\langle+z|
+-\frac{\hbar}{2}|-z\rangle\langle-z|
+}$$</div>
+<p>展开为矩阵</p>
+<div class="math">$$\begin{aligned}
+S_z
+&amp;=\frac{\hbar}{2}
+\begin{pmatrix}1&amp;0\\0&amp;0\end{pmatrix}
+-\frac{\hbar}{2}
+\begin{pmatrix}0&amp;0\\0&amp;1\end{pmatrix}\\
+&amp;=\frac{\hbar}{2}
+\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix}
+\end{aligned}$$</div>
+<p>由于我们采用的就是 $S_z$ 的本征基，所以这个例子非常直接。</p>
+<h3>$S_x$ 的谱分解</h3>
+<p>对于 $S_x$，本征值仍然是 $\pm\hbar/2$，但对应的本征态变为</p>
+<div class="math">$$|+x\rangle=\frac1{\sqrt2}
+\begin{pmatrix}1\\1\end{pmatrix}$$</div>
+<div class="math">$$|-x\rangle=\frac1{\sqrt2}
+\begin{pmatrix}1\\-1\end{pmatrix}$$</div>
+<p>利用 3.5 中已经求出的两个投影算符</p>
+<div class="math">$$S_x=\frac{\hbar}{2}P_{+x}
+-\frac{\hbar}{2}P_{-x}$$</div>
+<p>代入</p>
+<div class="math">$$\begin{aligned}
+S_x
+&amp;=\frac{\hbar}{4}
+\left[
+\begin{pmatrix}1&amp;1\\1&amp;1\end{pmatrix}
+-
+\begin{pmatrix}1&amp;-1\\-1&amp;1\end{pmatrix}
+\right]\\[6pt]
+&amp;=\frac{\hbar}{4}
+\begin{pmatrix}0&amp;2\\2&amp;0\end{pmatrix}
+\end{aligned}$$</div>
+<p>所以</p>
+<div class="math">$$\boxed{
+S_x=\frac{\hbar}{2}
+\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}
+}$$</div>
+<p>在 3.3 中，我们是从 $S_x$ 对基向量的作用出发，逐个计算矩阵元。这里我们从两个可能的测量读数及相应的本征态出发，得到了完全相同的矩阵。</p>
+<p><strong>只要知道一个可观测量的全部可能读数，以及每个读数对应的正交本征子空间，就可以重建整个可观测量算符。</strong></p>
+<p>如果改用 $x$ 基底，$S_x$ 的矩阵就成为对角矩阵。比较两个算符在两组基底下的表示</p>
+<table>
+<tr><th>算符</th><th>在 $z$ 基底下</th><th>在 $x$ 基底下</th></tr>
+<tr><td>$S_z$</td><td>$\frac{\hbar}{2}\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix}$</td><td>$\frac{\hbar}{2}\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}$</td></tr>
+<tr><td>$S_x$</td><td>$\frac{\hbar}{2}\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}$</td><td>$\frac{\hbar}{2}\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix}$</td></tr>
+</table>
+<p>同一行表示同一个物理量。<a href="#basis-change">基底变换与叠加态</a>一节将进一步推导这些矩阵之间的变换关系。</p>
+<h2 id="operators/3.8">3.8 简并与本征子空间（Degeneracy）</h2>
+<p>此前我们讨论的自旋 $1/2$ 算符有两个不同的本征值，每个本征值对应一个一维本征子空间。</p>
+<p>但在更高维的系统中，多个线性无关的本征向量可能对应同一个本征值。</p>
+<h3>一个三维例子</h3>
+<p>考虑厄米矩阵</p>
+<div class="math">$$A=
+\begin{pmatrix}
+2&amp;0&amp;0\\
+0&amp;2&amp;0\\
+0&amp;0&amp;5
+\end{pmatrix}$$</div>
+<p>设标准正交归一基为</p>
+<div class="math">$$|e_1\rangle=
+\begin{pmatrix}1\\0\\0\end{pmatrix},\,|e_2\rangle=
+\begin{pmatrix}0\\1\\0\end{pmatrix},\,|e_3\rangle=
+\begin{pmatrix}0\\0\\1\end{pmatrix}$$</div>
+<p>那么</p>
+<div class="math">$$A|e_1\rangle=2|e_1\rangle$$</div>
+<div class="math">$$A|e_2\rangle=2|e_2\rangle$$</div>
+<div class="math">$$A|e_3\rangle=5|e_3\rangle$$</div>
+<p>这里本征值 $2$ 对应两个线性无关的本征向量，因此称它具有二重简并。</p>
+<table>
+<tr><th>本征值</th><th>本征子空间</th><th>简并度</th></tr>
+<tr><td>$2$</td><td>$\operatorname{span}\{\lvert e_1\rangle,\lvert e_2\rangle\}$</td><td>2</td></tr>
+<tr><td>$5$</td><td>$\operatorname{span}\{\lvert e_3\rangle\}$</td><td>1</td></tr>
+</table>
+<p>更重要的是，任意线性组合</p>
+<div class="math">$$|\phi\rangle=\alpha|e_1\rangle+\beta|e_2\rangle$$</div>
+<p>只要不为零，就仍然是本征值 $2$ 对应的本征向量。</p>
+<p>因为</p>
+<div class="math">$$A|\phi\rangle=2|\phi\rangle$$</div>
+<p>所以简并情况下，一个测量结果可以对应整个多维子空间。</p>
+<h3>简并情况下的谱分解</h3>
+<p>将同一本征值对应的投影算符合并</p>
+<div class="math">$$P_2=
+|e_1\rangle\langle e_1|
++|e_2\rangle\langle e_2|$$</div>
+<p>即</p>
+<div class="math">$$P_2=
+\begin{pmatrix}
+1&amp;0&amp;0\\
+0&amp;1&amp;0\\
+0&amp;0&amp;0
+\end{pmatrix}$$</div>
+<p>以及</p>
+<div class="math">$$P_5=
+\begin{pmatrix}
+0&amp;0&amp;0\\
+0&amp;0&amp;0\\
+0&amp;0&amp;1
+\end{pmatrix}$$</div>
+<p>因此</p>
+<div class="math">$$\boxed{A=2P_2+5P_5}$$</div>
+<p>这里的下标 $2$ 和 $5$ 直接表示本征值。矩阵虽然是三阶的，但它的谱只有两个元素，即 $\operatorname{spec}(A)=\{2,5\}$。</p>
+<p>一般地，将同一本征值对应的正交归一本征向量的投影合并，就得到</p>
+<div class="math">$$\boxed{A=\sum_a aP_a}$$</div>
+<p>这里的求和遍历不同的本征值。</p>
+<h3>简并的物理意义</h3>
+<p>对于理想投影测量，读数 $a$ 的概率等于输入态在相应本征子空间上的投影的模平方。如果得到这个读数，测量后的状态就是归一化的投影向量。</p>
+<div class="math">$$\begin{aligned}
+p(a)&amp;=\|P_a|\psi\rangle\|^2\\
+|\psi_a\rangle&amp;=\frac{P_a|\psi\rangle}{\sqrt{p(a)}}\quad(p(a)&gt;0)
+\end{aligned}$$</div>
+<p>这称为 Lüders 投影规则。下面先将它应用到这个具体的例子，再在<a href="#measure">投影测量</a>一节中讨论一般的测量过程。</p>
+<p>假设初始量子态为</p>
+<div class="math">$$|\psi\rangle=
+\frac1{\sqrt3}
+\begin{pmatrix}1\\1\\1\end{pmatrix}$$</div>
+<p>分别进行投影，得到</p>
+<div class="math">$$P_2|\psi\rangle=\frac1{\sqrt3}\begin{pmatrix}1\\1\\0\end{pmatrix}$$</div>
+<div class="math">$$P_5|\psi\rangle=\frac1{\sqrt3}\begin{pmatrix}0\\0\\1\end{pmatrix}$$</div>
+<p>那么测量得到 $2$ 的概率为</p>
+<div class="math">$$p(2)=\langle\psi|P_2|\psi\rangle
+=\frac23$$</div>
+<p>测量得到 $5$ 的概率为</p>
+<div class="math">$$p(5)=\frac13$$</div>
+<p>如果进行理想的 Lüders 投影测量，并且得到读数 $2$，测量后的状态为</p>
+<div class="math">$$|\psi'\rangle=
+\frac{P_2|\psi\rangle}{\sqrt{p(2)}}
+=
+\frac1{\sqrt2}
+\begin{pmatrix}1\\1\\0\end{pmatrix}$$</div>
+<p>如果得到读数 $5$，则测量后的状态为 $|e_3\rangle$。</p>
+<figure class="plate spectrum-figure" data-description="初态三个分量均为 1/√3。前两个基向量同属本征值 2 的子空间，测得 2 的概率为 2/3，测后态为 (1,1,0)/√2。读数 5 的概率为 1/3，测后态为 (0,0,1)。">
+<svg viewBox="0 0 400 262" role="img" aria-label="三个本征向量，两个测量结果。读数 2 对应的投影保留了前两个分量。" font-size="17" text-anchor="middle">
+<defs><marker id="degenerateArrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#527d77"/></marker></defs>
+<g fill="none" stroke="#527d77" stroke-width="1.7" marker-end="url(#degenerateArrow)"><path d="M200 41V56H114V73"/><path d="M200 41V56H309V73"/><path d="M114 140V169"/><path d="M309 140V169"/></g>
+
+<rect x="75" y="3" width="250" height="38" rx="9" fill="#126c61" stroke="#126c61"/><text x="200" y="28" fill="#fff">初态  (1, 1, 1) ∕ √3</text>
+<rect x="9" y="76" width="210" height="64" rx="9" fill="#fff6e3" stroke="#d8a451"/><text x="114" y="103" fill="#805119">保留前两个分量</text><text x="114" y="125" fill="#805119">(1, 1, 0) ∕ √3</text>
+<rect x="224.5" y="76" width="169" height="64" rx="9" fill="#e5f0ff" stroke="#8eafd3"/><text x="309" y="103" fill="#2e567e">保留第三个分量</text><text x="309" y="125" fill="#2e567e">(0, 0, 1) ∕ √3</text>
+<rect x="9" y="172" width="210" height="84" rx="9" fill="#fff6e3" stroke="#d8a451"/><text x="114" y="198" fill="#805119">读数 2　概率 ⅔</text><text x="114" y="220" fill="#805119">归一化后</text><text x="114" y="242" fill="#805119">(1, 1, 0) ∕ √2</text>
+<rect x="224.5" y="172" width="169" height="84" rx="9" fill="#e5f0ff" stroke="#8eafd3"/><text x="309" y="198" fill="#2e567e">读数 5　概率 ⅓</text><text x="309" y="220" fill="#2e567e">归一化后</text><text x="309" y="242" fill="#2e567e">(0, 0, 1)</text>
+</svg>
+<figcaption>图 0.1d　三个本征向量，两个测量结果。读数 2 对应的投影保留了前两个分量。</figcaption>
+</figure>
+<blockquote>已经测得了确定的本征值 $2$，为什么测量后的状态仍然可以是一个叠加态？</blockquote>
+<p>因为读数 $2$ 只确定了量子态属于哪一个本征子空间。对于这一理想测量，$|e_1\rangle$ 和 $|e_2\rangle$ 对应同一个结果，它们之间的相对振幅得以保留。</p>
+<p>例如，把初态的第二个分量改为 $e^{i\varphi}/\sqrt3$，测得 $2$ 的概率仍然为 $2/3$，但测量后的状态变为</p>
+<div class="math">$$|\psi_2\rangle=\frac{|e_1\rangle+e^{i\varphi}|e_2\rangle}{\sqrt2}$$</div>
+<p>这正是简并测量在量子纠错中的重要意义。理想的综合征测量需要区分不同的错误子空间，同时保留同一子空间内逻辑态的叠加信息。</p>
+<h2 id="operators/3.9">3.9 算符作用与实际测量的区别</h2>
+<p>考虑初始量子态</p>
+<div class="math">$$|\psi\rangle=\alpha|+z\rangle+\beta|-z\rangle$$</div>
+<h3>直接计算 $S_z|\psi\rangle$</h3>
+<p>根据谱分解</p>
+<div class="math">$$S_z=\frac{\hbar}{2}(P_{+z}-P_{-z})$$</div>
+<p>因此</p>
+<div class="math">$$\boxed{
+S_z|\psi\rangle
+=\frac{\hbar}{2}
+(\alpha|+z\rangle-\beta|-z\rangle)
+}$$</div>
+<p>这里的输出是一个确定的向量。若 $\alpha,\beta$ 均不为零，两个本征分量仍然存在。结果带有角动量的量纲，并没有产生任何测量读数。</p>
+<h3>实际测量 $S_z$</h3>
+<p>按照理想投影测量公设</p>
+<table>
+<tr><th>测量结果</th><th>出现概率</th><th>测量后状态</th></tr>
+<tr><td>$+\hbar/2$</td><td>$\lvert\alpha\rvert^2$</td><td>$\lvert+z\rangle$</td></tr>
+<tr><td>$-\hbar/2$</td><td>$\lvert\beta\rvert^2$</td><td>$\lvert-z\rangle$</td></tr>
+</table>
+<p>实际进行一次测量，只会得到其中一个读数。</p>
+<p>表中的测后态略去了整体相位，且只对出现概率大于零的结果有定义。</p>
+<h3>具体算例　初始态为 $|+x\rangle$</h3>
+<p>假设</p>
+<div class="math">$$|\psi\rangle=|+x\rangle
+=\frac1{\sqrt2}
+\begin{pmatrix}1\\1\end{pmatrix}$$</div>
+<p>直接运算</p>
+<div class="math">$$\begin{aligned}
+S_z|+x\rangle
+&amp;=\frac{\hbar}{2\sqrt2}
+\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix}
+\begin{pmatrix}1\\1\end{pmatrix}\\
+&amp;=\frac{\hbar}{2\sqrt2}
+\begin{pmatrix}1\\-1\end{pmatrix}\\
+&amp;=\frac{\hbar}{2}|-x\rangle
+\end{aligned}$$</div>
+<p>而实际测量 $S_z$</p>
+<div class="math">$$|+x\rangle
+\xrightarrow{\text{测量 }S_z}
+\begin{cases}
+|+z\rangle &amp; 50\%\\
+|-z\rangle &amp; 50\%
+\end{cases}$$</div>
+<p>即使将上面计算得到的 $S_z|+x\rangle$ 归一化，也只会得到 $|-x\rangle$。而实际测量 $S_z$ 后，粒子将处于 $|+z\rangle$ 或 $|-z\rangle$。</p>
+<table>
+<tr><th></th><th>算符作用</th><th>实际投影测量</th></tr>
+<tr><td>数学表达</td><td>$A|\psi\rangle$</td><td>$P_a|\psi\rangle/\sqrt{p(a)}$</td></tr>
+<tr><td>运算结果</td><td>向量</td><td>经典读数及测量后状态</td></tr>
+<tr><td>是否具有随机性</td><td>否</td><td>通常有</td></tr>
+<tr><td>是否自动归一化</td><td>否</td><td>测量后状态需要归一化</td></tr>
+<tr><td>是否保留所有本征分量</td><td>取决于本征值</td><td>只保留与读数对应的分量</td></tr>
+</table>
+<p>这也解释了为什么我们描述物理量时使用 $A$，而计算测量后的状态时使用 $P_a$。</p>
+<h2 id="operators/3.10">3.10 算符函数与量子系统的时间演化</h2>
+<h3>算符的幂</h3>
+<p>考虑厄米算符的谱分解</p>
+<div class="math">$$A=\sum_i a_iP_i$$</div>
+<p>这里用 $i$ 标记不同的本征值，$P_i$ 表示对应本征子空间的投影。</p>
+<p>不同本征子空间相互正交，且投影两次与投影一次相同。因此</p>
+<div class="math">$$P_iP_j=\delta_{ij}P_i,\qquad\delta_{ij}=\begin{cases}1&amp;i=j\\0&amp;i\ne j\end{cases}$$</div>
+<p>代入计算 $A^2$ 时，所有 $i\ne j$ 的交叉项都等于零</p>
+<div class="math">$$\begin{aligned}
+A^2
+&amp;=\left(\sum_i a_iP_i\right)
+\left(\sum_j a_jP_j\right)\\
+&amp;=\sum_i a_i^2P_i
+\end{aligned}$$</div>
+<p>对任意正整数 $n$，同理可得</p>
+<div class="math">$$A^n=\sum_i a_i^nP_i$$</div>
+<h3>算符函数（Function of an operator）</h3>
+<p>如果 $f(x)=c_0+c_1x+\cdots+c_nx^n$，将上式代入，并利用 $I=\sum_iP_i$，得到</p>
+<div class="math">$$\begin{aligned}f(A)&amp;=c_0I+c_1A+\cdots+c_nA^n\\&amp;=\sum_i(c_0+c_1a_i+\cdots+c_na_i^n)P_i\end{aligned}$$</div>
+<p>在有限维空间中，对于任意定义在 $A$ 的谱上的函数 $f$，都可以据此定义</p>
+<div class="math">$$\boxed{f(A)=\sum_i f(a_i)P_i}$$</div>
+<p>例如，前面三维算例中的 $A=2P_2+5P_5$，因此</p>
+<div class="math">$$\begin{aligned}
+A^2&amp;=4P_2+25P_5\\
+\sqrt A&amp;=\sqrt2\,P_2+\sqrt5\,P_5
+\end{aligned}$$</div>
+<p>这里对本征值分别取平方或平方根，本征向量保持不变。若两个不同的本征值经 $f$ 作用后相等，原来的两个本征子空间就会合并。</p>
+<h3>量子系统的时间演化</h3>
+<p>描述系统能量的厄米算符称为哈密顿量，记为 $H$。当 $H$ 不随时间变化时，<a href="#time">薛定谔方程</a>给出的时间演化算符为</p>
+<div class="math">$$U(t)=e^{-iHt/\hbar}$$</div>
+<p>选取一组正交归一的能量本征基。以下 $i$ 逐一标记基向量，允许不同的基向量具有相同的能量。于是</p>
+<div class="math">$$H=\sum_i E_i|E_i\rangle\langle E_i|$$</div>
+<p>那么</p>
+<div class="math">$$\boxed{
+U(t)=
+\sum_i e^{-iE_it/\hbar}
+|E_i\rangle\langle E_i|
+}$$</div>
+<p>假设初始态为</p>
+<div class="math">$$|\psi(0)\rangle=\sum_i c_i|E_i\rangle$$</div>
+<p>就得到</p>
+<div class="math">$$|\psi(t)\rangle=
+\sum_i c_ie^{-iE_it/\hbar}|E_i\rangle$$</div>
+<p>可以看到，在能量本征基底下，每个分量按照自己的能量积累相位。</p>
+<p>这一方法也用于构造量子旋转门和模拟哈密顿量的时间演化。</p>
+<h2 id="operators/3.11">3.11 本节知识图谱与核心公式</h2>
+<figure class="plate spectrum-figure" data-description="线性算符选定正交归一基后可用矩阵表示。厄米算符有实本征值，不同本征值的本征向量正交。有限维谱定理保证存在正交归一本征基。利用完备性得到谱分解，由此可求测量读数、给定态的测量概率与测后态，以及算符函数。" data-mermaid="flowchart TD
+    A[&quot;线性算符 A&quot;] --> B[&quot;选择正交归一基&quot;]
+    B --> C[&quot;矩阵表示&quot;]
+    A --> D[&quot;厄米算符&quot;]
+    D --> E[&quot;本征值为实数&quot;]
+    D --> F[&quot;不同本征值的本征向量正交&quot;]
+    D --> G[&quot;有限维谱定理&quot;]
+    F --> H[&quot;正交归一本征基&quot;]
+    G --> H
+    H --> I[&quot;完备性关系&quot;]
+    I --> J[&quot;谱分解&quot;]
+    E --> J
+    J --> K[&quot;本征值决定可能读数&quot;]
+    J --> L[&quot;投影算符决定测量概率与状态更新&quot;]
+    J --> M[&quot;算符函数与时间演化&quot;]">
+<svg viewBox="0 0 456 547" role="group" aria-label="从线性算符到谱分解。点击图中的概念，可回到相应推导。" font-size="17" text-anchor="middle">
+<defs><marker id="knowledgeArrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#527d77"/></marker></defs>
+<g fill="none" stroke="#527d77" stroke-width="1.7" marker-end="url(#knowledgeArrow)"><path d="M228 44V58H94V71"/><path d="M94 118V141"/><path d="M228 44V58H317V71"/><path d="M317 118V207H79V229"/><path d="M317 118V207H232V229"/><path d="M317 118V207H382V229"/><path d="M232 292V305H306V316"/><path d="M382 292V305H306V316"/><path d="M306 359V379"/><path d="M213 402H180"/><path d="M79 292V379"/><path d="M96 422V442H73V458"/><path d="M96 422V442H228V458"/><path d="M96 422V442H383V458"/></g>
+
+<a href="#operators/3.1" aria-label="线性算符 A"><rect x="148" y="4" width="160" height="40" rx="9" fill="#126c61" stroke="#126c61"/><text x="228" y="30" fill="#fff">线性算符 A</text></a>
+<a href="#operators/3.3" aria-label="选择正交归一基"><rect x="9" y="74" width="170" height="44" rx="9" fill="#fff" stroke="#86b6ac"/><text x="94" y="102" fill="#194e49">选择正交归一基</text></a>
+<a href="#operators/3.3" aria-label="矩阵表示"><rect x="9" y="144" width="170" height="42" rx="9" fill="#fff" stroke="#86b6ac"/><text x="94" y="171" fill="#194e49">矩阵表示</text></a>
+<a href="#operators/3.2" aria-label="厄米算符"><rect x="238" y="74" width="158" height="44" rx="9" fill="#fff" stroke="#86b6ac"/><text x="317" y="102" fill="#194e49">厄米算符</text></a>
+<a href="#operators/3.4" aria-label="本征值均为实数"><rect x="7.5" y="232" width="143" height="60" rx="9" fill="#fff6e3" stroke="#d8a451"/><text x="79" y="257" fill="#805119">本征值</text><text x="79" y="279" fill="#805119">均为实数</text></a>
+<a href="#operators/3.4" aria-label="不同本征值的本征向量正交"><rect x="158" y="232" width="148" height="60" rx="9" fill="#fff" stroke="#86b6ac"/><text x="232" y="257" fill="#194e49">不同本征值的</text><text x="232" y="279" fill="#194e49">本征向量正交</text></a>
+<a href="#operators/3.5" aria-label="有限维谱定理"><rect x="314" y="232" width="136" height="60" rx="9" fill="#fff" stroke="#86b6ac"/><text x="382" y="257" fill="#194e49">有限维</text><text x="382" y="279" fill="#194e49">谱定理</text></a>
+<a href="#operators/3.5" aria-label="正交归一本征基"><rect x="213" y="319" width="186" height="40" rx="9" fill="#fff" stroke="#86b6ac"/><text x="306" y="345" fill="#194e49">正交归一本征基</text></a>
+<a href="#operators/3.5" aria-label="完备性关系"><rect x="213" y="382" width="186" height="40" rx="9" fill="#fff" stroke="#86b6ac"/><text x="306" y="408" fill="#194e49">完备性关系</text></a>
+<a href="#operators/3.5" aria-label="谱分解"><rect x="15.5" y="382" width="161" height="40" rx="9" fill="#126c61" stroke="#126c61"/><text x="96" y="408" fill="#fff">谱分解</text></a>
+<a href="#operators/3.7" aria-label="本征值决定可能的测量读数"><rect x="6" y="461" width="134" height="79" rx="9" fill="#fff6e3" stroke="#d8a451"/><text x="73" y="484.5" fill="#805119">本征值</text><text x="73" y="506.5" fill="#805119">决定可能的</text><text x="73" y="528.5" fill="#805119">测量读数</text></a>
+<a href="#operators/3.8" aria-label="投影算符给出测量概率与测后态"><rect x="147.5" y="461" width="161" height="79" rx="9" fill="#fff6e3" stroke="#d8a451"/><text x="228" y="484.5" fill="#805119">投影算符</text><text x="228" y="506.5" fill="#805119">给出测量概率</text><text x="228" y="528.5" fill="#805119">与测后态</text></a>
+<a href="#operators/3.10" aria-label="算符函数与时间演化"><rect x="316" y="461" width="134" height="79" rx="9" fill="#fff6e3" stroke="#d8a451"/><text x="383" y="495.5" fill="#805119">算符函数</text><text x="383" y="517.5" fill="#805119">与时间演化</text></a>
+</svg>
+<figcaption>图 0.1e　从线性算符到谱分解。点击图中的概念，可回到相应推导。</figcaption>
+</figure>
+<h3>核心公式汇总</h3>
+<table>
+<tr><th>概念</th><th>数学表达</th></tr>
+<tr><td>线性性</td><td>$A(\alpha u+\beta v)=\alpha Au+\beta Av$</td></tr>
+<tr><td>厄米性</td><td>$A^\dagger=A$</td></tr>
+<tr><td>本征值方程</td><td>$A\lvert a_i\rangle=a_i\lvert a_i\rangle$</td></tr>
+<tr><td>矩阵元</td><td>$A_{ij}=\langle b_i\rvert A\lvert b_j\rangle$</td></tr>
+<tr><td>正交归一性</td><td>$\langle a_i\vert a_j\rangle=\delta_{ij}$</td></tr>
+<tr><td>投影算符</td><td>$P_i=\lvert a_i\rangle\langle a_i\rvert$</td></tr>
+<tr><td>完备性关系</td><td>$\sum_iP_i=I$</td></tr>
+<tr><td>谱分解</td><td>$A=\sum_a aP_a$</td></tr>
+<tr><td>矩阵对角化</td><td>$A=UDU^\dagger$</td></tr>
+<tr><td>测量概率</td><td>$p(a)=\langle\psi\rvert P_a\lvert\psi\rangle$</td></tr>
+<tr><td>理想投影测量后状态</td><td>$\lvert\psi'\rangle=P_a\lvert\psi\rangle/\sqrt{p(a)}$</td></tr>
+<tr><td>算符函数</td><td>$f(A)=\sum_a f(a)P_a$</td></tr>
+</table>
+<p>表中的 $P_i$ 对应一个归一化基矢，$P_a$ 表示同一读数 $a$ 对应的全部正交基矢的投影之和。</p>
+<h3>三个公式之间的联系</h3>
+<p>第一个是<strong>恒等算符的分解</strong></p>
+<div class="math">$$\boxed{I=\sum_i|a_i\rangle\langle a_i|}$$</div>
+<p>它说明任意向量都可以通过所有基方向上的投影重新构造。</p>
+<p>第二个是<strong>算符的矩阵表示</strong></p>
+<div class="math">$$\boxed{A_{ij}=\langle b_i|A|b_j\rangle}$$</div>
+<p>它说明如何从抽象算符得到具体的矩阵。</p>
+<p>第三个是<strong>厄米算符的谱分解</strong></p>
+<div class="math">$$\boxed{A=\sum_i a_i|a_i\rangle\langle a_i|}$$</div>
+<p>它说明如何从本征值与正交归一本征基重新构造整个算符。</p>
+<p>在矩阵元公式中，可以任意选取一组正交归一基 $\mathcal B$。当我们选取算符自身的正交归一本征基时，矩阵元就变成</p>
+<div class="math">$$\langle a_i|A|a_j\rangle=a_j\langle a_i|a_j\rangle=a_j\delta_{ij}$$</div>
+<p>这正是对角化的结果。再将各个本征值与相应的投影算符相乘并求和，就得到了谱分解。</p>
 </template>

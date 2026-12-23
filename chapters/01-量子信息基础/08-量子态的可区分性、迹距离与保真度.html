@@ -11,7 +11,7 @@
 <p>要回答这一问题，需要遍历所有物理允许的测量方案，寻找能使成功率最大化的极限值。为此先考察差矩阵 $\Delta=\rho-\sigma$：它是一个厄米矩阵，记其全部实本征值为 $d_j$，定义两态之间的迹距离（trace distance）为</p>
 <div class="math">$$D(\rho,\sigma)=\tfrac12\operatorname{Tr}|\Delta|=\tfrac12\sum_j|d_j|,$$</div>
 <p>其中算符绝对值 $|\Delta|$ 是指在 $\Delta$ 的本征基中把每个本征值替换为其绝对值。因为 $\operatorname{Tr}\rho=\operatorname{Tr}\sigma=1$，必然有 $\operatorname{Tr}\Delta=\sum_j d_j=0$，即正本征值之和与负本征值的绝对值之和相等，所以所有正本征值之和恰好等于迹距离 $D$。</p>
-<p>现在考察任意测量方案下的判别过程：可以把所有使观察者猜 $\rho$ 的结果合并为一个总结果，记相应的测量算符为 $M$。依据<a href="#measure">一般测量与 POVM</a>，这种二结果测量可由一对半正定算符 $M$ 与 $I-M$（二者本征值均非负）完整刻画。制备 $\rho$ 或 $\sigma$ 时猜中 $\rho$ 的概率分别为 $\operatorname{Tr}(M\rho)$ 和 $\operatorname{Tr}(M\sigma)$，于是等先验下的总成功率为</p>
+<p>现在考察任意测量方案下的判别过程：可以把所有使观察者猜 $\rho$ 的结果合并为一个总结果，记相应的测量算符为 $M$。依据<a href="#general-measure">一般测量与 POVM</a>，这种二结果测量可由一对半正定算符 $M$ 与 $I-M$（二者本征值均非负）完整刻画。制备 $\rho$ 或 $\sigma$ 时猜中 $\rho$ 的概率分别为 $\operatorname{Tr}(M\rho)$ 和 $\operatorname{Tr}(M\sigma)$，于是等先验下的总成功率为</p>
 <div class="math">$$P_{\rm succ}=\tfrac12\bigl[\operatorname{Tr}(M\rho)+\operatorname{Tr}((I-M)\sigma)\bigr]=\tfrac12[1+\operatorname{Tr}(M\Delta)].$$</div>
 <p>在 $\Delta$ 的本征基中展开这一迹，有 $\operatorname{Tr}(M\Delta)=\sum_j d_j M_{jj}$。由于 $M$ 与 $I-M$ 均半正定，每个对角元都受限于 $0\le M_{jj}\le1$。显然，为了让求和尽可能大，最优选择是在 $d_j&gt;0$ 的方向上取 $M_{jj}=1$、在 $d_j&lt;0$ 的方向上取 $M_{jj}=0$——也就是说，最优测量正是向 $\Delta$ 的正本征子空间做投影，把正项全部保留而负项全部舍去。由此便得到等先验单次态判别的最高成功率 $P_{\rm opt}=(1+D)/2$。</p>
 <p>回到上一小节的两台装置，差矩阵为 $\Delta=\operatorname{diag}(0.5,-0.5)$，唯一的正本征值对应 $|0\rangle$，因此最优测量算符恰为 $M=|0\rangle\langle0|$，与“读到 $0$ 选第一台”的直观规则分毫不差。此时迹距离为 $D=(|0.5|+|-0.5|)/2=0.5$，最优成功率为 $(1+0.5)/2=0.75$，这便严格证明了换用任何其他测量方向都无法突破 $75\%$ 的上限。</p>

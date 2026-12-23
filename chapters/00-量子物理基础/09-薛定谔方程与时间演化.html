@@ -1,0 +1,1051 @@
+<template id="time"><h1>薛定谔方程与时间演化</h1>
+<div class="abstract"><strong>摘要</strong><p>在两台自旋分析器之间加入一段均匀磁场，粒子束没有分开，为什么第二台分析器的读数却变了？我们从薛定谔方程出发，求出各个能量分量随时间积累的相位，再利用谱分解构造幺正时间演化算符。最后通过拉莫尔进动，看看怎样控制哈密顿量和作用时间，实现单量子比特旋转门。</p></div>
+<p>在前面几节中，我们一直在讨论下面几个问题。</p>
+<ul><li>如何用希尔伯特空间中的向量描述量子态？</li><li>如何用厄米算符描述可观测量？</li><li>如何计算量子测量结果的概率？</li><li>测量之后量子态如何变化？</li></ul>
+<p>现在我们把最后一个问题稍微改一下。</p>
+<blockquote>如果不进行任何测量，让一个封闭的量子系统演化一段时间，它的量子态会发生什么变化？</blockquote>
+<p>这正是薛定谔方程所描述的内容。</p>
+<p>从量子计算的角度来看，这个问题还有另一层意思。我们已经知道 $X$ 门可以交换两个概率振幅。那么，在实验室里，怎样才能让一个量子比特完成这一次翻转呢？</p>
+<p><a href="#time/9.3">能量差为什么会影响测量概率？</a>　<a href="#time/9.7">观察一个周期内的自旋进动</a></p>
+<p><a href="#time/9.9">如何实现 X 门？</a>　<a href="#time/9.11">本节知识图谱与核心公式</a></p>
+<h2 id="time/9.1">9.1 薛定谔方程（Schrödinger equation）</h2>
+<h3>从施特恩–盖拉赫实验出发</h3>
+<p>回忆我们最初讨论的实验。</p>
+<p>假设我们通过一次测量和筛选，制备了一个量子态</p>
+<div class="math">$$|\psi(0)\rangle=|+x\rangle$$</div>
+<p>如果直接进行第二次 $x$ 方向的测量，并假设两次测量之间没有影响自旋的演化，那么</p>
+<div class="math">$$P(+x)=1$$</div>
+<p>现在修改一下实验装置，在两台分析器之间加入一个沿 $z$ 方向的均匀磁场。</p>
+<figure class="plate spectrum-figure" data-description="先用 x 分析器筛选 +x。让粒子在沿 z 方向的均匀磁场中停留 t，中途不测量。最后用另一台 x 分析器分别统计 +x、−x 出口。" data-mermaid="flowchart TD
+    A[&quot;制备初始态 |+x⟩&quot;] --> B[&quot;进入沿 z 方向的均匀磁场&quot;]
+    B --> C[&quot;在磁场中停留时间 t&quot;]
+    C --> D[&quot;演化为新的量子态 ψ(t)&quot;]
+    D --> E{&quot;重新测量 x&quot;}
+    E --> F[&quot;+x 通道&quot;]
+    E --> G[&quot;−x 通道&quot;]">
+<svg viewBox="0 0 410 280" role="img" aria-label="两次测量的方向相同。中间的均匀磁场让自旋演化，只有最后的分析器将这束粒子分成两路。" font-size="17" text-anchor="middle">
+<defs><marker id="exp9Arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#527d77"/></marker></defs>
+<g fill="none" stroke="#527d77" stroke-width="1.7" marker-end="url(#exp9Arrow)"><path d="M205 44V66"/><path d="M205 129V153"/><path d="M205 202V217H107V231"/><path d="M205 202V217H303V231"/></g>
+
+<rect x="86" y="4" width="238" height="40" rx="9" fill="#126c61" stroke="#126c61"/><text x="205" y="30" fill="#fff">沿 x 筛选，制备 |+x⟩</text>
+<rect x="55" y="69" width="300" height="60" rx="9" fill="#fff6e3" stroke="#d8a451"/><text x="205" y="94" fill="#805119">沿 z 的均匀磁场</text><text x="205" y="116" fill="#805119">停留时间 t，不做测量</text>
+<rect x="91" y="156" width="228" height="46" rx="9" fill="#fff" stroke="#86b6ac"/><text x="205" y="185" fill="#194e49">对 ψ(t) 再次测量 x</text>
+<rect x="24.5" y="234" width="165" height="40" rx="9" fill="#e5f0ff" stroke="#8eafd3"/><text x="107" y="260" fill="#2e567e">+x 通道</text>
+<rect x="220.5" y="234" width="165" height="40" rx="9" fill="#e5f0ff" stroke="#8eafd3"/><text x="303" y="260" fill="#2e567e">−x 通道</text>
+</svg>
+<figcaption>图 0.3g　两次测量的方向相同。中间的均匀磁场让自旋演化，只有最后的分析器将这束粒子分成两路。</figcaption>
+</figure>
+<p>在<a href="#intro">第一节的施特恩–盖拉赫实验</a>中，我们用下面这个式子解释了粒子束为什么会分开。</p>
+<div class="math">$$F_z\simeq\mu_z\frac{\partial B_z}{\partial z}$$</div>
+<p>对于均匀磁场</p>
+<div class="math">$$\frac{\partial B_z}{\partial z}=0$$</div>
+<p>因此不会产生之前的磁场梯度分束效应。</p>
+<p>但是，即使磁场处处相同，磁矩在其中仍然具有势能</p>
+<div class="math">$$V_{\mathrm{mag}}=-\boldsymbol\mu\cdot\mathbf B$$</div>
+<p>不同自旋分量可能具有不同的能量，从而产生不同的时间演化。</p>
+<p>这就有可能改变第二台分析器两个出口的粒子数。</p>
+<table>
+<tr><th></th><th>非均匀磁场</th><th>均匀磁场</th></tr>
+<tr><td>磁场梯度</td><td>非零</td><td>零</td></tr>
+<tr><td>是否产生梯度分束</td><td>可以</td><td>不会</td></tr>
+<tr><td>是否影响自旋态演化</td><td>可以</td><td>可以</td></tr>
+<tr><td>本节关注的用途</td><td>自旋分析与测量</td><td>控制量子态演化</td></tr>
+</table>
+<p>那么，如何计算经过时间 $t$ 之后的量子态？我们先来看看这个系统的能量。</p>
+<h3>哈密顿算符（Hamiltonian）</h3>
+<p>在经典力学中，哈密顿量通常描述系统的能量，例如</p>
+<div class="math">$$H=\frac{p^2}{2m}+V(x)$$</div>
+<p>在量子力学中，能量是一种可观测量，因此对应一个厄米算符 $H$。</p>
+<div class="math">$$\boxed{H^\dagger=H}$$</div>
+<p>我们称其为哈密顿算符，或者简称哈密顿量。</p>
+<p>这里的 $H$ 表示哈密顿量。注意与<a href="#basis-change">第五节</a>中同样用字母 $H$ 表示的 Hadamard 矩阵区分。</p>
+<table>
+<tr><th>算符</th><th>描述的物理量</th></tr>
+<tr><td>$S_x$</td><td>沿 $x$ 方向的自旋分量</td></tr>
+<tr><td>$S_y$</td><td>沿 $y$ 方向的自旋分量</td></tr>
+<tr><td>$S_z$</td><td>沿 $z$ 方向的自旋分量</td></tr>
+<tr><td>$H$</td><td>系统的能量</td></tr>
+</table>
+<p>哈密顿量同样满足本征值方程</p>
+<div class="math">$$\boxed{H|E_i\rangle=E_i|E_i\rangle}$$</div>
+<p>其中</p>
+<ul><li>$E_i$ 是系统可能测得的能量。</li><li>$|E_i\rangle$ 是对应的能量本征态。</li><li>$\{|E_i\rangle\}$ 可以选取为一组正交归一的能量本征基。</li></ul>
+<p>到目前为止，哈密顿量看起来与 $S_x,S_y,S_z$ 并没有什么特别的区别。我们都可以写出本征值方程，也都可以计算测量概率。为什么还要单独讨论它？</p>
+<p><strong>它既描述系统的能量，又决定系统如何随时间演化。</strong></p>
+<h3>薛定谔方程的数学含义</h3>
+<p>在本节讨论的有限维封闭系统中，描述纯态的态向量满足</p>
+<div class="math">$$\boxed{
+i\hbar\frac{d}{dt}|\psi(t)\rangle
+=H|\psi(t)\rangle
+}$$</div>
+<p>这就是含时薛定谔方程。我们先假设 $H$ 不显含时间。这里的“含时”指的是方程描述了态向量怎样随时间变化。</p>
+<p>将公式重新整理</p>
+<div class="math">$$\boxed{
+\frac{d}{dt}|\psi(t)\rangle
+=-\frac{i}{\hbar}H|\psi(t)\rangle
+}$$</div>
+<p>如果在一组固定的正交归一基下写出各个分量，你会发现，这实际上是一个<strong>一阶线性常微分方程组</strong>。</p>
+<p>回忆普通的标量微分方程</p>
+<div class="math">$$\frac{dx(t)}{dt}=ax(t)$$</div>
+<p>其解为</p>
+<div class="math">$$x(t)=e^{at}x(0)$$</div>
+<p>推广到向量形式</p>
+<div class="math">$$\frac{d\mathbf x(t)}{dt}=A\mathbf x(t)$$</div>
+<p>当矩阵 $A$ 不随时间变化时，其解为</p>
+<div class="math">$$\mathbf x(t)=e^{At}\mathbf x(0)$$</div>
+<p>薛定谔方程具有完全相同的数学结构</p>
+<table>
+<tr><th>普通线性微分方程</th><th>薛定谔方程</th></tr>
+<tr><td>$\mathbf x(t)$</td><td>$\lvert\psi(t)\rangle$</td></tr>
+<tr><td>$A$</td><td>$-iH/\hbar$</td></tr>
+<tr><td>$\dot{\mathbf x}=A\mathbf x$</td><td>$\frac{d}{dt}\lvert\psi\rangle=-\frac i\hbar H\lvert\psi\rangle$</td></tr>
+<tr><td>$\mathbf x(t)=e^{At}\mathbf x(0)$</td><td>$\lvert\psi(t)\rangle=e^{-iHt/\hbar}\lvert\psi(0)\rangle$</td></tr>
+</table>
+<p>因此，当哈密顿量不显含时间时，我们最终能够得到</p>
+<div class="math">$$\boxed{
+|\psi(t)\rangle=e^{-iHt/\hbar}|\psi(0)\rangle
+}$$</div>
+<p>这里 $Ht/\hbar$ 是无量纲的，因为能量乘以时间与 $\hbar$ 具有相同的量纲。不过，指数上出现了一个矩阵，究竟怎样计算呢？我们先从最简单的能量本征态出发，一步一步推导这个公式。</p>
+<h2 id="time/9.2">9.2 能量本征态的时间演化</h2>
+<h3>为什么首先考虑能量本征态？</h3>
+<p>回忆<a href="#operators/3.6">第三节的矩阵对角化</a>。为什么在计算一个算符的作用时，我们常常要先求出它的本征向量？</p>
+<p>因为对于一个本征向量，有</p>
+<div class="math">$$A|a_i\rangle=a_i|a_i\rangle$$</div>
+<p>原本复杂的矩阵运算变成了普通的数乘。</p>
+<p>哈密顿量也一样。</p>
+<p>假设系统初始时处于某个能量本征态</p>
+<div class="math">$$|\psi(0)\rangle=|E\rangle$$</div>
+<p>满足</p>
+<div class="math">$$H|E\rangle=E|E\rangle$$</div>
+<p>由于 $H$ 作用于这个本征态后仍然位于原来的一维子空间内，我们可以尝试令</p>
+<div class="math">$$|\psi(t)\rangle=c(t)|E\rangle$$</div>
+<p>这里</p>
+<ul><li>$|E\rangle$ 是固定不变的本征向量。</li><li>$c(t)$ 是随时间变化的复数系数。</li></ul>
+<p>这就将一个向量微分方程转化成了一个标量微分方程。</p>
+<h3>代入薛定谔方程</h3>
+<p>原方程为</p>
+<div class="math">$$i\hbar\frac{d}{dt}|\psi(t)\rangle
+=H|\psi(t)\rangle$$</div>
+<p>代入</p>
+<div class="math">$$i\hbar\frac{d}{dt}\left(c(t)|E\rangle\right)
+=Hc(t)|E\rangle$$</div>
+<p>由于 $|E\rangle$ 不随时间变化，所以</p>
+<div class="math">$$i\hbar c'(t)|E\rangle
+=c(t)H|E\rangle$$</div>
+<p>利用本征值方程</p>
+<div class="math">$$i\hbar c'(t)|E\rangle
+=Ec(t)|E\rangle$$</div>
+<p>两边同时左乘 $\langle E|$，再利用 $\langle E|E\rangle=1$，就得到</p>
+<div class="math">$$i\hbar c'(t)=Ec(t)$$</div>
+<p>整理</p>
+<div class="math">$$\frac{dc(t)}{dt}
+=-\frac{iE}{\hbar}c(t)$$</div>
+<p>根据初始条件 $c(0)=1$，得到</p>
+<div class="math">$$c(t)=e^{-iEt/\hbar}$$</div>
+<p>所以</p>
+<div class="math">$$\boxed{
+|\psi(t)\rangle=e^{-iEt/\hbar}|E\rangle
+}$$</div>
+<p>这就是能量本征态的时间演化规律。</p>
+<h3>如何理解 $e^{-iEt/\hbar}$？</h3>
+<p>根据欧拉公式</p>
+<div class="math">$$e^{i\theta}=\cos\theta+i\sin\theta$$</div>
+<p>因此</p>
+<div class="math">$$e^{-iEt/\hbar}
+=
+\cos\frac{Et}{\hbar}
+-i\sin\frac{Et}{\hbar}$$</div>
+<p>它是一个位于复平面单位圆上的复数。</p>
+<p>其模长始终为</p>
+<div class="math">$$\left|e^{-iEt/\hbar}\right|=1$$</div>
+<p>其相位随时间变化</p>
+<div class="math">$$\varphi(t)=-\frac{E}{\hbar}t$$</div>
+<p>如果 $E&gt;0$，相位随时间减小，复数系数就在单位圆上沿顺时针方向旋转。</p>
+<table>
+<tr><th>时间（假设 $E&gt;0$）</th><th>相位因子</th><th>量子态</th></tr>
+<tr><td>$0$</td><td>$1$</td><td>$\lvert E\rangle$</td></tr>
+<tr><td>$\frac{\pi\hbar}{2E}$</td><td>$-i$</td><td>$-i\lvert E\rangle$</td></tr>
+<tr><td>$\frac{\pi\hbar}{E}$</td><td>$-1$</td><td>$-\lvert E\rangle$</td></tr>
+<tr><td>$\frac{3\pi\hbar}{2E}$</td><td>$i$</td><td>$i\lvert E\rangle$</td></tr>
+<tr><td>$\frac{2\pi\hbar}{E}$</td><td>$1$</td><td>$\lvert E\rangle$</td></tr>
+</table>
+<figure class="plate spectrum-figure" data-description="取正能量 E。复系数从 1 出发，每经过 πℏ/(2E) 顺时针转四分之一圈，依次到达 −i、−1、i 和 1。半径始终为 1。">
+<svg viewBox="0 0 390 244" role="img" aria-label="正能量本征态的相位因子在复平面内顺时针旋转。这里画的是复数系数，圆周上的各点对应同一个物理纯态。" font-size="17" text-anchor="middle">
+<defs><marker id="phase9Arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#527d77"/></marker></defs>
+<g fill="none" stroke="#527d77" stroke-width="1.7" marker-end="url(#phase9Arrow)"><path d="M187 122L242 177"/><path d="M225 122A38 38 0 0 1 214 149"/></g>
+<path d="M55 122H321M187 11V232" stroke="#8aa7a5" fill="none"/>
+<circle cx="187" cy="122" r="78" fill="none" stroke="#228074" stroke-width="2.5"/>
+<circle cx="187" cy="44" r="4"/><circle cx="187" cy="200" r="4"/><circle cx="109" cy="122" r="4"/><circle cx="265" cy="122" r="4"/>
+<circle cx="242" cy="177" r="5" fill="#b36124"/><text x="291" y="192" fill="#87470e">c(t)</text>
+<text x="329" y="113">实部</text><text x="224" y="23">虚部</text><text x="175" y="40">i</text><text x="169" y="215">−i</text><text x="88" y="112">−1</text><text x="279" y="112">1</text><text x="173" y="114">0</text>
+
+</svg>
+<figcaption>图 0.3h　正能量本征态的相位因子在复平面内顺时针旋转。这里画的是复数系数，圆周上的各点对应同一个物理纯态。</figcaption>
+</figure>
+<p>这些态向量彼此之间只相差一个整体相位（Global phase）。</p>
+<h3>为什么能量本征态称为定态？</h3>
+<p>我们之前已经讨论过，整体相位不影响任何测量概率。</p>
+<p>假设对处于能量本征态的系统测量另一个固定的可观测量 $A$。我们先考虑非简并的读数 $a_j$，对应的归一化本征向量为 $|a_j\rangle$。</p>
+<p>根据玻恩规则</p>
+<div class="math">$$P(a_j,t)=|\langle a_j|\psi(t)\rangle|^2$$</div>
+<p>代入能量本征态的时间演化</p>
+<div class="math">$$\begin{aligned}
+P(a_j,t)
+&amp;=\left|\langle a_j|e^{-iEt/\hbar}|E\rangle\right|^2\\
+&amp;=\left|e^{-iEt/\hbar}\right|^2
+|\langle a_j|E\rangle|^2\\
+&amp;=|\langle a_j|E\rangle|^2
+\end{aligned}$$</div>
+<p>所以</p>
+<div class="math">$$\boxed{P(a_j,t)=P(a_j,0)}$$</div>
+<p>如果一个读数对应的是整个本征子空间，结论也相同。将<a href="#operators/3.8">第三节中的投影算符</a>记为 $P_a$，则</p>
+<div class="math">$$\begin{aligned}P(a,t)&amp;=\|P_a e^{-iEt/\hbar}|E\rangle\|^2\\&amp;=\|P_a|E\rangle\|^2\end{aligned}$$</div>
+<p>所以，无论经过多长时间，任何固定测量的概率分布都不会改变。</p>
+<p>这就是能量本征态被称为定态（Stationary state）的原因。</p>
+<p><strong>定态的态向量依然可以随时间变化，但其变化仅体现为不可观测的整体相位。</strong></p>
+<h2 id="time/9.3">9.3 叠加态的时间演化</h2>
+<blockquote>刚才说，能量本征态在演化过程中只多了一个相位，测量概率完全没有变化。那么，把两个这样的态加起来，结论还成立吗？</blockquote>
+<p>假设系统初始时处于两个能量不同的本征态的叠加，记为</p>
+<div class="math">$$|\psi(0)\rangle
+=c_0|E_0\rangle+c_1|E_1\rangle$$</div>
+<p>其中</p>
+<div class="math">$$H|E_0\rangle=E_0|E_0\rangle$$</div>
+<div class="math">$$H|E_1\rangle=E_1|E_1\rangle$$</div>
+<p>并且</p>
+<div class="math">$$|c_0|^2+|c_1|^2=1$$</div>
+<h3>两个分量分别演化</h3>
+<p>由于薛定谔方程是线性的，我们可以分别求解两个分量的演化，然后将结果相加。</p>
+<div class="math">$$|E_0\rangle\longrightarrow
+e^{-iE_0t/\hbar}|E_0\rangle$$</div>
+<div class="math">$$|E_1\rangle\longrightarrow
+e^{-iE_1t/\hbar}|E_1\rangle$$</div>
+<p>因此</p>
+<div class="math">$$\boxed{\begin{aligned}|\psi(t)\rangle={}&amp;c_0e^{-iE_0t/\hbar}|E_0\rangle\\&amp;+c_1e^{-iE_1t/\hbar}|E_1\rangle\end{aligned}}$$</div>
+<p>在能量本征基下，可以用列向量表示为</p>
+<div class="math">$$[|\psi(t)\rangle]_{\mathcal B_E}=
+\begin{pmatrix}
+c_0e^{-iE_0t/\hbar}\\
+c_1e^{-iE_1t/\hbar}
+\end{pmatrix}$$</div>
+<p>两个分量的概率振幅模长都没有改变，但是相位可能以不同的速率变化。</p>
+<h3>提取整体相位</h3>
+<p>将公共因子 $e^{-iE_0t/\hbar}$ 提取出来。为方便观察，记 $\Delta E=E_1-E_0$。</p>
+<div class="math">$$\begin{aligned}|\psi(t)\rangle={}&amp;e^{-iE_0t/\hbar}\bigl(c_0|E_0\rangle\\&amp;\quad+c_1e^{-i\Delta E t/\hbar}|E_1\rangle\bigr)\end{aligned}$$</div>
+<p>这里出现了两种不同的相位。</p>
+<p><strong>整体相位（Global phase）</strong></p>
+<div class="math">$$\underbrace{e^{-iE_0t/\hbar}}_{\text{整个量子态共同具有}}$$</div>
+<p>这个因子同时乘在两个分量上，不影响任何测量概率。</p>
+<p><strong>相对相位（Relative phase）</strong></p>
+<div class="math">$$\underbrace{e^{-i(E_1-E_0)t/\hbar}}_{\text{第二个分量相对于第一个分量}}$$</div>
+<p>这个因子只乘在第二个分量上，可以影响其他基底下的测量概率。</p>
+<p>用 $\sim$ 表示两个归一化态向量只相差一个整体相位，那么</p>
+<div class="math">$$|\psi(t)\rangle\sim
+c_0|E_0\rangle+
+c_1e^{-i\Delta E t/\hbar}|E_1\rangle$$</div>
+<p>如果两个系数都不为零，取第二个系数与第一个系数的比值，就看得更清楚了。</p>
+<div class="math">$$\frac{c_1(t)}{c_0(t)}=\frac{c_1}{c_0}e^{-i\Delta E t/\hbar}$$</div>
+<p>因此，相对相位在原来 $\arg(c_1/c_0)$ 的基础上改变了</p>
+<div class="math">$$\boxed{
+\Delta\varphi=-\frac{E_1-E_0}{\hbar}t
+}$$</div>
+<p>这里的 $\Delta\varphi$ 是相位的变化量，比较测量结果时相差 $2\pi$ 的整数倍是等价的。</p>
+<p><strong>两个能量分量之间的相对相位以多快的速度变化，取决于它们的能量差。</strong></p>
+<p>这也回答了一个与简并有关的问题。如果两个正交的本征向量对应同一个能量，那么 $\Delta E=0$，它们的任意归一化叠加仍然是定态。</p>
+<h3>为什么能量差如此重要？</h3>
+<p>假设有两个系统</p>
+<table>
+<tr><th></th><th>系统 A</th><th>系统 B</th></tr>
+<tr><td>$E_0$</td><td>1 eV</td><td>101 eV</td></tr>
+<tr><td>$E_1$</td><td>3 eV</td><td>103 eV</td></tr>
+<tr><td>$E_1-E_0$</td><td>2 eV</td><td>2 eV</td></tr>
+</table>
+<p>假设两者具有相同的能量本征向量和相同的初始态。</p>
+<p>例如，经过 $t=\pi\hbar/(2\,\mathrm{eV})$，两个系统的相对相位都改变了 $-\pi$。这个时刻的第二个分量相对于第一个分量都多了一个负号。</p>
+<p>从算符角度来看，系统 B 的哈密顿量比系统 A 多了 $100\,\mathrm{eV}$ 乘以恒等算符。一般地，设 $C$ 是一个实常数，令</p>
+<div class="math">$$H'=H+CI$$</div>
+<p>记原来和现在的时间演化算符分别为 $U(t)$ 和 $U'(t)$。由于 $CI$ 与 $H$ 对易，利用<a href="#uncertainty/8.10">上一节的指数分解</a>，得到</p>
+<div class="math">$$\begin{aligned}
+U'(t)
+&amp;=e^{-i(H+CI)t/\hbar}\\
+&amp;=e^{-iCt/\hbar}e^{-iHt/\hbar}\\
+&amp;=e^{-iCt/\hbar}U(t)
+\end{aligned}$$</div>
+<p>两个时间演化算符只相差整体相位。</p>
+<p>因此，如果只是统一平移整个封闭系统的能量零点，同一个固定测量的概率分布不会变。这里有一个前提，平移的是所有能级。只移动其中一个能级，能量差就会变化。</p>
+<h3>概率振幅的模长没变，为什么测量概率还能变化？</h3>
+<p>这个问题的关键在于，我们说的“概率振幅的模长没变”，指的是在哪一组基底下的概率振幅？</p>
+<p>假设采用能量本征基作为计算基</p>
+<div class="math">$$|E_0\rangle=|0\rangle,\qquad
+|E_1\rangle=|1\rangle$$</div>
+<p>考虑如下量子态</p>
+<div class="math">$$|\psi\rangle=
+\frac{|0\rangle+e^{i\varphi}|1\rangle}{\sqrt2}$$</div>
+<p>在 $Z$ 基底下进行测量</p>
+<div class="math">$$P(0)=\frac12,\qquad P(1)=\frac12$$</div>
+<p>无论 $\varphi$ 是多少，这两个概率都不会改变。</p>
+<p>如果改用 $X$ 基底进行测量，先考虑其中的一个基向量</p>
+<div class="math">$$|+\rangle=\frac{|0\rangle+|1\rangle}{\sqrt2}$$</div>
+<p>那么</p>
+<div class="math">$$\begin{aligned}
+\langle+|\psi\rangle
+&amp;=\langle+|0\rangle\frac1{\sqrt2}\\
+&amp;\quad+\langle+|1\rangle\frac{e^{i\varphi}}{\sqrt2}\\
+&amp;=\frac12(1+e^{i\varphi})
+\end{aligned}$$</div>
+<p>取模平方</p>
+<div class="math">$$\begin{aligned}
+P(+)
+&amp;=\frac14|1+e^{i\varphi}|^2\\
+&amp;=\frac14(1+e^{i\varphi})(1+e^{-i\varphi})\\
+&amp;=\frac14(2+2\cos\varphi)
+\end{aligned}$$</div>
+<p>于是</p>
+<div class="math">$$\boxed{
+P(+)=\frac{1+\cos\varphi}{2}
+=\cos^2\frac\varphi2
+}$$</div>
+<p>类似地</p>
+<div class="math">$$\boxed{
+P(-)=\frac{1-\cos\varphi}{2}
+=\sin^2\frac\varphi2
+}$$</div>
+<p>观察下面的结果</p>
+<table>
+<tr><th>相对相位</th><th>量子态</th><th>$P(0)$</th><th>$P(+)$</th></tr>
+<tr><td>$0$</td><td>$\frac{\lvert0\rangle+\lvert1\rangle}{\sqrt2}$</td><td>50%</td><td>100%</td></tr>
+<tr><td>$\pi/2$</td><td>$\frac{\lvert0\rangle+i\lvert1\rangle}{\sqrt2}$</td><td>50%</td><td>50%</td></tr>
+<tr><td>$\pi$</td><td>$\frac{\lvert0\rangle-\lvert1\rangle}{\sqrt2}$</td><td>50%</td><td>0%</td></tr>
+<tr><td>$3\pi/2$</td><td>$\frac{\lvert0\rangle-i\lvert1\rangle}{\sqrt2}$</td><td>50%</td><td>50%</td></tr>
+<tr><td>$2\pi$</td><td>$\frac{\lvert0\rangle+\lvert1\rangle}{\sqrt2}$</td><td>50%</td><td>100%</td></tr>
+</table>
+<p>为什么在 $\varphi=\pi$ 时，明明两个分量都还在，$+$ 通道却一个粒子也没有？因为它们对这个通道贡献的两个振幅分别是 $1/2$ 和 $-1/2$，相加恰好为零。</p>
+<p>在能量本征基下，每个读数只取出一个分量。换到 $X$ 基底，同一个读数可以同时得到两个分量的贡献。<strong>先把振幅相加，再取模平方</strong>，相对相位就通过干涉表现为测量概率的变化。</p>
+<p>这也解释了为什么量子计算如此重视相位信息。</p>
+<h2 id="time/9.4">9.4 时间演化算符（Time evolution operator）</h2>
+<p>现在我们已经知道不同能量分量分别如何演化。</p>
+<p>接下来的问题是，能否找到一个统一的线性算符，直接将任意初始态映射到时间 $t$ 时的状态？</p>
+<p>即</p>
+<div class="math">$$\boxed{
+|\psi(t)\rangle=U(t)|\psi(0)\rangle
+}$$</div>
+<p>这个 $U(t)$ 就称为时间演化算符。</p>
+<h3>从谱分解构造时间演化算符</h3>
+<p>回顾<a href="#operators/3.5">第三节的谱分解</a>。</p>
+<p>对于有限维空间中的任意厄米算符 $A$，都有</p>
+<div class="math">$$A=\sum_i a_i|a_i\rangle\langle a_i|$$</div>
+<p>因此哈密顿量可以进行谱分解</p>
+<div class="math">$$H=\sum_i E_i|E_i\rangle\langle E_i|$$</div>
+<p>为简化记号，先按正交归一的能量本征向量求和。</p>
+<p>任意初始态可以写成</p>
+<div class="math">$$|\psi(0)\rangle=
+\sum_i c_i|E_i\rangle$$</div>
+<p>其中</p>
+<div class="math">$$c_i=\langle E_i|\psi(0)\rangle$$</div>
+<p>经过时间 $t$ 后</p>
+<div class="math">$$|\psi(t)\rangle=
+\sum_i c_ie^{-iE_it/\hbar}|E_i\rangle$$</div>
+<p>将 $c_i$ 代入</p>
+<div class="math">$$\begin{aligned}|\psi(t)\rangle&amp;=\sum_i e^{-iE_it/\hbar}|E_i\rangle\\&amp;\qquad\cdot\langle E_i|\psi(0)\rangle\end{aligned}$$</div>
+<p>将初始态提取出来</p>
+<div class="math">$$\begin{aligned}|\psi(t)\rangle={}&amp;\left(\sum_i e^{-iE_it/\hbar}|E_i\rangle\langle E_i|\right)\\&amp;\cdot|\psi(0)\rangle\end{aligned}$$</div>
+<p>所以时间演化算符为</p>
+<div class="math">$$\boxed{
+U(t)=\sum_i e^{-iE_it/\hbar}
+|E_i\rangle\langle E_i|
+}$$</div>
+<p>如果能量有简并，可以把对应同一个能量 $E$ 的正交基矢的投影加起来，得到整个本征子空间的投影 $P_E$。这时只需对不同的能量求和。</p>
+<div class="math">$$\boxed{
+U(t)=\sum_E e^{-iEt/\hbar}P_E
+}$$</div>
+<p>现在将哈密顿量与时间演化算符放在一起比较</p>
+<div class="math">$$\boxed{H=\sum_E EP_E}$$</div>
+<div class="math">$$\boxed{U(t)=\sum_E e^{-iEt/\hbar}P_E}$$</div>
+<p>你会发现，我们可以用同一组能量本征基同时表示这两个算符。</p>
+<p>每个能量本征向量都保留下来，对应的本征值则发生了如下变化。</p>
+<div class="math">$$E\longrightarrow e^{-iEt/\hbar}$$</div>
+<p>这正是<a href="#operators/3.10">第三节中讨论的算符函数</a>。要注意，不同的能量有可能在某个时刻给出完全相同的相位因子。例如，当 $(E_1-E_0)t=2\pi\hbar$ 时，两项的相位因子相同，$U(t)$ 便无法凭这两个本征值区分原来的两个能级。</p>
+<h3>为什么可以写成矩阵指数？</h3>
+<p>在 9.1 中，我们通过与线性微分方程类比，写出了</p>
+<div class="math">$$\boxed{U(t)=e^{-iHt/\hbar}}$$</div>
+<p>这里的指数上面是一个矩阵，如何理解？</p>
+<p>举一个最简单的例子。对于二阶零矩阵，$e^{0}=I$，如果对四个元素分别取指数，就会得到一个元素全为 $1$ 的矩阵。问题出在哪里呢？</p>
+<p>矩阵指数由泰勒级数定义</p>
+<div class="math">$$e^B=I+B+\frac{B^2}{2!}
++\frac{B^3}{3!}+\cdots$$</div>
+<p>因此</p>
+<div class="math">$$\begin{aligned}e^{-iHt/\hbar}&amp;=I-\frac{it}{\hbar}H\\&amp;\quad+\frac1{2!}\left(-\frac{it}{\hbar}\right)^2H^2+\cdots\end{aligned}$$</div>
+<p>假设</p>
+<div class="math">$$H|E\rangle=E|E\rangle$$</div>
+<p>那么</p>
+<div class="math">$$H^2|E\rangle=E^2|E\rangle$$</div>
+<p>一般地</p>
+<div class="math">$$H^k|E\rangle=E^k|E\rangle$$</div>
+<p>于是</p>
+<div class="math">$$\begin{aligned}
+e^{-iHt/\hbar}|E\rangle
+&amp;=\sum_{k=0}^{\infty}
+\frac1{k!}\left(-\frac{it}{\hbar}\right)^k
+H^k|E\rangle\\
+&amp;=\sum_{k=0}^{\infty}
+\frac1{k!}\left(-\frac{iEt}{\hbar}\right)^k
+|E\rangle\\
+&amp;=e^{-iEt/\hbar}|E\rangle
+\end{aligned}$$</div>
+<p>这恰好就是我们前面通过求解微分方程得到的结果。</p>
+<p>所以</p>
+<div class="math">$$\boxed{
+U(t)=e^{-iHt/\hbar}
+=\sum_E e^{-iEt/\hbar}P_E
+}$$</div>
+<h3>从矩阵对角化的角度理解</h3>
+<p>还是以二维系统为例。</p>
+<p>假设在我们原来选取的基底下，哈密顿量的矩阵可以写成</p>
+<div class="math">$$H=VDV^\dagger$$</div>
+<p>其中 $V$ 的列向量是 $H$ 的正交归一本征向量，而</p>
+<div class="math">$$D=
+\begin{pmatrix}
+E_0&amp;0\\
+0&amp;E_1
+\end{pmatrix}$$</div>
+<p>那么根据矩阵函数的性质</p>
+<div class="math">$$e^{-iHt/\hbar}
+=Ve^{-iDt/\hbar}V^\dagger$$</div>
+<p>由于 $D$ 已经是对角矩阵</p>
+<div class="math">$$e^{-iDt/\hbar}
+=
+\begin{pmatrix}
+e^{-iE_0t/\hbar}&amp;0\\
+0&amp;e^{-iE_1t/\hbar}
+\end{pmatrix}$$</div>
+<p>所以</p>
+<div class="math">$$\boxed{
+U(t)=
+V
+\begin{pmatrix}
+e^{-iE_0t/\hbar}&amp;0\\
+0&amp;e^{-iE_1t/\hbar}
+\end{pmatrix}
+V^\dagger
+}$$</div>
+<p>这就是为什么在求解量子系统时，对哈密顿量进行对角化如此重要。</p>
+<p>从右往左读这个矩阵乘积，可以把整个计算分成三步。</p>
+<figure class="plate spectrum-figure" data-description="在原基底写出初态坐标。左乘 V† 换到能量本征基，各能量分量分别乘自己的相位因子。最后左乘 V，将演化后的坐标换回原基底。" data-mermaid="flowchart TD
+    A[&quot;原始基底下的初始态&quot;] --> B[&quot;施加 V†&quot;]
+    B --> C[&quot;转换到能量本征基&quot;]
+    C --> D[&quot;各能量分量分别积累相位&quot;]
+    D --> E[&quot;施加 V&quot;]
+    E --> F[&quot;转换回原始基底&quot;]
+    F --> G[&quot;得到时间 t 时的量子态&quot;]">
+<svg viewBox="0 0 414 293" role="img" aria-label="两个基底变换之间，每个能量分量单独积累相位。两条线表示同时保留的振幅。" font-size="17" text-anchor="middle">
+<defs><marker id="basis9Arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#527d77"/></marker></defs>
+<g fill="none" stroke="#527d77" stroke-width="1.7" marker-end="url(#basis9Arrow)"><path d="M207 43V65"/><path d="M207 109V124H105V139"/><path d="M207 109V124H309V139"/><path d="M105 204V218H207V235"/><path d="M309 204V218H207V235"/></g>
+
+<rect x="83" y="4" width="248" height="39" rx="9" fill="#126c61" stroke="#126c61"/><text x="207" y="29.5" fill="#fff">原基底中的初态坐标</text>
+<rect x="62" y="68" width="290" height="41" rx="9" fill="#fff" stroke="#86b6ac"/><text x="207" y="94.5" fill="#194e49">乘 V†，得到能量基中的坐标</text>
+<rect x="14" y="142" width="182" height="62" rx="9" fill="#fff6e3" stroke="#d8a451"/><text x="105" y="168" fill="#805119">第一分量 c₀</text><text x="105" y="190" fill="#805119">乘 exp(−iE₀t/ℏ)</text>
+<rect x="218" y="142" width="182" height="62" rx="9" fill="#e5f0ff" stroke="#8eafd3"/><text x="309" y="168" fill="#2e567e">第二分量 c₁</text><text x="309" y="190" fill="#2e567e">乘 exp(−iE₁t/ℏ)</text>
+<rect x="54" y="238" width="306" height="49" rx="9" fill="#126c61" stroke="#126c61"/><text x="207" y="268.5" fill="#fff">乘 V，得到原基底中的末态坐标</text>
+</svg>
+<figcaption>图 0.3i　两个基底变换之间，每个能量分量单独积累相位。两条线表示同时保留的振幅。</figcaption>
+</figure>
+<p>用一个公式表示</p>
+<div class="math">$$\boxed{
+|\psi(t)\rangle=
+\underbrace{V}_{\text{转换回来}}
+\underbrace{e^{-iDt/\hbar}}_{\text{时间演化}}
+\underbrace{V^\dagger}_{\text{转换到能量基}}
+|\psi(0)\rangle
+}$$</div>
+<p>注意这里的两次基底转换是数学上的计算步骤，并不要求实验中实际进行两次基底测量。</p>
+<h3 id="time/9.4-unitary">为什么时间演化算符必须是幺正的？</h3>
+<p>在<a href="#basis-change">第五节</a>讨论基底变换时，我们已经见过幺正矩阵。现在再从时间演化的角度看看这个条件。</p>
+<p>如果一个算符满足</p>
+<div class="math">$$\boxed{U^\dagger U=UU^\dagger=I}$$</div>
+<p>则称其为幺正算符。</p>
+<p>等价地</p>
+<div class="math">$$U^{-1}=U^\dagger$$</div>
+<p>它可以看作复向量空间中正交矩阵的推广。</p>
+<h3>从概率守恒理解幺正性</h3>
+<p>量子态必须满足归一化条件</p>
+<div class="math">$$\langle\psi(0)|\psi(0)\rangle=1$$</div>
+<p>经过时间演化</p>
+<div class="math">$$|\psi(t)\rangle=U(t)|\psi(0)\rangle$$</div>
+<p>对等式两边取伴随，得到</p>
+<div class="math">$$\langle\psi(t)|=
+\langle\psi(0)|U^\dagger(t)$$</div>
+<p>因此</p>
+<div class="math">$$\begin{aligned}&amp;\langle\psi(t)|\psi(t)\rangle\\&amp;\quad=\langle\psi(0)|U^\dagger(t)U(t)|\psi(0)\rangle\end{aligned}$$</div>
+<p>如果</p>
+<div class="math">$$U^\dagger(t)U(t)=I$$</div>
+<p>就得到</p>
+<div class="math">$$\langle\psi(t)|\psi(t)\rangle=1$$</div>
+<p>这说明幺正性保证总概率为 $1$。反过来，如果要求一个线性演化对每个归一化初态都保持总概率为 $1$，那么厄米算符 $U^\dagger U-I$ 在每个态上的期望值都为零。特别地，取它自己的本征态来计算，所有本征值就只能是零。于是 $U^\dagger U=I$。</p>
+<p>同样地，对于任意两个初态，</p>
+<div class="math">$$\langle U\phi|U\psi\rangle=\langle\phi|U^\dagger U|\psi\rangle=\langle\phi|\psi\rangle$$</div>
+<p>所以幺正演化也保持两个态之间的内积。</p>
+<h3>从哈密顿量的厄米性严格证明</h3>
+<p>由于</p>
+<div class="math">$$U(t)=e^{-iHt/\hbar}$$</div>
+<p>所以</p>
+<div class="math">$$U^\dagger(t)
+=e^{iH^\dagger t/\hbar}$$</div>
+<p>根据哈密顿量的厄米性</p>
+<div class="math">$$H^\dagger=H$$</div>
+<p>得到</p>
+<div class="math">$$U^\dagger(t)=e^{iHt/\hbar}$$</div>
+<p>于是</p>
+<div class="math">$$\begin{aligned}
+U^\dagger(t)U(t)
+&amp;=e^{iHt/\hbar}e^{-iHt/\hbar}\\
+&amp;=e^0\\
+&amp;=I
+\end{aligned}$$</div>
+<p>因此</p>
+<div class="math">$$\boxed{U^\dagger(t)U(t)=I}$$</div>
+<p>这里两个矩阵指数能够直接合并，是因为它们的指数都是同一个 $H$ 的倍数，彼此对易。</p>
+<p>也可以直接在能量本征基下验证。由于 $P_EP_{E'}=\delta_{EE'}P_E$，</p>
+<div class="math">$$\begin{aligned}U^\dagger(t)U(t)&amp;=\sum_E|e^{-iEt/\hbar}|^2P_E\\&amp;=\sum_E P_E=I\end{aligned}$$</div>
+<p>再结合 $U^{-1}=U^\dagger$，就得到 $U(t)^{-1}=U(-t)$。对于这里不随时间变化的 $H$，逆演化可以用相反的相位积累来表示。</p>
+<h3>厄米算符与幺正算符的区别</h3>
+<p>在本节中，哈密顿量 $H$ 是厄米算符，时间演化算符 $U(t)$ 则是幺正算符。它们各自满足什么条件？</p>
+<table>
+<tr><th></th><th>厄米算符</th><th>幺正算符</th></tr>
+<tr><td>英文</td><td>Hermitian operator</td><td>Unitary operator</td></tr>
+<tr><td>定义</td><td>$A^\dagger=A$</td><td>$U^\dagger U=I$</td></tr>
+<tr><td>本征值</td><td>实数</td><td>模长为 1 的复数</td></tr>
+<tr><td>是否一定可逆</td><td>否</td><td>是</td></tr>
+<tr><td>是否保持向量长度</td><td>不一定</td><td>是</td></tr>
+<tr><td>是否保持内积</td><td>不一定</td><td>是</td></tr>
+<tr><td>常见物理意义</td><td>可观测量</td><td>封闭系统演化、量子门</td></tr>
+<tr><td>典型例子</td><td>$H,S_x,S_z$</td><td>$e^{-iHt/\hbar}$</td></tr>
+</table>
+<p>二者之间最重要的联系是</p>
+<div class="math">$$\boxed{
+H^\dagger=H\ \Longrightarrow\ U^\dagger(t)U(t)=I
+}$$</div>
+<p>当然，一个矩阵也可以同时是厄米矩阵和幺正矩阵。</p>
+<p>例如泡利矩阵</p>
+<div class="math">$$X^\dagger=X,\qquad X^\dagger X=I$$</div>
+<p>用 $X$ 描述测量时，可能读到的是 $+1$ 或 $-1$。把 $X$ 当作量子门施加到 $|0\rangle$ 上时，输出的是 $|1\rangle$。这正好对应<a href="#operators/3.9">第三节讨论过的算符作用与实际测量</a>。</p>
+<h3 id="time/9.4-variable">如果哈密顿量随时间变化呢？</h3>
+<p>到现在为止，写出下面这个公式时</p>
+<div class="math">$$U(t)=e^{-iHt/\hbar}$$</div>
+<p>我们都假设 $H$ 不随时间变化。</p>
+<p>假设现在拥有一个随时间变化的外磁场，哈密顿量变成</p>
+<div class="math">$$H(t)$$</div>
+<p>薛定谔方程依然成立</p>
+<div class="math">$$i\hbar\frac{dU}{dt}=H(t)U$$</div>
+<p>这里 $U(0)=I$。对方程取伴随，利用每一时刻的 $H(t)$ 都是厄米算符，得到</p>
+<div class="math">$$\dot U=-\frac{i}{\hbar}H(t)U,\quad \dot U^\dagger=\frac{i}{\hbar}U^\dagger H(t)$$</div>
+<p>所以</p>
+<div class="math">$$\begin{aligned}\frac{d}{dt}(U^\dagger U)&amp;=\dot U^\dagger U+U^\dagger\dot U\\&amp;=\frac{i}{\hbar}U^\dagger H(t)U\\&amp;\quad-\frac{i}{\hbar}U^\dagger H(t)U=0\end{aligned}$$</div>
+<p>既然 $U^\dagger U$ 的导数为零，它就一直等于初值 $I$。所以时间演化依然是幺正的。</p>
+<p>但一般而言</p>
+<div class="math">$$U(t)\neq e^{-iH(t)t/\hbar}$$</div>
+<p>即使不同时刻的哈密顿量彼此对易，也要把整个时间段上的作用累积起来。若对任意 $t_1,t_2$ 都有 $[H(t_1),H(t_2)]=0$，则</p>
+<div class="math">$$U(t)=\exp\left[-\frac{i}{\hbar}\int_0^t H(s)\,ds\right]$$</div>
+<p>例如磁场方向固定、强度均匀地从零增加到末值，令 $H(s)=(s/t)H_f$，其中 $t&gt;0$ 为这段控制的总时长。积分给出 $tH_f/2$，直接拿末值乘时间就会把累积的相位变化算成两倍。</p>
+<p>如果不同时刻的哈密顿量还满足</p>
+<div class="math">$$[H(t_1),H(t_2)]\neq0$$</div>
+<p>那么施加不同控制操作的时间顺序也很重要。</p>
+<p>例如，先施加 $H_1$，持续时间为 $\tau_1$，再施加 $H_2$，持续时间为 $\tau_2$。从右向左读，整个演化为</p>
+<div class="math">$$U=
+e^{-iH_2\tau_2/\hbar}
+e^{-iH_1\tau_1/\hbar}$$</div>
+<p>交换顺序一般会得到不同的演化结果。</p>
+<p>这里已经可以看到量子电路中量子门排列顺序的物理来源。</p>
+<h2 id="time/9.5">9.5 均匀磁场中的自旋进动</h2>
+<p>前面我们把量子态写成能量本征态的叠加，分别求出了每个分量的时间演化。现在回到开头两台分析器之间的那段磁场。</p>
+<p>先把实验条件写在一起。</p>
+<ul><li>粒子具有自旋 $1/2$。</li><li>初始态为 $|+x\rangle$。</li><li>外加均匀磁场沿 $z$ 方向。</li><li>粒子在磁场中停留时间 $t$。</li><li>对相同制备、停留时间相同的三组粒子，分别测量 $S_x,S_y,S_z$。</li></ul>
+<h3>构造系统的哈密顿量</h3>
+<p>只考虑自旋与外磁场的相互作用。根据磁矩的势能公式</p>
+<div class="math">$$H=-\boldsymbol\mu\cdot\mathbf B$$</div>
+<p>磁矩与自旋角动量的关系为</p>
+<div class="math">$$\boldsymbol\mu=\gamma\mathbf S$$</div>
+<p>其中 $\gamma$ 称为旋磁比（Gyromagnetic ratio）。</p>
+<p>由于磁场仅沿 $z$ 方向</p>
+<div class="math">$$\mathbf B=(0,0,B_z)$$</div>
+<p>因此</p>
+<div class="math">$$H=-\gamma B_zS_z$$</div>
+<p>定义</p>
+<div class="math">$$\omega=-\gamma B_z$$</div>
+<p>于是</p>
+<div class="math">$$\boxed{H=\omega S_z}$$</div>
+<p>下面取 $\omega&gt;0$。如果改变磁场方向使 $\omega$ 变号，进动方向也会随之反转。</p>
+<p>由于</p>
+<div class="math">$$S_z=\frac{\hbar}{2}Z$$</div>
+<p>所以</p>
+<div class="math">$$\boxed{
+H=\frac{\hbar\omega}{2}
+\begin{pmatrix}
+1&amp;0\\
+0&amp;-1
+\end{pmatrix}
+}$$</div>
+<h3>求解能量本征值及本征向量</h3>
+<p>注意我们当前采用的是 $S_z$ 的本征基。</p>
+<p>又因为</p>
+<div class="math">$$H=\omega S_z$$</div>
+<p>所以 $H$ 和 $S_z$ 天然拥有共同本征基。</p>
+<p>这恰好对应<a href="#uncertainty/8.3">上一节讨论的共同本征基</a>。这里有</p>
+<div class="math">$$[H,S_z]=0$$</div>
+<p>能量本征值为</p>
+<div class="math">$$E_0=+\frac{\hbar\omega}{2}$$</div>
+<div class="math">$$E_1=-\frac{\hbar\omega}{2}$$</div>
+<p>对应本征态</p>
+<div class="math">$$|E_0\rangle=|0\rangle=|+z\rangle$$</div>
+<div class="math">$$|E_1\rangle=|1\rangle=|-z\rangle$$</div>
+<p>这里的下标 $0,1$ 按计算基编号。由于我们取 $\omega&gt;0$，本例中 $E_0$ 反而是较高的能级。</p>
+<p>两个能级之间的能量间隔为</p>
+<div class="math">$$\boxed{|E_1-E_0|=\hbar\omega}$$</div>
+<figure class="plate spectrum-figure" data-description="取 ω 为正。计算基 |0⟩ 对应能量 +ℏω/2，计算基 |1⟩ 对应能量 −ℏω/2。两者能量间隔为 ℏω，相位变化率分别为 −ω/2 和 +ω/2。">
+<svg viewBox="0 0 410 191" role="img" aria-label="下标按计算基编号。上面的能级对应 |0⟩，它的相位随时间减小。" font-size="17" text-anchor="middle">
+<defs><marker id="levels9Arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#527d77"/></marker></defs>
+<g fill="none" stroke="#527d77" stroke-width="1.7" marker-end="url(#levels9Arrow)"><path d="M36 174V14"/><path d="M124 89V48"/><path d="M124 99V140"/></g>
+<text x="73" y="18">能量</text><text x="322" y="18">相位变化率</text>
+<path d="M36 95H386" stroke="#94b3ac" stroke-dasharray="5 5"/><text x="21" y="100">0</text>
+<path d="M60 43H239" stroke="#126c61" stroke-width="3"/><path d="M60 145H239" stroke="#bc7525" stroke-width="3"/>
+<text x="82" y="66">|0⟩</text><text x="185" y="67">+ℏω/2</text><text x="322" y="49">−ω/2</text>
+<text x="82" y="170">|1⟩</text><text x="185" y="170">−ℏω/2</text><text x="322" y="151">+ω/2</text>
+<rect x="98" y="81" width="52" height="27" fill="#f1f7f6"/><text x="124" y="100">ℏω</text>
+
+</svg>
+<figcaption>图 0.3j　下标按计算基编号。上面的能级对应 |0⟩，它的相位随时间减小。</figcaption>
+</figure>
+<h3>构造时间演化算符</h3>
+<p>根据前面的公式</p>
+<div class="math">$$U(t)=e^{-iHt/\hbar}$$</div>
+<p>由于 $H$ 已经是对角矩阵，可以直接对其对角元取指数</p>
+<div class="math">$$U(t)=
+\begin{pmatrix}
+e^{-iE_0t/\hbar}&amp;0\\
+0&amp;e^{-iE_1t/\hbar}
+\end{pmatrix}$$</div>
+<p>代入能量本征值</p>
+<div class="math">$$\boxed{
+U(t)=
+\begin{pmatrix}
+e^{-i\omega t/2}&amp;0\\
+0&amp;e^{i\omega t/2}
+\end{pmatrix}
+}$$</div>
+<p>现在我们已经得到了这个物理系统对应的时间演化矩阵。</p>
+<h3>计算初始态 $|+x\rangle$ 的时间演化</h3>
+<p>初始态为</p>
+<div class="math">$$|\psi(0)\rangle=|+x\rangle
+=\frac1{\sqrt2}
+\begin{pmatrix}1\\1\end{pmatrix}$$</div>
+<p>经过时间 $t$</p>
+<div class="math">$$\begin{aligned}
+|\psi(t)\rangle
+&amp;=U(t)|\psi(0)\rangle\\
+&amp;=
+\frac1{\sqrt2}
+\begin{pmatrix}
+e^{-i\omega t/2}&amp;0\\
+0&amp;e^{i\omega t/2}
+\end{pmatrix}
+\begin{pmatrix}1\\1\end{pmatrix}\\
+&amp;=\frac1{\sqrt2}
+\begin{pmatrix}
+e^{-i\omega t/2}\\
+e^{i\omega t/2}
+\end{pmatrix}
+\end{aligned}$$</div>
+<p>提取整体相位</p>
+<div class="math">$$|\psi(t)\rangle
+=\frac{e^{-i\omega t/2}}{\sqrt2}
+\begin{pmatrix}
+1\\
+e^{i\omega t}
+\end{pmatrix}$$</div>
+<p>略去整体相位</p>
+<div class="math">$$\boxed{
+|\psi(t)\rangle\sim
+\frac{|0\rangle+e^{i\omega t}|1\rangle}{\sqrt2}
+}$$</div>
+<p>这里特别容易把相对相位的正负号弄反。按照刚才的编号，$E_1-E_0=-\hbar\omega$。把它代入 9.3 中的公式，得到</p>
+<div class="math">$$\Delta\varphi=-\frac{-\hbar\omega}{\hbar}t=+\omega t$$</div>
+<p>初态 $|+x\rangle$ 的两个振幅相位相同，所以经过时间 $t$ 后</p>
+<div class="math">$$\boxed{\varphi=\omega t}$$</div>
+<p>整个过程中</p>
+<ul><li>$|0\rangle$ 分量的振幅模长始终为 $1/\sqrt2$。</li><li>$|1\rangle$ 分量的振幅模长始终为 $1/\sqrt2$。</li><li>两者之间的相对相位持续变化。</li></ul>
+<h2 id="time/9.6">9.6 计算三个方向上的测量概率</h2>
+<p>为避免在每个内积中重复书写整体相位，我们选用下面这个与 $|\psi(t)\rangle$ 等价的代表，记为 $|\chi(t)\rangle$。</p>
+<div class="math">$$|\chi(t)\rangle=
+\frac1{\sqrt2}
+\begin{pmatrix}
+1\\e^{i\omega t}
+\end{pmatrix}$$</div>
+<p>下面三次计算分别对应三组粒子。每组只在离开磁场时测量一次。</p>
+<h3>沿 z 方向测量</h3>
+<p>由于</p>
+<div class="math">$$|+z\rangle=
+\begin{pmatrix}1\\0\end{pmatrix}$$</div>
+<p>所以</p>
+<div class="math">$$P(+z)=|\langle+z|\chi(t)\rangle|^2
+=\frac12$$</div>
+<p>同理</p>
+<div class="math">$$\boxed{
+P(+z)=P(-z)=\frac12
+}$$</div>
+<p>与时间完全无关。</p>
+<p>这也可以从上一节的对易关系理解</p>
+<div class="math">$$[H,S_z]=0$$</div>
+<p>由于 $H$ 与 $S_z$ 有共同本征基，$U(t)$ 也与 $P_{+z}$ 和 $P_{-z}$ 对易。例如</p>
+<div class="math">$$U^\dagger(t)P_{+z}U(t)=P_{+z}U^\dagger(t)U(t)=P_{+z}$$</div>
+<p>因此 $S_z$ 是守恒量。这里的“守恒”对于任意初态都成立，而两个出口恰好各占一半则与我们选取的初态 $|+x\rangle$ 有关。</p>
+<h3>沿 x 方向测量</h3>
+<div class="math">$$|+x\rangle=\frac1{\sqrt2}
+\begin{pmatrix}1\\1\end{pmatrix}$$</div>
+<p>因此</p>
+<div class="math">$$\langle+x|\chi(t)\rangle=
+\frac{1+e^{i\omega t}}2$$</div>
+<p>得到</p>
+<div class="math">$$\boxed{
+P(+x)=\frac{1+\cos\omega t}{2}
+}$$</div>
+<p>以及</p>
+<div class="math">$$P(-x)=\frac{1-\cos\omega t}{2}$$</div>
+<h3>沿 y 方向测量</h3>
+<div class="math">$$|+y\rangle=\frac1{\sqrt2}
+\begin{pmatrix}1\\i\end{pmatrix}$$</div>
+<p>注意，由右矢写出左矢时要取共轭转置，这一步会改变 $i$ 的符号。</p>
+<div class="math">$$\langle+y|=\frac1{\sqrt2}
+\begin{pmatrix}1&amp;-i\end{pmatrix}$$</div>
+<p>因此</p>
+<div class="math">$$\langle+y|\chi(t)\rangle
+=\frac12(1-ie^{i\omega t})$$</div>
+<p>取模平方</p>
+<div class="math">$$\begin{aligned}
+P(+y)
+&amp;=\frac14|1-ie^{i\omega t}|^2\\
+&amp;=\frac14(2+2\sin\omega t)
+\end{aligned}$$</div>
+<p>即</p>
+<div class="math">$$\boxed{
+P(+y)=\frac{1+\sin\omega t}{2}
+}$$</div>
+<p>另一个出口的概率为 $P(-y)=(1-\sin\omega t)/2$。将三个正出口的结果放在一起，</p>
+<div class="math">$$\boxed{
+\begin{aligned}
+P(+x)&amp;=\frac{1+\cos\omega t}{2}\\
+P(+y)&amp;=\frac{1+\sin\omega t}{2}\\
+P(+z)&amp;=\frac12
+\end{aligned}
+}$$</div>
+<h3>一个完整周期内的变化</h3>
+<p>定义振荡周期为</p>
+<div class="math">$$T=\frac{2\pi}{\omega}$$</div>
+<table>
+<tr><th>时间</th><th>相对相位</th><th>量子态（忽略整体相位）</th><th>$P(+x)$</th><th>$P(+y)$</th><th>$P(+z)$</th></tr>
+<tr><td>$0$</td><td>$0$</td><td>$\lvert+x\rangle$</td><td>100%</td><td>50%</td><td>50%</td></tr>
+<tr><td>$T/8$</td><td>$\pi/4$</td><td>$\frac{\lvert0\rangle+e^{i\pi/4}\lvert1\rangle}{\sqrt2}$</td><td>85.4%</td><td>85.4%</td><td>50%</td></tr>
+<tr><td>$T/4$</td><td>$\pi/2$</td><td>$\lvert+y\rangle$</td><td>50%</td><td>100%</td><td>50%</td></tr>
+<tr><td>$T/2$</td><td>$\pi$</td><td>$\lvert-x\rangle$</td><td>0%</td><td>50%</td><td>50%</td></tr>
+<tr><td>$3T/4$</td><td>$3\pi/2$</td><td>$\lvert-y\rangle$</td><td>50%</td><td>0%</td><td>50%</td></tr>
+<tr><td>$T$</td><td>$2\pi$</td><td>$\lvert+x\rangle$</td><td>100%</td><td>50%</td><td>50%</td></tr>
+</table>
+<p>整个过程中，自旋态按照以下顺序周期性变化</p>
+<div class="math">$$\begin{aligned}|+x\rangle &amp;\to |+y\rangle\to |-x\rangle\\&amp;\to |-y\rangle\to |+x\rangle\end{aligned}$$</div>
+<p>现在就可以回答开头的问题了。让粒子在磁场中停留半个周期，即 $t=\pi/\omega$。此时</p>
+<div class="math">$$\frac{|0\rangle+|1\rangle}{\sqrt2}\ \longrightarrow\ \frac{|0\rangle-|1\rangle}{\sqrt2}$$</div>
+<p>这里略去了整体相位。初态是 $|+x\rangle$，末态是 $|-x\rangle$。第二台分析器的方向完全没动，原来一定从 $+x$ 通道出来的粒子，现在却一定从 $-x$ 通道出来。</p>
+<h2 id="time/9.7">9.7 拉莫尔进动的几何意义</h2>
+<blockquote>磁场沿 $z$ 方向，沿 $z$ 测量时两个出口的概率又一直不变。那么，究竟是什么在绕 $z$ 轴旋转？</blockquote>
+<p>我们可以计算三个自旋分量的期望值</p>
+<div class="math">$$\langle S_x\rangle
+=\frac{\hbar}{2}[P(+x)-P(-x)]$$</div>
+<p>代入测量概率</p>
+<div class="math">$$\langle S_x\rangle=\frac{\hbar}{2}\cos\omega t$$</div>
+<p>同理</p>
+<div class="math">$$\langle S_y\rangle=\frac{\hbar}{2}\sin\omega t$$</div>
+<div class="math">$$\langle S_z\rangle=0$$</div>
+<p>将三个分量合并</p>
+<div class="math">$$\boxed{
+\langle\mathbf S\rangle=
+\frac{\hbar}{2}
+\begin{pmatrix}
+\cos\omega t\\
+\sin\omega t\\
+0
+\end{pmatrix}
+}$$</div>
+<p>先看看这个向量的长度。它始终为 $\hbar/2$，而它的 $z$ 分量始终为零。</p>
+<p>它恰好是一个在 $xy$ 平面内，以角速度 $\omega$ 做匀速圆周运动的矢量。</p>
+<p>因此，初始指向 $+x$ 的自旋期望值会绕着 $z$ 轴旋转。这就是<strong>拉莫尔进动（Larmor precession）</strong>。把这个向量除以 $\hbar/2$，就得到一个单位向量，也就是我们在<a href="#qubit">量子比特与布洛赫球</a>中将要讨论的布洛赫矢量。</p>
+<p>图中 $x$ 和 $y$ 表示这个单位向量的两个分量。它们分别等于 $2P(+x)-1$ 和 $2P(+y)-1$。</p>
+<figure class="plate spectrum-figure" data-description="从 |+x⟩ 出发，绕 +z 方向进动。上图从 +z 俯视，单位矢量在 xy 平面转动。下图横轴为停留时间，正出口概率为 (1+cos ωt)/2、(1+sin ωt)/2 和 1/2。在四分之一周期、半周期和四分之三周期分别到达 +y、−x 和 −y。">
+<svg viewBox="0 0 432 444" role="img" aria-label="拖动停留时间，观察上方矢量的两个投影和下方的概率。每一个时刻都对应一组重新制备的粒子。" font-size="17" text-anchor="middle">
+<circle cx="137" cy="106" r="78" fill="white" stroke="#96bab3" stroke-width="2"/>
+<path d="M47 106H227M137 17V196" stroke="#93aca9"/>
+<text x="137" y="14">+y</text><text x="137" y="213">−y</text><text x="29" y="112">−x</text><text x="246" y="112">+x</text>
+<path id="larmor-proj" d="M192 106V51H137" fill="none" stroke="#868b82" stroke-dasharray="4 3"/>
+<g id="larmor-vector" transform="rotate(-45 137 106)" fill="#16434a"><path d="M137 106H206" stroke="#16434a" stroke-width="3"/><path d="M215 106l-13 -6v12Z"/></g>
+<circle cx="137" cy="106" r="4" fill="#16434a"/>
+<text x="342" y="51">从 +z 方向俯视</text>
+<text x="342" y="87" id="larmor-phi">φ = 45°</text>
+<text x="342" y="123" fill="#087267" id="larmor-x">x = 0.707</text>
+<text x="342" y="155" fill="#a45317" id="larmor-y">y = 0.707</text>
+<path d="M43 240h32" stroke="#087267" stroke-width="3"/><text x="110" y="246">P(+x)</text>
+<path d="M169 240h32" stroke="#ae5d1e" stroke-width="3" stroke-dasharray="7 4"/><text x="238" y="246" fill="#a45317">P(+y)</text>
+<path d="M298 240h32" stroke="#426a99" stroke-width="3" stroke-dasharray="3 4"/><text x="367" y="246" fill="#365c89">P(+z)</text>
+<path d="M40 270H400V394M130 270V394M220 270V394M310 270V394" fill="none" stroke="#c5d9d4"/>
+<path d="M40 270V394H400" fill="none" stroke="#73908a"/>
+<text x="18" y="276">1</text><text x="18" y="338">0.5</text><text x="18" y="400">0</text>
+<text x="40" y="421">0</text><text x="130" y="421">T/4</text><text x="220" y="421">T/2</text><text x="310" y="421">3T/4</text><text x="400" y="421">T</text>
+<polyline fill="none" stroke="#087267" stroke-width="3" points="40,270.00 43,270.08 46,270.34 49,270.76 52,271.35 55,272.11 58,273.03 61,274.12 64,275.36 67,276.76 70,278.31 73,280.00 76,281.84 79,283.82 82,285.93 85,288.16 88,290.51 91,292.98 94,295.56 97,298.23 100,301.00 103,303.85 106,306.78 109,309.78 112,312.84 115,315.95 118,319.11 121,322.30 124,325.52 127,328.76 130,332.00 133,335.24 136,338.48 139,341.70 142,344.89 145,348.05 148,351.16 151,354.22 154,357.22 157,360.15 160,363.00 163,365.77 166,368.44 169,371.02 172,373.49 175,375.84 178,378.07 181,380.18 184,382.16 187,384.00 190,385.69 193,387.24 196,388.64 199,389.88 202,390.97 205,391.89 208,392.65 211,393.24 214,393.66 217,393.92 220,394.00 223,393.92 226,393.66 229,393.24 232,392.65 235,391.89 238,390.97 241,389.88 244,388.64 247,387.24 250,385.69 253,384.00 256,382.16 259,380.18 262,378.07 265,375.84 268,373.49 271,371.02 274,368.44 277,365.77 280,363.00 283,360.15 286,357.22 289,354.22 292,351.16 295,348.05 298,344.89 301,341.70 304,338.48 307,335.24 310,332.00 313,328.76 316,325.52 319,322.30 322,319.11 325,315.95 328,312.84 331,309.78 334,306.78 337,303.85 340,301.00 343,298.23 346,295.56 349,292.98 352,290.51 355,288.16 358,285.93 361,283.82 364,281.84 367,280.00 370,278.31 373,276.76 376,275.36 379,274.12 382,273.03 385,272.11 388,271.35 391,270.76 394,270.34 397,270.08 400,270.00"/>
+<polyline fill="none" stroke="#ae5d1e" stroke-width="3" stroke-dasharray="7 4" points="40,332.00 43,328.76 46,325.52 49,322.30 52,319.11 55,315.95 58,312.84 61,309.78 64,306.78 67,303.85 70,301.00 73,298.23 76,295.56 79,292.98 82,290.51 85,288.16 88,285.93 91,283.82 94,281.84 97,280.00 100,278.31 103,276.76 106,275.36 109,274.12 112,273.03 115,272.11 118,271.35 121,270.76 124,270.34 127,270.08 130,270.00 133,270.08 136,270.34 139,270.76 142,271.35 145,272.11 148,273.03 151,274.12 154,275.36 157,276.76 160,278.31 163,280.00 166,281.84 169,283.82 172,285.93 175,288.16 178,290.51 181,292.98 184,295.56 187,298.23 190,301.00 193,303.85 196,306.78 199,309.78 202,312.84 205,315.95 208,319.11 211,322.30 214,325.52 217,328.76 220,332.00 223,335.24 226,338.48 229,341.70 232,344.89 235,348.05 238,351.16 241,354.22 244,357.22 247,360.15 250,363.00 253,365.77 256,368.44 259,371.02 262,373.49 265,375.84 268,378.07 271,380.18 274,382.16 277,384.00 280,385.69 283,387.24 286,388.64 289,389.88 292,390.97 295,391.89 298,392.65 301,393.24 304,393.66 307,393.92 310,394.00 313,393.92 316,393.66 319,393.24 322,392.65 325,391.89 328,390.97 331,389.88 334,388.64 337,387.24 340,385.69 343,384.00 346,382.16 349,380.18 352,378.07 355,375.84 358,373.49 361,371.02 364,368.44 367,365.77 370,363.00 373,360.15 376,357.22 379,354.22 382,351.16 385,348.05 388,344.89 391,341.70 394,338.48 397,335.24 400,332.00"/>
+<path d="M40 332H400" stroke="#426a99" stroke-dasharray="3 4" stroke-width="2.6"/>
+<line id="larmor-cursor" x1="85" x2="85" y1="261" y2="400" stroke="#364a50" stroke-width="1.5"/>
+<circle id="larmor-px" cx="85" cy="288" r="7" fill="#087267" stroke="white"/>
+<circle id="larmor-py" cx="85" cy="288" r="5" fill="#ae5d1e" stroke="white"/>
+<circle id="larmor-pz" cx="85" cy="332" r="4" fill="#426a99" stroke="white"/>
+
+</svg>
+<label for="larmor-time">在磁场中停留的时间 t（0 到 T）</label>
+<input type="range" min="0" max="360" step="1" id="larmor-time" value="45">
+<output class="values" for="larmor-time"></output>
+<figcaption>图 0.3k　拖动停留时间，观察上方矢量的两个投影和下方的概率。每一个时刻都对应一组重新制备的粒子。</figcaption>
+</figure>
+<p>例如，令 $t=T/8$。此时相对相位为 $\pi/4$，两个横向分量的期望值相等。沿 $x$ 或 $y$ 方向测量，得到正结果的概率都是</p>
+<div class="math">$$\frac{1+\cos(\pi/4)}2=\frac{2+\sqrt2}{4}\approx85.4\%$$</div>
+<p>这两个概率为什么可以加起来超过 $100\%$？因为它们属于两种不同的测量。对于同一台分析器，互补的两个结果才需要加起来等于 $1$，例如 $P(+x)+P(-x)=1$。</p>
+<p>这又为我们建立了三个数学描述之间的联系</p>
+<table>
+<tr><th>描述空间</th><th>时间演化的表现</th></tr>
+<tr><td>希尔伯特空间</td><td>两个复数概率振幅分别积累相位</td></tr>
+<tr><td>测量统计</td><td>$x,y$ 方向的概率周期性变化</td></tr>
+<tr><td>布洛赫球</td><td>状态对应的单位矢量绕 $z$ 轴旋转</td></tr>
+</table>
+<p>这三个描述对应的是同一个物理过程。</p>
+<h2 id="time/9.8">9.8 为什么之前出现的半角又回来了？</h2>
+<p>在<a href="#spin-angle">第六节</a>中，测量轴与 $z$ 轴的夹角为 $\theta$，而本征向量的两个分量里出现了 $\cos(\theta/2)$ 和 $\sin(\theta/2)$。</p>
+<p>现在在时间演化算符中，我们再次看到了半角</p>
+<div class="math">$$U(t)=
+\begin{pmatrix}
+e^{-i\omega t/2}&amp;0\\
+0&amp;e^{i\omega t/2}
+\end{pmatrix}$$</div>
+<p>这里用 $\theta$ 表示绕 $z$ 轴转过的角度，即</p>
+<div class="math">$$\theta=\omega t$$</div>
+<p>得到</p>
+<div class="math">$$\boxed{
+U(t)=e^{-i\theta Z/2}
+}$$</div>
+<p>这恰好是量子计算中的 $R_z$ 旋转门。</p>
+<div class="math">$$\boxed{
+R_z(\theta)=
+\begin{pmatrix}
+e^{-i\theta/2}&amp;0\\
+0&amp;e^{i\theta/2}
+\end{pmatrix}
+}$$</div>
+<p>半角的来源在这里非常直观。</p>
+<p>因为</p>
+<div class="math">$$S_z=\frac{\hbar}{2}Z$$</div>
+<p>代入薛定谔方程对应的时间演化算符</p>
+<div class="math">$$\begin{aligned}
+U(t)
+&amp;=e^{-iHt/\hbar}\\
+&amp;=e^{-i\omega S_zt/\hbar}\\
+&amp;=e^{-i\omega tZ/2}
+\end{aligned}$$</div>
+<p>自旋 $1/2$ 带来的系数 $1/2$ 直接进入了指数中。</p>
+<p>而两个振幅之间的相对相位变化为</p>
+<div class="math">$$\frac{\theta}{2}-\left(-\frac{\theta}{2}\right)
+=\theta$$</div>
+<p>所以，态向量的两个分量分别积累半角相位，而对应的布洛赫矢量旋转完整的角度 $\theta$。</p>
+<h3>转过一整圈以后，态向量回到原来了吗？</h3>
+<p>分别代入 $\theta=2\pi$ 和 $\theta=4\pi$，</p>
+<div class="math">$$R_z(2\pi)=-I,\qquad R_z(4\pi)=I$$</div>
+<p>因此经过一个周期，$|\psi(T)\rangle=-|\psi(0)\rangle$。两个态向量相差一个整体负号，描述同一个物理纯态。表中记录的测量概率已经恢复原值。对于这里的哈密顿量，再经过一个周期，态向量本身也回到初值。</p>
+<h2 id="time/9.9">9.9 从薛定谔方程到量子门</h2>
+<p>现在将问题反过来。给定磁场和停留时间，可以计算粒子离开磁场时的状态。如果我们希望实现某个指定的量子门，应该选择怎样的哈密顿量，让它作用多长时间呢？</p>
+<p>我们已经知道</p>
+<div class="math">$$U(t)=e^{-iHt/\hbar}$$</div>
+<p>那么只要能够控制哈密顿量 $H$ 和作用时间 $t$，就可以控制量子态的演化。</p>
+<p>例如</p>
+<table>
+<tr><th>哈密顿量</th><th>时间演化算符</th><th>对应量子门</th></tr>
+<tr><td>$\frac{\hbar\omega}{2}X$</td><td>$e^{-i\omega tX/2}$</td><td>$R_x(\omega t)$</td></tr>
+<tr><td>$\frac{\hbar\omega}{2}Y$</td><td>$e^{-i\omega tY/2}$</td><td>$R_y(\omega t)$</td></tr>
+<tr><td>$\frac{\hbar\omega}{2}Z$</td><td>$e^{-i\omega tZ/2}$</td><td>$R_z(\omega t)$</td></tr>
+</table>
+<h3>如何通过时间演化实现 $X$ 门？</h3>
+<p>假设我们能够实现哈密顿量</p>
+<div class="math">$$H=\frac{\hbar\omega}{2}X$$</div>
+<p>那么</p>
+<div class="math">$$U(t)=e^{-i\omega tX/2}$$</div>
+<p>利用</p>
+<div class="math">$$X^2=I$$</div>
+<p>于是 $X^{2k}=I$，而 $X^{2k+1}=X$。仍然令 $\theta=\omega t$，为简化书写，暂记 $a=\theta/2$。将矩阵指数的泰勒级数按照奇偶次幂分组</p>
+<div class="math">$$\begin{aligned}e^{-iaX}&amp;=\left(1-\frac{a^2}{2!}+\frac{a^4}{4!}-\cdots\right)I\\&amp;\quad-i\left(a-\frac{a^3}{3!}+\frac{a^5}{5!}-\cdots\right)X\end{aligned}$$</div>
+<p>第一行括号中是余弦级数，第二行括号中是正弦级数。代回 $a=\theta/2$，得到</p>
+<div class="math">$$\boxed{
+e^{-i\theta X/2}
+=\cos\frac\theta2 I-i\sin\frac\theta2 X
+}$$</div>
+<p>当控制作用时间满足</p>
+<div class="math">$$t=\frac{\pi}{\omega}$$</div>
+<p>此时</p>
+<div class="math">$$\theta=\omega t=\pi$$</div>
+<p>所以</p>
+<div class="math">$$\begin{aligned}
+U(t)
+&amp;=\cos\frac\pi2 I-i\sin\frac\pi2 X\\
+&amp;=-iX
+\end{aligned}$$</div>
+<p>忽略整体相位 $-i$，就得到了 Pauli-X 门。</p>
+<p>即</p>
+<div class="math">$$U(t)|0\rangle=-i|1\rangle$$</div>
+<div class="math">$$U(t)|1\rangle=-i|0\rangle$$</div>
+<p>对任意叠加态，利用线性性就有</p>
+<div class="math">$$\begin{aligned}&amp;U(\pi/\omega)(\alpha|0\rangle+\beta|1\rangle)\\&amp;\quad=-i(\beta|0\rangle+\alpha|1\rangle)\end{aligned}$$</div>
+<p>这正好回答了节首的问题。两个振幅交换了位置，而且乘上了同一个因子 $-i$。</p>
+<figure class="plate spectrum-figure" data-description="令 H = ℏωX/2。作用时间为 π/ω 时得到绕 x 轴旋转 π 的门。输入 |0⟩ 得到 −i|1⟩，输入 |1⟩ 得到 −i|0⟩。">
+<svg viewBox="0 0 414 178" role="img" aria-label="同一个脉冲作用于两种输入。两个输出都带有因子 −i，任意叠加态的两个振幅因此交换位置。" font-size="17" text-anchor="middle">
+<defs><marker id="pulse9Arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#527d77"/></marker></defs>
+<g fill="none" stroke="#527d77" stroke-width="1.7" marker-end="url(#pulse9Arrow)"><path d="M61 63H136"/><path d="M259 63H337"/><path d="M61 133H136"/><path d="M259 133H337"/></g>
+<text x="199" y="23">作用时间 π/ω</text><text x="34" y="69">|0⟩</text><text x="34" y="139">|1⟩</text><text x="374" y="69">−i|1⟩</text><text x="374" y="139">−i|0⟩</text>
+<rect x="139.5" y="42" width="119" height="43" rx="9" fill="#126c61" stroke="#126c61"/><text x="199" y="69.5" fill="#fff">Rₓ(π)</text>
+<rect x="139.5" y="111" width="119" height="43" rx="9" fill="#126c61" stroke="#126c61"/><text x="199" y="138.5" fill="#fff">Rₓ(π)</text>
+</svg>
+<figcaption>图 0.3l　同一个脉冲作用于两种输入。两个输出都带有因子 −i，任意叠加态的两个振幅因此交换位置。</figcaption>
+</figure>
+<h3>如果作用时间只有一半呢？</h3>
+<p>由刚才的演化公式，初态为 $|0\rangle$ 时，</p>
+<div class="math">$$|\psi(t)\rangle=\cos\frac{\omega t}{2}|0\rangle-i\sin\frac{\omega t}{2}|1\rangle$$</div>
+<p>所以测得 $1$ 的概率为</p>
+<div class="math">$$\boxed{P(1)=\sin^2\frac{\omega t}{2}}$$</div>
+<p>当 $t=\pi/(2\omega)$ 时，输出为 $(|0\rangle-i|1\rangle)/\sqrt2$，也就是 $|-y\rangle$。现在立即沿 $z$ 测量，有一半的概率得到 $1$。如果中途不测量，让同一个哈密顿量再作用同样长的时间，最后则一定得到 $1$。</p>
+<h2 id="time/9.10">9.10 时间演化与量子测量的区别</h2>
+<p>刚才的两个半程演化还可以帮助我们看清楚，为什么在量子电路中，不能随意在两个门之间插入一次测量。</p>
+<h3>幺正时间演化</h3>
+<div class="math">$$|\psi(t)\rangle=U(t)|\psi(0)\rangle$$</div>
+<h3>理想投影测量及状态更新</h3>
+<p>如果测量得到读数 $i$，且 $p_i=\langle\psi|P_i|\psi\rangle&gt;0$，那么</p>
+<div class="math">$$|\psi'\rangle=
+\frac{P_i|\psi\rangle}
+{\sqrt{\langle\psi|P_i|\psi\rangle}}$$</div>
+<p>将两种过程放在一起比较。</p>
+<table>
+<tr><th></th><th>幺正时间演化</th><th>投影测量</th></tr>
+<tr><td>数学描述</td><td>薛定谔方程</td><td>玻恩规则与投影公设</td></tr>
+<tr><td>对应算符</td><td>$U$</td><td>$P_i$</td></tr>
+<tr><td>是否确定</td><td>是</td><td>测量结果通常随机</td></tr>
+<tr><td>是否可逆</td><td>是</td><td>一般不可逆</td></tr>
+<tr><td>是否保持任意两态间的内积</td><td>是</td><td>一般否</td></tr>
+<tr><td>是否产生经典读数</td><td>否</td><td>是</td></tr>
+<tr><td>典型例子</td><td>均匀磁场中的自旋进动</td><td>施特恩–盖拉赫测量</td></tr>
+<tr><td>量子计算中的对应操作</td><td>量子门</td><td>测量与读出</td></tr>
+</table>
+<h3>在两段演化中间测量一次，会发生什么？</h3>
+<p>令 $R=R_x(\pi/2)$。如果中间不测量，由 $R^2=R_x(\pi)=-iX$，有</p>
+<div class="math">$$P(1)=|\langle1|R^2|0\rangle|^2=1$$</div>
+<p>如果在中间测量一次 $Z$，记录结果但不据此调整后续操作，那么中间得到 $0$ 和 $1$ 的概率各为 $1/2$。第二段演化分别给出</p>
+<div class="math">$$\begin{aligned}R|0\rangle&amp;=\tfrac1{\sqrt2}(|0\rangle-i|1\rangle)\\R|1\rangle&amp;=\tfrac1{\sqrt2}(|1\rangle-i|0\rangle)\end{aligned}$$</div>
+<p>从任何一条分支出发，最后得到 $1$ 的条件概率都是 $1/2$。因此</p>
+<div class="math">$$P(1)=\tfrac12\cdot\tfrac12+\tfrac12\cdot\tfrac12=\boxed{\tfrac12}$$</div>
+<figure class="plate spectrum-figure" data-description="两次从 |0⟩ 出发，依次施加两个 Rx(π/2)，最后测量 Z。上路中间不测量，末次结果 1 的概率为 100%。下路中间测量 Z，记录但不反馈，两条分支均施加第二个门，末次结果 1 的概率为 50%。">
+<svg viewBox="0 0 444 248" role="img" aria-label="两次实验的旋转角与门序完全相同。下路多了一次中间测量，记录结果后不做反馈。" font-size="17" text-anchor="middle">
+<defs><marker id="compare9Arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#527d77"/></marker></defs>
+<g fill="none" stroke="#527d77" stroke-width="1.7" marker-end="url(#compare9Arrow)"><path d="M29 63H44"/><path d="M133 63H233"/><path d="M322 63H344"/><path d="M29 169H44"/><path d="M133 169H148"/><path d="M217 169H233"/><path d="M322 169H344"/><path d="M184 190V211"/></g>
+<text x="124" y="25">中间不测量</text><text x="351" y="25">P(1) = 100%</text><text x="124" y="132">中间测量一次</text><text x="351" y="132">P(1) = 50%</text><text x="16" y="69">|0⟩</text><text x="16" y="175">|0⟩</text><text x="184" y="231">记录 0 或 1，不反馈</text>
+<rect x="47" y="43" width="86" height="41" rx="9" fill="#126c61" stroke="#126c61"/><text x="90" y="69.5" fill="#fff">Rₓ(π/2)</text>
+<rect x="236" y="43" width="86" height="41" rx="9" fill="#126c61" stroke="#126c61"/><text x="279" y="69.5" fill="#fff">Rₓ(π/2)</text>
+<rect x="347" y="43" width="80" height="41" rx="9" fill="#e5f0ff" stroke="#8eafd3"/><text x="387" y="69.5" fill="#2e567e">测 Z</text>
+<rect x="47" y="149" width="86" height="41" rx="9" fill="#126c61" stroke="#126c61"/><text x="90" y="175.5" fill="#fff">Rₓ(π/2)</text>
+<rect x="151" y="149" width="66" height="41" rx="9" fill="#fff6e3" stroke="#d8a451"/><text x="184" y="175.5" fill="#805119">测 Z</text>
+<rect x="236" y="149" width="86" height="41" rx="9" fill="#126c61" stroke="#126c61"/><text x="279" y="175.5" fill="#fff">Rₓ(π/2)</text>
+<rect x="347" y="149" width="80" height="41" rx="9" fill="#e5f0ff" stroke="#8eafd3"/><text x="387" y="175.5" fill="#2e567e">测 Z</text>
+</svg>
+<figcaption>图 0.3m　两次实验的旋转角与门序完全相同。下路多了一次中间测量，记录结果后不做反馈。</figcaption>
+</figure>
+<p>这个差别还可以直接从振幅看出来。不做中间测量时，两条路径对最终 $|1\rangle$ 的振幅贡献都是 $-i/2$，所以</p>
+<div class="math">$$\left|-\frac i2-\frac i2\right|^2=1$$</div>
+<p>做了中间测量以后，两条分支已经可以通过记录区分。统计最后的结果时，两个分支的概率相加，</p>
+<div class="math">$$\left|-\frac i2\right|^2+\left|-\frac i2\right|^2=\frac12$$</div>
+<p>同一个幺正算符作用在给定初态上，输出态是确定的。测量这个输出态时，读数仍然可能是随机的。两段演化之间是否保留了相干叠加，会直接影响最终的统计结果。这个例子将在<a href="#pure">下一节</a>讨论纯态和混合态时派上用场。</p>
+<h2 id="time/9.11">9.11 本节知识图谱与核心公式</h2>
+<figure class="plate spectrum-figure" data-description="定常哈密顿量是厄米算符。将它对角化并求解薛定谔方程，各能量分量分别积累相位，得到幺正时间演化算符。能量差引起相对相位变化，干涉使测量概率发生变化。均匀磁场中的自旋进动对应布洛赫矢量的旋转，可用来实现单量子比特旋转门。" data-mermaid="flowchart TD
+    A[&quot;系统的哈密顿量 H&quot;] --> B[&quot;厄米算符&quot;]
+    B --> C[&quot;求解能量本征值与本征态&quot;]
+    C --> D[&quot;谱分解与对角化&quot;]
+    A --> E[&quot;薛定谔方程&quot;]
+    D --> F[&quot;各能量分量独立演化&quot;]
+    E --> F
+    F --> G[&quot;时间演化算符 U(t)&quot;]
+    G --> H[&quot;幺正性与概率守恒&quot;]
+    G --> I[&quot;能量差引起相对相位变化&quot;]
+    I --> J[&quot;量子干涉&quot;]
+    J --> K[&quot;测量概率随时间变化&quot;]
+    I --> L[&quot;自旋进动与布洛赫球旋转&quot;]
+    L --> M[&quot;单量子比特旋转门&quot;]">
+<svg viewBox="0 0 444 602" role="group" aria-label="从哈密顿量出发，沿着左侧看能量分解，沿着右侧看动力学方程。点击节点可以回到对应的讲解。" font-size="17" text-anchor="middle">
+<defs><marker id="map9Arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#527d77"/></marker></defs>
+<g fill="none" stroke="#527d77" stroke-width="1.7" marker-end="url(#map9Arrow)"><path d="M222 46V60H113V71"/><path d="M222 46V60H331V136"/><path d="M113 113V136"/><path d="M113 183V204"/><path d="M113 247V261H222V274"/><path d="M331 183V261H222V274"/><path d="M222 316V337"/><path d="M222 379V393H102V406"/><path d="M222 379V393H316V406"/><path d="M316 453V470H112V485"/><path d="M316 453V470H329V485"/><path d="M112 528V550"/><path d="M329 528V550"/></g>
+
+<a href="#time/9.1" aria-label="系统的哈密顿量 H"><rect x="115" y="4" width="214" height="42" rx="9" fill="#126c61" stroke="#126c61"/><text x="222" y="31" fill="#fff">系统的哈密顿量 H</text></a>
+<a href="#time/9.1" aria-label="厄米算符"><rect x="13" y="74" width="200" height="39" rx="9" fill="#fff" stroke="#86b6ac"/><text x="113" y="99.5" fill="#194e49">厄米算符</text></a>
+<a href="#time/9.2" aria-label="能量本征值与本征态"><rect x="13" y="139" width="200" height="44" rx="9" fill="#fff" stroke="#86b6ac"/><text x="113" y="167" fill="#194e49">能量本征值与本征态</text></a>
+<a href="#time/9.4" aria-label="谱分解与对角化"><rect x="13" y="207" width="200" height="40" rx="9" fill="#fff" stroke="#86b6ac"/><text x="113" y="233" fill="#194e49">谱分解与对角化</text></a>
+<a href="#time/9.1" aria-label="薛定谔方程"><rect x="233.5" y="139" width="195" height="44" rx="9" fill="#e5f0ff" stroke="#8eafd3"/><text x="331" y="167" fill="#2e567e">薛定谔方程</text></a>
+<a href="#time/9.3" aria-label="各能量分量独立演化"><rect x="90" y="277" width="264" height="39" rx="9" fill="#126c61" stroke="#126c61"/><text x="222" y="302.5" fill="#fff">各能量分量独立演化</text></a>
+<a href="#time/9.4" aria-label="时间演化算符 U(t)"><rect x="90" y="340" width="264" height="39" rx="9" fill="#126c61" stroke="#126c61"/><text x="222" y="365.5" fill="#fff">时间演化算符 U(t)</text></a>
+<a href="#time/9.4-unitary" aria-label="幺正性与概率守恒"><rect x="9" y="409" width="186" height="44" rx="9" fill="#e5f0ff" stroke="#8eafd3"/><text x="102" y="437" fill="#2e567e">幺正性与概率守恒</text></a>
+<a href="#time/9.3" aria-label="能量差与相对相位变化"><rect x="197" y="409" width="238" height="44" rx="9" fill="#fff6e3" stroke="#d8a451"/><text x="316" y="437" fill="#805119">能量差与相对相位变化</text></a>
+<a href="#time/9.3" aria-label="量子干涉"><rect x="14.5" y="488" width="195" height="40" rx="9" fill="#fff6e3" stroke="#d8a451"/><text x="112" y="514" fill="#805119">量子干涉</text></a>
+<a href="#time/9.7" aria-label="自旋进动与布洛赫球"><rect x="225.5" y="488" width="207" height="40" rx="9" fill="#fff6e3" stroke="#d8a451"/><text x="329" y="514" fill="#805119">自旋进动与布洛赫球</text></a>
+<a href="#time/9.6" aria-label="测量概率随时间变化"><rect x="14.5" y="553" width="195" height="40" rx="9" fill="#fff" stroke="#86b6ac"/><text x="112" y="579" fill="#194e49">测量概率随时间变化</text></a>
+<a href="#time/9.9" aria-label="单量子比特旋转门"><rect x="225.5" y="553" width="207" height="40" rx="9" fill="#fff" stroke="#86b6ac"/><text x="329" y="579" fill="#194e49">单量子比特旋转门</text></a>
+</svg>
+<figcaption>图 0.3n　从哈密顿量出发，沿着左侧看能量分解，沿着右侧看动力学方程。点击节点可以回到对应的讲解。</figcaption>
+</figure>
+<h3>核心公式汇总</h3>
+<p>下表中涉及固定能量本征基和矩阵指数的演化公式，均假设哈密顿量不随时间变化。</p>
+<table>
+<tr><th>概念</th><th>公式</th></tr>
+<tr><td>哈密顿量的厄米性</td><td>$H^\dagger=H$</td></tr>
+<tr><td>含时薛定谔方程</td><td>$i\hbar\frac{d}{dt}\lvert\psi(t)\rangle=H(t)\lvert\psi(t)\rangle$</td></tr>
+<tr><td>能量本征值方程</td><td>$H\lvert E_i\rangle=E_i\lvert E_i\rangle$</td></tr>
+<tr><td>能量本征态的演化</td><td>$e^{-iE_it/\hbar}\lvert E_i\rangle$</td></tr>
+<tr><td>叠加态的演化</td><td>$\sum_i c_ie^{-iE_it/\hbar}\lvert E_i\rangle$</td></tr>
+<tr><td>相对相位变化</td><td>$\Delta\varphi=-(E_1-E_0)t/\hbar$</td></tr>
+<tr><td>哈密顿量的谱分解</td><td>$H=\sum_E EP_E$</td></tr>
+<tr><td>时间演化算符（定常 $H$）</td><td>$U(t)=e^{-iHt/\hbar}$</td></tr>
+<tr><td>时间演化算符的谱分解</td><td>$U(t)=\sum_E e^{-iEt/\hbar}P_E$</td></tr>
+<tr><td>幺正性</td><td>$U^\dagger U=I$</td></tr>
+<tr><td>均匀磁场中的哈密顿量</td><td>$H=\omega S_z$</td></tr>
+<tr><td>进动角速度（本例取正）</td><td>$\omega=-\gamma B_z$</td></tr>
+<tr><td>$z$ 轴旋转门</td><td>$R_z(\theta)=e^{-i\theta Z/2}$</td></tr>
+<tr><td>绕 $x$ 轴旋转</td><td>$R_x(\theta)=\cos(\theta/2)I-i\sin(\theta/2)X$</td></tr>
+</table>
+<h3>从能量到量子门</h3>
+<p><strong>① 哈密顿量决定系统如何演化</strong></p>
+<p>给定初始态和不显含时间的哈密顿量，就能够计算任意时刻的量子态</p>
+<div class="math">$$\boxed{
+|\psi(t)\rangle=e^{-iHt/\hbar}|\psi(0)\rangle
+}$$</div>
+<p><strong>② 选择能量本征基可以简化演化的计算</strong></p>
+<p>在能量本征基中，每个分量独立地积累相位</p>
+<div class="math">$$c_i(t)=c_i(0)e^{-iE_it/\hbar}$$</div>
+<p>这也是前面学习本征向量、谱分解与基底变换的重要应用。</p>
+<p><strong>③ 能量差引起相对相位变化，干涉使它可以被测量</strong></p>
+<div class="math">$$\boxed{
+\Delta E
+\longrightarrow
+\Delta\varphi
+\longrightarrow
+\text{测量概率变化}
+}$$</div>
+<p>在本节的例子中，观察 $z$ 方向的两个出口，看不到相对相位的变化。换成 $x$ 和 $y$ 方向的分析器，就能看到概率随时间振荡。</p>
+<p><strong>④ 量子门可以通过控制时间演化来实现</strong></p>
+<div class="math">$$\boxed{
+\text{控制 }H\text{ 和 }t
+\longrightarrow U(t)
+\longrightarrow\text{量子门}
+}$$</div>
+<p>回到最初的实验。保持磁场沿 $z$ 方向，选择适当的停留时间，就可以让 $|+x\rangle$ 演化为 $|-x\rangle$。把有效哈密顿量换成与 $X$ 成正比的形式，同样的半周演化就能让 $|0\rangle$ 变成 $|1\rangle$，只差一个整体相位。我们在电路图上写下的旋转轴和旋转角，在这个模型里，正好对应实验中控制的相互作用方向和累积的转角。</p>
+</template>
