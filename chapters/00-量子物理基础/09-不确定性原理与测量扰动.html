@@ -1,0 +1,457 @@
+<template id="uncertainty"><h1>不确定性原理与测量扰动</h1>
+<div class="abstract"><strong>摘要</strong><p>从同样制备、分别测量的两组粒子出发，用标准差描述量子态中可观测量的不确定度。通过中心化算符和柯西–施瓦茨不等式推导 Robertson 不确定性关系。比较不同自旋分量和不同初态，说明对易子非零时乘积下界仍可能为零，再利用方差之和说明两个分量为何不能同时确定。对照分组测量与连续测量，区分制备态本身的不确定性和测量扰动。</p></div>
+<p>假设我告诉你，已经把每一个粒子都制备成了 $|+z\rangle$。你知道它的态向量，也知道每台仪器的测量方向。</p>
+<blockquote>现在一组粒子只测 $S_x$，另一组只测 $S_y$。没有一台仪器能干扰另一台，为什么两组读数还是各有一半为正、一半为负呢？</blockquote>
+<p><a href="#uncertainty/9.2">不确定性关系是怎样推导出来的？</a></p>
+<p><a href="#uncertainty/9.4">两个自旋分量的标准差随角度怎样变化？</a></p>
+<p><a href="#uncertainty/9.5">如何从实验上区分测量扰动和不确定性？</a></p>
+<p><a href="#uncertainty/9.6">对易关系与不确定性知识图谱</a></p>
+<h2 id="uncertainty/9.1" data-previous="uncertainty/8.5">9.1 不确定性原理（Uncertainty principle）</h2>
+<p>你在大学物理中可能已经见过海森堡不确定性关系</p>
+<div class="math">$$\Delta x\Delta p\geq\frac{\hbar}{2}$$</div>
+<p>在通常的位置、动量问题中，由 $[x,p]=i\hbar I$ 就能得到这个下界。自旋问题稍有不同，$[S_z,S_x]=i\hbar S_y$，右边还包含一个自旋算符。我们先在有限维空间中讨论更一般的关系。</p>
+<p>对于任意两个可观测量 $A,B$，罗伯逊（Robertson）不确定性关系为</p>
+<div class="math">$$\boxed{
+\Delta A\Delta B
+\geq\frac12|\langle[A,B]\rangle|
+}$$</div>
+<p>这个公式将统计学中的标准差和线性代数中的对易子联系在了一起。</p>
+<p>我们先逐个理解公式中的符号。</p>
+<h3>什么是不确定度 $\Delta A$？</h3>
+<p>我们在<a href="#measure">投影测量一节</a>已经用标准差描述了自旋读数的分散程度。这里的<strong>不确定度</strong>就是每次都重新制备同一个量子态、测量一次所得到的读数分布的标准差（Standard deviation）。计算 $\Delta A$ 和 $\Delta B$ 时，可以把相同制备的粒子分成两组，分别测量 $A$ 和 $B$。</p>
+<p>假设可观测量 $A$ 的谱分解为</p>
+<div class="math">$$A=\sum_i a_iP_i$$</div>
+<p>这里 $i$ 遍历各个不同的读数，$P_i$ 投影到相应的整个本征子空间。设归一化的量子态为 $|\psi\rangle$。</p>
+<p>那么各个结果的概率为</p>
+<div class="math">$$p_i=\langle\psi|P_i|\psi\rangle$$</div>
+<p>测量期望值为</p>
+<div class="math">$$\langle A\rangle=\sum_i p_ia_i$$</div>
+<p>根据谱分解</p>
+<div class="math">$$\boxed{\langle A\rangle=\langle\psi|A|\psi\rangle}$$</div>
+<p>根据概率论，方差为</p>
+<div class="math">$$(\Delta A)^2=
+\sum_i p_i(a_i-\langle A\rangle)^2$$</div>
+<p>将其展开</p>
+<div class="math">$$(\Delta A)^2
+=\sum_i p_ia_i^2-\langle A\rangle^2$$</div>
+<p>利用</p>
+<div class="math">$$A^2=\sum_i a_i^2P_i$$</div>
+<p>得到</p>
+<div class="math">$$\boxed{
+(\Delta A)^2=\langle A^2\rangle-\langle A\rangle^2
+}$$</div>
+<p>因此</p>
+<div class="math">$$\boxed{
+\Delta A=\sqrt{\langle A^2\rangle-\langle A\rangle^2}
+}$$</div>
+<p>这个公式与经典概率论中的标准差公式完全一致。</p>
+<h3>手算例子　$|+z\rangle$ 状态下的自旋不确定度</h3>
+<p>假设我们已经制备了大量处于</p>
+<div class="math">$$|\psi\rangle=|+z\rangle$$</div>
+<p>的粒子。</p>
+<p><strong>沿 $z$ 方向测量</strong></p>
+<p>由于</p>
+<div class="math">$$P(+z)=1,\qquad P(-z)=0$$</div>
+<p>所以</p>
+<div class="math">$$\langle S_z\rangle=\frac{\hbar}{2}$$</div>
+<p>另一方面</p>
+<div class="math">$$S_z^2=\frac{\hbar^2}{4}I$$</div>
+<p>因此</p>
+<div class="math">$$\langle S_z^2\rangle=\frac{\hbar^2}{4}$$</div>
+<p>标准差为</p>
+<div class="math">$$\begin{aligned}
+\Delta S_z
+&amp;=\sqrt{\langle S_z^2\rangle-\langle S_z\rangle^2}\\
+&amp;=\sqrt{\frac{\hbar^2}{4}-\frac{\hbar^2}{4}}\\
+&amp;=0
+\end{aligned}$$</div>
+<p>即</p>
+<div class="math">$$\boxed{\Delta S_z=0}$$</div>
+<p>这表示所有测量结果都一样，没有统计波动。</p>
+<p><strong>沿 $x$ 方向测量</strong></p>
+<p>由于</p>
+<div class="math">$$P(+x)=P(-x)=\frac12$$</div>
+<p>所以</p>
+<div class="math">$$\langle S_x\rangle
+=\frac12\frac{\hbar}{2}
++\frac12\left(-\frac{\hbar}{2}\right)=0$$</div>
+<p>同样有</p>
+<div class="math">$$S_x^2=\frac{\hbar^2}{4}I$$</div>
+<p>因此</p>
+<div class="math">$$\begin{aligned}
+\Delta S_x
+&amp;=\sqrt{\langle S_x^2\rangle-\langle S_x\rangle^2}\\
+&amp;=\sqrt{\frac{\hbar^2}{4}-0}\\
+&amp;=\frac{\hbar}{2}
+\end{aligned}$$</div>
+<p>即</p>
+<div class="math">$$\boxed{\Delta S_x=\frac{\hbar}{2}}$$</div>
+<p>同理</p>
+<div class="math">$$\Delta S_y=\frac{\hbar}{2}$$</div>
+<p>汇总如下</p>
+<table>
+<tr><th>自旋分量</th><th>正结果概率</th><th>负结果概率</th><th>期望值</th><th>标准差</th></tr>
+<tr><td>$S_z$</td><td>100%</td><td>0%</td><td>$\hbar/2$</td><td>$0$</td></tr>
+<tr><td>$S_x$</td><td>50%</td><td>50%</td><td>$0$</td><td>$\hbar/2$</td></tr>
+<tr><td>$S_y$</td><td>50%</td><td>50%</td><td>$0$</td><td>$\hbar/2$</td></tr>
+</table>
+<p>对于自旋 $1/2$，任一方向都有 $(\Delta S_{\mathbf n})^2=\hbar^2/4-\langle S_{\mathbf n}\rangle^2$。因此 $\hbar/2$ 已经是标准差的最大值。这里还有一点值得注意，$\langle S_x\rangle=0$，可一次测量却绝不会读到零。</p>
+<h2 id="uncertainty/9.2" data-previous="uncertainty/8.6">9.2 不确定性原理是如何推导出来的？</h2>
+<blockquote>对易子 $AB-BA$ 描述的是运算顺序。它怎么会出现在两个标准差的乘积里？</blockquote>
+<p>在讨论<a href="#spin-angle/6.7">两组基向量的内积</a>时，我们已经用过一次柯西–施瓦茨不等式。现在再用一次，这一次先设法把两个标准差写成两个向量的长度。</p>
+<h3>构造中心化算符</h3>
+<p>定义</p>
+<div class="math">$$\widetilde A=A-\langle A\rangle I$$</div>
+<div class="math">$$\widetilde B=B-\langle B\rangle I$$</div>
+<p>这里减去期望值，类似于概率论中的随机变量中心化</p>
+<div class="math">$$X-\mathbb E[X]$$</div>
+<p>构造两个向量</p>
+<div class="math">$$|u\rangle=\widetilde A|\psi\rangle$$</div>
+<div class="math">$$|v\rangle=\widetilde B|\psi\rangle$$</div>
+<p>由于 $A,B$ 是厄米算符，</p>
+<div class="math">$$\begin{aligned}
+\langle u|u\rangle
+&amp;=\langle\psi|\widetilde A^2|\psi\rangle\\
+&amp;=\langle A^2\rangle-\langle A\rangle^2\\
+&amp;=(\Delta A)^2
+\end{aligned}$$</div>
+<p>同理</p>
+<div class="math">$$\langle v|v\rangle=(\Delta B)^2$$</div>
+<p>因此</p>
+<div class="math">$$\boxed{
+\|u\|=\Delta A,\qquad
+\|v\|=\Delta B
+}$$</div>
+<p>这样一来，标准差就有了一个直接的几何解释。</p>
+<p><strong>物理量的标准差可以表示为希尔伯特空间中某个向量的长度。</strong></p>
+<p>特别地，当 $\Delta A=0$ 时，</p>
+<div class="math">$$(A-\langle A\rangle I)|\psi\rangle=0$$</div>
+<p>也就是</p>
+<div class="math">$$A|\psi\rangle=\langle A\rangle|\psi\rangle$$</div>
+<p>反过来，如果 $|\psi\rangle$ 是 $A$ 的本征态，那么 $\langle A\rangle$ 恰好就是对应的本征值，所以 $|u\rangle=0$。两方面合起来就有</p>
+<div class="math">$$\boxed{
+\Delta A=0
+\iff
+|\psi\rangle\text{ 是 }A\text{ 的本征态}
+}$$</div>
+<p>这将统计学中的确定性和线性代数中的本征态严格联系了起来。</p>
+<h3>使用柯西–施瓦茨不等式</h3>
+<p>对于任意两个向量</p>
+<div class="math">$$\|u\|\|v\|\geq|\langle u|v\rangle|$$</div>
+<p>代入前面的结果</p>
+<div class="math">$$\Delta A\Delta B\geq|\langle u|v\rangle|$$</div>
+<p>由于复数的模必然大于等于其虚部的绝对值</p>
+<div class="math">$$|z|\geq|\operatorname{Im}z|$$</div>
+<p>所以</p>
+<div class="math">$$\Delta A\Delta B
+\geq|\operatorname{Im}\langle u|v\rangle|$$</div>
+<p>为什么要特意取虚部呢？因为取虚部时需要把一个复数和它的共轭相减。对于内积，取复共轭恰好会交换两个向量的位置。</p>
+<p>利用</p>
+<div class="math">$$\operatorname{Im}z=\frac{z-z^*}{2i}$$</div>
+<p>得到</p>
+<div class="math">$$\operatorname{Im}\langle u|v\rangle
+=
+\frac{\langle u|v\rangle-\langle v|u\rangle}{2i}$$</div>
+<p>分别代入两个向量的定义，注意 $\widetilde A$ 和 $\widetilde B$ 仍然是厄米算符。</p>
+<div class="math">$$\begin{aligned}\langle u|v\rangle&amp;=\langle\psi|\widetilde A\widetilde B|\psi\rangle\\\langle v|u\rangle&amp;=\langle\psi|\widetilde B\widetilde A|\psi\rangle\end{aligned}$$</div>
+<p>两式相减，恰好出现了对易子</p>
+<div class="math">$$\operatorname{Im}\langle u|v\rangle=\frac{1}{2i}\langle[\widetilde A,\widetilde B]\rangle$$</div>
+<p>由于恒等算符与任意算符对易</p>
+<div class="math">$$[\widetilde A,\widetilde B]=[A,B]$$</div>
+<p>所以</p>
+<div class="math">$$\operatorname{Im}\langle u|v\rangle
+=\frac1{2i}\langle[A,B]\rangle$$</div>
+<p>最终得到</p>
+<div class="math">$$\boxed{
+\Delta A\Delta B
+\geq\frac12|\langle[A,B]\rangle|
+}$$</div>
+<p>这就是 Robertson 不确定性关系。这里我们对上面的虚部等式两边取了绝对值，因子 $1/(2i)$ 的模恰好是 $1/2$。</p>
+<p>整个推导过程中，我们只使用了</p>
+<ol><li>厄米算符的性质。</li><li>标准差的定义。</li><li>柯西–施瓦茨不等式。</li><li>复数的基本性质。</li></ol>
+<p>没有假设测量仪器存在任何误差，也没有引入连续测量造成的扰动。</p>
+<h2 id="uncertainty/9.3" data-previous="uncertainty/8.7">9.3 同一个量子态，为什么会有两个不同的不确定性下界？</h2>
+<p>我们保持初态 $|+z\rangle$ 不变，先考察 $S_x,S_y$，然后将其中的 $S_y$ 换成 $S_z$。两对自旋分量都不对易。</p>
+<h3>算例一　$S_x$ 与 $S_y$</h3>
+<p>假设初始态为</p>
+<div class="math">$$|\psi\rangle=|+z\rangle$$</div>
+<p>我们刚才已经计算得到</p>
+<div class="math">$$\Delta S_x=\frac{\hbar}{2}$$</div>
+<div class="math">$$\Delta S_y=\frac{\hbar}{2}$$</div>
+<p>所以不确定性关系左侧为</p>
+<div class="math">$$\Delta S_x\Delta S_y
+=\frac{\hbar^2}{4}$$</div>
+<p>再计算右侧。</p>
+<p>因为</p>
+<div class="math">$$[S_x,S_y]=i\hbar S_z$$</div>
+<p>所以</p>
+<div class="math">$$\begin{aligned}
+\frac12|\langle[S_x,S_y]\rangle|
+&amp;=\frac12|i\hbar\langle S_z\rangle|\\
+&amp;=\frac{\hbar}{2}|\langle S_z\rangle|\\
+&amp;=\frac{\hbar}{2}\frac{\hbar}{2}\\
+&amp;=\frac{\hbar^2}{4}
+\end{aligned}$$</div>
+<p>于是</p>
+<div class="math">$$\boxed{
+\Delta S_x\Delta S_y
+=\frac{\hbar^2}{4}
+}$$</div>
+<p>恰好达到 Robertson 不确定性关系的下界。</p>
+<h3>算例二　$S_z$ 与 $S_x$</h3>
+<p>仍然取初始态</p>
+<div class="math">$$|\psi\rangle=|+z\rangle$$</div>
+<p>左侧</p>
+<div class="math">$$\Delta S_z=0$$</div>
+<div class="math">$$\Delta S_x=\frac{\hbar}{2}$$</div>
+<p>所以</p>
+<div class="math">$$\Delta S_z\Delta S_x=0$$</div>
+<p>但是我们明明知道</p>
+<div class="math">$$[S_z,S_x]=i\hbar S_y\neq0$$</div>
+<blockquote>为什么不确定度的乘积还可以等于零？</blockquote>
+<p>关键在于公式右侧为</p>
+<div class="math">$$\frac12|\langle[S_z,S_x]\rangle|$$</div>
+<p>这里计算的是对易子的<strong>期望值</strong>。</p>
+<p>由于</p>
+<div class="math">$$\langle+z|S_y|+z\rangle=0$$</div>
+<p>所以</p>
+<div class="math">$$\frac12|\langle[S_z,S_x]\rangle|
+=\frac{\hbar}{2}|\langle S_y\rangle|
+=0$$</div>
+<p>因此不确定性关系变成</p>
+<div class="math">$$\boxed{0\geq0}$$</div>
+<p>完全成立。</p>
+<h3>对易子非零与对易子的期望值非零</h3>
+<p>这两个概念务必区分。</p>
+<div class="math">$$[A,B]\neq0$$</div>
+<p>描述的是两个算符之间的代数关系，与当前量子态无关。</p>
+<p>而</p>
+<div class="math">$$\langle\psi|[A,B]|\psi\rangle$$</div>
+<p>是针对特定量子态计算得到的一个数值。</p>
+<p>例如</p>
+<div class="math">$$Y=\begin{pmatrix}0&amp;-i\\i&amp;0\end{pmatrix}
+\neq0$$</div>
+<p>但是</p>
+<div class="math">$$\begin{pmatrix}1&amp;0\end{pmatrix}
+\begin{pmatrix}0&amp;-i\\i&amp;0\end{pmatrix}
+\begin{pmatrix}1\\0\end{pmatrix}
+=0$$</div>
+<p>仔细看这个乘法。$Y|+z\rangle=i|-z\rangle$，得到的是一个非零向量。但这个向量与 $|+z\rangle$ 正交，因此左乘 $\langle+z|$ 后得到零。</p>
+<p>如果保持 $S_z,S_x$ 不变，改为制备 $|+y\rangle$，那么 $\langle S_y\rangle=\hbar/2$，而 $\Delta S_x=\Delta S_z=\hbar/2$。同一个对易子，现在给出了非零的下界。</p>
+<table>
+<tr><th>初始态</th><th>考察物理量</th><th>对易子是否为零</th><th>不确定度乘积</th><th>Robertson 下界</th></tr>
+<tr><td>$\lvert+z\rangle$</td><td>$S_x,S_y$</td><td>否</td><td>$\hbar^2/4$</td><td>$\hbar^2/4$</td></tr>
+<tr><td>$\lvert+z\rangle$</td><td>$S_z,S_x$</td><td>否</td><td>$0$</td><td>$0$</td></tr>
+<tr><td>$\lvert+y\rangle$</td><td>$S_z,S_x$</td><td>否</td><td>$\hbar^2/4$</td><td>$\hbar^2/4$</td></tr>
+</table>
+<p>因此，不能简单地认为只要两个算符不对易，就一定有</p>
+<div class="math">$$\Delta A\Delta B&gt;0$$</div>
+<p>更不能将 Robertson 下界为零理解成两个物理量可以同时确定。</p>
+<h2 id="uncertainty/9.4" data-previous="uncertainty/8.8">9.4 两个自旋分量的方差之和</h2>
+<p>我们刚才得到了 $0\geq0$。这个不等式完全正确，但它并没有告诉我们，当 $\Delta S_z=0$ 时，$\Delta S_x$ 究竟有多大。</p>
+<blockquote>如果把两个方差加起来，能不能直接看出它们不能同时为零？</blockquote>
+<p>考虑我们之前推导过的任意方向的自旋态</p>
+<div class="math">$$|\psi\rangle=
+\cos\frac\theta2|+z\rangle+
+\sin\frac\theta2|-z\rangle$$</div>
+<p>这里暂时只考虑 $xz$ 平面内的方向。注意与<a href="#spin-angle">第六节</a>的区别。这里保持两台测量装置的方向不变，改变的是初态的制备方向，$\theta$ 表示它与 $+z$ 方向的夹角。</p>
+<p>根据之前的推导</p>
+<div class="math">$$\langle S_z\rangle=\frac{\hbar}{2}\cos\theta$$</div>
+<p>而 $S_x$ 的矩阵会交换两个分量，再乘 $\hbar/2$，所以</p>
+<div class="math">$$\begin{aligned}\langle S_x\rangle&amp;=\frac{\hbar}{2}\left(2\cos\frac\theta2\sin\frac\theta2\right)\\&amp;=\frac{\hbar}{2}\sin\theta\end{aligned}$$</div>
+<p>由于</p>
+<div class="math">$$S_x^2=S_z^2=\frac{\hbar^2}{4}I$$</div>
+<p>我们可以计算</p>
+<div class="math">$$\begin{aligned}
+(\Delta S_z)^2
+&amp;=\frac{\hbar^2}{4}
+-\frac{\hbar^2}{4}\cos^2\theta\\
+&amp;=\frac{\hbar^2}{4}\sin^2\theta
+\end{aligned}$$</div>
+<p>以及</p>
+<div class="math">$$(\Delta S_x)^2
+=\frac{\hbar^2}{4}\cos^2\theta$$</div>
+<p>因此</p>
+<div class="math">$$\boxed{
+\Delta S_z=\frac{\hbar}{2}|\sin\theta|
+}$$</div>
+<div class="math">$$\boxed{
+\Delta S_x=\frac{\hbar}{2}|\cos\theta|
+}$$</div>
+<p>为了方便观察，我们用 $\hbar/2$ 作为单位。</p>
+<table>
+<tr><th>初始态方向 $\theta$</th><th>$\Delta S_z/(\hbar/2)$</th><th>$\Delta S_x/(\hbar/2)$</th></tr>
+<tr><td>$0^\circ$</td><td>0</td><td>1</td></tr>
+<tr><td>$15^\circ$</td><td>0.259</td><td>0.966</td></tr>
+<tr><td>$30^\circ$</td><td>0.500</td><td>0.866</td></tr>
+<tr><td>$45^\circ$</td><td>0.707</td><td>0.707</td></tr>
+<tr><td>$60^\circ$</td><td>0.866</td><td>0.500</td></tr>
+<tr><td>$75^\circ$</td><td>0.966</td><td>0.259</td></tr>
+<tr><td>$90^\circ$</td><td>1</td><td>0</td></tr>
+</table>
+<figure class="plate spectrum-figure" data-description="初态方向在 xz 平面内由 +z 逐渐转向 +x。以 ℏ/2 为单位，ΔSz 等于 sin θ，ΔSx 等于 cos θ，二者在 45° 时相等。两者的平方和恒为 1，乘积为 sin θ cos θ。">
+<svg viewBox="0 0 432 278" role="img" aria-label="自旋标准差随初态方向的变化" font-size="16" text-anchor="middle">
+<path d="M52 25h38" stroke="#087267" stroke-width="4"/><text x="135" y="31">ΔSz</text>
+<path d="M215 25h38" stroke="#b36124" stroke-width="4" stroke-dasharray="7 4"/><text x="295" y="31" fill="#984e18">ΔSx</text>
+<path d="M40 65H400M40 150H400M220 65V235M400 65V235" fill="none" stroke="#c5d9d4"/>
+<path d="M40 65V235H400" stroke="#567f79" stroke-width="1.5" fill="none"/>
+<text x="18" y="70">1</text><text x="18" y="155">0.5</text><text x="18" y="240">0</text><text x="40" y="260">0°</text><text x="100" y="260">15°</text><text x="160" y="260">30°</text><text x="220" y="260">45°</text><text x="280" y="260">60°</text><text x="340" y="260">75°</text><text x="400" y="260">90°</text>
+<polyline points="40,235.00 44,232.03 48,229.07 52,226.10 56,223.14 60,220.18 64,217.23 68,214.28 72,211.34 76,208.41 80,205.48 84,202.56 88,199.66 92,196.76 96,193.87 100,191.00 104,188.14 108,185.30 112,182.47 116,179.65 120,176.86 124,174.08 128,171.32 132,168.58 136,165.85 140,163.15 144,160.48 148,157.82 152,155.19 156,152.58 160,150.00 164,147.44 168,144.91 172,142.41 176,139.94 180,137.49 184,135.08 188,132.69 192,130.34 196,128.02 200,125.73 204,123.47 208,121.25 212,119.06 216,116.91 220,114.79 224,112.71 228,110.67 232,108.67 236,106.70 240,104.77 244,102.89 248,101.04 252,99.23 256,97.47 260,95.74 264,94.06 268,92.43 272,90.83 276,89.28 280,87.78 284,86.31 288,84.90 292,83.53 296,82.21 300,80.93 304,79.70 308,78.51 312,77.38 316,76.29 320,75.25 324,74.26 328,73.32 332,72.43 336,71.59 340,70.79 344,70.05 348,69.36 352,68.71 356,68.12 360,67.58 364,67.09 368,66.65 372,66.27 376,65.93 380,65.65 384,65.41 388,65.23 392,65.10 396,65.03 400,65.00" stroke="#087267" stroke-width="3.5" fill="none"/>
+<polyline points="40,65.00 44,65.03 48,65.10 52,65.23 56,65.41 60,65.65 64,65.93 68,66.27 72,66.65 76,67.09 80,67.58 84,68.12 88,68.71 92,69.36 96,70.05 100,70.79 104,71.59 108,72.43 112,73.32 116,74.26 120,75.25 124,76.29 128,77.38 132,78.51 136,79.70 140,80.93 144,82.21 148,83.53 152,84.90 156,86.31 160,87.78 164,89.28 168,90.83 172,92.43 176,94.06 180,95.74 184,97.47 188,99.23 192,101.04 196,102.89 200,104.77 204,106.70 208,108.67 212,110.67 216,112.71 220,114.79 224,116.91 228,119.06 232,121.25 236,123.47 240,125.73 244,128.02 248,130.34 252,132.69 256,135.08 260,137.49 264,139.94 268,142.41 272,144.91 276,147.44 280,150.00 284,152.58 288,155.19 292,157.82 296,160.48 300,163.15 304,165.85 308,168.58 312,171.32 316,174.08 320,176.86 324,179.65 328,182.47 332,185.30 336,188.14 340,191.00 344,193.87 348,196.76 352,199.66 356,202.56 360,205.48 364,208.41 368,211.34 372,214.28 376,217.23 380,220.18 384,223.14 388,226.10 392,229.07 396,232.03 400,235.00" stroke="#b36124" stroke-dasharray="8 4" stroke-width="3.5" fill="none"/>
+<line id="spread-guide" x1="160" x2="160" y1="57" y2="235" stroke="#334b53" stroke-dasharray="3 3"/>
+<circle id="spread-z" cx="160" cy="150" r="7" stroke="white" stroke-width="2" fill="#087267"/>
+<circle id="spread-x" cx="160" cy="87.78" r="4.5" stroke="white" stroke-width="1.5" fill="#b36124"/>
+</svg>
+<label for="spread-angle">初态与 +z 方向的夹角 θ</label>
+<input type="range" id="spread-angle" min="0" max="90" step="1" value="30">
+<output class="values" for="spread-angle"></output>
+<figcaption>图 0.11　固定测量轴，改变初态方向。纵轴以 ℏ/2 为单位。两条曲线在 45° 相交，两个标准差不会同时为零。</figcaption>
+</figure>
+<p>当 $\theta=45^\circ$ 时，两者都是 $\hbar/(2\sqrt2)$。当 $\theta$ 从 $0^\circ$ 增大到 $90^\circ$ 时，一个标准差增大，另一个减小。把两个标准差的平方相加</p>
+<div class="math">$$\begin{aligned}&amp;(\Delta S_x)^2+(\Delta S_z)^2\\&amp;\quad=\frac{\hbar^2}{4}(\cos^2\theta+\sin^2\theta)\end{aligned}$$</div>
+<p>即</p>
+<div class="math">$$\boxed{
+(\Delta S_x)^2+(\Delta S_z)^2
+=\frac{\hbar^2}{4}
+}$$</div>
+<h3>如果初态不在 $xz$ 平面内呢？</h3>
+<p>引入两个无量纲的实数 $x=\langle X\rangle$ 和 $z=\langle Z\rangle$。我们希望知道 $x^2+z^2$ 最大能取到多少。</p>
+<p>这里正好可以用到前面算出的反对易关系。令 $C=xX+zZ$，则</p>
+<div class="math">$$\begin{aligned}C^2&amp;=x^2X^2+z^2Z^2+xz(XZ+ZX)\\&amp;=(x^2+z^2)I\end{aligned}$$</div>
+<p>另一方面，$\langle C\rangle=x\langle X\rangle+z\langle Z\rangle=x^2+z^2$。记 $q=x^2+z^2$，根据方差非负，</p>
+<div class="math">$$0\leq(\Delta C)^2=q-q^2$$</div>
+<p>因此 $0\leq q\leq1$。代入两个自旋分量的方差，得到</p>
+<div class="math">$$\begin{aligned}&amp;(\Delta S_x)^2+(\Delta S_z)^2\\&amp;\quad=\frac{\hbar^2}{4}(2-x^2-z^2)\\&amp;\quad=\frac{\hbar^2}{4}(2-q)\end{aligned}$$</div>
+<p>所以，对任意单量子比特状态都有</p>
+<div class="math">$$\boxed{
+(\Delta S_x)^2+(\Delta S_z)^2
+\geq\frac{\hbar^2}{4}
+}$$</div>
+<p>这个推导只用到了期望值的线性性和方差非负，所以对后面将要讨论的<a href="#pure">混合态</a>也成立。举例来说，处于 $|+y\rangle$ 时，$x=z=0$，两个方差之和为 $\hbar^2/2$，严格大于下界。</p>
+<p>回到图中的初态。它的两个振幅都是实数，因而 $\langle S_y\rangle=0$，Robertson 乘积下界在整条曲线上都等于零。可是在 $45^\circ$ 处，两个标准差的乘积却是 $\hbar^2/8$。这正好说明了下界和实际乘积的区别。</p>
+<p>它直接告诉我们</p>
+<ul><li>当 $S_z$ 完全确定时，$S_x$ 的不确定度达到最大。</li><li>当 $S_x$ 完全确定时，$S_z$ 的不确定度达到最大。</li><li>两者可以同时具有一定程度的不确定性。</li><li>两者绝不可能同时具有零不确定度。</li></ul>
+<p>这就从统计的角度再一次说明了，$S_x$ 和 $S_z$ 不存在共同本征态。</p>
+<h2 id="uncertainty/9.5" data-previous="uncertainty/8.9">9.5 不确定性是否来自测量对系统的干扰？</h2>
+<p>还记得第一节那束被挡住一半的粒子吗？那一次，测量 $S_x$ 确实改变了随后送往 $z$ 分析器的状态。现在把那次实验和本节开头的分组实验放在一起。</p>
+<h3>实验 A　连续测量同一个粒子</h3>
+<figure class="plate spectrum-figure" data-description="制备 +z 态，测量 x，筛选 +x。对筛选后的粒子复测 z，+z 和 −z 的条件概率各为 50%。" data-mermaid="flowchart TD
+    A[&quot;制备 |+z⟩&quot;] --> B[&quot;测量 x&quot;]
+    B --> C[&quot;筛选出 |+x⟩&quot;]
+    C --> D[&quot;重新测量 z&quot;]
+    D --> E[&quot;50% 得到 +z&quot;]
+    D --> F[&quot;50% 得到 −z&quot;]
+```">
+<svg viewBox="0 0 408 248" role="img" aria-label="连续测量同一个粒子。第二次测量的输入态是筛选后的 |+x⟩。" font-size="17" text-anchor="middle">
+<defs><marker id="serial8Arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#527d77"/></marker></defs>
+<g fill="none" stroke="#527d77" stroke-width="1.7" marker-end="url(#serial8Arrow)"><path d="M204 43V65"/><path d="M204 108V131"/><path d="M204 172V188H104V201"/><path d="M204 172V188H304V201"/></g>
+
+<rect x="99" y="5" width="210" height="38" rx="9" fill="#126c61" stroke="#126c61"/><text x="204" y="30" fill="#fff">制备 |+z⟩</text>
+<rect x="64" y="68" width="280" height="40" rx="9" fill="#fff6e3" stroke="#d8a451"/><text x="204" y="94" fill="#805119">测量 x，保留 +x 通道</text>
+<rect x="88" y="134" width="232" height="38" rx="9" fill="#fff" stroke="#86b6ac"/><text x="204" y="159" fill="#194e49">对 |+x⟩ 重新测量 z</text>
+<rect x="15.5" y="204" width="177" height="38" rx="9" fill="#e5f0ff" stroke="#8eafd3"/><text x="104" y="229" fill="#2e567e">+z　50%</text>
+<rect x="215.5" y="204" width="177" height="38" rx="9" fill="#e5f0ff" stroke="#8eafd3"/><text x="304" y="229" fill="#2e567e">−z　50%</text>
+</svg>
+<figcaption>图 0.12　连续测量同一个粒子。第二次测量的输入态是筛选后的 |+x⟩。</figcaption>
+</figure>
+<p>只有通过 $+x$ 通道的粒子才送去复测 $S_z$。图中的两个 $50\%$ 都是以通过筛选为条件的概率。若以最初的全部粒子为分母，先得到 $+x$ 再得到 $-z$ 的联合概率是 $1/2\times1/2=1/4$。</p>
+<p>原来直接测量 $S_z$ 时，我们确定会得到 $+z$。现在测量的对象已经是经过筛选的 $|+x\rangle$。</p>
+<p>这是<strong>测量扰动（Measurement disturbance）</strong>的问题。</p>
+<h3>实验 B　分别测量两组相同制备的粒子</h3>
+<p>假设制备了 2000 个完全相同的 $|+z\rangle$ 粒子。</p>
+<p>将它们分为两组，每个粒子只接受一次测量。</p>
+<figure class="plate spectrum-figure" data-description="制备 2000 个 +z 粒子，均分成两组。1000 个只测 x，1000 个只测 y。每组两个出口预计各有 500 个粒子，各自读数分布的标准差均为 ℏ/2。" data-mermaid="flowchart TD
+    A[&quot;2000 个相同的 |+z⟩ 粒子&quot;] --> B[&quot;第一组 1000 个&quot;]
+    A --> C[&quot;第二组 1000 个&quot;]
+    B --> D[&quot;仅测量 x&quot;]
+    C --> E[&quot;仅测量 y&quot;]
+    D --> F[&quot;约 500 个 +x，500 个 −x&quot;]
+    E --> G[&quot;约 500 个 +y，500 个 −y&quot;]
+    F --> H[&quot;标准差 ℏ/2&quot;]
+    G --> I[&quot;标准差 ℏ/2&quot;]">
+<svg viewBox="0 0 408 271" role="img" aria-label="两组粒子的初态相同，每个粒子只测一次。两组读数仍然都有波动。" font-size="17" text-anchor="middle">
+<defs><marker id="groups8Arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#527d77"/></marker></defs>
+<g fill="none" stroke="#527d77" stroke-width="1.7" marker-end="url(#groups8Arrow)"><path d="M204 45V61H104V75"/><path d="M204 45V61H304V75"/><path d="M104 133V155"/><path d="M304 133V155"/><path d="M104 208V228"/><path d="M304 208V228"/></g>
+
+<rect x="74" y="5" width="260" height="40" rx="9" fill="#126c61" stroke="#126c61"/><text x="204" y="31" fill="#fff">制备 2000 个 |+z⟩</text>
+<rect x="13" y="78" width="182" height="55" rx="9" fill="#fff6e3" stroke="#d8a451"/><text x="104" y="100.5" fill="#805119">第一组 1000 个</text><text x="104" y="122.5" fill="#805119">仅测量 x</text>
+<rect x="213" y="78" width="182" height="55" rx="9" fill="#e5f0ff" stroke="#8eafd3"/><text x="304" y="100.5" fill="#2e567e">第二组 1000 个</text><text x="304" y="122.5" fill="#2e567e">仅测量 y</text>
+<rect x="13" y="158" width="182" height="50" rx="9" fill="#fff6e3" stroke="#d8a451"/><text x="104" y="178" fill="#805119">+x、−x</text><text x="104" y="200" fill="#805119">各约 500 个</text>
+<rect x="213" y="158" width="182" height="50" rx="9" fill="#e5f0ff" stroke="#8eafd3"/><text x="304" y="178" fill="#2e567e">+y、−y</text><text x="304" y="200" fill="#2e567e">各约 500 个</text>
+<rect x="13" y="231" width="182" height="36" rx="9" fill="#fff" stroke="#86b6ac"/><text x="104" y="255" fill="#194e49">ΔSₓ = ℏ ∕ 2</text>
+<rect x="213" y="231" width="182" height="36" rx="9" fill="#fff" stroke="#86b6ac"/><text x="304" y="255" fill="#194e49">ΔSᵧ = ℏ ∕ 2</text>
+</svg>
+<figcaption>图 0.13　两组粒子的初态相同，每个粒子只测一次。两组读数仍然都有波动。</figcaption>
+</figure>
+<p>图中每个出口的计数是理论预期，实际计数会有统计波动。这里没有任何一个粒子经历两次测量。</p>
+<p>但依然有</p>
+<div class="math">$$\Delta S_x\Delta S_y=\frac{\hbar^2}{4}$$</div>
+<p>不确定性关系仍然成立。</p>
+<p>因此，Robertson 不确定性关系描述的是<strong>同一个量子态对不同可观测量所具有的内在统计分散程度</strong>。</p>
+<p>即使测量设备完美、制备过程精确，并且每个粒子只测一次，这种不确定性仍然存在。</p>
+<h2 id="uncertainty/9.6" data-previous="uncertainty/8.11">9.6 对易关系与不确定性知识图谱</h2>
+<figure class="plate spectrum-figure" data-description="有限维厄米算符对易等价于有完整共同本征基，能同时对角化。不对易仍可能有部分共同本征态。自旋 1/2 的 Sx 与 Sz 没有共同本征态，筛选顺序可以影响结果。给定初态后，可以用期望值和标准差检验 Robertson 关系。" data-mermaid="flowchart TD
+    A[&quot;两个厄米算符 A、B&quot;] --> B{&quot;是否对易&quot;}
+    B -->|&quot;对易&quot;| C[&quot;存在完整共同本征基&quot;]
+    C --> D[&quot;可以同时对角化&quot;]
+    D --> E[&quot;存在同时具有确定值的状态&quot;]
+    B -->|&quot;不对易&quot;| F[&quot;不存在完整共同本征基&quot;]
+    F --> G[&quot;可能仍有部分共同本征态&quot;]
+    F --> H[&quot;自旋 1/2 的 Sx 与 Sz&quot;]
+    H --> I[&quot;没有共同本征态&quot;]
+    I --> J[&quot;无法同时具有确定值&quot;]
+    A --> K[&quot;给定量子态&quot;]
+    K --> L[&quot;计算期望值与标准差&quot;]
+    L --> M[&quot;Robertson 不确定性关系&quot;]
+    H --> N[&quot;投影测量顺序可能影响结果&quot;]">
+<svg viewBox="0 0 452 542" role="group" aria-label="对易性是两个算符之间的关系。计算不确定度时，还需要指定量子态。点击节点可回到相应推导。" font-size="17" text-anchor="middle">
+<defs><marker id="map8Arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#527d77"/></marker></defs>
+<g fill="none" stroke="#527d77" stroke-width="1.7" marker-end="url(#map8Arrow)"><path d="M226 46V60H145V74"/><path d="M226 46V60H373V74"/><path d="M145 117V133H75V161"/><path d="M145 117V133H224V161"/><path d="M373 117V161"/><path d="M75 224V250"/><path d="M224 224V250"/><path d="M373 224V250"/><path d="M75 313V339"/><path d="M224 224V237H298V327H224V339"/><path d="M224 409V428H80V449"/><path d="M224 409V428H377V449"/><path d="M151 490H158"/></g>
+<text x="40" y="149">对易</text><text x="261" y="149" fill="#87521e">不对易</text>
+<a href="#commutation/8.1" aria-label="两个厄米算符 A、B"><rect x="115" y="4" width="222" height="42" rx="9" fill="#126c61" stroke="#126c61"/><text x="226" y="31" fill="#fff">两个厄米算符 A、B</text></a>
+<a href="#commutation/8.2" aria-label="是否对易？"><rect x="57.5" y="77" width="175" height="40" rx="9" fill="#fff" stroke="#86b6ac"/><text x="145" y="103" fill="#194e49">是否对易？</text></a>
+<a href="#uncertainty/9.1" aria-label="给定量子态"><rect x="300.5" y="77" width="145" height="40" rx="9" fill="#e5f0ff" stroke="#8eafd3"/><text x="373" y="103" fill="#2e567e">给定量子态</text></a>
+<a href="#commutation/8.2" aria-label="有完整的共同本征基"><rect x="6" y="164" width="138" height="60" rx="9" fill="#fff" stroke="#86b6ac"/><text x="75" y="189" fill="#194e49">有完整的</text><text x="75" y="211" fill="#194e49">共同本征基</text></a>
+<a href="#commutation/8.2" aria-label="没有完整的共同本征基"><rect x="153" y="164" width="142" height="60" rx="9" fill="#fff6e3" stroke="#d8a451"/><text x="224" y="189" fill="#805119">没有完整的</text><text x="224" y="211" fill="#805119">共同本征基</text></a>
+<a href="#uncertainty/9.1" aria-label="计算期望值与标准差"><rect x="300.5" y="164" width="145" height="60" rx="9" fill="#e5f0ff" stroke="#8eafd3"/><text x="373" y="189" fill="#2e567e">计算期望值</text><text x="373" y="211" fill="#2e567e">与标准差</text></a>
+<a href="#commutation/8.2" aria-label="可以同时对角化"><rect x="6" y="253" width="138" height="60" rx="9" fill="#fff" stroke="#86b6ac"/><text x="75" y="278" fill="#194e49">可以同时</text><text x="75" y="300" fill="#194e49">对角化</text></a>
+<a href="#commutation/8.2-example" aria-label="仍可能有部分共同本征态"><rect x="155" y="253" width="138" height="60" rx="9" fill="#fff6e3" stroke="#d8a451"/><text x="224" y="278" fill="#805119">仍可能有部分</text><text x="224" y="300" fill="#805119">共同本征态</text></a>
+<a href="#uncertainty/9.2" aria-label="Robertson不确定性关系"><rect x="304" y="253" width="138" height="60" rx="9" fill="#e5f0ff" stroke="#8eafd3"/><text x="373" y="278" fill="#2e567e">Robertson</text><text x="373" y="300" fill="#2e567e">不确定性关系</text></a>
+<a href="#commutation/8.2" aria-label="存在让两者都有确定值的量子态"><rect x="6" y="342" width="138" height="67" rx="9" fill="#fff" stroke="#86b6ac"/><text x="75" y="359.5" fill="#194e49">存在让两者</text><text x="75" y="381.5" fill="#194e49">都有确定值</text><text x="75" y="403.5" fill="#194e49">的量子态</text></a>
+<a href="#commutation/8.2-spin" aria-label="自旋 ½Sx 与 Sz"><rect x="153" y="342" width="142" height="67" rx="9" fill="#fff6e3" stroke="#d8a451"/><text x="224" y="370.5" fill="#805119">自旋 ½</text><text x="224" y="392.5" fill="#805119">Sx 与 Sz</text></a>
+<a href="#commutation/8.2-spin" aria-label="没有共同本征态"><rect x="8.5" y="452" width="143" height="76" rx="9" fill="#fff6e3" stroke="#d8a451"/><text x="80" y="485" fill="#805119">没有共同</text><text x="80" y="507" fill="#805119">本征态</text></a>
+<a href="#uncertainty/9.4" aria-label="两个读数无法同时确定"><rect x="159" y="452" width="142" height="76" rx="9" fill="#fff6e3" stroke="#d8a451"/><text x="230" y="485" fill="#805119">两个读数</text><text x="230" y="507" fill="#805119">无法同时确定</text></a>
+<a href="#commutation/8.4" aria-label="筛选顺序可影响结果"><rect x="308.5" y="452" width="137" height="76" rx="9" fill="#fff6e3" stroke="#d8a451"/><text x="377" y="485" fill="#805119">筛选顺序</text><text x="377" y="507" fill="#805119">可影响结果</text></a>
+</svg>
+<figcaption>图 0.14　对易性是两个算符之间的关系。计算不确定度时，还需要指定量子态。点击节点可回到相应推导。</figcaption>
+</figure>
+<h3>核心公式汇总</h3>
+<table>
+<tr><th>概念</th><th>公式</th></tr>
+<tr><td>互无偏基</td><td>$\lvert\langle a_i\vert b_j\rangle\rvert^2=1/d$</td></tr>
+<tr><td>对易子</td><td>$[A,B]=AB-BA$</td></tr>
+<tr><td>反对易子</td><td>$\{A,B\}=AB+BA$</td></tr>
+<tr><td>同时对角化条件（厄米算符）</td><td>$[A,B]=0$</td></tr>
+<tr><td>泡利矩阵对易关系</td><td>$[X,Y]=2iZ$</td></tr>
+<tr><td>泡利矩阵反对易关系</td><td>$\{X,Y\}=0$</td></tr>
+<tr><td>自旋对易关系</td><td>$[S_x,S_y]=i\hbar S_z$</td></tr>
+<tr><td>期望值</td><td>$\langle A\rangle=\langle\psi\rvert A\lvert\psi\rangle$</td></tr>
+<tr><td>方差</td><td>$(\Delta A)^2=\langle A^2\rangle-\langle A\rangle^2$</td></tr>
+<tr><td>确定性条件</td><td>$\Delta A=0\iff A\lvert\psi\rangle=a\lvert\psi\rangle$</td></tr>
+<tr><td>Robertson 不确定性关系</td><td>$\Delta A\Delta B\geq\frac12\lvert\langle[A,B]\rangle\rvert$</td></tr>
+<tr><td>自旋不确定性关系</td><td>$\Delta S_x\Delta S_y\geq\frac{\hbar}{2}\lvert\langle S_z\rangle\rvert$</td></tr>
+<tr><td>自旋方差之和</td><td>$(\Delta S_x)^2+(\Delta S_z)^2\geq\hbar^2/4$</td></tr>
+</table>
+<h3>为什么测量一次 $x$ 以后，原来沿 $z$ 的确定性就消失了？</h3>
+<p>我们把两次实验分开来看。先看第一节的连续测量。这里“不对易”“互无偏”和“测量扰动”同时出现，各自说明了什么？</p>
+<table>
+<tr><th>层次</th><th>解释</th></tr>
+<tr><td>几何</td><td>$x$ 基与 $z$ 基互无偏，交叉投影概率均为 $1/2$</td></tr>
+<tr><td>代数</td><td>$S_x,S_z$ 不对易，并且没有共同本征态</td></tr>
+<tr><td>物理</td><td>选择 $+x$ 测量结果后，量子态更新为 $\lvert+x\rangle$</td></tr>
+<tr><td>统计</td><td>更新后 $\Delta S_x=0$，而 $\Delta S_z=\hbar/2$</td></tr>
+</table>
+<p>这里假设仪器已经实际分辨出两个结果。仅仅把 $|+z\rangle$ 写成 $|+x\rangle$ 和 $|-x\rangle$ 的叠加，两个振幅之间的相位关系仍然保留，换回原来的基底当然还是 $|+z\rangle$。</p>
+<p>再看本节开头的分组实验。每个粒子只测一次，也没有办法让 $|+z\rangle$ 同时成为 $S_x$ 和 $S_y$ 的本征态。两组读数的标准差都等于 $\hbar/2$，恰好达到了这个态的乘积下界。</p>
+<p>直到现在，我们还一直假设两台仪器之间没有其他演化。如果让粒子在磁场里飞行一段时间呢？</p>
+</template>

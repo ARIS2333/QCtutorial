@@ -1,26 +1,1370 @@
 <template id="bell"><h1>可分离态、纠缠态与贝尔态</h1>
-<div class="abstract"><strong>摘要</strong><p>双比特纯态能否分解为两个单比特乘积态，等价于其振幅矩阵行列式 $\det C=0$；无法分解的纯态称为纠缠态，四个正交归一的贝尔态构成其最典型的代表基。通过对比贝尔态 $|\Phi^+\rangle=(|00\rangle+|11\rangle)/\sqrt2$ 与等概率经典混合态 $\rho_c=(|00\rangle\langle00|+|11\rangle\langle11|)/2$ 在 $z$ 基与 $x$ 基下的联合统计，可以澄清量子纠缠与经典共享随机关联的本质差异，并说明单一方向上的相关性不足以判定纠缠。</p></div>
-<h2>纯态能否分解</h2>
-<p>上一节的算例表明，在一般双比特纯态中，测得 A 的读数往往会改变 B 的条件态。实际上，一对粒子沿同一轴测量时，两侧读数甚至可以始终保持一致，而单独观察任一侧时 $0$ 和 $1$ 又各占一半。然而，这种强关联既可能源于两侧共享的一份经典随机记录，也可能源于量子纠缠——要辨明二者的区别，需先在数学上界定哪些双比特态能够分解为彼此独立的局部状态。</p>
-<p>将一般双比特纯态 $|\psi\rangle=\sum_{i,j=0}^1 c_{ij}|ij\rangle$ 的四个振幅排成二阶矩阵 $C$。如果该态可以写成乘积态 $|a\rangle_A|b\rangle_B=(\alpha|0\rangle+\beta|1\rangle)_A\otimes(\gamma|0\rangle+\delta|1\rangle)_B$，则其振幅矩阵必能分解为一个列向量与一个行向量的乘积：</p>
-<div class="math">$$C=\begin{pmatrix}c_{00}&c_{01}\\c_{10}&c_{11}\end{pmatrix}=\begin{pmatrix}\alpha\\\beta\end{pmatrix}(\gamma\ \delta).$$</div>
-<p>由此可见，乘积态的振幅矩阵两行必然成比例（或至少有一行为零），故行列式 $\det C=0$。反之，任意非零二阶矩阵只要满足 $\det C=0$，其秩必为 $1$，总能改写为上述列向量与行向量之积，经各自归一化后即还原出两个局部单比特态。不能如此分解的双比特纯态称为纠缠态（entangled state）。</p>
-<p>以最著名的贝尔态 $|\Phi^+\rangle=(|00\rangle+|11\rangle)/\sqrt2$ 为例，其振幅矩阵为 $I/\sqrt2$，行列式 $\det C=1/2\neq0$。尽管每个粒子单独来看都有 $0$ 和 $1$ 两种可能读数，却不可能找到各自独立的两个单比特态矢量来拼出这一联合制备。</p>
-<h2>相同的测量概率，不同的纠缠性质</h2>
-<p>从行列式判据 $\det C=c_{00}c_{11}-c_{01}c_{10}$ 可以看出，纯态是否纠缠不仅取决于各基矢的权重大小，还敏锐地依赖于分量之间的相对相位。对比以下两个仅在 $|11\rangle$ 项上相差一个负号的态：</p>
-<div class="math">$$|\psi_\pm\rangle=\tfrac12(|00\rangle+|01\rangle+|10\rangle\pm|11\rangle).$$</div>
-<p>在计算基下，无论取正号还是负号，四种结果的联合概率都是 $1/4$，单凭 $z$ 基计数完全无法把它们区分开来。然而在代数结构上，正号态可以直接提出公因子而化为乘积态 $|+\rangle_A|+\rangle_B$，负号态按第一位分组后却只能写成</p>
-<div class="math">$$|\psi_-\rangle=\frac{|0\rangle|+\rangle+|1\rangle|-\rangle}{\sqrt2}.$$</div>
-<p>此时 B 的条件态随 A 的读数在 $|+\rangle$ 与 $|-\rangle$ 之间切换，无法提出同一个公用的 B 态。用振幅矩阵核验同样一目了然：两者的行列式分别为 $(1-1)/4=0$ 与 $(-1-1)/4=-1/2$，正号态可分离，负号态则是纠缠态。</p>
-<h2>四个贝尔态</h2>
-<p>推广 $|\Phi^+\rangle$ 的形式，可以得到双比特空间中四个地位对称的极大纠缠态，统称为贝尔态（Bell states）：</p>
-<div class="math">$$|\Phi^\pm\rangle=\frac{|00\rangle\pm|11\rangle}{\sqrt2},\qquad |\Psi^\pm\rangle=\frac{|01\rangle\pm|10\rangle}{\sqrt2}.$$</div>
-<p>其中，$\Phi$ 组在 $z$ 基下两位读数始终相同，$\Psi$ 组则始终相反，组内的正负号则标明两项之间的相对相位。容易核对，同组内两态因正负号抵消而正交（例如 $\langle\Phi^+|\Phi^-\rangle=(1-1)/2=0$），不同组之间根本没有共同的计算基分量，因而这四个态两两正交且归一，共同构成双比特空间的一组正交归一基，称为贝尔基。</p>
-<h2>两种相同的计数表</h2>
-<p>现在回到本节开头提出的问题：如何从实验统计上区分量子纠缠与经典关联？设想制备一对粒子时先抛一次公平硬币，正面朝上便制备 $|00\rangle$，反面朝上便制备 $|11\rangle$，随后丢弃硬币记录。这种共享随机记录的制备对应混合态 $\rho_c=(|00\rangle\langle00|+|11\rangle\langle11|)/2$。如果只在 $z$ 基下测量，$\rho_c$ 与贝尔态 $|\Phi^+\rangle$ 给出完全一致的计数表：得到 $00$ 和 $11$ 的概率各为 $1/2$，$01$ 和 $10$ 永不出现。</p>
-<p>两者的分水岭在切换测量基后立刻显现。将 $|0\rangle=(|+\rangle+|-\rangle)/\sqrt2$ 与 $|1\rangle=(|+\rangle-|-\rangle)/\sqrt2$ 代入 $|\Phi^+\rangle$，展开合并时 $|+-\rangle$ 与 $|-+\rangle$ 的系数正好异号相消，只剩下</p>
-<div class="math">$$|\Phi^+\rangle=\frac{|++\rangle+|--\rangle}{\sqrt2}.$$</div>
-<p>可见贝尔态在 $x$ 基下依然保持完美的同号关联，只能测出 $++$ 或 $--$，概率各半。反观经典混合态 $\rho_c$，无论是 $|00\rangle$ 还是 $|11\rangle$，其中的两个粒子沿 $x$ 轴测得正、负的概率都各自为 $1/2$ 且彼此独立，因此四种组合的出现概率均为 $1/4$，如图 1.4 所示。</p>
+<div class="abstract"><strong>摘要</strong><p>从共享硬币与贝尔态的联合读数出发，区分经典关联和量子纠缠。用条件态、振幅矩阵的秩和行列式判断纯态是否可分，并以相位变化说明并发度与奇异值的关系。讨论四个贝尔态的局部统计、共同本征基和局部幺正变换。把可分离性推广到混合态，推导两组泡利关联量的纠缠判据，最后用 Hadamard 门和受控非门制备贝尔态。</p></div>
+<p>我们先从一个实验问题来认识<strong>量子纠缠（Quantum entanglement）</strong>。</p>
+<p>还记得<a href="#joint/3.1">上一节的双量子比特状态</a>吗？</p>
+<div class="math">$$|\psi\rangle=
+\frac{\sqrt2|00\rangle+|01\rangle+|11\rangle}{2}$$</div>
+<p>我们发现</p>
+<div class="math">$$P(B=0)=\frac12$$</div>
+<p>但是，当知道 A 的测量结果为 $0$ 时</p>
+<div class="math">$$P(B=0\mid A=0)=\frac23$$</div>
+<p>这说明两个粒子的测量结果之间存在关联。</p>
+<p>但是，<strong>存在关联是否就意味着存在量子纠缠？</strong></p>
+<p>答案是否定的。经典概率论中的两个随机变量同样可以具有很强的关联性。</p>
+<p>因此，这一节真正需要解决的问题是</p>
+<ol><li>如何从数学上定义量子纠缠？</li><li>如何判断一个双比特纯态是否纠缠？</li><li>为什么仅仅改变一个概率振幅的相位，就可能产生纠缠？</li><li>什么是贝尔态？为什么它们被称为极大纠缠态？</li><li>量子纠缠和经典统计关联究竟有什么区别？</li><li>如何将纠缠的定义推广到密度矩阵和混合态？</li></ol>
+<p><a href="#bell/4.5">一个负号的影响</a>　<a href="#bell/4.7">四个贝尔态</a>　<a href="#bell/4.15">用测量检验纠缠</a>　<a href="#bell/4.16">制备电路</a>　<a href="#bell/4.18">知识图谱</a></p>
+<h2 id="bell/4.1">4.1 从经典关联与量子关联的区别说起</h2>
+<h3>一个完全经典的关联实验</h3>
+<p>假设我有两个盒子 A 和 B。</p>
+<p>每次实验开始之前，我抛一次公平硬币</p>
+<ul><li>如果是正面，就在两个盒子中都放入数字 0。</li><li>如果是反面，就在两个盒子中都放入数字 1。</li></ul>
+<p>然后将两个盒子分别交给 Alice 和 Bob，并且不告诉他们硬币结果。</p>
+<figure class="plate" data-description="两人共享同一次抛硬币的结果。各自看到的记录完全随机，把记录放在一起却总是相同。" data-mermaid="flowchart TD
+    A[&quot;抛一次公平硬币&quot;] --&gt;|&quot;50%&quot;| B[&quot;正面&quot;]
+    A --&gt;|&quot;50%&quot;| C[&quot;反面&quot;]
+    B --&gt; D[&quot;Alice 得到 0&quot;]
+    B --&gt; E[&quot;Bob 得到 0&quot;]
+    C --&gt; F[&quot;Alice 得到 1&quot;]
+    C --&gt; G[&quot;Bob 得到 1&quot;]">
+<svg viewBox="0 0 400 300" role="img" aria-label="只抛一次公平硬币" text-anchor="middle" font-size="15">
+<text x="200" y="23">只抛一次公平硬币</text><path d="M200 32V44H100V256M200 44H300V256" fill="none" stroke="#55968b" stroke-width="2"/>
+<a href="#bell/4.1"><rect x="6" y="60" width="188" height="43" rx="9" fill="#d9efeb"/><text x="100" y="87">正面，概率 1/2</text></a>
+<a href="#bell/4.1"><rect x="6" y="120" width="188" height="43" rx="9" fill="#d9efeb"/><text x="100" y="147">Alice 收到 0</text></a>
+<a href="#bell/4.1"><rect x="6" y="180" width="188" height="43" rx="9" fill="#d9efeb"/><text x="100" y="207">Bob 也收到 0</text></a>
+<a href="#bell/4.11"><rect x="6" y="240" width="188" height="43" rx="9" fill="#d9efeb"/><text x="100" y="267">联合记录 00</text></a>
+<a href="#bell/4.1"><rect x="206" y="60" width="188" height="43" rx="9" fill="#e3edfb"/><text x="300" y="87">反面，概率 1/2</text></a>
+<a href="#bell/4.1"><rect x="206" y="120" width="188" height="43" rx="9" fill="#e3edfb"/><text x="300" y="147">Alice 收到 1</text></a>
+<a href="#bell/4.1"><rect x="206" y="180" width="188" height="43" rx="9" fill="#e3edfb"/><text x="300" y="207">Bob 也收到 1</text></a>
+<a href="#bell/4.11"><rect x="206" y="240" width="188" height="43" rx="9" fill="#e3edfb"/><text x="300" y="267">联合记录 11</text></a></svg>
+<figcaption>两人共享同一次抛硬币的结果。各自看到的记录完全随机，把记录放在一起却总是相同。点击各项可回到推导。</figcaption></figure>
+<p>实验的联合概率分布为</p>
+<table>
+<tr><th>A \ B</th><th>$B=0$</th><th>$B=1$</th><th>合计</th></tr>
+<tr><td>$A=0$</td><td>50%</td><td>0%</td><td>50%</td></tr>
+<tr><td>$A=1$</td><td>0%</td><td>50%</td><td>50%</td></tr>
+<tr><td>合计</td><td>50%</td><td>50%</td><td>100%</td></tr>
+</table>
+<p>如果 Alice 打开自己的盒子，发现其中是 0，那么她立刻就知道 Bob 的盒子中也是 0。</p>
+<p>即</p>
+<div class="math">$$P(B=0\mid A=0)=1$$</div>
+<p>同样</p>
+<div class="math">$$P(B=1\mid A=1)=1$$</div>
+<p>即使两个盒子相距非常遥远，这种关联也依然成立。</p>
+<p>但整个过程完全可以通过经典概率论解释，因为两个盒子的内容由同一个随机变量决定。</p>
+<p>这称为共享经典随机性（Shared classical randomness）。</p>
+<h3>一个量子纠缠实验</h3>
+<p>现在我们制备两个量子比特，使它们处于以下联合纯态</p>
+<div class="math">$$\boxed{
+|\Phi^+\rangle=
+\frac{|00\rangle+|11\rangle}{\sqrt2}
+}$$</div>
+<p>这个状态是最著名的贝尔态之一。</p>
+<p>如果 Alice 和 Bob 都沿计算基测量</p>
+<div class="math">$$P(00)=\frac12$$</div>
+<div class="math">$$P(11)=\frac12$$</div>
+<div class="math">$$P(01)=P(10)=0$$</div>
+<p>联合概率分布为</p>
+<table>
+<tr><th>A \ B</th><th>$B=0$</th><th>$B=1$</th><th>合计</th></tr>
+<tr><td>$A=0$</td><td>50%</td><td>0%</td><td>50%</td></tr>
+<tr><td>$A=1$</td><td>0%</td><td>50%</td><td>50%</td></tr>
+<tr><td>合计</td><td>50%</td><td>50%</td><td>100%</td></tr>
+</table>
+<p>你会发现，这张表和之前抛硬币的实验完全一样。</p>
+<p>因此，仅仅观察下面这些现象</p>
+<ul><li>两个粒子单独测量时均具有随机性。</li><li>两个粒子的测量结果总是相同。</li><li>测量一个粒子之后能够确定另一个粒子的对应读数。</li></ul>
+<p>并不足以区分量子纠缠和经典关联。</p>
+<p>那么区别究竟在哪里？</p>
+<p>我们首先需要从量子态的数学结构入手。</p>
+<h2 id="bell/4.2">4.2 可分离纯态与纠缠纯态</h2>
+<h3>回顾乘积态（Product state）</h3>
+<p>假设两个量子比特分别具有独立的纯态描述</p>
+<div class="math">$$|a\rangle_A=\alpha|0\rangle+\beta|1\rangle$$</div>
+<div class="math">$$|b\rangle_B=\gamma|0\rangle+\delta|1\rangle$$</div>
+<p>那么它们的联合态为</p>
+<div class="math">$$|\psi\rangle_{AB}
+=|a\rangle_A\otimes|b\rangle_B$$</div>
+<p>展开张量积</p>
+<div class="math">$$\begin{aligned}
+|\psi\rangle_{AB}
+={}&amp;\alpha\gamma|00\rangle+
+\alpha\delta|01\rangle\\
+&amp;+\beta\gamma|10\rangle+
+\beta\delta|11\rangle
+\end{aligned}$$</div>
+<p>如果一个双比特纯态能够写成上述形式，我们称之为</p>
+<ul><li>乘积态（Product state）。</li><li>可分离纯态（Separable pure state）。</li></ul>
+<p>即</p>
+<div class="math">$$\boxed{
+|\psi\rangle_{AB}
+=|\psi_A\rangle\otimes|\psi_B\rangle
+}$$</div>
+<p>此时可以分别使用两个单量子比特纯态完整描述整个联合系统。</p>
+<h3>什么是纠缠态？</h3>
+<p>根据量子叠加原理，一般双量子比特纯态为</p>
+<div class="math">$$|\psi\rangle=
+c_{00}|00\rangle+
+c_{01}|01\rangle+
+c_{10}|10\rangle+
+c_{11}|11\rangle$$</div>
+<p>其中</p>
+<div class="math">$$\sum_{i,j}|c_{ij}|^2=1$$</div>
+<p>如果不存在任何两个单量子比特纯态，使得</p>
+<div class="math">$$|\psi\rangle=
+|\psi_A\rangle\otimes|\psi_B\rangle$$</div>
+<p>那么这个联合纯态就称为纠缠态。</p>
+<div class="math">$$\boxed{
+|\psi\rangle_{AB}\text{ 纠缠}
+\iff
+|\psi\rangle_{AB}\text{ 无法写成单个张量积}
+}$$</div>
+<p>这里的关键在于，整个系统拥有确定的纯态描述，但两个子系统无法分别拥有能够完整重建联合态的独立纯态描述。</p>
+<p>这就是纯态纠缠最基本的数学定义。</p>
+<h2 id="bell/4.3">4.3 为什么可以通过行列式判断纠缠？</h2>
+<p>在张量积一节，我们已经用过这个判据。现在把它和上一节求条件态的方法放在一起看。</p>
+<h3>构造概率振幅矩阵</h3>
+<p>假设一般双比特纯态为</p>
+<div class="math">$$|\psi\rangle=
+\begin{pmatrix}
+c_{00}\\
+c_{01}\\
+c_{10}\\
+c_{11}
+\end{pmatrix}$$</div>
+<p>按照第一位表示 A、第二位表示 B 的约定，将四个振幅重新排列为</p>
+<div class="math">$$\boxed{
+C=
+\begin{pmatrix}
+c_{00}&amp;c_{01}\\
+c_{10}&amp;c_{11}
+\end{pmatrix}
+}$$</div>
+<p>这里的 $C$ 称为振幅系数矩阵（Coefficient matrix）。</p>
+<p>需要特别注意，目前我们已经接触过三种不同的矩阵形式</p>
+<table>
+<tr><th>数学对象</th><th>维数</th><th>元素含义</th></tr>
+<tr><td>态向量 $\lvert\psi\rangle$</td><td>$4\times1$</td><td>联合概率振幅</td></tr>
+<tr><td>振幅矩阵 $C$</td><td>$2\times2$</td><td>将联合概率振幅按 A、B 重新排列</td></tr>
+<tr><td>密度矩阵 $\rho$</td><td>$4\times4$</td><td>完整的双比特量子态描述</td></tr>
+</table>
+<p>振幅矩阵 $C$ 仅仅是将态向量重新排列，尚未进行任何物理操作，也没有取模平方。</p>
+<h3>必要性　为什么乘积态一定满足 $\det C=0$？</h3>
+<p>如果联合态是乘积态</p>
+<div class="math">$$|\psi\rangle=
+(\alpha|0\rangle+\beta|1\rangle)
+\otimes
+(\gamma|0\rangle+\delta|1\rangle)$$</div>
+<p>那么</p>
+<div class="math">$$C=
+\begin{pmatrix}
+\alpha\gamma&amp;\alpha\delta\\
+\beta\gamma&amp;\beta\delta
+\end{pmatrix}$$</div>
+<p>可以将其分解为</p>
+<div class="math">$$\boxed{
+C=
+\begin{pmatrix}\alpha\\\beta\end{pmatrix}
+\begin{pmatrix}\gamma&amp;\delta\end{pmatrix}
+}$$</div>
+<p>假设</p>
+<div class="math">$$\mathbf a=
+\begin{pmatrix}\alpha\\\beta\end{pmatrix},
+\qquad
+\mathbf b=
+\begin{pmatrix}\gamma\\\delta\end{pmatrix}$$</div>
+<p>那么</p>
+<div class="math">$$C=\mathbf a\mathbf b^{\mathsf T}$$</div>
+<p>注意这里使用的是普通转置 $T$，没有对第二个向量进行复共轭，因为我们正在构造两个 ket 的张量积系数。</p>
+<p>观察 $C$ 的两行</p>
+<div class="math">$$\text{第一行}=\alpha(\gamma,\delta)$$</div>
+<div class="math">$$\text{第二行}=\beta(\gamma,\delta)$$</div>
+<p>两行都是同一个向量的倍数。</p>
+<p>因此它们线性相关</p>
+<div class="math">$$\operatorname{rank}(C)=1$$</div>
+<p>于是</p>
+<div class="math">$$\boxed{\det C=0}$$</div>
+<p>直接计算也可以得到</p>
+<div class="math">$$\begin{aligned}
+\det C
+&amp;=\alpha\gamma\beta\delta
+-\alpha\delta\beta\gamma\\
+&amp;=0
+\end{aligned}$$</div>
+<h3>充分性　为什么 $\det C=0$ 就一定可以拆分？</h3>
+<p>这个方向同样值得理解。</p>
+<p>假设</p>
+<div class="math">$$\det C=0$$</div>
+<p>由于量子态已经归一化，$C$ 不可能是零矩阵，因此</p>
+<div class="math">$$\operatorname{rank}(C)=1$$</div>
+<p>这意味着两行线性相关。</p>
+<p>假设第一行非零，那么存在复数 $k$，使得</p>
+<div class="math">$$(c_{10},c_{11})=k(c_{00},c_{01})$$</div>
+<p>因此</p>
+<div class="math">$$C=
+\begin{pmatrix}
+c_{00}&amp;c_{01}\\
+kc_{00}&amp;kc_{01}
+\end{pmatrix}$$</div>
+<p>可以写成</p>
+<div class="math">$$C=
+\begin{pmatrix}1\\k\end{pmatrix}
+\begin{pmatrix}c_{00}&amp;c_{01}\end{pmatrix}$$</div>
+<p>对应量子态为</p>
+<div class="math">$$\begin{aligned}
+|\psi\rangle
+={}&amp;c_{00}|00\rangle+c_{01}|01\rangle\\
+&amp;+kc_{00}|10\rangle+kc_{01}|11\rangle
+\end{aligned}$$</div>
+<p>提取公因子</p>
+<div class="math">$$\boxed{
+|\psi\rangle=
+(|0\rangle+k|1\rangle)
+\otimes
+(c_{00}|0\rangle+c_{01}|1\rangle)
+}$$</div>
+<p>分别归一化两个局部向量，就得到了两个单量子比特纯态。</p>
+<p>如果第一行是零，则可以直接提出 $|1\rangle_A$，结论同样成立。</p>
+<p>因此，对于任意归一化双比特纯态</p>
+<div class="math">$$\boxed{
+\begin{aligned}
+\det C=0
+&amp;\iff\operatorname{rank}(C)=1\\
+&amp;\iff\text{可分离纯态}
+\end{aligned}
+}$$</div>
+<p>以及</p>
+<div class="math">$$\boxed{
+\begin{aligned}
+\det C\neq0
+&amp;\iff\operatorname{rank}(C)=2\\
+&amp;\iff\text{纠缠纯态}
+\end{aligned}
+}$$</div>
+<p>这里的判据针对双比特纯态。稍后我们再来看混合态。</p>
+<h2 id="bell/4.4">4.4 从上一节条件态的角度理解矩阵秩</h2>
+<p>为什么矩阵的秩会告诉我们两个粒子之间有没有纠缠？</p>
+<p>还记得上一节我们推导过，测得 A 的不同结果以后，B 的条件态可以通过提取振幅矩阵的不同行得到。</p>
+<p>对于</p>
+<div class="math">$$C=
+\begin{pmatrix}
+c_{00}&amp;c_{01}\\
+c_{10}&amp;c_{11}
+\end{pmatrix}$$</div>
+<p>当测得 $A=0$</p>
+<div class="math">$$|\psi_{B|A=0}\rangle=
+\frac{c_{00}|0\rangle+c_{01}|1\rangle}
+{\sqrt{|c_{00}|^2+|c_{01}|^2}}$$</div>
+<p>当测得 $A=1$</p>
+<div class="math">$$|\psi_{B|A=1}\rangle=
+\frac{c_{10}|0\rangle+c_{11}|1\rangle}
+{\sqrt{|c_{10}|^2+|c_{11}|^2}}$$</div>
+<p>假设两个结果的概率都非零，那么振幅矩阵的两行实际上就是两个 B 条件态的未归一化坐标。</p>
+<h3>情况一　两行线性相关</h3>
+<p>如果</p>
+<div class="math">$$(c_{10},c_{11})=k(c_{00},c_{01})$$</div>
+<p>归一化之后，两个条件态最多只相差一个整体相位。</p>
+<p>因此它们描述相同的物理状态。</p>
+<p>无论 A 测得什么结果，B 的条件态都相同。</p>
+<p>这就是乘积态。</p>
+<h3>情况二　两行线性无关</h3>
+<p>如果</p>
+<div class="math">$$(c_{10},c_{11})\not\propto(c_{00},c_{01})$$</div>
+<p>那么两个条件态描述不同的物理状态。</p>
+<p>此时我们无法从联合态中提出一个公共的 B 态。</p>
+<p>这就是纠缠纯态。</p>
+<table>
+<tr><th></th><th>可分离纯态</th><th>纠缠纯态</th></tr>
+<tr><td>振幅矩阵的秩</td><td>1</td><td>2</td></tr>
+<tr><td>两行是否线性相关</td><td>是</td><td>否</td></tr>
+<tr><td>能否提出公共的 B 态</td><td>可以</td><td>不可以</td></tr>
+<tr><td>A 不同读数对应的 B 条件态</td><td>相同，若均可出现</td><td>不同</td></tr>
+<tr><td>是否能够写成单个张量积</td><td>可以</td><td>不可以</td></tr>
+</table>
+<p>因此，上一节学习的条件态和这一节学习的矩阵秩判据，其实描述的是同一个数学结构。</p>
+<h2 id="bell/4.5">4.5 为什么仅仅改变一个负号就可以产生纠缠？</h2>
+<p>如果我们把联合概率表的四个数都固定下来，还能改变纠缠性质吗？</p>
+<p>考虑以下两个量子态</p>
+<div class="math">$$\boxed{
+|\psi_+\rangle=
+\frac12(|00\rangle+|01\rangle+|10\rangle+|11\rangle)
+}$$</div>
+<div class="math">$$\boxed{
+|\psi_-\rangle=
+\frac12(|00\rangle+|01\rangle+|10\rangle-|11\rangle)
+}$$</div>
+<p>两个量子态唯一的区别在于最后一个概率振幅的正负号。</p>
+<p>列向量表示为</p>
+<div class="math">$$|\psi_+\rangle=
+\frac12\begin{pmatrix}1\\1\\1\\1\end{pmatrix}$$</div>
+<div class="math">$$|\psi_-\rangle=
+\frac12\begin{pmatrix}1\\1\\1\\-1\end{pmatrix}$$</div>
+<h3>在计算基下，它们具有完全相同的测量概率</h3>
+<table>
+<tr><th>测量结果</th><th>$\lvert\psi_+\rangle$ 振幅</th><th>$\lvert\psi_-\rangle$ 振幅</th><th>两者的概率</th></tr>
+<tr><td>$00$</td><td>$1/2$</td><td>$1/2$</td><td>25%</td></tr>
+<tr><td>$01$</td><td>$1/2$</td><td>$1/2$</td><td>25%</td></tr>
+<tr><td>$10$</td><td>$1/2$</td><td>$1/2$</td><td>25%</td></tr>
+<tr><td>$11$</td><td>$1/2$</td><td>$-1/2$</td><td>25%</td></tr>
+</table>
+<p>因此，两者的联合概率矩阵都为</p>
+<div class="math">$$P=
+\begin{pmatrix}
+1/4&amp;1/4\\
+1/4&amp;1/4
+\end{pmatrix}$$</div>
+<p>甚至在这个测量方向上，A 和 B 的读数都是统计独立的</p>
+<div class="math">$$P(A=i,B=j)=P(A=i)P(B=j)$$</div>
+<p>但是，这两个状态的纠缠性质却完全不同。</p>
+<h3>正号态为什么可分离？</h3>
+<p>将状态按照 A 的取值分组</p>
+<div class="math">$$\begin{aligned}
+|\psi_+\rangle
+&amp;=\frac12\big[
+|0\rangle(|0\rangle+|1\rangle)\\
+&amp;\qquad+|1\rangle(|0\rangle+|1\rangle)
+\big]
+\end{aligned}$$</div>
+<p>注意，两个括号中的 B 态完全相同。</p>
+<p>因此可以提取公共因子</p>
+<div class="math">$$|\psi_+\rangle=
+\frac12(|0\rangle+|1\rangle)
+\otimes(|0\rangle+|1\rangle)$$</div>
+<p>重新整理归一化系数</p>
+<div class="math">$$\boxed{
+|\psi_+\rangle=|+\rangle_A\otimes|+\rangle_B
+}$$</div>
+<p>其振幅矩阵为</p>
+<div class="math">$$C_+=\frac12
+\begin{pmatrix}
+1&amp;1\\
+1&amp;1
+\end{pmatrix}$$</div>
+<p>行列式</p>
+<div class="math">$$\det C_+=\frac14(1-1)=0$$</div>
+<p>所以它是乘积态。</p>
+<p>这也说明了一个非常重要的认识</p>
+<p><strong>一个态可以同时包含全部四个计算基分量，却完全没有纠缠。</strong></p>
+<p>叠加与纠缠是两个不同的概念。</p>
+<h3>负号态为什么变成了纠缠态？</h3>
+<p>同样按 A 的取值进行分组</p>
+<div class="math">$$\begin{aligned}
+|\psi_-\rangle
+&amp;=\frac12\big[
+|0\rangle(|0\rangle+|1\rangle)\\
+&amp;\qquad+|1\rangle(|0\rangle-|1\rangle)
+\big]
+\end{aligned}$$</div>
+<p>利用</p>
+<div class="math">$$|+\rangle=\frac{|0\rangle+|1\rangle}{\sqrt2}$$</div>
+<div class="math">$$|-\rangle=\frac{|0\rangle-|1\rangle}{\sqrt2}$$</div>
+<p>得到</p>
+<div class="math">$$\boxed{
+|\psi_-\rangle=
+\frac{|0\rangle|+\rangle+|1\rangle|-\rangle}{\sqrt2}
+}$$</div>
+<p>此时</p>
+<ul><li>当 $A=0$ 时，B 的条件态为 $|+\rangle$。</li><li>当 $A=1$ 时，B 的条件态为 $|-\rangle$。</li></ul>
+<p>而</p>
+<div class="math">$$\langle+|-\rangle=0$$</div>
+<p>这两个条件态甚至彼此正交。</p>
+<p>因此不存在一个可以同时从两项中提取出来的公共 B 态。</p>
+<p>从振幅矩阵来看</p>
+<div class="math">$$C_-=\frac12
+\begin{pmatrix}
+1&amp;1\\
+1&amp;-1
+\end{pmatrix}$$</div>
+<p>计算行列式</p>
+<div class="math">$$\det C_-=\frac14(-1-1)
+=-\frac12$$</div>
+<p>显然</p>
+<div class="math">$$\boxed{\det C_-\neq0}$$</div>
+<p>所以这个状态是纠缠态，而且实际上是极大纠缠态。</p>
+<h3>如果换一个测量基底，会发生什么？</h3>
+<p>现在保持 A 沿 $Z$ 基测量，将 B 改为沿 $X$ 基测量。</p>
+<p>对于正号态</p>
+<div class="math">$$|\psi_+\rangle
+=
+\frac{|0\rangle|+\rangle+
+|1\rangle|+\rangle}{\sqrt2}$$</div>
+<p>对于负号态</p>
+<div class="math">$$|\psi_-\rangle
+=
+\frac{|0\rangle|+\rangle+
+|1\rangle|-\rangle}{\sqrt2}$$</div>
+<p>联合概率如下</p>
+<table>
+<tr><th>联合结果</th><th>正号态 $\lvert\psi_+\rangle$</th><th>负号态 $\lvert\psi_-\rangle$</th></tr>
+<tr><td>$0,+$</td><td>50%</td><td>50%</td></tr>
+<tr><td>$0,-$</td><td>0%</td><td>0%</td></tr>
+<tr><td>$1,+$</td><td>50%</td><td>0%</td></tr>
+<tr><td>$1,-$</td><td>0%</td><td>50%</td></tr>
+</table>
+<p>之前在计算基下完全无法区分的两个态，改变测量方向后立即表现出不同的关联结构。</p>
+<p>这个例子说明</p>
+<p><strong>一个纯态是否纠缠，取决于完整的复数概率振幅结构。仅仅知道各振幅的模平方可能会丢失决定纠缠性质的关键信息。</strong></p>
+<h2 id="bell/4.6">4.6 进一步推广　相对相位如何连续地影响纠缠？</h2>
+<p>刚才我们把一个加号改成了减号。现在让这个变化慢慢发生。</p>
+<p>考虑一个更加一般的状态</p>
+<div class="math">$$|\psi(\varphi)\rangle=
+\frac12
+\left(
+|00\rangle+|01\rangle+|10\rangle+
+e^{i\varphi}|11\rangle
+\right)$$</div>
+<p>当</p>
+<div class="math">$$\varphi=0$$</div>
+<p>就是刚才的正号态。</p>
+<p>当</p>
+<div class="math">$$\varphi=\pi$$</div>
+<p>就是刚才的负号态。</p>
+<p>计算振幅矩阵</p>
+<div class="math">$$C(\varphi)=
+\frac12
+\begin{pmatrix}
+1&amp;1\\
+1&amp;e^{i\varphi}
+\end{pmatrix}$$</div>
+<p>行列式为</p>
+<div class="math">$$\det C(\varphi)
+=\frac{e^{i\varphi}-1}{4}$$</div>
+<p>取模</p>
+<div class="math">$$\begin{aligned}
+|\det C|
+&amp;=\frac14|e^{i\varphi}-1|\\
+&amp;=\frac14\sqrt{2-2\cos\varphi}\\
+&amp;=\frac12\left|\sin\frac\varphi2\right|
+\end{aligned}$$</div>
+<p>对于双比特纯态，有一个称为并发度或纠缠并发度（Concurrence）的纠缠度量</p>
+<div class="math">$$\mathcal C=2|\det C|$$</div>
+<p>因此在本例中</p>
+<div class="math">$$\boxed{
+\mathcal C=\left|\sin\frac\varphi2\right|
+}$$</div>
+<table>
+<tr><th>相位 $\varphi$</th><th>计算基下每个结果的概率</th><th>纠缠并发度</th></tr>
+<tr><td>$0^\circ$</td><td>25%</td><td>0</td></tr>
+<tr><td>$30^\circ$</td><td>25%</td><td>0.259</td></tr>
+<tr><td>$60^\circ$</td><td>25%</td><td>0.500</td></tr>
+<tr><td>$90^\circ$</td><td>25%</td><td>0.707</td></tr>
+<tr><td>$120^\circ$</td><td>25%</td><td>0.866</td></tr>
+<tr><td>$150^\circ$</td><td>25%</td><td>0.966</td></tr>
+<tr><td>$180^\circ$</td><td>25%</td><td>1</td></tr>
+</table>
+<figure class="plate" data-description="保持四个计算基概率各为四分之一，只改变 11 分量相位。并发度等于相位半角的正弦绝对值，0° 和 360° 时为零，180° 时达到 1。">
+<svg viewBox="0 0 360 188" role="img" aria-label="四个计算基概率与并发度随相位变化的对照" font-size="14" text-anchor="middle">
+<text x="180" y="18">计算基测量概率</text>
+<rect x="28" y="49" width="64" height="23" rx="3" fill="#71aca5"/><text x="60" y="43">25%</text><text x="60" y="91">00</text><rect x="108" y="49" width="64" height="23" rx="3" fill="#71aca5"/><text x="140" y="43">25%</text><text x="140" y="91">01</text><rect x="188" y="49" width="64" height="23" rx="3" fill="#71aca5"/><text x="220" y="43">25%</text><text x="220" y="91">10</text><rect x="268" y="49" width="64" height="23" rx="3" fill="#71aca5"/><text x="300" y="43">25%</text><text x="300" y="91">11</text>
+<text x="180" y="119">双比特纯态的并发度</text><rect x="25" y="132" width="310" height="15" rx="6" fill="#e3ebe9"/><rect id="bell-bar" x="25" y="132" width="0" height="15" rx="6" fill="#c26c33"/>
+<text x="64" y="171">0　乘积态</text><text x="282" y="171">极大纠缠态　1</text></svg>
+<label for="bell-angle">改变 |11⟩ 分量的相位</label><input id="bell-angle" type="range" min="0" max="360" value="90"><output class="values"></output>
+<figcaption>把相位从 0° 拖到 180°，再继续拖到 360°。四个概率始终相等，纠缠程度却先增大再减小。</figcaption></figure>
+<p>我们甚至可以在完全不改变计算基测量概率的情况下，将量子态从乘积态连续地变成极大纠缠态。</p>
+<p>这也与后面将要学习的 Controlled-Z 门直接相关</p>
+<div class="math">$$CZ=
+\begin{pmatrix}
+1&amp;0&amp;0&amp;0\\
+0&amp;1&amp;0&amp;0\\
+0&amp;0&amp;1&amp;0\\
+0&amp;0&amp;0&amp;-1
+\end{pmatrix}$$</div>
+<p>它作用于 $|++\rangle$</p>
+<div class="math">$$CZ|++\rangle
+=
+\frac{|00\rangle+|01\rangle+|10\rangle-|11\rangle}{2}$$</div>
+<p>因此，一个受控相位操作就能够产生量子纠缠。</p>
+<h2 id="bell/4.7">4.7 四个贝尔态（Bell states）</h2>
+<p>现在正式介绍双量子比特系统中最典型的四个极大纠缠态。</p>
+<h3>贝尔态的定义</h3>
+<p>第一组</p>
+<div class="math">$$\boxed{
+|\Phi^+\rangle=
+\frac{|00\rangle+|11\rangle}{\sqrt2}
+}$$</div>
+<div class="math">$$\boxed{
+|\Phi^-\rangle=
+\frac{|00\rangle-|11\rangle}{\sqrt2}
+}$$</div>
+<p>第二组</p>
+<div class="math">$$\boxed{
+|\Psi^+\rangle=
+\frac{|01\rangle+|10\rangle}{\sqrt2}
+}$$</div>
+<div class="math">$$\boxed{
+|\Psi^-\rangle=
+\frac{|01\rangle-|10\rangle}{\sqrt2}
+}$$</div>
+<p>按照本书的计算基排列，它们的列向量为</p>
+<table>
+<tr><th>贝尔态</th><th>列向量</th><th>Z 基测量关系</th><th>相对相位</th></tr>
+<tr><td>$\lvert\Phi^+\rangle$</td><td>$\frac1{\sqrt2}(1,0,0,1)^T$</td><td>相同</td><td>$0$</td></tr>
+<tr><td>$\lvert\Phi^-\rangle$</td><td>$\frac1{\sqrt2}(1,0,0,-1)^T$</td><td>相同</td><td>$\pi$</td></tr>
+<tr><td>$\lvert\Psi^+\rangle$</td><td>$\frac1{\sqrt2}(0,1,1,0)^T$</td><td>相反</td><td>$0$</td></tr>
+<tr><td>$\lvert\Psi^-\rangle$</td><td>$\frac1{\sqrt2}(0,1,-1,0)^T$</td><td>相反</td><td>$\pi$</td></tr>
+</table>
+<p>可以这样记忆</p>
+<ul><li>$\Phi$ 对应 $00,11$，两位相同。</li><li>$\Psi$ 对应 $01,10$，两位相反。</li><li>上标 $+$ 对应相加。</li><li>上标 $-$ 对应相减。</li></ul>
+<h3>验证它们都是纠缠态</h3>
+<p>四个状态对应的振幅矩阵分别为</p>
+<div class="math">$$C_{\Phi^+}=\frac1{\sqrt2}
+\begin{pmatrix}1&amp;0\\0&amp;1\end{pmatrix}
+=\frac I{\sqrt2}$$</div>
+<div class="math">$$C_{\Phi^-}=\frac1{\sqrt2}
+\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix}
+=\frac Z{\sqrt2}$$</div>
+<div class="math">$$C_{\Psi^+}=\frac1{\sqrt2}
+\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}
+=\frac X{\sqrt2}$$</div>
+<div class="math">$$C_{\Psi^-}=\frac1{\sqrt2}
+\begin{pmatrix}0&amp;1\\-1&amp;0\end{pmatrix}
+=\frac{iY}{\sqrt2}$$</div>
+<p>可以发现，这四个振幅矩阵恰好与恒等矩阵以及三个泡利矩阵相关。</p>
+<p>它们的行列式绝对值均为</p>
+<div class="math">$$|\det C|=\frac12$$</div>
+<p>因此纠缠并发度全部为</p>
+<div class="math">$$\mathcal C=2|\det C|=1$$</div>
+<p>均为极大纠缠态。</p>
+<h2 id="bell/4.8">4.8 为什么贝尔态被称为极大纠缠态？</h2>
+<p>还记得布洛赫球的球心对应什么状态吗？我们从整体和局部两个角度来算。</p>
+<h3>整体系统是纯态</h3>
+<p>以</p>
+<div class="math">$$|\Phi^+\rangle=
+\frac{|00\rangle+|11\rangle}{\sqrt2}$$</div>
+<p>为例。</p>
+<p>构造联合密度矩阵</p>
+<div class="math">$$\rho_{AB}=|\Phi^+\rangle\langle\Phi^+|$$</div>
+<p>展开</p>
+<div class="math">$$\begin{aligned}
+\rho_{AB}
+=\frac12\big(
+&amp;|00\rangle\langle00|+
+|00\rangle\langle11|\\
++&amp;|11\rangle\langle00|+
+|11\rangle\langle11|
+\big)
+\end{aligned}$$</div>
+<p>写成矩阵形式</p>
+<div class="math">$$\boxed{
+\rho_{AB}=
+\frac12
+\begin{pmatrix}
+1&amp;0&amp;0&amp;1\\
+0&amp;0&amp;0&amp;0\\
+0&amp;0&amp;0&amp;0\\
+1&amp;0&amp;0&amp;1
+\end{pmatrix}
+}$$</div>
+<p>由于这是一个纯态的密度矩阵</p>
+<div class="math">$$\rho_{AB}^2=\rho_{AB}$$</div>
+<p>因此</p>
+<div class="math">$$\boxed{\operatorname{Tr}(\rho_{AB}^2)=1}$$</div>
+<p>整个双比特系统是纯态。</p>
+<h3>单独观察 A 或 B</h3>
+<p>如果测量 A 的计算基</p>
+<div class="math">$$P(A=0)=\frac12$$</div>
+<div class="math">$$P(A=1)=\frac12$$</div>
+<p>并且对于 B 也是一样。</p>
+<p>但我们上一节已经学习过，仅知道计算基下两个结果等概率出现，并不足以判断它是否是最大混合态。</p>
+<p>所以我们还需要考察其他测量方向，或者直接计算局部密度矩阵。</p>
+<p>还记得<a href="#joint/3.13">上一节忽略测量记录</a>的做法吗？这次把 A 和 B 交换一下。沿计算基测 B，读到 $j$ 时，A 的未归一化条件态就是 $C$ 的第 $j$ 列，记作 $|v_j\rangle$。它的模平方已经包含这一支的概率。忽略 B 的读数，直接把两列各自的外积相加。</p>
+<div class="math">$$\rho_A=\sum_{j=0}^1 |v_j\rangle\langle v_j|$$</div>
+<p>把矩阵乘法按列展开，这恰好就是</p>
+<div class="math">$$\rho_A=CC^\dagger$$</div>
+<p>代入</p>
+<div class="math">$$C=\frac I{\sqrt2}$$</div>
+<p>得到</p>
+<div class="math">$$\rho_A=
+\frac I{\sqrt2}\frac I{\sqrt2}
+=\frac I2$$</div>
+<p>同理</p>
+<div class="math">$$\rho_B=\frac I2$$</div>
+<p>即</p>
+<div class="math">$$\boxed{
+\rho_A=\rho_B=
+\frac12\begin{pmatrix}
+1&amp;0\\0&amp;1
+\end{pmatrix}
+}$$</div>
+<p>两侧的纯度分别为</p>
+<div class="math">$$\operatorname{Tr}(\rho_A^2)
+=\operatorname{Tr}(\rho_B^2)=\frac12$$</div>
+<p>因此</p>
+<table>
+<tr><th></th><th>联合系统 AB</th><th>子系统 A</th><th>子系统 B</th></tr>
+<tr><td>状态类型</td><td>纯态</td><td>最大混合态</td><td>最大混合态</td></tr>
+<tr><td>纯度</td><td>1</td><td>$1/2$</td><td>$1/2$</td></tr>
+<tr><td>局部布洛赫向量</td><td>不适用单个布洛赫球</td><td>$(0,0,0)$</td><td>$(0,0,0)$</td></tr>
+</table>
+<p>这就是极大纠缠态非常特殊的地方</p>
+<p><strong>我们可以完全知道整个联合系统的纯态，但单独测量任意一个粒子时，沿任意方向都会得到等概率的正负结果。</strong></p>
+<p>对于双比特纯态，两个局部约化态都达到最大混合时，整体的纠缠程度达到最大。</p>
+<h3>与振幅矩阵、奇异值分解的联系</h3>
+<p>回忆上一章一般测量中学习的奇异值分解</p>
+<div class="math">$$C=U\Sigma V^\dagger$$</div>
+<p>对于双比特振幅矩阵</p>
+<div class="math">$$\Sigma=
+\begin{pmatrix}
+s_1&amp;0\\
+0&amp;s_2
+\end{pmatrix}$$</div>
+<p>由于联合态已经归一化</p>
+<div class="math">$$s_1^2+s_2^2=1$$</div>
+<p>而</p>
+<div class="math">$$|\det C|=s_1s_2$$</div>
+<p>根据基本不等式</p>
+<div class="math">$$2s_1s_2\leq s_1^2+s_2^2=1$$</div>
+<p>所以</p>
+<div class="math">$$\boxed{
+0\leq|\det C|\leq\frac12
+}$$</div>
+<p>当</p>
+<div class="math">$$s_1=s_2=\frac1{\sqrt2}$$</div>
+<p>取得最大值。</p>
+<p>对于贝尔态，振幅矩阵恰好具有这两个相等的奇异值。</p>
+<table>
+<tr><th>状态</th><th>奇异值</th><th>$\lvert\det C\rvert$</th></tr>
+<tr><td>乘积态</td><td>$1,0$</td><td>0</td></tr>
+<tr><td>部分纠缠纯态</td><td>$s_1,s_2&gt;0$，且不相等</td><td>$0&lt;\lvert\det C\rvert&lt;1/2$</td></tr>
+<tr><td>极大纠缠纯态</td><td>$1/\sqrt2,1/\sqrt2$</td><td>$1/2$</td></tr>
+</table>
+<p>实际上，这两个奇异值就是后续学习的<strong>施密特系数（Schmidt coefficients）</strong>。</p>
+<p>所以之前学习的 SVD，在量子纠缠的分析中具有非常直接的应用。</p>
+<h2 id="bell/4.9">4.9 为什么四个贝尔态可以组成一组基底？</h2>
+<h3>验证正交归一性</h3>
+<p>首先考虑</p>
+<div class="math">$$|\Phi^+\rangle=
+\frac{|00\rangle+|11\rangle}{\sqrt2}$$</div>
+<p>与</p>
+<div class="math">$$|\Phi^-\rangle=
+\frac{|00\rangle-|11\rangle}{\sqrt2}$$</div>
+<p>计算内积</p>
+<div class="math">$$\begin{aligned}
+\langle\Phi^+|\Phi^-\rangle
+&amp;=\frac12
+(\langle00|+\langle11|)
+(|00\rangle-|11\rangle)\\
+&amp;=\frac12(1-0+0-1)\\
+&amp;=0
+\end{aligned}$$</div>
+<p>同理</p>
+<div class="math">$$\langle\Psi^+|\Psi^-\rangle=0$$</div>
+<p>对于不同组的态，例如</p>
+<div class="math">$$\langle\Phi^+|\Psi^+\rangle$$</div>
+<p>由于 $\Phi$ 组只包含 $00,11$，而 $\Psi$ 组只包含 $01,10$，没有共同的计算基分量，因此内积自然为零。</p>
+<p>同时每个贝尔态都是归一化的。</p>
+<p>所以这四个态构成四维复希尔伯特空间的一组完整正交归一基</p>
+<div class="math">$$\boxed{
+\mathcal B_{\mathrm{Bell}}=
+\{
+|\Phi^+\rangle,
+|\Phi^-\rangle,
+|\Psi^+\rangle,
+|\Psi^-\rangle
+\}
+}$$</div>
+<p>称为贝尔基（Bell basis）。</p>
+<h3>计算基与贝尔基之间的转换</h3>
+<p>还记得我们之前学习的基底变换矩阵吗？</p>
+<p>将新基向量在原基底下的坐标按列排列，就可以构造基底变换矩阵。</p>
+<p>按照上面的贝尔基顺序</p>
+<div class="math">$$\boxed{
+U_{\mathrm{Bell}}=
+\frac1{\sqrt2}
+\begin{pmatrix}
+1&amp;1&amp;0&amp;0\\
+0&amp;0&amp;1&amp;1\\
+0&amp;0&amp;1&amp;-1\\
+1&amp;-1&amp;0&amp;0
+\end{pmatrix}
+}$$</div>
+<p>由于四个列向量正交归一</p>
+<div class="math">$$U_{\mathrm{Bell}}^\dagger U_{\mathrm{Bell}}=I_4$$</div>
+<p>因此它是幺正矩阵。</p>
+<p>对于任意联合量子态</p>
+<div class="math">$$[|\psi\rangle]_{\mathrm{Bell}}
+=
+U_{\mathrm{Bell}}^\dagger
+[|\psi\rangle]_{\mathrm{计算基}}$$</div>
+<p>例如</p>
+<div class="math">$$|\Phi^+\rangle
+=
+\frac1{\sqrt2}
+\begin{pmatrix}1\\0\\0\\1\end{pmatrix}_{\mathrm{计算基}}$$</div>
+<p>而在贝尔基中</p>
+<div class="math">$$|\Phi^+\rangle=
+\begin{pmatrix}1\\0\\0\\0\end{pmatrix}_{\mathrm{Bell}}$$</div>
+<p>这里可能会产生一个很自然的问题</p>
+<blockquote>既然 $|\Phi^+\rangle$ 在贝尔基下只是一个基向量，它还算纠缠态吗？</blockquote>
+<p>答案是仍然算。</p>
+<p>这是因为<strong>纠缠性取决于给定的子系统划分 $A|B$，单纯改变描述联合态的坐标基底不会改变它的纠缠性质。</strong></p>
+<p>叠加性具有基底依赖性，而对于固定的子系统划分，纠缠性在局部基底变换下保持不变。</p>
+<h3>为什么局部幺正变换不会改变纠缠性？</h3>
+<p>假设进行两个局部幺正操作</p>
+<div class="math">$$|\psi'\rangle=(U_A\otimes U_B)|\psi\rangle$$</div>
+<p>如果原态为乘积态</p>
+<div class="math">$$|\psi\rangle=|a\rangle\otimes|b\rangle$$</div>
+<p>那么</p>
+<div class="math">$$|\psi'\rangle=
+(U_A|a\rangle)\otimes(U_B|b\rangle)$$</div>
+<p>依然是乘积态。</p>
+<p>由于局部幺正操作可逆，纠缠态也不可能通过这种方式变成乘积态。</p>
+<p>从振幅矩阵角度来看</p>
+<div class="math">$$C'=U_ACU_B^{\mathsf T}$$</div>
+<p>因此</p>
+<div class="math">$$\operatorname{rank}(C')=\operatorname{rank}(C)$$</div>
+<p>并且</p>
+<div class="math">$$|\det C'|
+=|\det U_A|\cdot|\det C|\cdot|\det U_B|$$</div>
+<p>由于幺正矩阵行列式的模长为 1</p>
+<div class="math">$$\boxed{|\det C'|=|\det C|}$$</div>
+<p>这再次证明了局部幺正操作保持双比特纯态的纠缠程度不变。</p>
+<h2 id="bell/4.10">4.10 贝尔态之间的转换关系</h2>
+<p>四个贝尔态其实可以通过单侧泡利操作相互转换。</p>
+<p>从</p>
+<div class="math">$$|\Phi^+\rangle=
+\frac{|00\rangle+|11\rangle}{\sqrt2}$$</div>
+<p>出发。</p>
+<h3>在 B 上施加 X 门</h3>
+<div class="math">$$\begin{aligned}
+(I\otimes X)|\Phi^+\rangle
+&amp;=\frac{|01\rangle+|10\rangle}{\sqrt2}\\
+&amp;=|\Psi^+\rangle
+\end{aligned}$$</div>
+<h3>在 B 上施加 Z 门</h3>
+<div class="math">$$\begin{aligned}
+(I\otimes Z)|\Phi^+\rangle
+&amp;=\frac{|00\rangle-|11\rangle}{\sqrt2}\\
+&amp;=|\Phi^-\rangle
+\end{aligned}$$</div>
+<h3>在 B 上先施加 Z，再施加 X</h3>
+<div class="math">$$\begin{aligned}
+(I\otimes XZ)|\Phi^+\rangle
+&amp;=\frac{|01\rangle-|10\rangle}{\sqrt2}\\
+&amp;=|\Psi^-\rangle
+\end{aligned}$$</div>
+<p>因此</p>
+<table>
+<tr><th>局部操作</th><th>得到的贝尔态</th></tr>
+<tr><td>$I\otimes I$</td><td>$\lvert\Phi^+\rangle$</td></tr>
+<tr><td>$I\otimes Z$</td><td>$\lvert\Phi^-\rangle$</td></tr>
+<tr><td>$I\otimes X$</td><td>$\lvert\Psi^+\rangle$</td></tr>
+<tr><td>$I\otimes XZ$</td><td>$\lvert\Psi^-\rangle$</td></tr>
+</table>
+<p>这四个状态虽然具有不同的关联形式，但纠缠程度完全相同。</p>
+<p>这些转换关系以后在量子隐形传态和超密编码中会直接使用。</p>
+<h2 id="bell/4.11">4.11 贝尔态与经典统计混合究竟有什么区别？</h2>
+<p>现在回到本节最核心的物理问题。</p>
+<p>考虑两种制备方式。</p>
+<h3>情况一　相干贝尔态</h3>
+<div class="math">$$|\Phi^+\rangle=
+\frac{|00\rangle+|11\rangle}{\sqrt2}$$</div>
+<p>对应密度矩阵</p>
+<div class="math">$$\boxed{
+\rho_{\Phi^+}=
+\frac12
+\begin{pmatrix}
+1&amp;0&amp;0&amp;1\\
+0&amp;0&amp;0&amp;0\\
+0&amp;0&amp;0&amp;0\\
+1&amp;0&amp;0&amp;1
+\end{pmatrix}
+}$$</div>
+<h3>情况二　经典关联混合态</h3>
+<p>抛一次公平硬币</p>
+<ul><li>50% 的概率制备 $|00\rangle$。</li><li>50% 的概率制备 $|11\rangle$。</li></ul>
+<p>对应密度矩阵</p>
+<div class="math">$$\rho_c=
+\frac12|00\rangle\langle00|
++\frac12|11\rangle\langle11|$$</div>
+<p>展开</p>
+<div class="math">$$\boxed{
+\rho_c=
+\frac12
+\begin{pmatrix}
+1&amp;0&amp;0&amp;0\\
+0&amp;0&amp;0&amp;0\\
+0&amp;0&amp;0&amp;0\\
+0&amp;0&amp;0&amp;1
+\end{pmatrix}
+}$$</div>
+<p>比较两个密度矩阵</p>
+<div class="math">$$\rho_{\Phi^+}=
+\rho_c+
+\frac12
+\left(
+|00\rangle\langle11|
++|11\rangle\langle00|
+\right)$$</div>
+<p>差别来自两个非对角相干项</p>
+<div class="math">$$\boxed{
+\frac12|00\rangle\langle11|
++\frac12|11\rangle\langle00|
+}$$</div>
+<p>这与上一章学习的单比特相干叠加和统计混合具有非常相似的数学结构。</p>
+<table>
+<tr><th></th><th>贝尔态</th><th>经典关联混合态</th></tr>
+<tr><td>整体是否为纯态</td><td>是</td><td>否</td></tr>
+<tr><td>联合纯度</td><td>1</td><td>$1/2$</td></tr>
+<tr><td>A 的局部状态</td><td>$I/2$</td><td>$I/2$</td></tr>
+<tr><td>B 的局部状态</td><td>$I/2$</td><td>$I/2$</td></tr>
+<tr><td>Z 基联合概率</td><td>相同</td><td>相同</td></tr>
+<tr><td>$00$ 与 $11$ 之间的相干项</td><td>存在</td><td>不存在</td></tr>
+<tr><td>是否纠缠</td><td>是</td><td>否</td></tr>
+</table>
+<p>这意味着，即使我们分别对 A 和 B 进行完整的单比特量子态层析，也无法区分这两个联合态。</p>
+<p>我们必须研究它们的联合测量统计。</p>
+<h2 id="bell/4.12">4.12 为什么改变测量基底之后就能够发现区别？</h2>
+<h3>两侧都沿 Z 方向测量</h3>
+<p>对于贝尔态和经典混合态，联合概率完全相同</p>
+<table>
+<tr><th>测量结果</th><th>贝尔态 $\lvert\Phi^+\rangle$</th><th>经典混合态 $\rho_c$</th></tr>
+<tr><td>$00$</td><td>50%</td><td>50%</td></tr>
+<tr><td>$01$</td><td>0%</td><td>0%</td></tr>
+<tr><td>$10$</td><td>0%</td><td>0%</td></tr>
+<tr><td>$11$</td><td>50%</td><td>50%</td></tr>
+</table>
+<p>两者都具有完美的同号关联。</p>
+<p>接下来，让两侧都改用 $X$ 基底进行测量。</p>
+<h3>将贝尔态转换到 X 基底</h3>
+<p>回忆</p>
+<div class="math">$$|0\rangle=\frac{|+\rangle+|-\rangle}{\sqrt2}$$</div>
+<div class="math">$$|1\rangle=\frac{|+\rangle-|-\rangle}{\sqrt2}$$</div>
+<p>首先展开 $|00\rangle$</p>
+<div class="math">$$\begin{aligned}
+|00\rangle
+&amp;=\frac12(|+\rangle+|-\rangle)
+\otimes(|+\rangle+|-\rangle)\\
+&amp;=\frac12(
+|++\rangle+|+-\rangle+
+|-+\rangle+|--\rangle)
+\end{aligned}$$</div>
+<p>接下来展开 $|11\rangle$</p>
+<div class="math">$$\begin{aligned}
+|11\rangle
+&amp;=\frac12(|+\rangle-|-\rangle)
+\otimes(|+\rangle-|-\rangle)\\
+&amp;=\frac12(
+|++\rangle-|+-\rangle-
+|-+\rangle+|--\rangle)
+\end{aligned}$$</div>
+<p>将两者相加</p>
+<div class="math">$$|\Phi^+\rangle=
+\frac{|00\rangle+|11\rangle}{\sqrt2}$$</div>
+<p>可以将每一项的振幅贡献分别列出来</p>
+<table>
+<tr><th>测量基向量</th><th>来自 $\lvert00\rangle/\sqrt2$</th><th>来自 $\lvert11\rangle/\sqrt2$</th><th>最终振幅</th></tr>
+<tr><td>$\lvert++\rangle$</td><td>$1/(2\sqrt2)$</td><td>$1/(2\sqrt2)$</td><td>$1/\sqrt2$</td></tr>
+<tr><td>$\lvert+-\rangle$</td><td>$1/(2\sqrt2)$</td><td>$-1/(2\sqrt2)$</td><td>0</td></tr>
+<tr><td>$\lvert-+\rangle$</td><td>$1/(2\sqrt2)$</td><td>$-1/(2\sqrt2)$</td><td>0</td></tr>
+<tr><td>$\lvert--\rangle$</td><td>$1/(2\sqrt2)$</td><td>$1/(2\sqrt2)$</td><td>$1/\sqrt2$</td></tr>
+</table>
+<p>于是</p>
+<div class="math">$$\boxed{
+|\Phi^+\rangle=
+\frac{|++\rangle+|--\rangle}{\sqrt2}
+}$$</div>
+<p>可以看到</p>
+<ul><li>$|++\rangle$ 和 $|--\rangle$ 发生相长干涉。</li><li>$|+-\rangle$ 和 $|-+\rangle$ 发生相消干涉。</li></ul>
+<p>因此，沿 $X$ 基测量时</p>
+<div class="math">$$P(++ )=P(--)=\frac12$$</div>
+<div class="math">$$P(+-)=P(-+)=0$$</div>
+<p>贝尔态依然保持完全相同的测量结果。</p>
+<h3>经典统计混合态改用 X 基测量</h3>
+<p>考虑</p>
+<div class="math">$$\rho_c=
+\frac12|00\rangle\langle00|
++\frac12|11\rangle\langle11|$$</div>
+<p>如果实际制备的是 $|00\rangle$，那么两个量子比特都是独立的 $|0\rangle$。</p>
+<p>沿 $X$ 方向测量，每个粒子均有一半概率得到正结果。</p>
+<p>因此</p>
+<div class="math">$$P(++|00)=\frac12\times\frac12=\frac14$$</div>
+<p>类似地</p>
+<div class="math">$$P(++|11)=\frac14$$</div>
+<p>根据全概率公式</p>
+<div class="math">$$\begin{aligned}
+P_c(++)
+&amp;=\frac12P(++|00)+\frac12P(++|11)\\
+&amp;=\frac12\times\frac14+
+\frac12\times\frac14\\
+&amp;=\frac14
+\end{aligned}$$</div>
+<p>对其他三个结果同样成立</p>
+<div class="math">$$\boxed{
+P_c(++)=P_c(+-)=P_c(-+)=P_c(--)=\frac14
+}$$</div>
+<p>这里两个不同制备分支之间没有相干项，因此不会出现刚才的振幅抵消。</p>
+<h3>四张联合概率表的对比</h3>
+<h3>两侧均沿 Z 测量</h3>
+<table>
+<tr><th>贝尔态</th><th>$B=0$</th><th>$B=1$</th></tr>
+<tr><td>$A=0$</td><td><strong>50%</strong></td><td>0%</td></tr>
+<tr><td>$A=1$</td><td>0%</td><td><strong>50%</strong></td></tr>
+</table>
+<table>
+<tr><th>经典混合态</th><th>$B=0$</th><th>$B=1$</th></tr>
+<tr><td>$A=0$</td><td><strong>50%</strong></td><td>0%</td></tr>
+<tr><td>$A=1$</td><td>0%</td><td><strong>50%</strong></td></tr>
+</table>
+<h3>两侧均沿 X 测量</h3>
+<table>
+<tr><th>贝尔态</th><th>$B=+$</th><th>$B=-$</th></tr>
+<tr><td>$A=+$</td><td><strong>50%</strong></td><td>0%</td></tr>
+<tr><td>$A=-$</td><td>0%</td><td><strong>50%</strong></td></tr>
+</table>
+<table>
+<tr><th>经典混合态</th><th>$B=+$</th><th>$B=-$</th></tr>
+<tr><td>$A=+$</td><td>25%</td><td>25%</td></tr>
+<tr><td>$A=-$</td><td>25%</td><td>25%</td></tr>
+</table>
+<p>两种状态在 $Z$ 基下统计完全相同，切换到 $X$ 基后，经典混合态的关联消失，而贝尔态依然具有完全关联。</p>
+<p>这正是相干信息在联合测量中的体现。</p>
 <figure data-description="按正负排列，贝尔态为 [[1/2,0],[0,1/2]]，统计混合为 [[1/4,1/4],[1/4,1/4]]。" class="plate"><svg viewBox="0 0 520 210" role="img" aria-label="两侧均测 X。深色表示较大的联合概率。"><text x="149" y="24" text-anchor="middle" fill="#234843" font-size="18">贝尔态</text><text x="410" y="24" text-anchor="middle" fill="#234843" font-size="18">统计混合</text><text x="101" y="60" text-anchor="middle" fill="#234843" font-size="18">B +</text><text x="22" y="106" text-anchor="middle" fill="#234843" font-size="18">A +</text><rect x="54" y="72" width="93" height="53" rx="7" fill="#087267"/><text x="100" y="106" text-anchor="middle" fill="white" font-size="21">1/2</text><rect x="152" y="72" width="93" height="53" rx="7" fill="#e2eae8"/><text x="198" y="106" text-anchor="middle" fill="#087267" font-size="21">0</text><text x="199" y="60" text-anchor="middle" fill="#234843" font-size="18">B −</text><text x="22" y="164" text-anchor="middle" fill="#234843" font-size="18">A −</text><rect x="54" y="130" width="93" height="53" rx="7" fill="#e2eae8"/><text x="100" y="164" text-anchor="middle" fill="#087267" font-size="21">0</text><rect x="152" y="130" width="93" height="53" rx="7" fill="#087267"/><text x="198" y="164" text-anchor="middle" fill="white" font-size="21">1/2</text><text x="361" y="60" text-anchor="middle" fill="#234843" font-size="18">B +</text><text x="282" y="106" text-anchor="middle" fill="#234843" font-size="18">A +</text><rect x="314" y="72" width="93" height="53" rx="7" fill="#b0dfd2"/><text x="360" y="106" text-anchor="middle" fill="#087267" font-size="21">1/4</text><rect x="412" y="72" width="93" height="53" rx="7" fill="#b0dfd2"/><text x="458" y="106" text-anchor="middle" fill="#087267" font-size="21">1/4</text><text x="459" y="60" text-anchor="middle" fill="#234843" font-size="18">B −</text><text x="282" y="164" text-anchor="middle" fill="#234843" font-size="18">A −</text><rect x="314" y="130" width="93" height="53" rx="7" fill="#b0dfd2"/><text x="360" y="164" text-anchor="middle" fill="#087267" font-size="21">1/4</text><rect x="412" y="130" width="93" height="53" rx="7" fill="#b0dfd2"/><text x="458" y="164" text-anchor="middle" fill="#087267" font-size="21">1/4</text></svg><figcaption>图 1.4　两侧均沿 X 测量时的联合概率对比：深色代表较大的联合概率，贝尔态仍保持完全同号，统计混合则变为均匀分布。</figcaption></figure>
-<p>这一对比也促使我们将可分离性的概念推广到一般混合态：若一个联合密度矩阵可以写成乘积态的凸组合 $\rho=\sum_k p_k\,\rho_A^{(k)}\otimes\rho_B^{(k)}$（其中 $p_k\ge0,\sum_k p_k=1$），便称它是可分离态——求和指标 $k$ 物理上正好对应两侧可以共享的经典随机制备记录；反之，不存在任何此类分解的混合态同样具有纠缠。上述 $x$ 基计数表虽然足以区分给定的 $|\Phi^+\rangle$ 与 $\rho_c$，但同时提醒我们：仅凭单一测量方向上的相关性永远无法判定纠缠，必须结合不同方向（乃至一般测量基）的统计特征才能识别量子纠缠。</p>
+<h2 id="bell/4.13">4.13 从算符和对易关系的角度理解贝尔态</h2>
+<p>我们已经知道四个贝尔态彼此正交。如果把它们看成一组共同本征基，究竟是哪两个算符在这组基底下同时对角化呢？</p>
+<p>我们定义两个联合可观测量</p>
+<div class="math">$$Z\otimes Z$$</div>
+<p>和</p>
+<div class="math">$$X\otimes X$$</div>
+<p>它们分别用于描述两侧沿 $Z$ 和 $X$ 测量时的结果乘积。</p>
+<p>假设测量结果用 $+1,-1$ 表示</p>
+<table>
+<tr><th>A 的读数</th><th>B 的读数</th><th>乘积</th></tr>
+<tr><td>$+1$</td><td>$+1$</td><td>$+1$</td></tr>
+<tr><td>$+1$</td><td>$-1$</td><td>$-1$</td></tr>
+<tr><td>$-1$</td><td>$+1$</td><td>$-1$</td></tr>
+<tr><td>$-1$</td><td>$-1$</td><td>$+1$</td></tr>
+</table>
+<p>因此</p>
+<div class="math">$$\langle Z\otimes Z\rangle
+=P_Z(\text{相同})-P_Z(\text{不同})$$</div>
+<p>类似地</p>
+<div class="math">$$\langle X\otimes X\rangle
+=P_X(\text{相同})-P_X(\text{不同})$$</div>
+<p>期望值为 $+1$ 表示完全同号，$-1$ 表示完全异号，0 表示同号和异号的概率相同。</p>
+<h3>为什么这两个联合算符可以同时具有确定值？</h3>
+<p>我们之前已经知道</p>
+<div class="math">$$[X,Z]\neq0$$</div>
+<p>单个量子比特无法同时具有确定的 $X$ 和 $Z$ 读数。</p>
+<p>但是对于联合算符</p>
+<div class="math">$$\begin{aligned}
+(X\otimes X)(Z\otimes Z)
+&amp;=XZ\otimes XZ
+\end{aligned}$$</div>
+<p>由于泡利矩阵满足反对易关系</p>
+<div class="math">$$XZ=-ZX$$</div>
+<p>所以</p>
+<div class="math">$$\begin{aligned}
+XZ\otimes XZ
+&amp;=(-ZX)\otimes(-ZX)\\
+&amp;=ZX\otimes ZX\\
+&amp;=(Z\otimes Z)(X\otimes X)
+\end{aligned}$$</div>
+<p>因此</p>
+<div class="math">$$\boxed{
+[X\otimes X,Z\otimes Z]=0
+}$$</div>
+<p>这是一个非常漂亮的结果。</p>
+<p>虽然两个局部算符分别不对易，但两个负号在张量积中恰好抵消了。</p>
+<p>根据之前学习的共同本征基定理，这两个厄米算符一定拥有一组共同正交归一本征基。</p>
+<p>而这组共同本征基恰好就是贝尔基！</p>
+<h3>验证贝尔态是共同本征态</h3>
+<p>以 $|\Phi^+\rangle$ 为例。</p>
+<p>首先</p>
+<div class="math">$$\begin{aligned}
+(Z\otimes Z)|\Phi^+\rangle
+&amp;=\frac1{\sqrt2}
+\left[
+(Z|0\rangle)\otimes(Z|0\rangle)
++
+(Z|1\rangle)\otimes(Z|1\rangle)
+\right]\\
+&amp;=\frac1{\sqrt2}(|00\rangle+|11\rangle)\\
+&amp;=|\Phi^+\rangle
+\end{aligned}$$</div>
+<p>因此它是 $Z\otimes Z$ 的本征值 $+1$ 对应的本征态。</p>
+<p>再计算</p>
+<div class="math">$$\begin{aligned}
+(X\otimes X)|\Phi^+\rangle
+&amp;=\frac1{\sqrt2}(|11\rangle+|00\rangle)\\
+&amp;=|\Phi^+\rangle
+\end{aligned}$$</div>
+<p>所以它也是 $X\otimes X$ 的本征值 $+1$ 对应的本征态。</p>
+<p>同理可以得到</p>
+<table>
+<tr><th>贝尔态</th><th>$Z\otimes Z$ 本征值</th><th>$X\otimes X$ 本征值</th><th>$Y\otimes Y$ 本征值</th></tr>
+<tr><td>$\lvert\Phi^+\rangle$</td><td>$+1$</td><td>$+1$</td><td>$-1$</td></tr>
+<tr><td>$\lvert\Phi^-\rangle$</td><td>$+1$</td><td>$-1$</td><td>$+1$</td></tr>
+<tr><td>$\lvert\Psi^+\rangle$</td><td>$-1$</td><td>$+1$</td><td>$+1$</td></tr>
+<tr><td>$\lvert\Psi^-\rangle$</td><td>$-1$</td><td>$-1$</td><td>$-1$</td></tr>
+</table>
+<p>只需要知道 $Z\otimes Z$ 和 $X\otimes X$ 的两个本征值，就能够唯一确定相应的贝尔态。</p>
+<h3>怎样在简并子空间中找到贝尔态？</h3>
+<p>回忆一下对易算符的共同本征基。</p>
+<blockquote>为什么在 $A$ 的简并子空间中，只需要将 $B$ 对角化就行了？</blockquote>
+<p>现在我们有了一个真正的量子计算实例。</p>
+<p>考虑</p>
+<div class="math">$$Z\otimes Z=
+\begin{pmatrix}
+1&amp;0&amp;0&amp;0\\
+0&amp;-1&amp;0&amp;0\\
+0&amp;0&amp;-1&amp;0\\
+0&amp;0&amp;0&amp;1
+\end{pmatrix}$$</div>
+<p>它具有两个本征值，每个本征值都具有二重简并。</p>
+<div class="math">$$E_{+1}=\operatorname{span}\{|00\rangle,|11\rangle\}$$</div>
+<div class="math">$$E_{-1}=\operatorname{span}\{|01\rangle,|10\rangle\}$$</div>
+<p>现在考虑另一个算符</p>
+<div class="math">$$X\otimes X=
+\begin{pmatrix}
+0&amp;0&amp;0&amp;1\\
+0&amp;0&amp;1&amp;0\\
+0&amp;1&amp;0&amp;0\\
+1&amp;0&amp;0&amp;0
+\end{pmatrix}$$</div>
+<p>它在第一个子空间中具有如下作用</p>
+<div class="math">$$|00\rangle\longleftrightarrow|11\rangle$$</div>
+<p>所以在有序基底</p>
+<div class="math">$$\{|00\rangle,|11\rangle\}$$</div>
+<p>下，它的限制矩阵就是</p>
+<div class="math">$$\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}=X$$</div>
+<p>将这个二维矩阵对角化，得到</p>
+<div class="math">$$\frac{|00\rangle+|11\rangle}{\sqrt2}$$</div>
+<p>和</p>
+<div class="math">$$\frac{|00\rangle-|11\rangle}{\sqrt2}$$</div>
+<p>即</p>
+<div class="math">$$|\Phi^+\rangle,\qquad|\Phi^-\rangle$$</div>
+<p>类似地，在第二个简并子空间内</p>
+<div class="math">$$|01\rangle\longleftrightarrow|10\rangle$$</div>
+<p>对角化之后得到</p>
+<div class="math">$$|\Psi^+\rangle,\qquad|\Psi^-\rangle$$</div>
+<p>整个过程如下</p>
+<figure class="plate" data-description="Z ⊗ Z 的符号区分 Φ 和 Ψ，X ⊗ X 的符号区分各组中的正负叠加。" data-mermaid="flowchart TD
+    A[&quot;四维双比特希尔伯特空间&quot;] --&gt; B[&quot;对角化 Z ⊗ Z&quot;]
+    B --&gt; C[&quot;本征值 +1&quot;]
+    B --&gt; D[&quot;本征值 −1&quot;]
+    C --&gt; E[&quot;00 与 11 张成的子空间&quot;]
+    D --&gt; F[&quot;01 与 10 张成的子空间&quot;]
+    E --&gt; G[&quot;在子空间中对角化 X ⊗ X&quot;]
+    F --&gt; H[&quot;在子空间中对角化 X ⊗ X&quot;]
+    G --&gt; I[&quot;Φ⁺&quot;]
+    G --&gt; J[&quot;Φ⁻&quot;]
+    H --&gt; K[&quot;Ψ⁺&quot;]
+    H --&gt; L[&quot;Ψ⁻&quot;]">
+<svg viewBox="0 0 400 300" role="img" aria-label="先求 Z ⊗ Z 的本征子空间" text-anchor="middle" font-size="15">
+<text x="200" y="23">先求 Z ⊗ Z 的本征子空间</text><path d="M200 32V44H100V256M200 44H300V256" fill="none" stroke="#55968b" stroke-width="2"/>
+<a href="#bell/4.13"><rect x="6" y="60" width="188" height="43" rx="9" fill="#d9efeb"/><text x="100" y="87">本征值 +1</text></a>
+<a href="#bell/4.13"><rect x="6" y="120" width="188" height="43" rx="9" fill="#d9efeb"/><text x="100" y="147">由 |00⟩、|11⟩ 张成</text></a>
+<a href="#bell/4.13"><rect x="6" y="180" width="188" height="43" rx="9" fill="#d9efeb"/><text x="100" y="207">在其中对角化 X ⊗ X</text></a>
+<a href="#bell/4.7"><rect x="6" y="240" width="188" height="43" rx="9" fill="#d9efeb"/><text x="100" y="267">+1 得 Φ⁺，−1 得 Φ⁻</text></a>
+<a href="#bell/4.13"><rect x="206" y="60" width="188" height="43" rx="9" fill="#e3edfb"/><text x="300" y="87">本征值 −1</text></a>
+<a href="#bell/4.13"><rect x="206" y="120" width="188" height="43" rx="9" fill="#e3edfb"/><text x="300" y="147">由 |01⟩、|10⟩ 张成</text></a>
+<a href="#bell/4.13"><rect x="206" y="180" width="188" height="43" rx="9" fill="#e3edfb"/><text x="300" y="207">在其中对角化 X ⊗ X</text></a>
+<a href="#bell/4.7"><rect x="206" y="240" width="188" height="43" rx="9" fill="#e3edfb"/><text x="300" y="267">+1 得 Ψ⁺，−1 得 Ψ⁻</text></a></svg>
+<figcaption>Z ⊗ Z 的符号区分 Φ 和 Ψ，X ⊗ X 的符号区分各组中的正负叠加。点击各项可回到推导。</figcaption></figure>
+<p>所以我们甚至可以从两个对易算符的共同对角化过程，直接推导出四个贝尔态。</p>
+<p><strong>贝尔基就是联合可观测量 $Z\otimes Z$ 与 $X\otimes X$ 的共同本征基。</strong></p>
+<p>这也是后续学习稳定子形式（Stabilizer formalism）和量子纠错时非常重要的数学基础。</p>
+<h2 id="bell/4.14">4.14 如何将可分离性的定义推广到混合态？</h2>
+<p>前面讨论的行列式判据只适用于双量子比特纯态。</p>
+<p>但是现实中的量子系统经常需要使用密度矩阵描述，那么混合态应该如何判断是否纠缠？</p>
+<h3>乘积混合态</h3>
+<p>如果联合密度矩阵可以直接写成</p>
+<div class="math">$$\boxed{\rho_{AB}=\rho_A\otimes\rho_B}$$</div>
+<p>那么两个子系统之间没有任何统计关联。</p>
+<p>对于任意局部测量</p>
+<div class="math">$$P(a,b)=P(a)P(b)$$</div>
+<p>这是最简单的一类可分离态。</p>
+<h3>一般可分离混合态</h3>
+<p>现在假设两个系统共享一个经典随机变量 $k$。</p>
+<p>以概率 $p_k$</p>
+<ul><li>Alice 制备 $\rho_A^{(k)}$。</li><li>Bob 制备 $\rho_B^{(k)}$。</li></ul>
+<p>对于给定的 $k$，两个粒子是独立制备的乘积态</p>
+<div class="math">$$\rho_A^{(k)}\otimes\rho_B^{(k)}$$</div>
+<p>如果丢弃经典记录 $k$，那么整个系统的密度矩阵为</p>
+<div class="math">$$\boxed{
+\rho_{AB}=
+\sum_kp_k\rho_A^{(k)}\otimes\rho_B^{(k)}
+}$$</div>
+<p>其中</p>
+<div class="math">$$p_k\geq0,\qquad\sum_kp_k=1$$</div>
+<p>这种表示称为乘积态的凸组合（Convex combination）。</p>
+<p>只要存在至少一种这样的分解，就称这个联合态为可分离态。</p>
+<p>例如，本书中的经典关联混合态</p>
+<div class="math">$$\rho_c=
+\frac12|00\rangle\langle00|
++\frac12|11\rangle\langle11|$$</div>
+<p>可以展开为</p>
+<div class="math">$$\begin{aligned}
+\rho_c
+={}&amp;\frac12
+(|0\rangle\langle0|)\otimes(|0\rangle\langle0|)\\
+&amp;+\frac12
+(|1\rangle\langle1|)\otimes(|1\rangle\langle1|)
+\end{aligned}$$</div>
+<p>它显然满足可分离态的定义。</p>
+<p>尽管</p>
+<div class="math">$$\rho_c\neq\rho_A\otimes\rho_B$$</div>
+<p>但它依然可以表示为若干个乘积态的概率加权平均。</p>
+<p>因此它具有经典关联，却没有纠缠。</p>
+<h3>纠缠混合态</h3>
+<p>如果一个联合密度矩阵无法写成任何形式的</p>
+<div class="math">$$\sum_kp_k\rho_A^{(k)}\otimes\rho_B^{(k)}$$</div>
+<p>那么它就是纠缠态。</p>
+<p>这里特别强调“任何形式”，因为上一章已经告诉我们，同一个密度矩阵可以具有不同的统计制备分解。</p>
+<p>因此，仅仅找到一种包含纠缠纯态的分解，还不能证明该混合态一定纠缠。</p>
+<p>例如</p>
+<div class="math">$$\rho_c=
+\frac12|\Phi^+\rangle\langle\Phi^+|
++\frac12|\Phi^-\rangle\langle\Phi^-|$$</div>
+<p>展开后，两个贝尔态的非对角相干项恰好抵消</p>
+<div class="math">$$\rho_c=
+\frac12|00\rangle\langle00|
++\frac12|11\rangle\langle11|$$</div>
+<p>它既可以表示成两个纠缠纯态的统计混合，也可以表示成两个乘积态的统计混合。</p>
+<p>由于存在乘积态的凸分解，因此它仍然是可分离态。</p>
+<p>这是混合态纠缠判定比纯态更加复杂的重要原因。</p>
+<h2 id="bell/4.15">4.15 如果观察到多个方向上的关联，如何严格证明存在纠缠？</h2>
+<p>刚才我们通过切换测量基底，成功区分了给定的贝尔态与经典混合态。</p>
+<p>我们还可以进一步提出一个问题</p>
+<p>假设我们根本不知道输入是什么状态，仅仅通过实验测得两个方向上的关联，能否排除所有可分离态？</p>
+<p>这里可以利用本章第一节的布洛赫向量，构造一个简单的纠缠判据。</p>
+<p>对于任意乘积态</p>
+<div class="math">$$\rho=\rho_A\otimes\rho_B$$</div>
+<p>设两个局部布洛赫向量分别为</p>
+<div class="math">$$\mathbf a=(a_x,a_y,a_z)$$</div>
+<div class="math">$$\mathbf b=(b_x,b_y,b_z)$$</div>
+<p>由于乘积态的期望值可以分解</p>
+<div class="math">$$\langle X\otimes X\rangle=a_xb_x$$</div>
+<div class="math">$$\langle Z\otimes Z\rangle=a_zb_z$$</div>
+<p>根据柯西–施瓦茨不等式</p>
+<div class="math">$$\begin{aligned}
+|a_xb_x|+|a_zb_z|
+&amp;\leq
+\sqrt{a_x^2+a_z^2}
+\sqrt{b_x^2+b_z^2}\\
+&amp;\leq1
+\end{aligned}$$</div>
+<p>最后一步使用了布洛赫向量长度不超过 1 的性质。</p>
+<p>对于任意可分离态的凸组合，根据期望值的线性性和三角不等式，该关系仍然成立。</p>
+<p>因此所有可分离态都满足</p>
+<div class="math">$$\boxed{
+|\langle X\otimes X\rangle|
++
+|\langle Z\otimes Z\rangle|
+\leq1
+}$$</div>
+<p>现在考虑贝尔态 $|\Phi^+\rangle$。</p>
+<p>由于</p>
+<div class="math">$$\langle X\otimes X\rangle=1$$</div>
+<div class="math">$$\langle Z\otimes Z\rangle=1$$</div>
+<p>所以</p>
+<div class="math">$$|\langle X\otimes X\rangle|
++
+|\langle Z\otimes Z\rangle|
+=2&gt;1$$</div>
+<p>这严格排除了所有可分离态的可能性。</p>
+<p>而经典混合态 $\rho_c$</p>
+<div class="math">$$\langle Z\otimes Z\rangle=1$$</div>
+<div class="math">$$\langle X\otimes X\rangle=0$$</div>
+<p>因此</p>
+<div class="math">$$0+1=1$$</div>
+<p>满足可分离态的约束。</p>
+<table>
+<tr><th>状态</th><th>$\langle Z\otimes Z\rangle$</th><th>$\langle X\otimes X\rangle$</th><th>绝对值之和</th></tr>
+<tr><td>$\lvert00\rangle$</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>$\lvert++\rangle$</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>经典混合态 $\rho_c$</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>$\lvert\Phi^+\rangle$</td><td>1</td><td>1</td><td><strong>2</strong></td></tr>
+<tr><td>$\lvert\Psi^-\rangle$</td><td>-1</td><td>-1</td><td><strong>2</strong></td></tr>
+</table>
+<p>这类方法属于纠缠见证（Entanglement witness）的应用。</p>
+<p>需要注意，这里给出的是纠缠的充分判据。超过 1 可以证明存在纠缠，没有超过 1 则不能据此断定系统一定可分离。</p>
+<p>这个判据还依赖于我们已知测量装置确实在测量相应的泡利算符。后续学习贝尔不等式与 CHSH 实验时，会讨论更进一步的非定域性问题。</p>
+<h2 id="bell/4.16">4.16 量子计算中如何真正制备贝尔态？</h2>
+<p>现在把问题反过来。如果实验开始时只有两个独立制备的量子比特，我们怎样得到一个贝尔态？</p>
+<p>目标是将初始态</p>
+<div class="math">$$|00\rangle$$</div>
+<p>变换为</p>
+<div class="math">$$|\Phi^+\rangle=
+\frac{|00\rangle+|11\rangle}{\sqrt2}$$</div>
+<p>只需要两个量子门。</p>
+<figure class="plate" data-description="两条线从左往右，输入均为 0。先对上方 A 施加 H，再以 A 为控制、下方 B 为目标施加 CNOT。输出为 Φ⁺，中途没有测量。">
+<svg viewBox="0 0 398 164" role="img" aria-label="先对 A 做 H，再由 A 控制翻转 B" text-anchor="middle" font-size="16">
+<path d="M63 48H305M63 116H305M225 48V116" stroke="#245954" stroke-width="2" fill="none"/>
+<text x="32" y="54">A　|0⟩</text><text x="32" y="122">B　|0⟩</text>
+<rect x="98" y="27" width="42" height="42" rx="6" fill="#d9efeb" stroke="#39837b"/><text x="119" y="54">H</text>
+<circle cx="225" cy="48" r="6" fill="#125950"/><circle cx="225" cy="116" r="16" stroke="#125950" stroke-width="2" fill="none"/>
+<text x="225" y="22">控制</text><text x="225" y="154">目标</text>
+<path d="M310 40h8v84h-8" stroke="#527d77" fill="none"/><text x="354" y="88">|Φ⁺⟩</text></svg>
+<figcaption>从左向右读。H 让 A 的两个分量同时出现，CNOT 只在 A 为 1 的分量上翻转 B。</figcaption></figure>
+<h3>第一步　对 A 施加 Hadamard 门</h3>
+<div class="math">$$|\psi_1\rangle=(H\otimes I)|00\rangle$$</div>
+<p>由于</p>
+<div class="math">$$H|0\rangle=\frac{|0\rangle+|1\rangle}{\sqrt2}$$</div>
+<p>所以</p>
+<div class="math">$$\begin{aligned}
+|\psi_1\rangle
+&amp;=\frac{|0\rangle+|1\rangle}{\sqrt2}
+\otimes|0\rangle\\
+&amp;=\frac{|00\rangle+|10\rangle}{\sqrt2}
+\end{aligned}$$</div>
+<p>注意，此时已经产生了叠加态，但尚未产生纠缠。</p>
+<p>它仍然可以写为</p>
+<div class="math">$$|\psi_1\rangle=|+\rangle\otimes|0\rangle$$</div>
+<h3>第二步　施加受控非门 CNOT</h3>
+<p>令 A 为控制比特，B 为目标比特。</p>
+<p>CNOT 的作用规则</p>
+<ul><li>如果 A 为 0，保持 B 不变。</li><li>如果 A 为 1，翻转 B。</li></ul>
+<p>按照本书的计算基顺序，其矩阵为</p>
+<div class="math">$$CNOT=
+\begin{pmatrix}
+1&amp;0&amp;0&amp;0\\
+0&amp;1&amp;0&amp;0\\
+0&amp;0&amp;0&amp;1\\
+0&amp;0&amp;1&amp;0
+\end{pmatrix}$$</div>
+<p>因此</p>
+<div class="math">$$CNOT|00\rangle=|00\rangle$$</div>
+<div class="math">$$CNOT|10\rangle=|11\rangle$$</div>
+<p>利用线性性</p>
+<div class="math">$$\begin{aligned}
+|\psi_2\rangle
+&amp;=CNOT|\psi_1\rangle\\
+&amp;=\frac{CNOT|00\rangle+CNOT|10\rangle}{\sqrt2}\\
+&amp;=\frac{|00\rangle+|11\rangle}{\sqrt2}
+\end{aligned}$$</div>
+<p>最终</p>
+<div class="math">$$\boxed{
+CNOT(H\otimes I)|00\rangle=|\Phi^+\rangle
+}$$</div>
+<p>整个过程中，量子系统的状态变化为</p>
+<div class="math">$$\underbrace{|00\rangle}_{\text{乘积态}}
+\xrightarrow{H\otimes I}
+\underbrace{\frac{|00\rangle+|10\rangle}{\sqrt2}}_{\text{叠加的乘积态}}
+\xrightarrow{CNOT}
+\underbrace{\frac{|00\rangle+|11\rangle}{\sqrt2}}_{\text{极大纠缠态}}$$</div>
+<p>对应的振幅矩阵变化为</p>
+<div class="math">$$\begin{pmatrix}1&amp;0\\0&amp;0\end{pmatrix}
+\longrightarrow
+\frac1{\sqrt2}\begin{pmatrix}1&amp;0\\1&amp;0\end{pmatrix}
+\longrightarrow
+\frac1{\sqrt2}\begin{pmatrix}1&amp;0\\0&amp;1\end{pmatrix}$$</div>
+<p>矩阵秩的变化为</p>
+<div class="math">$$\boxed{1\longrightarrow1\longrightarrow2}$$</div>
+<p>这非常直观地说明了局部量子门与双比特纠缠门的区别。</p>
+<p>此外，整个制备过程完全由幺正操作完成，没有进行任何测量，因此整体系统的纯度始终保持为 1。</p>
+<h2 id="bell/4.17">4.17 本节容易混淆的几个概念</h2>
+<h3>叠加态是否一定是纠缠态？</h3>
+<p>不一定。</p>
+<p>例如</p>
+<div class="math">$$|++\rangle=
+\frac{|00\rangle+|01\rangle+|10\rangle+|11\rangle}{2}$$</div>
+<p>它是计算基下的四项叠加，但可以分解为两个单比特态的张量积。</p>
+<h3>具有统计关联是否意味着存在纠缠？</h3>
+<p>不一定。</p>
+<p>例如</p>
+<div class="math">$$\rho_c=\frac12|00\rangle\langle00|
++\frac12|11\rangle\langle11|$$</div>
+<p>它在计算基下具有完全关联，但是可分离态。</p>
+<h3>计算基测量结果相互独立，是否意味着不存在纠缠？</h3>
+<p>也不一定。</p>
+<p>例如</p>
+<div class="math">$$|\psi_-\rangle=
+\frac{|00\rangle+|01\rangle+|10\rangle-|11\rangle}{2}$$</div>
+<p>计算基下四个结果均为 25%，但它是极大纠缠态。</p>
+<h3>纠缠态是否一定是纯态？</h3>
+<p>不一定。</p>
+<p>纯态和混合态都可以具有纠缠。</p>
+<p>这是两个不同的分类维度。</p>
+<table>
+<tr><th></th><th>可分离</th><th>纠缠</th></tr>
+<tr><td>纯态</td><td>$\lvert00\rangle,\lvert++\rangle$</td><td>贝尔态</td></tr>
+<tr><td>混合态</td><td>$\rho_c,I_4/4$</td><td>一些受噪声影响但仍保持纠缠的状态</td></tr>
+</table>
+<h3>纠缠是否意味着可以超光速传递信息？</h3>
+<p>不能。</p>
+<p>对于贝尔态，无论一方选择什么测量基，只要另一方没有获得对应的测量记录，其局部密度矩阵依然为</p>
+<div class="math">$$\rho_B=\frac I2$$</div>
+<p>因此，单独观察 B 所得到的测量统计无法用于读取 A 的测量选择或结果。</p>
+<p>量子纠缠提供了特殊的联合关联，但不能独立承担超光速的经典信息传输。</p>
+<h2 id="bell/4.18">4.18 知识图谱与核心公式</h2>
+<figure class="plate" data-description="纯态可以直接计算振幅矩阵的秩。混合态需要考察能否写成乘积态的概率混合，某些测量统计可以排除所有这种分解。" data-mermaid="flowchart TD
+    A[&quot;双量子比特联合态&quot;] --&gt; B[&quot;纯态&quot;]
+    A --&gt; C[&quot;混合态&quot;]
+    B --&gt; D[&quot;构造振幅矩阵 C&quot;]
+    D --&gt; E{&quot;矩阵秩&quot;}
+    E --&gt;|&quot;秩 1&quot;| F[&quot;乘积态&quot;]
+    E --&gt;|&quot;秩 2&quot;| G[&quot;纠缠纯态&quot;]
+    C --&gt; H{&quot;能否写成乘积态的凸组合&quot;}
+    H --&gt;|&quot;可以&quot;| I[&quot;可分离混合态&quot;]
+    H --&gt;|&quot;不可以&quot;| J[&quot;纠缠混合态&quot;]
+    G --&gt; K[&quot;四个极大纠缠贝尔态&quot;]
+    K --&gt; L[&quot;局部最大混合&quot;]
+    K --&gt; M[&quot;联合可观测量的共同本征基&quot;]
+    K --&gt; N[&quot;不同测量方向上的关联&quot;]
+    N --&gt; O[&quot;纠缠见证与贝尔不等式&quot;]">
+<svg viewBox="0 0 400 300" role="img" aria-label="双比特联合态" text-anchor="middle" font-size="15">
+<text x="200" y="23">双比特联合态</text><path d="M200 32V44H100V71M200 44H300V71" fill="none" stroke="#55968b" stroke-width="2"/>
+<a href="#bell/4.3"><rect x="6" y="60" width="188" height="43" rx="9" fill="#d9efeb"/><text x="100" y="87">纯态看振幅矩阵</text></a>
+<a href="#bell/4.4"><rect x="6" y="120" width="188" height="43" rx="9" fill="#d9efeb"/><text x="100" y="147">秩 1 可分，秩 2 纠缠</text></a>
+<a href="#bell/4.8"><rect x="6" y="180" width="188" height="43" rx="9" fill="#d9efeb"/><text x="100" y="207">两个奇异值相等</text></a>
+<a href="#bell/4.13"><rect x="6" y="240" width="188" height="43" rx="9" fill="#d9efeb"/><text x="100" y="267">贝尔基与共同本征态</text></a>
+<a href="#bell/4.14"><rect x="206" y="60" width="188" height="43" rx="9" fill="#e3edfb"/><text x="300" y="87">混合态看凸分解</text></a>
+<a href="#bell/4.11"><rect x="206" y="120" width="188" height="43" rx="9" fill="#e3edfb"/><text x="300" y="147">经典关联也可分离</text></a>
+<a href="#bell/4.12"><rect x="206" y="180" width="188" height="43" rx="9" fill="#e3edfb"/><text x="300" y="207">比较两组测量统计</text></a>
+<a href="#bell/4.15"><rect x="206" y="240" width="188" height="43" rx="9" fill="#e3edfb"/><text x="300" y="267">用关联量检验纠缠</text></a></svg>
+<figcaption>纯态可以直接计算振幅矩阵的秩。混合态需要考察能否写成乘积态的概率混合，某些测量统计可以排除所有这种分解。点击各项可回到推导。</figcaption></figure>
+<h3>核心公式汇总</h3>
+<table>
+<tr><th>概念</th><th>数学表达</th></tr>
+<tr><td>双比特乘积纯态</td><td>$\lvert\psi_A\rangle\otimes\lvert\psi_B\rangle$</td></tr>
+<tr><td>振幅矩阵</td><td>$C=(c_{ij})$</td></tr>
+<tr><td>可分离纯态判据</td><td>$\det C=0$</td></tr>
+<tr><td>纠缠纯态判据</td><td>$\det C\neq0$</td></tr>
+<tr><td>双比特纯态纠缠并发度</td><td>$\mathcal C=2\lvert\det C\rvert$</td></tr>
+<tr><td>极大纠缠纯态</td><td>$\lvert\det C\rvert=1/2$</td></tr>
+<tr><td>第一组贝尔态</td><td>$\lvert\Phi^\pm\rangle=(\lvert00\rangle\pm\lvert11\rangle)/\sqrt2$</td></tr>
+<tr><td>第二组贝尔态</td><td>$\lvert\Psi^\pm\rangle=(\lvert01\rangle\pm\lvert10\rangle)/\sqrt2$</td></tr>
+<tr><td>可分离混合态</td><td>$\rho=\sum_kp_k\rho_A^{(k)}\otimes\rho_B^{(k)}$</td></tr>
+<tr><td>贝尔态局部密度矩阵</td><td>$\rho_A=\rho_B=I/2$</td></tr>
+<tr><td>联合对易关系</td><td>$[X\otimes X,Z\otimes Z]=0$</td></tr>
+<tr><td>贝尔态制备</td><td>$CNOT(H\otimes I)\lvert00\rangle=\lvert\Phi^+\rangle$</td></tr>
+</table>
+<h2 id="bell/4.19">4.19 从整体的纯态到子系统的混合态</h2>
+<h3>① 纯态纠缠的本质是联合态的不可分解性</h3>
+<div class="math">$$\boxed{
+|\psi_{AB}\rangle\neq
+|\psi_A\rangle\otimes|\psi_B\rangle
+}$$</div>
+<p>对于双比特纯态，可以使用振幅矩阵的秩或行列式进行严格判断。</p>
+<h3>② 相对相位能够决定纠缠性质</h3>
+<p>两个量子态即使具有完全相同的计算基联合概率分布，也可能一个是乘积态，另一个是极大纠缠态。</p>
+<p>这再次体现了量子信息中概率振幅的重要性。</p>
+<h3>③ 极大纠缠态具有整体纯、局部最大混合的性质</h3>
+<div class="math">$$\boxed{
+\operatorname{Tr}(\rho_{AB}^2)=1
+}$$</div>
+<p>同时</p>
+<div class="math">$$\boxed{
+\operatorname{Tr}(\rho_A^2)
+=\operatorname{Tr}(\rho_B^2)=\frac12
+}$$</div>
+<p>完整的联合量子信息无法通过两个局部状态单独重建。</p>
+<h3>④ 贝尔基与共同本征基具有直接联系</h3>
+<div class="math">$$\boxed{
+[X\otimes X,Z\otimes Z]=0
+}$$</div>
+<p>贝尔态是这两个联合可观测量的共同本征态。虽然单粒子的 $X,Z$ 测量结果无法同时确定，但两个粒子之间的 $X,X$ 和 $Z,Z$ 关联可以同时具有确定值。</p>
+<p>最后，把整体和局部的密度矩阵写在一起。</p>
+<div class="math">$$\boxed{
+\underbrace{|\Phi^+\rangle
+=\frac{|00\rangle+|11\rangle}{\sqrt2}}_{\text{确定的联合纯态}}
+\quad\Longrightarrow\quad
+\underbrace{\rho_A=\rho_B=\frac I2}_{\text{局部最大混合态}}
+}$$</div>
+<p>我们已经利用振幅矩阵和测量统计初步理解了这一结论，但还没有系统推导，为什么要通过</p>
+<div class="math">$$\rho_A=\operatorname{Tr}_B(\rho_{AB})$$</div>
+<p>来获得一个子系统的量子状态。</p>
+<p>这正是下一节<a href="#partial">《偏迹与约化密度矩阵》</a>的核心内容。它会进一步将我们此前学习的张量积、部分内积、密度矩阵、矩阵秩和量子纠缠统一起来。</p>
 </template>

@@ -1,8 +1,9 @@
 <template id="basis-change"><h1>基底变换与叠加态</h1>
-<div class="abstract"><strong>摘要</strong><p>同一个量子态在不同的基底下具有不同的坐标，同一个算符也具有不同的矩阵表示。将 $x$ 基向量在 $z$ 基底下的坐标按列排列，恰好得到 Hadamard 矩阵。通过这一基底变换，可以直接说明叠加态的基底依赖性。</p></div>
-<h2>5.1 从 $z$ 基底转换到 $x$ 基底</h2>
+<div class="abstract"><strong>摘要</strong><p>把新基向量在旧基底中的坐标按列排成幺正矩阵 $P$，推导态坐标与算符矩阵的换基规则。用 $S_x$ 在 z 基和 x 基中的不同表示联系换基与对角化，说明叠加态依赖所选基底。通过 y 基的例子解释为什么换到新基要用 $P^\dagger$，再比较用 Hadamard 矩阵改写同一个态的坐标和实际施加 Hadamard 门的区别。</p></div>
+<h2 id="basis-change/5.1">5.1 从 $z$ 基底转换到 $x$ 基底</h2>
 <p>选取两组有序正交归一基</p>
-<div class="math">$$\mathcal B_z=(|+z\rangle,|-z\rangle),\qquad \mathcal B_x=(|+x\rangle,|-x\rangle)$$</div>
+<div class="math">$$\mathcal B_z=(|+z\rangle,|-z\rangle)$$</div>
+<div class="math">$$\mathcal B_x=(|+x\rangle,|-x\rangle)$$</div>
 <p>将 $S_x$ 的两个本征向量在 $z$ 基底下的坐标按列排列</p>
 <div class="math">$$P=\begin{pmatrix}[|+x\rangle]_{\mathcal B_z}&amp;[|-x\rangle]_{\mathcal B_z}\end{pmatrix}$$</div>
 <p>得到</p>
@@ -42,9 +43,10 @@ P=\frac1{\sqrt2}
 <g stroke="#087267" stroke-width="2" marker-end="url(#basis-tip)"><path d="M70 55V139"/><path d="M137 165H295"/><path d="M362 139V55"/><path d="M137 29H295" stroke-dasharray="5 4"/></g>
 <text x="70" y="35">输入 · x 基</text><text x="362" y="35">输出 · x 基</text><text x="70" y="171">输入 · z 基</text><text x="362" y="171">输出 · z 基</text>
 <text x="216" y="20">[A]ₓ</text><text x="216" y="155">[A]<tspan baseline-shift="sub" font-size="12">z</tspan></text><text x="90" y="103">P</text><text x="334" y="103">P†</text>
-</svg><figcaption>图 0.2　实线绕行三步，虚线一步。两条路给出同一列输出，矩阵乘法的顺序从右往左读。</figcaption></figure>
-<h2>5.2 更换基底后算符的矩阵表示</h2>
-<p>现在可以回过头来推导<a href="#operators/3.7">第三节表格</a>中给出的结果。</p>
+</svg><figcaption>图 0.6　实线绕行三步，虚线一步。两条路给出同一列输出，矩阵乘法的顺序从右往左读。</figcaption></figure>
+<h2 id="basis-change/5.2">5.2 更换基底后算符的矩阵表示</h2>
+<blockquote>当我们写出 $S_x$ 的矩阵时，是否已经隐含选择了 $S_z$ 的本征向量作为基底？</blockquote>
+<p>如果指的是通常写下的那个非对角矩阵，答案是肯定的。$S_x$ 中的 $x$ 表示测量方向，而矩阵采用的基底是 $S_z$ 的本征基。</p>
 <p>对于 $S_x$，$P$ 的两列恰好是它的本征向量在 $z$ 基底下的坐标。因此这里的 $P$ 就是<a href="#operators/3.6">矩阵对角化</a>中的 $U$。</p>
 <div class="math">$$\begin{aligned}
 D&amp;=P^\dagger[S_x]_{\mathcal B_z}P=[S_x]_{\mathcal B_x},\\
@@ -60,10 +62,16 @@ H^\dagger ZH&=\frac12
 \end{aligned}$$</div>
 <p>同理</p>
 <div class="math">$$H^\dagger XH=Z$$</div>
+<p>如果改用 $x$ 基底，$S_x$ 的矩阵就成为对角矩阵。比较两个算符在两组基底下的表示</p>
+<table>
+<tr><th>算符</th><th>在 $z$ 基底下</th><th>在 $x$ 基底下</th></tr>
+<tr><td>$S_z$</td><td>$\frac{\hbar}{2}\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix}$</td><td>$\frac{\hbar}{2}\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}$</td></tr>
+<tr><td>$S_x$</td><td>$\frac{\hbar}{2}\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}$</td><td>$\frac{\hbar}{2}\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix}$</td></tr>
+</table>
 <p>这就是两个算符在不同基底下矩阵形式互换的原因。</p>
 <p>需要注意，$[S_z]_{\mathcal B_x}$ 和 $[S_x]_{\mathcal B_z}$ 的矩阵形式相同，但表示的物理量不同。</p>
 <p><strong>判断一个矩阵表示哪个物理量，还需要知道它采用的基底。</strong></p>
-<h2>5.3 叠加态具有基底依赖性</h2>
+<h2 id="basis-change/5.3">5.3 叠加态具有基底依赖性</h2>
 <p>对于同一个量子态</p>
 <div class="math">$$|\psi\rangle=|+z\rangle$$</div>
 <p>在 $z$ 基底下</p>
@@ -77,15 +85,27 @@ H^\dagger ZH&=\frac12
 }$$</div>
 <p>同一个量子态可以是某个算符的本征态，同时又是另一个算符本征态的叠加。</p>
 <p><strong>叠加态（Superposition）必须结合具体的基底来讨论。</strong></p>
-<h2>5.4 基底变换中的一个特殊情况</h2>
+<h2 id="basis-change/5.4">5.4 基底变换中的一个特殊情况</h2>
 <p>对于 Hadamard 矩阵，恰好有 $H^{-1}=H$。这一性质对一般的幺正矩阵并不成立。</p>
 <p>例如，将 $S_y$ 的两个本征向量按列排列，得到</p>
-<div class="math">$$P_y=\frac1{\sqrt2}\begin{pmatrix}1&1\\i&-i\end{pmatrix},\qquad
-P_y^\dagger=\frac1{\sqrt2}\begin{pmatrix}1&-i\\1&i\end{pmatrix}.$$</div>
+<div class="math">$$P_y=\frac1{\sqrt2}\begin{pmatrix}1&1\\i&-i\end{pmatrix}$$</div>
+<div class="math">$$P_y^\dagger=\frac1{\sqrt2}\begin{pmatrix}1&-i\\1&i\end{pmatrix}.$$</div>
 <p>将 $|+y\rangle$ 从 $z$ 基底转换到 $y$ 基底，得到</p>
 <div class="math">$$P_y^\dagger\frac1{\sqrt2}\begin{pmatrix}1\\i\end{pmatrix}
 =\frac12\begin{pmatrix}1-i^2\\1+i^2\end{pmatrix}
 =\begin{pmatrix}1\\0\end{pmatrix}.$$</div>
 <p>如果直接左乘 $P_y$，则第一项为 $(1+i)/2$，其模平方为 $1/2$。这显然与 $|+y\rangle$ 是 $S_y$ 的正本征态相矛盾。</p>
 <p>因此，确定基底变换的方向时，首先要明确矩阵各列表示哪一组基向量，以及这些向量是在哪一组基底下表示的。</p>
+<h2 id="basis-change/5.5">5.5 同一个 Hadamard 矩阵，粒子的状态变了吗？</h2>
+<p>假设我在纸上写下这样一次矩阵乘法</p>
+<div class="math">$$\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}
+\begin{pmatrix}1\\0\end{pmatrix}
+=\frac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}.$$</div>
+<p>如果右侧是 $x$ 基底下的坐标，则对应的物理状态为</p>
+<div class="math">$$\frac{|+x\rangle+|-x\rangle}{\sqrt2}=|+z\rangle$$</div>
+<p>如果右侧仍然是 $z$ 基底下的坐标，则对应的物理状态为</p>
+<div class="math">$$\frac{|+z\rangle+|-z\rangle}{\sqrt2}=|+x\rangle$$</div>
+<p><strong>仅从列向量的数值，无法判断物理状态是否发生了变化。</strong></p>
+<p>前一种写法叫作被动变换（Passive transformation）。后一种是在固定基底下真正施加了一道量子门，叫作主动变换（Active transformation）。</p>
+<p>到这里，我们已经能在 $x,y,z$ 三个方向之间换基了。要是把分析器停在 $z$ 轴和 $x$ 轴中间，新的两个基向量又该怎么写呢？</p>
 </template>

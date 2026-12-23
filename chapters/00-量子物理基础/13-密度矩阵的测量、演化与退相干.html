@@ -1,0 +1,580 @@
+<template id="density-dynamics"><h1>密度矩阵的测量、演化与退相干</h1>
+<div class="abstract"><strong>摘要</strong><p>用密度矩阵计算期望值、投影测量概率和测后态，比较不测量、筛选一个结果和测量后忽略读数三种情况。推导幺正演化公式和冯诺依曼方程，说明幺正演化保持纯度，并重新解释两次旋转实验。以退相位为例讨论退相干，比较相位转动与相干项衰减对干涉和纯度的影响，利用布洛赫向量的方向和长度描述这两种变化。</p></div>
+<p>还记得我们在两次旋转中间插入的那台仪器吗？如果它只接通一个出口，出来的是一个纯态。如果它测完以后把两个出口都接到下一台仪器，又没有告诉我们读数，应该怎样写出新的密度矩阵呢？</p>
+<p><a href="#density-dynamics/13.2">重新解释连续测量实验</a>　<a href="#density-dynamics/13.6">观察相位与纯度的变化</a></p>
+<p><a href="#density-dynamics/13.7">密度矩阵知识图谱与公式对照</a></p>
+<h2 id="density-dynamics/13.1" data-previous="pure/10.7">13.1 密度矩阵与投影测量</h2>
+<p>现在我们要将之前基于态向量建立的测量理论，推广到密度矩阵。</p>
+<h3>为什么期望值变成了 $\operatorname{Tr}(\rho A)$？</h3>
+<p>对于纯态，我们已经知道</p>
+<div class="math">$$\langle A\rangle=\langle\psi|A|\psi\rangle$$</div>
+<p>对于统计混合，根据加权平均</p>
+<div class="math">$$\langle A\rangle=
+\sum_jq_j\langle\psi_j|A|\psi_j\rangle$$</div>
+<p>利用前面推导的外积取迹公式，把 $\langle\psi_j|A$ 整体看作一个行向量，就有</p>
+<div class="math">$$\langle\psi_j|A|\psi_j\rangle
+=\operatorname{Tr}(|\psi_j\rangle\langle\psi_j|A)$$</div>
+<p>代入</p>
+<div class="math">$$\begin{aligned}
+\langle A\rangle
+&amp;=\sum_jq_j
+\operatorname{Tr}(|\psi_j\rangle\langle\psi_j|A)\\
+&amp;=\operatorname{Tr}
+\left[
+\left(\sum_jq_j|\psi_j\rangle\langle\psi_j|\right)A
+\right]
+\end{aligned}$$</div>
+<p>得到</p>
+<div class="math">$$\boxed{
+\langle A\rangle=\operatorname{Tr}(\rho A)
+}$$</div>
+<p>这个公式对纯态和混合态都成立。</p>
+<h3>测量概率</h3>
+<p>假设算符 $A$ 的谱分解为</p>
+<div class="math">$$A=\sum_a aP_a$$</div>
+<p>那么</p>
+<div class="math">$$\langle A\rangle
+=\sum_a a\operatorname{Tr}(\rho P_a)$$</div>
+<p>另一方面，投影算符 $P_a$ 本身也是一个可观测量，测量它只会得到 $0$ 或 $1$。因此它的期望值恰好就是得到 $1$ 的概率，也就是测量 $A$ 得到读数 $a$ 的概率。于是</p>
+<div class="math">$$\boxed{p_a=\operatorname{Tr}(\rho P_a)}$$</div>
+<p>即使读数 $a$ 对应多个本征向量，这个公式也成立。此时 $P_a$ 投影到<a href="#operators/3.8">整个本征子空间</a>。</p>
+<p>对于纯态</p>
+<div class="math">$$\begin{aligned}
+p_a
+&amp;=\operatorname{Tr}(|\psi\rangle\langle\psi|P_a)\\
+&amp;=\langle\psi|P_a|\psi\rangle
+\end{aligned}$$</div>
+<p>恰好恢复了原来的玻恩规则。</p>
+<h3>如果我们知道测量结果</h3>
+<p>假设进行理想投影测量，得到读数 $a$，且 $p_a&gt;0$。对于纯态，之前得到的状态更新公式为</p>
+<div class="math">$$|\psi'\rangle=
+\frac{P_a|\psi\rangle}{\sqrt{p_a}}$$</div>
+<p>那么测量后的密度矩阵为</p>
+<div class="math">$$\rho'=|\psi'\rangle\langle\psi'|$$</div>
+<p>代入</p>
+<div class="math">$$\begin{aligned}
+\rho'
+&amp;=\frac{P_a|\psi\rangle\langle\psi|P_a^\dagger}{p_a}\\
+&amp;=\frac{P_a\rho P_a}{p_a}
+\end{aligned}$$</div>
+<p>因为投影算符满足 $P_a^\dagger=P_a$。</p>
+<p>如果输入的是混合态呢？第 $j$ 种制备既要以概率 $q_j$ 出现，又要通过 $a$ 通道。这两个因素都得算进去。</p>
+<p>把每一种制备通过该通道后还没有归一化的外积相加，得到</p>
+<div class="math">$$\begin{aligned}\widetilde\rho_a&amp;=\sum_j q_j(P_a|\psi_j\rangle)(\langle\psi_j|P_a)\\&amp;=P_a\rho P_a\end{aligned}$$</div>
+<p>它的迹是 $\operatorname{Tr}(\rho P_a^2)=p_a$，正好等于通过该通道的概率。除以这个概率，便得到选中这一组粒子之后的状态</p>
+<div class="math">$$\boxed{
+\rho_a=\frac{P_a\rho P_a}{\operatorname{Tr}(\rho P_a)}
+}$$</div>
+<p>现在可以回答一个很自然的问题。</p>
+<blockquote>为什么态向量只需要左乘一次投影算符，而密度矩阵需要左右各乘一次？</blockquote>
+<p>因为密度矩阵由 ket 和 bra 构成</p>
+<div class="math">$$\rho=|\psi\rangle\langle\psi|$$</div>
+<p>当 ket 发生变化时，对应的 bra 也会发生变化。</p>
+<h3>如果进行了测量，但是忽略测量结果</h3>
+<p>假设仪器已经完成了测量，我们把所有粒子都送往下一台仪器，不再根据读数分组。</p>
+<p>假设我们进行了测量，结果 $a$ 出现的概率为</p>
+<div class="math">$$p_a=\operatorname{Tr}(\rho P_a)$$</div>
+<p>对于 $p_a&gt;0$ 的分支，对应的测量后状态为</p>
+<div class="math">$$\rho_a=\frac{P_a\rho P_a}{p_a}$$</div>
+<p>如果忽略具体测量结果，就要对不同结果对应的状态进行统计混合</p>
+<div class="math">$$\rho'=\sum_{a:p_a&gt;0}p_a\rho_a$$</div>
+<p>代入</p>
+<div class="math">$$\rho'=\sum_{a:p_a&gt;0}p_a\frac{P_a\rho P_a}{p_a}$$</div>
+<p>对于 $p_a=0$ 的结果，$P_a\rho P_a$ 是迹为零的半正定矩阵，因而是零矩阵。把这些零项也写进去，最终得到</p>
+<div class="math">$$\boxed{
+\rho'=\sum_aP_a\rho P_a
+}$$</div>
+<p>例如，在 $x$ 本征基下，若测量前的密度矩阵为</p>
+<div class="math">$$\rho=\begin{pmatrix}a&amp;b\\b^*&amp;1-a\end{pmatrix}$$</div>
+<p>测量 $S_x$ 并忽略结果后，就得到</p>
+<div class="math">$$\rho'=\begin{pmatrix}a&amp;0\\0&amp;1-a\end{pmatrix}$$</div>
+<p>两条通道各自的概率都没有变，消失的是两个通道之间的相干项。如果测量有简并，同一读数对应的子空间内部仍然可以保留相干项。</p>
+<h2 id="density-dynamics/13.2" data-previous="pure/10.7-spin">13.2 重新解释 $z\rightarrow x\rightarrow z$ 实验</h2>
+<p>假设初始态为</p>
+<div class="math">$$|\psi\rangle=|+z\rangle$$</div>
+<p>为了方便研究中间的 $x$ 测量，这一次我们<strong>选择 $x$ 本征基作为坐标基底</strong>。</p>
+<p>注意，这是一次<a href="#basis-change">数学上的基底变换</a>。到这里为止，我们还没有让粒子通过中间那台仪器。</p>
+<p>于是</p>
+<div class="math">$$[|+z\rangle]_{\mathcal B_x}
+=\frac1{\sqrt2}
+\begin{pmatrix}1\\1\end{pmatrix}$$</div>
+<p>对应密度矩阵</p>
+<div class="math">$$\rho_0=\frac12
+\begin{pmatrix}
+1&amp;1\\
+1&amp;1
+\end{pmatrix}$$</div>
+<p>在 $x$ 基底下，投影算符为</p>
+<div class="math">$$P_{+x}=\begin{pmatrix}1&amp;0\\0&amp;0\end{pmatrix}$$</div>
+<div class="math">$$P_{-x}=\begin{pmatrix}0&amp;0\\0&amp;1\end{pmatrix}$$</div>
+<p>现在考虑三种情况。</p>
+<h3>情况 A　没有实际测量 $x$</h3>
+<p>如果不放置中间的分析器，并忽略飞行途中的自旋演化，量子态保持不变。即使把两路相干地分开，只要没有留下可区分两路的记录，并且完整地逆转分束过程，也可以恢复原来的状态。</p>
+<div class="math">$$\rho_A=
+\frac12
+\begin{pmatrix}1&amp;1\\1&amp;1\end{pmatrix}$$</div>
+<p>此时</p>
+<div class="math">$$P(+z)=1$$</div>
+<p>纯度为</p>
+<div class="math">$$\mathcal P_A=1$$</div>
+<h3>情况 B　测量 $x$，筛选出 $+x$ 通道</h3>
+<p>挡住 $-x$ 通道，只允许 $+x$ 通道中的粒子通过。首先计算通过的概率</p>
+<div class="math">$$p_{+x}=\frac12$$</div>
+<p>测量后</p>
+<div class="math">$$\begin{aligned}
+\rho_B
+&amp;=\frac{P_{+x}\rho_0P_{+x}}{p_{+x}}\\
+&amp;=\begin{pmatrix}1&amp;0\\0&amp;0\end{pmatrix}
+\end{aligned}$$</div>
+<p>这就是纯态 $|+x\rangle$。</p>
+<p>因此</p>
+<div class="math">$$P(+z\mid+x)=\tfrac12$$</div>
+<p>而纯度依然为</p>
+<div class="math">$$\mathcal P_B=1$$</div>
+<h3>情况 C　测量 $x$，保留两个通道并忽略结果</h3>
+<p>此时</p>
+<div class="math">$$\rho_C=P_{+x}\rho_0P_{+x}
++P_{-x}\rho_0P_{-x}$$</div>
+<p>代入</p>
+<div class="math">$$\rho_C=
+\frac12\begin{pmatrix}1&amp;0\\0&amp;0\end{pmatrix}
++\frac12\begin{pmatrix}0&amp;0\\0&amp;1\end{pmatrix}$$</div>
+<p>得到</p>
+<div class="math">$$\boxed{
+\rho_C=\frac12
+\begin{pmatrix}1&amp;0\\0&amp;1\end{pmatrix}
+}$$</div>
+<p>此时</p>
+<div class="math">$$P(+z)=\frac12$$</div>
+<p>但纯度已经变成</p>
+<div class="math">$$\mathcal P_C=\frac12$$</div>
+<h3>三种情况的完整对比</h3>
+<table>
+<tr><th>比较项目</th><th>A　不测</th><th>B　筛选</th><th>C　忽略读数</th></tr>
+<tr><td>中间操作后的状态</td><td>$\lvert+z\rangle$</td><td>$\lvert+x\rangle$</td><td>$I/2$</td></tr>
+<tr><td>$P(+z)$</td><td>100%</td><td>50%</td><td>50%</td></tr>
+<tr><td>$P(+x)$</td><td>50%</td><td>100%</td><td>50%</td></tr>
+<tr><td>纯度</td><td>1</td><td>1</td><td>0.5</td></tr>
+<tr><td>状态类型</td><td>纯态</td><td>纯态</td><td>最大混合态</td></tr>
+</table>
+<p>表中的 $P(+z)$ 和 $P(+x)$ 表示对中间操作之后的粒子，分别选择 $z$ 或 $x$ 方向测量的概率。</p>
+<p><strong>情况 B 和情况 C 虽然沿 $z$ 方向测量时具有完全相同的概率，但是它们实际上处于不同的量子状态。</strong></p>
+<p>如果把最后一台仪器转到 $x$ 方向，情况 B 的粒子全部从 $+x$ 出来，情况 C 却只有一半从 $+x$ 出来。</p>
+<p>还有一个细节。假设最初选出了 1000 个 $+z$ 粒子，那么情况 B 和情况 C 最后得到的 $+z$ 粒子数也一样吗？</p>
+<figure class="plate spectrum-figure" data-description="每种实验都从 1000 个 +z 粒子出发。A 不测 x，1000 个到达末端，预期 1000 个 +z。B 只选 +x，预期 500 个到达末端，250 个 +z。C 测 x 后忽略读数，1000 个到达末端，预期 500 个 +z。">
+<svg viewBox="0 0 438 289" role="img" aria-label="三次实验都从 1000 个粒子出发。中间一行是到达最后一台分析器的粒子数，末行是其中测得 +z 的粒子数。图中标的是期望值。" font-size="17" text-anchor="middle">
+<defs><marker id="branch10Arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#527d77"/></marker></defs>
+<g fill="none" stroke="#527d77" stroke-width="1.7" marker-end="url(#branch10Arrow)"><path d="M219 45V60H75V75"/><path d="M219 45V75"/><path d="M219 60H363V75"/><path d="M75 120V142"/><path d="M75 195V217"/><path d="M219 120V142"/><path d="M219 195V217"/><path d="M363 120V142"/><path d="M363 195V217"/></g>
+
+<rect x="116" y="3" width="206" height="42" rx="9" fill="#126c61" stroke="#126c61"/><text x="219" y="30" fill="#fff">1000 个 +z 粒子</text>
+<rect x="7" y="78" width="136" height="42" rx="9" fill="#fff" stroke="#86b6ac"/><text x="75" y="105" fill="#194e49">A　不测 x</text>
+<rect x="7" y="145" width="136" height="50" rx="9" fill="#fff" stroke="#86b6ac"/><text x="75" y="176" fill="#194e49">到达 1000 个</text>
+<rect x="7" y="220" width="136" height="59" rx="9" fill="#fff" stroke="#86b6ac"/><text x="75" y="244.5" fill="#194e49">测得 +z</text><text x="75" y="266.5" fill="#194e49">1000 个</text>
+<rect x="151" y="78" width="136" height="42" rx="9" fill="#fff6e3" stroke="#d8a451"/><text x="219" y="105" fill="#805119">B　只选 +x</text>
+<rect x="151" y="145" width="136" height="50" rx="9" fill="#fff6e3" stroke="#d8a451"/><text x="219" y="176" fill="#805119">到达 500 个</text>
+<rect x="151" y="220" width="136" height="59" rx="9" fill="#fff6e3" stroke="#d8a451"/><text x="219" y="244.5" fill="#805119">测得 +z</text><text x="219" y="266.5" fill="#805119">250 个</text>
+<rect x="295" y="78" width="136" height="42" rx="9" fill="#e5f0ff" stroke="#8eafd3"/><text x="363" y="105" fill="#2e567e">C　忽略读数</text>
+<rect x="295" y="145" width="136" height="50" rx="9" fill="#e5f0ff" stroke="#8eafd3"/><text x="363" y="176" fill="#2e567e">到达 1000 个</text>
+<rect x="295" y="220" width="136" height="59" rx="9" fill="#e5f0ff" stroke="#8eafd3"/><text x="363" y="244.5" fill="#2e567e">测得 +z</text><text x="363" y="266.5" fill="#2e567e">500 个</text>
+</svg>
+<figcaption>图 0.24　三次实验都从 1000 个粒子出发。中间一行是到达最后一台分析器的粒子数，末行是其中测得 +z 的粒子数。图中标的是期望值。</figcaption>
+</figure>
+<p>情况 B 中的 $50\%$ 是以<strong>通过筛选的粒子</strong>为分母。对于最初的粒子，先通过筛选、再测得 $+z$ 的联合概率是 $1/2\times1/2=1/4$。</p>
+<h2 id="density-dynamics/13.3" data-previous="pure/10.8">13.3 密度矩阵的幺正时间演化</h2>
+<p>在<a href="#time">薛定谔方程与时间演化</a>中，我们从薛定谔方程出发讨论了态向量的时间演化。</p>
+<div class="math">$$i\hbar\frac{d}{dt}|\psi(t)\rangle
+=H|\psi(t)\rangle$$</div>
+<p>对于不显含时间的哈密顿量</p>
+<div class="math">$$|\psi(t)\rangle=U(t)|\psi(0)\rangle$$</div>
+<p>其中</p>
+<div class="math">$$U(t)=e^{-iHt/\hbar}$$</div>
+<p>现在我们希望知道密度矩阵如何演化。</p>
+<h3>推导密度矩阵的演化公式</h3>
+<p>对于纯态</p>
+<div class="math">$$\rho(0)=|\psi(0)\rangle\langle\psi(0)|$$</div>
+<p>经过时间演化</p>
+<div class="math">$$\begin{aligned}
+\rho(t)
+&amp;=|\psi(t)\rangle\langle\psi(t)|\\
+&amp;=U(t)|\psi(0)\rangle
+\langle\psi(0)|U^\dagger(t)\\
+&amp;=U(t)\rho(0)U^\dagger(t)
+\end{aligned}$$</div>
+<p>对于混合态</p>
+<div class="math">$$\rho(0)=\sum_jq_j|\psi_j\rangle\langle\psi_j|$$</div>
+<p>如果每个分量都经历同一个幺正演化，利用乘法的分配律，可以把 $U(t)$ 和 $U^\dagger(t)$ 分别提到求和号的左右两侧。同样得到</p>
+<div class="math">$$\boxed{
+\rho(t)=U(t)\rho(0)U^\dagger(t)
+}$$</div>
+<p>这个公式适用于纯态和混合态。</p>
+<p>特别注意，它与之前的基底变换公式排列顺序有所不同</p>
+<table>
+<tr><th>操作</th><th>公式</th></tr>
+<tr><td>被动基底变换</td><td>$\rho'=V^\dagger\rho V$</td></tr>
+<tr><td>主动时间演化</td><td>$\rho'=U\rho U^\dagger$</td></tr>
+</table>
+<p>前者改变描述状态所使用的坐标系，后者描述物理状态的实际演化。</p>
+<h3>冯诺依曼方程（Von Neumann equation）</h3>
+<p>对于态向量，我们既可以用 $U(t)$ 写出一段时间之后的状态，也可以用薛定谔方程描述每一瞬间的变化。密度矩阵也有相应的微分方程。</p>
+<div class="math">$$\boxed{
+i\hbar\frac{d\rho}{dt}=[H,\rho]
+}$$</div>
+<p>我们来推导一下。</p>
+<p>根据</p>
+<div class="math">$$\rho(t)=U(t)\rho(0)U^\dagger(t)$$</div>
+<p>对时间求导</p>
+<div class="math">$$\dot\rho=
+\dot U\rho(0)U^\dagger
++U\rho(0)\dot U^\dagger$$</div>
+<p>根据薛定谔方程</p>
+<div class="math">$$\dot U=-\frac i\hbar HU$$</div>
+<p>取伴随</p>
+<div class="math">$$\dot U^\dagger=\frac i\hbar U^\dagger H$$</div>
+<p>代入</p>
+<div class="math">$$\begin{aligned}
+\dot\rho
+&amp;=-\frac i\hbar HU\rho(0)U^\dagger\\
+&amp;\quad+\frac i\hbar U\rho(0)U^\dagger H\\
+&amp;=-\frac i\hbar H\rho+\frac i\hbar\rho H
+\end{aligned}$$</div>
+<p>整理得到</p>
+<div class="math">$$i\hbar\dot\rho=H\rho-\rho H$$</div>
+<p>即</p>
+<div class="math">$$\boxed{
+i\hbar\dot\rho=[H,\rho]
+}$$</div>
+<p>注意，<a href="#commutation/8.1">对易关系</a>中出现过的对易子，又一次出现在这里。</p>
+<p>对于不显含时间的哈密顿量，如果</p>
+<div class="math">$$[H,\rho(0)]=0$$</div>
+<p>那么密度矩阵始终保持不变。</p>
+<p>这意味着，只要初始密度矩阵与哈密顿量对易，系统就处于定态。</p>
+<p>例如，能量本征态对应的密度矩阵</p>
+<div class="math">$$\rho=|E\rangle\langle E|$$</div>
+<p>满足</p>
+<div class="math">$$H\rho=E\rho$$</div>
+<div class="math">$$\rho H=E\rho$$</div>
+<p>因此</p>
+<div class="math">$$[H,\rho]=0$$</div>
+<p>这个结果与能量本征态的定态结论完全一致。</p>
+<p>而且，对于同一个不显含时间的哈密顿量，能量本征态的统计混合也是定态。因为每个投影算符都与 $H$ 对易，它们的加权和自然也与 $H$ 对易。</p>
+<h3>幺正演化为什么不能将纯态变成混合态？</h3>
+<p>利用密度矩阵的时间演化公式</p>
+<div class="math">$$\rho'=U\rho U^\dagger$$</div>
+<p>计算纯度</p>
+<div class="math">$$\begin{aligned}
+\operatorname{Tr}[(\rho')^2]
+&amp;=\operatorname{Tr}\big(U\rho (U^\dagger U)\rho U^\dagger\big)\\
+&amp;=\operatorname{Tr}(U\rho^2U^\dagger)\\
+&amp;=\operatorname{Tr}(\rho^2)
+\end{aligned}$$</div>
+<p>所以</p>
+<div class="math">$$\boxed{\mathcal P(t)=\mathcal P(0)}$$</div>
+<p>幺正演化保持密度矩阵的全部本征值，因此保持纯度。</p>
+<p>这意味着，对于一个封闭的量子系统</p>
+<ul><li>纯态经过幺正演化仍然是纯态。</li><li>混合态经过幺正演化仍然是具有相同纯度的混合态。</li><li>最大混合态经过任意幺正演化仍然是最大混合态。</li></ul>
+<p>最后一点可以直接验证</p>
+<div class="math">$$U\frac I2U^\dagger
+=\frac12UU^\dagger
+=\frac I2$$</div>
+<p>这也意味着，仅依靠作用于该系统的普通量子门，无法将最大混合态恢复为纯态。</p>
+<h3>回到两次旋转实验</h3>
+<p>还记得<a href="#precession/11.6">连续做两次旋转</a>时，中间加了一次测量，最后的结果就变了吗？</p>
+<p>令 $R=R_x(\pi/2)$。第一次旋转之后</p>
+<div class="math">$$R|0\rangle=\frac{|0\rangle-i|1\rangle}{\sqrt2}=|-y\rangle$$</div>
+<p>所以在计算基下</p>
+<div class="math">$$\rho_1=\frac12\begin{pmatrix}1&amp;i\\-i&amp;1\end{pmatrix}$$</div>
+<p>如果直接做第二次旋转，由于 $R^2=-iX$，得到</p>
+<div class="math">$$R\rho_1R^\dagger=|1\rangle\langle1|$$</div>
+<p>如果中间测量 $Z$ 并忽略结果，$\rho_1$ 的两个非对角元都变为零，留下的正好是 $I/2$。再做同一个旋转</p>
+<div class="math">$$R\frac I2R^\dagger=\frac I2$$</div>
+<p>这就是为什么一次实验中最后一定测得 $1$，另一次却只有 $50\%$ 的概率测得 $1$。第二次旋转完全相同，送进这道门的量子态已经不同了。</p>
+<h2 id="density-dynamics/13.4" data-previous="pure/10.9">13.4 退相干（Decoherence）</h2>
+<p>在刚才的连续测量实验中，我们用一台仪器消除了两个分量之间的相干项。如果没有人有意去做这次测量，相干项也会消失吗？</p>
+<p>现实中的量子系统很难与外界环境完全隔离。</p>
+<p>例如</p>
+<ul><li>外部电磁场波动。</li><li>温度变化。</li><li>周围粒子与量子比特之间的相互作用。</li><li>量子控制设备产生的噪声。</li></ul>
+<p>这些因素都可能导致量子系统中不同分量之间的相干性逐渐丧失。</p>
+<h3>一个简单的退相位模型</h3>
+<p>假设初始态为 $|+z\rangle$，仍然采用 $x$ 基底</p>
+<div class="math">$$\rho_{\rm in}=
+\frac12
+\begin{pmatrix}
+1&amp;1\\
+1&amp;1
+\end{pmatrix}$$</div>
+<p>现在假设环境作用使非对角元逐渐衰减，而对角元保持不变。</p>
+<p>引入参数</p>
+<div class="math">$$0\leq\eta\leq1$$</div>
+<p>得到</p>
+<div class="math">$$\boxed{
+\rho_\eta=
+\frac12
+\begin{pmatrix}
+1&amp;\eta\\
+\eta&amp;1
+\end{pmatrix}
+}$$</div>
+<p>这是一种简单的退相位模型。这里的下标 $\eta$ 表示保留下来的相干项比例。</p>
+<p>当 $\eta=1$ 时</p>
+<div class="math">$$\rho_1=
+\frac12\begin{pmatrix}1&amp;1\\1&amp;1\end{pmatrix}$$</div>
+<p>系统保持原来的纯态。</p>
+<p>当 $\eta=0$ 时</p>
+<div class="math">$$\rho_{\eta=0}=
+\frac12\begin{pmatrix}1&amp;0\\0&amp;1\end{pmatrix}$$</div>
+<p>对于这里的初态，系统变为最大混合态。这里有一个条件很容易被忽略，原来两个对角元恰好都是 $1/2$。如果初态是 $|+x\rangle$，它在这组基底下本来就没有非对角元，同样的退相位对它没有影响。</p>
+<h3>退相干如何影响测量概率？</h3>
+<p>在 $x$ 基底下</p>
+<div class="math">$$|+z\rangle=\frac1{\sqrt2}
+\begin{pmatrix}1\\1\end{pmatrix}$$</div>
+<p>所以</p>
+<div class="math">$$\begin{aligned}
+P(+z)
+&amp;=\langle+z|\rho_\eta|+z\rangle\\
+&amp;=\frac14
+\begin{pmatrix}1&amp;1\end{pmatrix}
+\begin{pmatrix}1&amp;\eta\\\eta&amp;1\end{pmatrix}
+\begin{pmatrix}1\\1\end{pmatrix}\\
+&amp;=\frac{1+\eta}{2}
+\end{aligned}$$</div>
+<p>即</p>
+<div class="math">$$\boxed{P(+z)=\frac{1+\eta}{2}}$$</div>
+<p>原来具有完全确定性的 $+z$ 测量结果，随着相干性的丧失，逐渐变为随机分布。</p>
+<h3>退相干如何影响纯度？</h3>
+<p>首先计算</p>
+<div class="math">$$\rho_\eta^2
+=\frac14
+\begin{pmatrix}
+1+\eta^2&amp;2\eta\\
+2\eta&amp;1+\eta^2
+\end{pmatrix}$$</div>
+<p>取迹</p>
+<div class="math">$$\boxed{
+\mathcal P=\frac{1+\eta^2}{2}
+}$$</div>
+<p>具体变化如下</p>
+<table>
+<tr><th>相干系数 $\eta$</th><th>$P(+z)$</th><th>$P(-z)$</th><th>纯度</th></tr>
+<tr><td>1.0</td><td>100%</td><td>0%</td><td>1.00</td></tr>
+<tr><td>0.8</td><td>90%</td><td>10%</td><td>0.82</td></tr>
+<tr><td>0.6</td><td>80%</td><td>20%</td><td>0.68</td></tr>
+<tr><td>0.4</td><td>70%</td><td>30%</td><td>0.58</td></tr>
+<tr><td>0.2</td><td>60%</td><td>40%</td><td>0.52</td></tr>
+<tr><td>0.0</td><td>50%</td><td>50%</td><td>0.50</td></tr>
+</table>
+<p>整个退相干过程中，在 $x$ 基底下测量的概率始终保持 50% 和 50%。</p>
+<p>但是在 $z$ 基底下，原本由相干叠加产生的干涉效果逐渐消失。</p>
+<p>例如取 $\eta=0.6$，就得到</p>
+<div class="math">$$[\rho_{0.6}]_{\mathcal B_x}=\begin{pmatrix}0.5&amp;0.3\\0.3&amp;0.5\end{pmatrix}$$</div>
+<p>这个矩阵是不是很熟悉？它和我们在计算基下讨论纯度时写出的矩阵具有相同的数值，纯度也是 $0.68$。不过这一次坐标基底是 $x$ 基，所以对应的是以 $80\%$、$20\%$ 的概率分别制备 $|+z\rangle$、$|-z\rangle$ 所得到的状态。</p>
+<h2 id="density-dynamics/13.5" data-previous="pure/10.10">13.5 退相位和自旋进动有什么区别？</h2>
+<p>我们曾经讨论过<a href="#precession/11.3">均匀磁场中的自旋进动</a>。现在切换回计算基，取 $H=\hbar\omega Z/2$。</p>
+<p>假设系统初始时处于</p>
+<div class="math">$$|+x\rangle=\frac{|0\rangle+|1\rangle}{\sqrt2}$$</div>
+<p>经过幺正演化</p>
+<div class="math">$$|\psi(t)\rangle\sim
+\frac{|0\rangle+e^{i\omega t}|1\rangle}{\sqrt2}$$</div>
+<p>对应密度矩阵为</p>
+<div class="math">$$\rho(t)=\frac12
+\begin{pmatrix}
+1&amp;e^{-i\omega t}\\
+e^{i\omega t}&amp;1
+\end{pmatrix}$$</div>
+<p>这里的非对角元随时间变化，但其模长始终保持为</p>
+<div class="math">$$|\rho_{12}|=\frac12$$</div>
+<p>现在假设在上述演化基础上，额外引入计算基下的退相位</p>
+<div class="math">$$\rho(t)=\frac12
+\begin{pmatrix}
+1&amp;\eta(t)e^{-i\omega t}\\
+\eta(t)e^{i\omega t}&amp;1
+\end{pmatrix}$$</div>
+<p>于是</p>
+<div class="math">$$|\rho_{12}|=\frac{\eta(t)}2$$</div>
+<p>代入前面得到的 $P(+x)=1/2+\operatorname{Re}(\rho_{12})$，可以看到</p>
+<div class="math">$$P(+x,t)=\frac{1+\eta(t)\cos\omega t}{2}$$</div>
+<p>如果取常见的指数衰减模型，记横向相干时间为 $T_2$，令</p>
+<div class="math">$$\eta(t)=e^{-t/T_2}$$</div>
+<p>则</p>
+<div class="math">$$\boxed{
+P(+x,t)=
+\frac{1+e^{-t/T_2}\cos\omega t}{2}
+}$$</div>
+<p>与没有退相位时的结果比较</p>
+<div class="math">$$P_{\mathrm{ideal}}(+x,t)
+=\frac{1+\cos\omega t}{2}$$</div>
+<p>可以看到，退相干使原来稳定的概率振荡逐渐衰减。</p>
+<p>把相位转过一周所需的时间记作 $T=2\pi/|\omega|$。下面取 $T_2=2T$，把两种情形画在同一张图里。</p>
+<figure class="plate spectrum-figure" data-description="横轴为时间，纵轴为 P(+x)。在三个周期内对比理想振荡与 T₂ = 2T 的指数退相位。整数周期 T、2T、3T 处理想概率都是 1，退相位后约为 80.3%、68.4%、61.2%。">
+<svg viewBox="0 0 436 304" role="img" aria-label="实线表示有退相位时的测量概率，虚线表示理想情况。两条曲线都绕 50% 振荡，实线偏离 50% 的幅度越来越小。" font-size="17" text-anchor="middle">
+<g fill="#1a514d"><path d="M24 19H62" stroke="#26609a" stroke-dasharray="7 4" stroke-width="3"/><text x="110" y="25">理想进动</text><path d="M192 19H228" stroke="#b55523" stroke-width="3"/><text x="324" y="25">退相位（T₂ = 2T）</text>
+<text x="57" y="53">P(+x)</text>
+<path d="M52 66H412V254H52ZM172 66V254M292 66V254M52 160H412" stroke="#a6bcb9" fill="none"/>
+<text x="24" y="72">100%</text><text x="24" y="166">50%</text><text x="24" y="260">0%</text>
+<text x="52" y="280">0</text><text x="172" y="280">T</text><text x="292" y="280">2T</text><text x="412" y="280">3T</text></g>
+<path d="M52.0 66.00L53.5 66.29L55.0 67.16L56.5 68.60L58.0 70.60L59.5 73.16L61.0 76.25L62.5 79.85L64.0 83.95L65.5 88.52L67.0 93.53L68.5 98.95L70.0 104.75L71.5 110.89L73.0 117.32L74.5 124.03L76.0 130.95L77.5 138.06L79.0 145.30L80.5 152.62L82.0 160.00L83.5 167.38L85.0 174.70L86.5 181.94L88.0 189.05L89.5 195.97L91.0 202.68L92.5 209.11L94.0 215.25L95.5 221.05L97.0 226.47L98.5 231.48L100.0 236.05L101.5 240.15L103.0 243.75L104.5 246.84L106.0 249.40L107.5 251.40L109.0 252.84L110.5 253.71L112.0 254.00L113.5 253.71L115.0 252.84L116.5 251.40L118.0 249.40L119.5 246.84L121.0 243.75L122.5 240.15L124.0 236.05L125.5 231.48L127.0 226.47L128.5 221.05L130.0 215.25L131.5 209.11L133.0 202.68L134.5 195.97L136.0 189.05L137.5 181.94L139.0 174.70L140.5 167.38L142.0 160.00L143.5 152.62L145.0 145.30L146.5 138.06L148.0 130.95L149.5 124.03L151.0 117.32L152.5 110.89L154.0 104.75L155.5 98.95L157.0 93.53L158.5 88.52L160.0 83.95L161.5 79.85L163.0 76.25L164.5 73.16L166.0 70.60L167.5 68.60L169.0 67.16L170.5 66.29L172.0 66.00L173.5 66.29L175.0 67.16L176.5 68.60L178.0 70.60L179.5 73.16L181.0 76.25L182.5 79.85L184.0 83.95L185.5 88.52L187.0 93.53L188.5 98.95L190.0 104.75L191.5 110.89L193.0 117.32L194.5 124.03L196.0 130.95L197.5 138.06L199.0 145.30L200.5 152.62L202.0 160.00L203.5 167.38L205.0 174.70L206.5 181.94L208.0 189.05L209.5 195.97L211.0 202.68L212.5 209.11L214.0 215.25L215.5 221.05L217.0 226.47L218.5 231.48L220.0 236.05L221.5 240.15L223.0 243.75L224.5 246.84L226.0 249.40L227.5 251.40L229.0 252.84L230.5 253.71L232.0 254.00L233.5 253.71L235.0 252.84L236.5 251.40L238.0 249.40L239.5 246.84L241.0 243.75L242.5 240.15L244.0 236.05L245.5 231.48L247.0 226.47L248.5 221.05L250.0 215.25L251.5 209.11L253.0 202.68L254.5 195.97L256.0 189.05L257.5 181.94L259.0 174.70L260.5 167.38L262.0 160.00L263.5 152.62L265.0 145.30L266.5 138.06L268.0 130.95L269.5 124.03L271.0 117.32L272.5 110.89L274.0 104.75L275.5 98.95L277.0 93.53L278.5 88.52L280.0 83.95L281.5 79.85L283.0 76.25L284.5 73.16L286.0 70.60L287.5 68.60L289.0 67.16L290.5 66.29L292.0 66.00L293.5 66.29L295.0 67.16L296.5 68.60L298.0 70.60L299.5 73.16L301.0 76.25L302.5 79.85L304.0 83.95L305.5 88.52L307.0 93.53L308.5 98.95L310.0 104.75L311.5 110.89L313.0 117.32L314.5 124.03L316.0 130.95L317.5 138.06L319.0 145.30L320.5 152.62L322.0 160.00L323.5 167.38L325.0 174.70L326.5 181.94L328.0 189.05L329.5 195.97L331.0 202.68L332.5 209.11L334.0 215.25L335.5 221.05L337.0 226.47L338.5 231.48L340.0 236.05L341.5 240.15L343.0 243.75L344.5 246.84L346.0 249.40L347.5 251.40L349.0 252.84L350.5 253.71L352.0 254.00L353.5 253.71L355.0 252.84L356.5 251.40L358.0 249.40L359.5 246.84L361.0 243.75L362.5 240.15L364.0 236.05L365.5 231.48L367.0 226.47L368.5 221.05L370.0 215.25L371.5 209.11L373.0 202.68L374.5 195.97L376.0 189.05L377.5 181.94L379.0 174.70L380.5 167.38L382.0 160.00L383.5 152.62L385.0 145.30L386.5 138.06L388.0 130.95L389.5 124.03L391.0 117.32L392.5 110.89L394.0 104.75L395.5 98.95L397.0 93.53L398.5 88.52L400.0 83.95L401.5 79.85L403.0 76.25L404.5 73.16L406.0 70.60L407.5 68.60L409.0 67.16L410.5 66.29L412.0 66.00" fill="none" stroke="#26609a" stroke-width="2.7" stroke-dasharray="6 4"/>
+<path d="M52.0 66.00L53.5 66.87L55.0 68.31L56.5 70.30L58.0 72.81L59.5 75.83L61.0 79.33L62.5 83.28L64.0 87.66L65.5 92.43L67.0 97.56L68.5 103.01L70.0 108.74L71.5 114.72L73.0 120.90L74.5 127.25L76.0 133.72L77.5 140.27L79.0 146.86L80.5 153.45L82.0 160.00L83.5 166.47L85.0 172.82L86.5 179.01L88.0 185.00L89.5 190.77L91.0 196.27L92.5 201.49L94.0 206.38L95.5 210.93L97.0 215.10L98.5 218.89L100.0 222.26L101.5 225.21L103.0 227.72L104.5 229.78L106.0 231.39L107.5 232.53L109.0 233.22L110.5 233.44L112.0 233.21L113.5 232.53L115.0 231.41L116.5 229.86L118.0 227.91L119.5 225.55L121.0 222.83L122.5 219.75L124.0 216.34L125.5 212.62L127.0 208.63L128.5 204.39L130.0 199.92L131.5 195.27L133.0 190.45L134.5 185.51L136.0 180.47L137.5 175.37L139.0 170.23L140.5 165.10L142.0 160.00L143.5 154.96L145.0 150.02L146.5 145.20L148.0 140.53L149.5 136.04L151.0 131.75L152.5 127.69L154.0 123.88L155.5 120.34L157.0 117.09L158.5 114.14L160.0 111.51L161.5 109.21L163.0 107.26L164.5 105.65L166.0 104.40L167.5 103.51L169.0 102.98L170.5 102.81L172.0 102.99L173.5 103.52L175.0 104.39L176.5 105.59L178.0 107.12L179.5 108.95L181.0 111.07L182.5 113.47L184.0 116.12L185.5 119.02L187.0 122.13L188.5 125.43L190.0 128.91L191.5 132.54L193.0 136.28L194.5 140.13L196.0 144.06L197.5 148.03L199.0 152.03L200.5 156.03L202.0 160.00L203.5 163.92L205.0 167.77L206.5 171.53L208.0 175.16L209.5 178.66L211.0 182.00L212.5 185.16L214.0 188.13L215.5 190.89L217.0 193.42L218.5 195.72L220.0 197.76L221.5 199.55L223.0 201.07L224.5 202.32L226.0 203.30L227.5 203.99L229.0 204.41L230.5 204.54L232.0 204.40L233.5 203.99L235.0 203.31L236.5 202.37L238.0 201.19L239.5 199.76L241.0 198.11L242.5 196.24L244.0 194.17L245.5 191.92L247.0 189.50L248.5 186.92L250.0 184.21L251.5 181.39L253.0 178.47L254.5 175.47L256.0 172.42L257.5 169.32L259.0 166.21L260.5 163.09L262.0 160.00L263.5 156.94L265.0 153.95L266.5 151.02L268.0 148.19L269.5 145.47L271.0 142.87L272.5 140.40L274.0 138.09L275.5 135.94L277.0 133.97L278.5 132.18L280.0 130.59L281.5 129.20L283.0 128.01L284.5 127.04L286.0 126.28L287.5 125.74L289.0 125.42L290.5 125.31L292.0 125.42L293.5 125.74L295.0 126.27L296.5 127.00L298.0 127.92L299.5 129.03L301.0 130.32L302.5 131.78L304.0 133.39L305.5 135.14L307.0 137.03L308.5 139.03L310.0 141.14L311.5 143.34L313.0 145.62L314.5 147.95L316.0 150.33L317.5 152.74L319.0 155.17L320.5 157.59L322.0 160.00L323.5 162.38L325.0 164.71L326.5 166.99L328.0 169.20L329.5 171.32L331.0 173.34L332.5 175.26L334.0 177.06L335.5 178.74L337.0 180.27L338.5 181.66L340.0 182.91L341.5 183.99L343.0 184.91L344.5 185.67L346.0 186.26L347.5 186.68L349.0 186.93L350.5 187.02L352.0 186.93L353.5 186.68L355.0 186.27L356.5 185.70L358.0 184.98L359.5 184.12L361.0 183.11L362.5 181.98L364.0 180.73L365.5 179.36L367.0 177.89L368.5 176.33L370.0 174.69L371.5 172.97L373.0 171.20L374.5 169.38L376.0 167.53L377.5 165.65L379.0 163.76L380.5 161.88L382.0 160.00L383.5 158.15L385.0 156.33L386.5 154.55L388.0 152.84L389.5 151.18L391.0 149.61L392.5 148.11L394.0 146.71L395.5 145.41L397.0 144.21L398.5 143.13L400.0 142.16L401.5 141.32L403.0 140.60L404.5 140.01L406.0 139.55L407.5 139.22L409.0 139.02L410.5 138.96L412.0 139.03" fill="none" stroke="#b55523" stroke-width="3"/>
+
+</svg>
+<figcaption>图 0.25　实线表示有退相位时的测量概率，虚线表示理想情况。两条曲线都绕 50% 振荡，实线偏离 50% 的幅度越来越小。</figcaption>
+</figure>
+<p>经过一个周期 $T$，相对相位又回到了原来的位置。此时</p>
+<div class="math">$$P(+x,T)=\frac{1+e^{-1/2}}2\approx80.3\%$$</div>
+<p>尽管相位已经转回来了，原来百分之百的测量概率却没有恢复。</p>
+<table>
+<tr><th>比较项目</th><th>理想幺正演化</th><th>叠加退相位的演化</th></tr>
+<tr><td>相对相位</td><td>随时间变化</td><td>随时间变化</td></tr>
+<tr><td>非对角元模长</td><td>在本例中保持不变</td><td>逐渐减小</td></tr>
+<tr><td>纯度</td><td>保持为 1</td><td>逐渐降低</td></tr>
+<tr><td>干涉振荡</td><td>持续存在</td><td>振幅逐渐衰减</td></tr>
+<tr><td>能否仅通过逆量子门恢复</td><td>可以</td><td>一般不可以</td></tr>
+</table>
+<p>这也是为什么量子计算机非常关注相干时间 $T_2$。</p>
+<p>如果一个量子算法执行时间过长，环境引起的相干性损失可能显著削弱算法所依赖的干涉效果。</p>
+<p>这里还需要区分</p>
+<ul><li><strong>混合态（Mixed state）</strong>描述系统在某一时刻的状态。</li><li><strong>退相干（Decoherence）</strong>描述系统相干性丧失的演化过程。</li></ul>
+<p>一个混合态可能来自随机制备、忽略测量结果，也可能来自系统与环境的纠缠。仅凭当前密度矩阵一般无法判断它的来源。</p>
+<h2 id="density-dynamics/13.6" data-previous="pure/10.11">13.6 如何在布洛赫球上看出一个态的纯度？</h2>
+<p>前面我们把三个方向的测量概率都算过了。现在把它们放在一起，会得到一个非常直观的几何图像。</p>
+<p>对于泡利算符 $X$，可能的读数为 $+1$ 和 $-1$，所以</p>
+<div class="math">$$\begin{aligned}\langle X\rangle&amp;=P(+x)-P(-x)\\&amp;=2P(+x)-1\\&amp;=2\operatorname{Re}(\rho_{12})\end{aligned}$$</div>
+<p>同样可以得到</p>
+<div class="math">$$\begin{aligned}\langle Y\rangle&amp;=-2\operatorname{Im}(\rho_{12})\\\langle Z\rangle&amp;=\rho_{11}-\rho_{22}\end{aligned}$$</div>
+<p>把这三个期望值依次记为 $r_x,r_y,r_z$。再利用 $\rho_{11}+\rho_{22}=1$，四个矩阵元就都确定了。</p>
+<p>任意单量子比特密度矩阵都可以表示为</p>
+<div class="math">$$\boxed{
+\rho=\frac12(I+r_xX+r_yY+r_zZ)
+}$$</div>
+<p>其中</p>
+<div class="math">$$\mathbf r=(r_x,r_y,r_z)$$</div>
+<p>称为布洛赫向量（Bloch vector）。</p>
+<p>展开矩阵</p>
+<div class="math">$$\rho=
+\frac12
+\begin{pmatrix}
+1+r_z&amp;r_x-ir_y\\
+r_x+ir_y&amp;1-r_z
+\end{pmatrix}$$</div>
+<p>那么，这个向量可以有多长呢？</p>
+<p>计算行列式，利用两个本征值均非负这一条件，得到</p>
+<div class="math">$$\begin{aligned}\det\rho&amp;=\tfrac14(1-r_z^2-r_x^2-r_y^2)\\&amp;=\tfrac14(1-|\mathbf r|^2)\geq0\end{aligned}$$</div>
+<p>所以</p>
+<div class="math">$$|\mathbf r|\leq1$$</div>
+<p>而且，刚才计算纯度时用过的两个本征值满足 $\lambda_1\lambda_2=\det\rho$。因此</p>
+<div class="math">$$\begin{aligned}\mathcal P&amp;=(\lambda_1+\lambda_2)^2-2\lambda_1\lambda_2\\&amp;=1-2\det\rho\end{aligned}$$</div>
+<p>代入就得到了纯度与布洛赫向量长度之间的关系</p>
+<div class="math">$$\boxed{
+\operatorname{Tr}(\rho^2)
+=\frac{1+|\mathbf r|^2}{2}
+}$$</div>
+<p>记 $r=|\mathbf r|$，于是有</p>
+<table>
+<tr><th>量子态</th><th>布洛赫向量长度</th><th>纯度</th><th>几何位置</th></tr>
+<tr><td>纯态</td><td>1</td><td>1</td><td>球面</td></tr>
+<tr><td>部分混合态</td><td>$0&lt;r&lt;1$</td><td>$0.5&lt;\mathcal P&lt;1$</td><td>球内部</td></tr>
+<tr><td>最大混合态</td><td>0</td><td>0.5</td><td>球心</td></tr>
+</table>
+<p>我们之前讨论过的六个自旋本征态对应</p>
+<table>
+<tr><th>量子态</th><th>布洛赫向量</th></tr>
+<tr><td>$\lvert+z\rangle$</td><td>$(0,0,1)$</td></tr>
+<tr><td>$\lvert-z\rangle$</td><td>$(0,0,-1)$</td></tr>
+<tr><td>$\lvert+x\rangle$</td><td>$(1,0,0)$</td></tr>
+<tr><td>$\lvert-x\rangle$</td><td>$(-1,0,0)$</td></tr>
+<tr><td>$\lvert+y\rangle$</td><td>$(0,1,0)$</td></tr>
+<tr><td>$\lvert-y\rangle$</td><td>$(0,-1,0)$</td></tr>
+<tr><td>$I/2$</td><td>$(0,0,0)$</td></tr>
+</table>
+<h3>同样测得一半的 $+x$，在球上对应的是同一个点吗？</h3>
+<p>回到刚才的进动实验。令 $\varphi=\omega t$，仍然允许非对角元衰减为原来的 $\eta$ 倍。对照上面的矩阵就会发现</p>
+<div class="math">$$\mathbf r=(\eta\cos\varphi,\eta\sin\varphi,0)$$</div>
+<p>因此，在这个例子中，<strong>相干系数决定向量的长度。当长度不为零时，相对相位决定它在赤道平面内的方向。</strong></p>
+<figure class="plate spectrum-figure" data-description="布洛赫球的赤道截面上，向量的两个分量是 η cos φ 和 η sin φ。沿 x 和 y 测得正自旋的概率分别为 (1+η cos φ)/2 和 (1+η sin φ)/2。沿 z 始终为 50%，纯度为 (1+η²)/2。">
+<svg viewBox="0 0 420 259" role="img" aria-label="拖动相对相位，观察向量旋转。固定相位并减小相干系数，向量就在原来的方向上缩短。右侧的细线标出 50%。" font-size="17" text-anchor="middle">
+<circle cx="119" cy="129" r="92" fill="#ebf6f3" stroke="#48968a" stroke-width="1.5"/>
+<circle cx="119" cy="129" r="46" stroke="#96bab4" stroke-dasharray="3 4" fill="none"/>
+<path d="M22 129H216M119 32V226" stroke="#6c9390"/>
+<g fill="#234f4b"><text x="119" y="22">+y</text><text x="119" y="247">−y</text><text x="12" y="135">−x</text><text x="226" y="135">+x</text></g>
+<path id="pure-proj" stroke="#c06b22" stroke-width="1.8" stroke-dasharray="4 3" fill="none"/>
+<line id="pure-radius" x1="119" y1="129" stroke="#126c61" stroke-width="4"/>
+<circle id="pure-point" r="6" fill="#126c61"/>
+<g transform="translate(256 34)"><text x="0" text-anchor="start" fill="#263e49">P(+x)</text><text x="153" id="pure-label-x" text-anchor="end" fill="#263e49"></text><rect y="10" width="153" height="13" rx="3" fill="#e3ebe8"/><rect y="10" id="pure-bar-x" height="13" rx="3" fill="#126c61"/><path d="M76.5 7V26" stroke="#243c45"/></g>
+<g transform="translate(256 93)"><text x="0" text-anchor="start" fill="#263e49">P(+y)</text><text x="153" id="pure-label-y" text-anchor="end" fill="#263e49"></text><rect y="10" width="153" height="13" rx="3" fill="#e3ebe8"/><rect y="10" id="pure-bar-y" height="13" rx="3" fill="#2d669d"/><path d="M76.5 7V26" stroke="#243c45"/></g>
+<g transform="translate(256 152)"><text x="0" text-anchor="start" fill="#263e49">P(+z)</text><text x="153" id="pure-label-z" text-anchor="end" fill="#263e49"></text><rect y="10" width="153" height="13" rx="3" fill="#e3ebe8"/><rect y="10" id="pure-bar-z" height="13" rx="3" fill="#6e8986"/><path d="M76.5 7V26" stroke="#243c45"/></g>
+<g transform="translate(256 211)"><text x="0" text-anchor="start" fill="#263e49">纯度</text><text x="153" id="pure-label-purity" text-anchor="end" fill="#263e49"></text><rect y="10" width="153" height="13" rx="3" fill="#e3ebe8"/><rect y="10" id="pure-bar-purity" height="13" rx="3" fill="#b85e22"/><path d="M76.5 7V26" stroke="#243c45"/></g>
+
+</svg>
+<label for="pure-angle">相对相位 φ　<span id="pure-degrees"></span></label>
+<input id="pure-angle" type="range" min="0" max="360" step="1" value="90">
+<label for="pure-coherence">相干系数 η　<span id="pure-eta"></span></label>
+<input id="pure-coherence" type="range" min="0" max="100" step="1" value="100">
+<output class="values" for="pure-angle pure-coherence"></output>
+<figcaption>图 0.26　拖动相对相位，观察向量旋转。固定相位并减小相干系数，向量就在原来的方向上缩短。右侧的细线标出 50%。</figcaption>
+</figure>
+<p>取 $\eta=1$、$\varphi=90^\circ$，此时向量指向 $+y$，沿 $x$ 方向测量，两个结果各占一半。</p>
+<p>现在保持这个角度不动，逐渐减小 $\eta$，一直减到零。整个过程中 $P(+x)$ 甚至没有发生任何变化，可是 $P(+y)$ 从 $1$ 变成了 $1/2$，纯度也从 $1$ 变成了 $1/2$。</p>
+<p>从这个角度来看</p>
+<ul><li>幺正演化对应布洛赫向量的旋转，长度保持不变。</li><li>本例的退相位使赤道平面内的向量向球心收缩。若初始 $r_z$ 不为零，计算基下的纯退相位会保留它，向量的端点会趋近 $z$ 轴。</li><li>纯态位于球面上，混合态位于球内部。</li></ul>
+<p>这也解释了为什么单靠幺正量子门无法提高一个混合态的纯度。</p>
+<p>旋转一个向量并不能改变它的长度。</p>
+<h2 id="density-dynamics/13.7" data-previous="pure/10.12">13.7 密度矩阵知识图谱与公式对照</h2>
+<figure class="plate spectrum-figure" data-description="单个态向量对应秩一投影算符，混合态可由纯态投影按概率加权得到。二者统一写成密度矩阵。沿四条分支可研究合法性、谱分解与纯度、测量与期望值、时间演化。幺正演化保持纯度，环境作用可能引起退相干。" data-mermaid="flowchart TD
+    A[&quot;量子系统的状态描述&quot;] --> B[&quot;纯态&quot;]
+    A --> C[&quot;混合态&quot;]
+    B --> D[&quot;单个态向量&quot;]
+    D --> E[&quot;秩一投影算符&quot;]
+    C --> F[&quot;纯态投影算符的概率加权&quot;]
+    E --> G[&quot;密度矩阵 ρ&quot;]
+    F --> G
+    G --> H[&quot;厄米、半正定、迹为 1&quot;]
+    G --> I[&quot;谱分解与纯度&quot;]
+    G --> J[&quot;测量与期望值&quot;]
+    G --> K[&quot;时间演化&quot;]
+    K --> L[&quot;幺正演化保持纯度&quot;]
+    K --> M[&quot;环境作用与退相干&quot;]
+    M --> N[&quot;量子噪声与量子纠错&quot;]
+    L --> O[&quot;布洛赫向量的旋转&quot;]
+    O --> P[&quot;布洛赫向量的长度与纯度&quot;]
+    I --> P">
+<svg viewBox="0 0 448 704" role="group" aria-label="点击节点可返回相关推导。两条制备路径汇合在密度矩阵处，之后可以用同一套公式计算测量概率和时间演化。" font-size="17" text-anchor="middle">
+<defs><marker id="map10Arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#527d77"/></marker></defs>
+<g fill="none" stroke="#527d77" stroke-width="1.7" marker-end="url(#map10Arrow)"><path d="M224 44V58H110V69"/><path d="M224 58H338V69"/><path d="M110 112V133"/><path d="M110 176V197"/><path d="M338 112V133"/><path d="M110 240V254H224V265"/><path d="M338 240V254H224V265"/><path d="M224 311V327H110V343"/><path d="M224 327H338V343"/><path d="M224 311V401H110V410"/><path d="M224 401H338V410"/><path d="M338 457V475H110V492"/><path d="M338 457V492"/><path d="M338 551V577"/><path d="M110 551V577"/><path d="M110 624V636H224V652"/><path d="M436 368H444V636H224V652"/></g>
+
+<a href="#pure/12.3" aria-label="量子系统的状态描述"><rect x="109" y="4" width="230" height="40" rx="9" fill="#126c61" stroke="#126c61"/><text x="224" y="30" fill="#fff">量子系统的状态描述</text></a>
+<a href="#pure/12.4" aria-label="纯态"><rect x="12" y="72" width="196" height="40" rx="9" fill="#fff" stroke="#86b6ac"/><text x="110" y="98" fill="#194e49">纯态</text></a>
+<a href="#pure/12.4" aria-label="混合态"><rect x="240" y="72" width="196" height="40" rx="9" fill="#fff6e3" stroke="#d8a451"/><text x="338" y="98" fill="#805119">混合态</text></a>
+<a href="#pure/12.3" aria-label="单个态向量"><rect x="12" y="136" width="196" height="40" rx="9" fill="#fff" stroke="#86b6ac"/><text x="110" y="162" fill="#194e49">单个态向量</text></a>
+<a href="#pure/12.4" aria-label="秩一投影算符"><rect x="12" y="200" width="196" height="40" rx="9" fill="#fff" stroke="#86b6ac"/><text x="110" y="226" fill="#194e49">秩一投影算符</text></a>
+<a href="#pure/12.4" aria-label="纯态投影算符的概率加权"><rect x="240" y="136" width="196" height="104" rx="9" fill="#fff6e3" stroke="#d8a451"/><text x="338" y="183" fill="#805119">纯态投影算符的</text><text x="338" y="205" fill="#805119">概率加权</text></a>
+<a href="#pure/12.4" aria-label="密度矩阵 ρ"><rect x="134" y="268" width="180" height="43" rx="9" fill="#126c61" stroke="#126c61"/><text x="224" y="295.5" fill="#fff">密度矩阵 ρ</text></a>
+<a href="#pure/12.5" aria-label="厄米、半正定、迹为 1"><rect x="12" y="346" width="196" height="44" rx="9" fill="#fff" stroke="#86b6ac"/><text x="110" y="374" fill="#194e49">厄米、半正定、迹为 1</text></a>
+<a href="#pure/12.6" aria-label="谱分解与纯度"><rect x="240" y="346" width="196" height="44" rx="9" fill="#e5f0ff" stroke="#8eafd3"/><text x="338" y="374" fill="#2e567e">谱分解与纯度</text></a>
+<a href="#density-dynamics/13.1" aria-label="测量与期望值"><rect x="12" y="413" width="196" height="44" rx="9" fill="#fff" stroke="#86b6ac"/><text x="110" y="441" fill="#194e49">测量与期望值</text></a>
+<a href="#density-dynamics/13.3" aria-label="时间演化"><rect x="240" y="413" width="196" height="44" rx="9" fill="#e5f0ff" stroke="#8eafd3"/><text x="338" y="441" fill="#2e567e">时间演化</text></a>
+<a href="#density-dynamics/13.3" aria-label="幺正演化保持纯度"><rect x="12" y="495" width="196" height="56" rx="9" fill="#fff" stroke="#86b6ac"/><text x="110" y="518" fill="#194e49">幺正演化</text><text x="110" y="540" fill="#194e49">保持纯度</text></a>
+<a href="#density-dynamics/13.4" aria-label="环境作用与退相干"><rect x="240" y="495" width="196" height="56" rx="9" fill="#fff6e3" stroke="#d8a451"/><text x="338" y="518" fill="#805119">环境作用</text><text x="338" y="540" fill="#805119">与退相干</text></a>
+<a href="#density-dynamics/13.5" aria-label="量子噪声与量子纠错"><rect x="240" y="580" width="196" height="44" rx="9" fill="#fff6e3" stroke="#d8a451"/><text x="338" y="608" fill="#805119">量子噪声与量子纠错</text></a>
+<a href="#density-dynamics/13.6" aria-label="布洛赫向量的旋转"><rect x="12" y="580" width="196" height="44" rx="9" fill="#fff" stroke="#86b6ac"/><text x="110" y="608" fill="#194e49">布洛赫向量的旋转</text></a>
+<a href="#density-dynamics/13.6" aria-label="布洛赫向量的长度与纯度"><rect x="100" y="655" width="248" height="44" rx="9" fill="#126c61" stroke="#126c61"/><text x="224" y="683" fill="#fff">布洛赫向量的长度与纯度</text></a>
+</svg>
+<figcaption>图 0.27　点击节点可返回相关推导。两条制备路径汇合在密度矩阵处，之后可以用同一套公式计算测量概率和时间演化。</figcaption>
+</figure>
+<h3>态向量与密度矩阵的统一对照</h3>
+<p>这一节结束后，我们实际上拥有了两套描述量子系统的数学语言。</p>
+<table>
+<tr><th>物理概念</th><th>态向量描述</th><th>密度矩阵描述</th></tr>
+<tr><td>描述范围</td><td>纯态</td><td>纯态与混合态</td></tr>
+<tr><td>量子态</td><td>$\lvert\psi\rangle$</td><td>$\rho$</td></tr>
+<tr><td>纯态表示</td><td>$\lvert\psi\rangle$</td><td>$\lvert\psi\rangle\langle\psi\rvert$</td></tr>
+<tr><td>归一化条件</td><td>$\langle\psi\vert\psi\rangle=1$</td><td>$\operatorname{Tr}\rho=1$</td></tr>
+<tr><td>测量概率</td><td>$\langle\psi\rvert P_a\lvert\psi\rangle$</td><td>$\operatorname{Tr}(\rho P_a)$</td></tr>
+<tr><td>期望值</td><td>$\langle\psi\rvert A\lvert\psi\rangle$</td><td>$\operatorname{Tr}(\rho A)$</td></tr>
+<tr><td>幺正演化</td><td>$U\lvert\psi\rangle$</td><td>$U\rho U^\dagger$</td></tr>
+<tr><td>基底变换</td><td>$V^\dagger\lvert\psi\rangle$</td><td>$V^\dagger\rho V$</td></tr>
+<tr><td>选取结果（$p_a&gt;0$）</td><td>$\frac{P_a\lvert\psi\rangle}{\sqrt{p_a}}$</td><td>$\frac{P_a\rho P_a}{p_a}$</td></tr>
+<tr><td>忽略测量结果</td><td>一般无法直接描述</td><td>$\sum_aP_a\rho P_a$</td></tr>
+<tr><td>时间微分方程</td><td>薛定谔方程</td><td>冯诺依曼方程</td></tr>
+<tr><td>纯度</td><td>恒为 1</td><td>$\operatorname{Tr}(\rho^2)$</td></tr>
+</table>
+<p>可以看到，态向量描述是密度矩阵描述的一种特殊情况。</p>
+<p>我们再把本节开头的测量装置稍微改动一下。如果它只亮起一盏绿灯或红灯，而且同一种自旋也可能点亮不同的灯，我们还能用一个投影算符来描述“绿灯亮了”这件事吗？这就引出了<a href="#general-measure">下一节的一般测量与测量算符</a>。</p>
+</template>

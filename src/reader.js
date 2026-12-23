@@ -3,8 +3,18 @@ const lessons=Object.fromEntries(
  [...document.querySelectorAll('template[data-lesson]')].map(t=>[t.dataset.lesson,t.id])
 )
 const order=Object.values(lessons)
+// 拆分小节后，旧书签仍定位到原来的推导。
+const previousSections=new Map()
+for(const key of order){
+ const src=document.getElementById(key).content
+ for(const h of src.querySelectorAll('[data-previous]')) previousSections.set(h.dataset.previous,h.id)
+}
+function sectionId(){
+ const hash=location.hash.slice(1)
+ return previousSections.get(hash)||hash
+}
 const current=()=>{
- const key=location.hash.slice(1).split('/')[0].replace(/-app$/,"")
+ const key=sectionId().split('/')[0].replace(/-app$/,"")
  return order.includes(key)?key:order[0]
 }
 const topics=Object.fromEntries(order.map(id=>{
@@ -35,7 +45,7 @@ function mark(){
  if(active) active.closest('details').open=true
 }
 function experiment(){
- $('#phase-figure').insertAdjacentHTML('afterbegin',`<figure>
+ $('#phase-figure').insertAdjacentHTML('afterbegin',`<figure data-description="等幅叠加态的布洛赫向量沿赤道转动。沿 x 和 y 测得正结果的概率分别为 (1+cos φ)/2 和 (1+sin φ)/2，沿 z 始终为一半。">
  <svg viewBox="0 0 240 220" role="img" aria-label="布洛赫球赤道上的量子态">
  <defs><radialGradient id="glow" cx=".3" cy=".25" r=".8"><stop stop-color="white"/><stop offset="1" stop-color="#b4ded8"/></radialGradient></defs>
  <g stroke="#75aba7" fill="none"><circle cx="120" cy="110" r="84" fill="url(#glow)"/><ellipse cx="120" cy="110" rx="84" ry="34"/><ellipse cx="120" cy="110" rx="34" ry="84" stroke-dasharray="3 4"/><path d="M120 12V208M21 110H220"/></g>
@@ -43,14 +53,16 @@ function experiment(){
  <line x1="120" y1="110" id="vector" stroke="#00685e" stroke-width="3"/><circle id="point" r="6" fill="#dd693c"/></svg>
  <section><strong>相对相位 φ</strong><output></output>
  <input type="range" min="0" max="360" value="60" aria-label="相对相位">
- <div>沿 z 向上　50%</div><meter value=".5"></meter><div id="px"></div><meter id="bar"></meter></section>
+ <div>沿 z 向上　50%</div><meter value=".5"></meter><div id="px"></div><meter id="bar"></meter><div id="py"></div><meter id="bar-y"></meter></section>
  <figcaption>图 1.1　等幅叠加态的布洛赫球表示。橙点表示态矢量对应的球面点。</figcaption></figure>`)
- const slider=$('figure input')
+ const slider=$('#phase-figure input')
  slider.oninput=()=>{
  const a=slider.value*Math.PI/180,c=Math.cos(a),p=(1+c)/2
  for(const [k,v] of [['x',120+84*c],['y',110-34*Math.sin(a)]]){
  $('#point').setAttribute('c'+k,v);$('#vector').setAttribute(k+'2',v)}
- $('output').value=slider.value+'°';$('#bar').value=p;$('#px').textContent='沿 x 向上　'+Math.round(p*1000)/10+'%'
+ const py=(1+Math.sin(a))/2
+ $('#bar-y').value=py;$('#py').textContent='沿 y 向上　'+Math.round(py*1000)/10+'%'
+ $('#phase-figure output').value=slider.value+'°';$('#bar').value=p;$('#px').textContent='沿 x 向上　'+Math.round(p*1000)/10+'%'
  };slider.oninput()
 }
 function plot(id,dot,compute){
@@ -212,13 +224,22 @@ function lampMeasurement(){
 function read(){
  const id=current(),n=order.indexOf(id)
  const [i,j]=Object.keys(lessons)[n].split('-').map(Number)
- page.classList.toggle('physics-notes',i===0)
+ page.classList.toggle('physics-notes',i===0 || id==='qubit' || id==='tensor' || id==='joint' || id==='bell')
  page.innerHTML='<small>'+stages[i][0]+'　 /　 '+String(j+1).padStart(2,'0')+'</small>'+document.getElementById(id).innerHTML
  if(id==='qubit') experiment()
+ if(id==='bell'){
+  const angle=$('#bell-angle'), out=angle.closest('figure').querySelector('output')
+  angle.oninput=()=>{
+   const c=Math.abs(Math.sin(Number(angle.value)*Math.PI/360))
+   $('#bell-bar').setAttribute('width',310*c)
+   out.textContent='φ = '+angle.value+'°，并发度 = '+c.toFixed(3)
+  }
+  angle.oninput()
+ }
  if(id==='spin-angle') spinAngles()
  if(id==='uncertainty') spinSpread()
- if(id==='time') larmorPrecession()
- if(id==='pure') densityDisk()
+ if(id==='precession') larmorPrecession()
+ if(id==='density-dynamics') densityDisk()
  if(id==='general-measure') lampMeasurement()
  plot('weight','entropyDot',v=>{
   const p=v/100
@@ -235,7 +256,7 @@ function read(){
  document.title=$('h1').textContent+' · 量子计算研习录'
  renderMathInElement(page,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})
  mark()
- const target=document.getElementById(location.hash.slice(1))
+ const target=document.getElementById(sectionId())
  if(target && page.contains(target))target.scrollIntoView()
  else window.scrollTo(0,0)
 }

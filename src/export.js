@@ -27,7 +27,7 @@ function markdownExport(id) {
   const [lesson,section]=dest.slice(1).split('/')
   const key=dest.startsWith('#')&&locationOf(lesson)
   const ref=key&&key.split('-').map(Number)
-  a.replaceWith(ref?a.textContent+'（见 '+pad(ref[0])+'/'+pad(ref[1]+1)+(section?' 第 '+section+' 节':'')+'）':
+  a.replaceWith(ref?a.textContent+'（见 '+pad(ref[0])+'/'+pad(ref[1]+1)+(section?' 第 '+section.split('-')[0]+' 节':'')+'）':
    a.hasAttribute('download')?'文件：`'+a.textContent.replace(/^下载 /,'')+'`':'['+a.textContent+']('+dest+')')
  }
  for(const strong of src.querySelectorAll('p strong,li strong')){
@@ -41,7 +41,7 @@ function markdownExport(id) {
    const fig=el.id==='phase-figure'?page.querySelector('#phase-figure figure'):el
    const info=[fig.querySelector('figcaption').textContent,fig.dataset.description]
    const live=el.id==='phase-figure'?fig:el.querySelector('input')&&page.querySelector('#'+el.querySelector('input').id)?.closest('figure')
-   if(live)info.push('当前读数：'+(el.id==='phase-figure'?'φ = '+live.querySelector('output').value+'，沿 z 向上 50%，'+live.querySelector('#px').textContent:live.querySelector('output').textContent))
+   if(live)info.push('当前读数：'+(el.id==='phase-figure'?'φ = '+live.querySelector('output').value+'，沿 z 向上 50%，'+live.querySelector('#px').textContent+'，'+live.querySelector('#py').textContent:live.querySelector('output').textContent))
    blocks.push(info.filter(Boolean).map(x=>'> '+x).join('\n>\n'))
    if(fig.dataset.mermaid)blocks.push('```mermaid\n'+fig.dataset.mermaid.trim()+'\n```')
   }else if(el.nodeName==='H2')blocks.push('### '+t)

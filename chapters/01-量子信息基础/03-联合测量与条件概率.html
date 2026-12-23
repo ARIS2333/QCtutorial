@@ -1,22 +1,1172 @@
 <template id="joint"><h1>联合测量与条件概率</h1>
-<div class="abstract"><strong>摘要</strong><p>本节以双比特纯态 $|\psi\rangle=(\sqrt2|00\rangle+|01\rangle+|11\rangle)/2$ 为例，系统计算联合概率表、按行列求和得到的边缘概率，以及按单侧读数筛选并归一化后的条件态；例中 $P(B=0)=1/2$，而条件概率 $P(B=0\mid A=0)=2/3$。同时通过改变第二侧的测量基揭示条件态中保留的相干相位，并由分属两侧的投影算符彼此对易说明局部测量次序不影响联合分布。</p></div>
-<h2>联合概率与边缘概率</h2>
-<p>建立多比特态空间与局部算符的表示后，随之而来的核心问题是：如何从联合态中读出实验统计？面对同一批双比特测量记录，实验者既可以统计完整的结果对，也可以忽略另一侧只看第一列读数，还可以筛选出第一列为 $0$ 的样本再统计第二列——这三种处理方式分别对应联合概率、边缘概率与条件概率。</p>
-<p>作为贯穿本章的一个具体算例，设每对粒子均制备在</p>
-<div class="math">$$|\psi\rangle=\frac{\sqrt2|00\rangle+|01\rangle+|11\rangle}{2}.$$</div>
-<p>当两侧分别沿 $z$ 轴测量时，读出结果对 $(i,j)$ 的联合概率为 $p_{ij}=|\langle ij|\psi\rangle|^2$。四个结果彼此互斥，对应的概率分布可排成如图 1.3 所示的二维表格。</p>
+<div class="abstract"><strong>摘要</strong><p>用同一个双比特纠缠态计算联合、边缘和条件概率，把按行求和与局部简并投影联系起来。通过归一化和部分内积求另一侧的条件态，借助布洛赫球和换基测量说明相对相位如何影响干涉。比较只测一侧、两侧都测和忽略读数，解释局部混合态与无信号原理。最后区分局部测量的先后次序和条件概率的筛选方向，推广到一般双比特纯态。</p></div>
+<p><a href="#tensor">上一节</a>，我们已经通过张量积建立了多量子比特系统的数学描述</p>
+<div class="math">$$\mathcal H_{AB}=\mathcal H_A\otimes\mathcal H_B$$</div>
+<p>对于两个量子比特，一般纯态可以写成</p>
+<div class="math">$$\begin{aligned}|\psi\rangle&amp;=c_{00}|00\rangle+
+c_{01}|01\rangle\\
+&amp;\quad+c_{10}|10\rangle+
+c_{11}|11\rangle\end{aligned}$$</div>
+<p>并且学习了如何通过</p>
+<div class="math">$$M\otimes I,\qquad I\otimes N$$</div>
+<p>分别对两个子系统进行局部操作。</p>
+<p>这一节，我们要进一步解决一个问题</p>
+<p><strong>当两个量子比特组成一个联合系统时，如果我只测量其中一个量子比特，另一个量子比特会怎么样？</strong></p>
+<p>这里实际上包含了五个不同的问题</p>
+<ol><li>同时测量 A 和 B，如何计算联合概率？</li><li>如果只测量 A，如何计算测量概率？</li><li>已知 A 的测量结果，如何计算 B 的条件概率？</li><li>测量 A 之后，B 的量子态是什么？</li><li>先测 A 再测 B，与先测 B 再测 A，有什么区别？</li></ol>
+<p>其中前三个问题与经典概率论有很强的联系，第四个问题则涉及量子力学中特有的相干性和状态更新。</p>
+<p><a href="#joint/3.4">只测 A</a>　<a href="#joint/3.9">改变相对相位</a>　<a href="#joint/3.13">忽略读数</a>　<a href="#joint/3.18">知识图谱与公式</a></p>
+<h2 id="joint/3.1">3.1 从一个双比特纯态出发</h2>
+<p>这一节使用同一个双量子比特纯态贯穿整个讨论</p>
+<div class="math">$$\boxed{
+|\psi\rangle=
+\frac{\sqrt2|00\rangle+|01\rangle+|11\rangle}{2}
+}$$</div>
+<p>我们先从线性代数的角度分析这个状态。</p>
+<p>继续沿用左 A 右 B 的约定</p>
+<ul><li>左侧数字表示量子比特 A。</li><li>右侧数字表示量子比特 B。</li><li>使用 $Z$ 方向本征态作为计算基。</li></ul>
+<p>联合计算基为</p>
+<div class="math">$$\mathcal B_{AB}=
+\{|00\rangle,|01\rangle,|10\rangle,|11\rangle\}$$</div>
+<p>因此，初始态的列向量表示为</p>
+<div class="math">$$\boxed{
+|\psi\rangle=
+\frac12
+\begin{pmatrix}
+\sqrt2\\
+1\\
+0\\
+1
+\end{pmatrix}
+}$$</div>
+<p>四个概率振幅分别为</p>
+<div class="math">$$c_{00}=\frac1{\sqrt2}$$</div>
+<div class="math">$$c_{01}=\frac12$$</div>
+<div class="math">$$c_{10}=0$$</div>
+<div class="math">$$c_{11}=\frac12$$</div>
+<p>满足归一化条件</p>
+<div class="math">$$\sum_{i,j}|c_{ij}|^2
+=\frac12+\frac14+0+\frac14=1$$</div>
+<h3>这个状态是乘积态还是纠缠态？</h3>
+<p>回忆我们上一节推导的双比特纯态判定方法。</p>
+<p>将概率振幅排列成系数矩阵</p>
+<div class="math">$$C=
+\begin{pmatrix}
+c_{00}&amp;c_{01}\\
+c_{10}&amp;c_{11}
+\end{pmatrix}$$</div>
+<p>代入得到</p>
+<div class="math">$$C=\frac12
+\begin{pmatrix}
+\sqrt2&amp;1\\
+0&amp;1
+\end{pmatrix}$$</div>
+<p>计算行列式</p>
+<div class="math">$$\det C=\frac{\sqrt2}{4}\neq0$$</div>
+<p>因此这个量子态无法分解成两个单量子比特态的张量积</p>
+<div class="math">$$\boxed{
+|\psi\rangle\neq|a\rangle_A\otimes|b\rangle_B
+}$$</div>
+<p>它实际上是一个纠缠态（Entangled state）。</p>
+<p>这意味着我们无法在初始时分别给 A 和 B 指定两个纯态向量，并通过张量积完整重建这个联合态。</p>
+<p>这也正是为什么讨论单侧测量和条件态会变得有意思。</p>
+<h2 id="joint/3.2">3.2 联合概率（Joint probability）</h2>
+<h3>同时测量 A 和 B</h3>
+<p>假设我们将大量相同制备的粒子对分别送入两台分析器。</p>
+<p>两台分析器都沿 $z$ 方向测量。</p>
+<p>每次实验得到一对经典读数</p>
+<div class="math">$$(A,B)\in\{00,01,10,11\}$$</div>
+<p>根据玻恩规则</p>
+<div class="math">$$\boxed{
+p_{ij}=P(A=i,B=j)=|\langle ij|\psi\rangle|^2
+}$$</div>
+<p>我们逐个计算。</p>
+<h3>测得 00</h3>
+<div class="math">$$\begin{aligned}
+P(00)
+&amp;=|\langle00|\psi\rangle|^2\\
+&amp;=\left|\frac{\sqrt2}{2}\right|^2\\
+&amp;=\frac12
+\end{aligned}$$</div>
+<h3>测得 01</h3>
+<div class="math">$$P(01)=\left|\frac12\right|^2=\frac14$$</div>
+<h3>测得 10</h3>
+<div class="math">$$P(10)=0$$</div>
+<h3>测得 11</h3>
+<div class="math">$$P(11)=\left|\frac12\right|^2=\frac14$$</div>
+<p>因此联合概率分布为</p>
+<div class="math">$$\boxed{
+P=
+\begin{pmatrix}
+1/2&amp;1/4\\
+0&amp;1/4
+\end{pmatrix}
+}$$</div>
+<p>这里矩阵的行对应 A，列对应 B。</p>
+<h3>从实验统计的角度理解</h3>
+<p>假设我们进行了 1000 次实验，每次使用一对重新制备的粒子。</p>
+<p>那么预期得到以下统计结果</p>
+<table>
+<tr><th>A \ B</th><th>$B=0$</th><th>$B=1$</th><th>A 的合计</th></tr>
+<tr><td>$A=0$</td><td>500</td><td>250</td><td><strong>750</strong></td></tr>
+<tr><td>$A=1$</td><td>0</td><td>250</td><td><strong>250</strong></td></tr>
+<tr><td>B 的合计</td><td><strong>500</strong></td><td><strong>500</strong></td><td><strong>1000</strong></td></tr>
+</table>
+<p>对应的概率表</p>
+<table>
+<tr><th>A \ B</th><th>$B=0$</th><th>$B=1$</th><th>$P(A)$</th></tr>
+<tr><td>$A=0$</td><td>$1/2$</td><td>$1/4$</td><td><strong>$3/4$</strong></td></tr>
+<tr><td>$A=1$</td><td>$0$</td><td>$1/4$</td><td><strong>$1/4$</strong></td></tr>
+<tr><td>$P(B)$</td><td><strong>$1/2$</strong></td><td><strong>$1/2$</strong></td><td>$1$</td></tr>
+</table>
+<p>这个二维表格实际上已经包含了当前测量基底下的联合概率、边缘概率和条件概率。</p>
 <figure data-description="联合概率矩阵（行 A、列 B）为 [[1/2,1/4],[0,1/4]]。" class="plate"><svg viewBox="0 0 520 218" role="img" aria-label="每行求和得到 A 的概率，每列求和得到 B 的概率。"><text x="182" y="36" text-anchor="middle" fill="#234843" font-size="18">B 0</text><text x="103" y="82" text-anchor="middle" fill="#234843" font-size="18">A 0</text><rect x="135" y="48" width="93" height="53" rx="7" fill="#087267"/><text x="181" y="82" text-anchor="middle" fill="white" font-size="21">1/2</text><rect x="233" y="48" width="93" height="53" rx="7" fill="#b0dfd2"/><text x="279" y="82" text-anchor="middle" fill="#087267" font-size="21">1/4</text><text x="280" y="36" text-anchor="middle" fill="#234843" font-size="18">B 1</text><text x="103" y="140" text-anchor="middle" fill="#234843" font-size="18">A 1</text><rect x="135" y="106" width="93" height="53" rx="7" fill="#e2eae8"/><text x="181" y="140" text-anchor="middle" fill="#087267" font-size="21">0</text><rect x="233" y="106" width="93" height="53" rx="7" fill="#b0dfd2"/><text x="279" y="140" text-anchor="middle" fill="#087267" font-size="21">1/4</text><text x="389" y="36" text-anchor="middle" fill="#c45b32" font-size="18">A 的概率</text><text x="389" y="82" text-anchor="middle" fill="#c45b32" font-size="18">3/4</text><text x="389" y="140" text-anchor="middle" fill="#c45b32" font-size="18">1/4</text><text x="79" y="198" text-anchor="middle" fill="#c45b32" font-size="18">B 的概率</text><text x="182" y="198" text-anchor="middle" fill="#c45b32" font-size="18">1/2</text><text x="280" y="198" text-anchor="middle" fill="#c45b32" font-size="18">1/2</text></svg><figcaption>图 1.3　双比特联合概率表：每行求和得到 A 的边缘概率，每列求和得到 B 的边缘概率。</figcaption></figure>
-<p>如果实验只测量粒子 A 而不触碰 B，那么在联合空间中，读出 $A=0$ 对应局部投影算符 $P_0=|0\rangle\langle0|\otimes I$，它保留第一位为 $0$ 的全部分量而消去其余部分。由于 $|00\rangle$ 与 $|01\rangle$ 彼此正交，投影后向量的长度平方便是 A 测得 $0$ 的边缘概率：</p>
-<div class="math">$$P(A=0)=\|P_0|\psi\rangle\|^2=p_{00}+p_{01}=\frac34.$$</div>
-<p>这正好等于图 1.3 第一行两格之和；同理，对各列求和即得 B 的边缘概率 $P(B=0)=1/2$ 与 $P(B=1)=1/2$。</p>
-<h2>已知 A 的读数</h2>
-<p>如果在测完 A 之后，只挑出读数为 $A=0$ 的那批粒子对来统计 B 的结果，样本总体便缩小为原来的 $3/4$。按经典条件概率的定义将联合概率重新归一化，立即得到 B 沿 $z$ 轴的两个条件概率：</p>
-<div class="math">$$P(B=0\mid A=0)=\frac{1/2}{3/4}=\frac23,\qquad P(B=1\mid A=0)=\frac13.$$</div>
-<p>值得注意的是，此时 $P(B=0\mid A=0)=2/3$ 明显不同于未加筛选时的边缘概率 $P(B=0)=1/2$，说明两侧读数之间存在关联。更进一步，若在读出 $A=0$ 时尚未对 B 实施测量，根据量子测量公设，联合态会被投影到 $P_0|\psi\rangle$ 并重新归一化为</p>
-<div class="math">$$\frac{P_0|\psi\rangle}{\sqrt{3/4}}=|0\rangle_A\otimes\frac{\sqrt2|0\rangle_B+|1\rangle_B}{\sqrt3}.$$</div>
-<p>这个乘积形式的条件态包含的信息远不止 $z$ 基下的条件概率：倘若随后沿 $z$ 轴测量 B，自然复现上面的 $2/3$ 与 $1/3$；但如果改沿 $x$ 轴测量 B，则需将右侧的 B 态投影到 $|+\rangle$ 上，从而得到 $P(+x\mid A=0)=(\sqrt2+1)^2/6$。这里必须先将两项振幅相加再取模平方，这表明对 A 的测量在选定通道的同时，仍完整保留了 B 态中 $|0\rangle_B$ 与 $|1\rangle_B$ 之间的相对相位。</p>
-<h2>测量次序</h2>
-<p>既然两次局部测量可以分步进行，一个自然的问题是：先测 A 再测 B，与先测 B 再测 A，结果是否相同？考察作用于 A 的投影算符 $P$ 与作用于 B 的投影算符 $Q$，由于它们分别作用在张量积的不同因子上，二者满足严格的对易关系：</p>
-<div class="math">$$(P\otimes I)(I\otimes Q)=P\otimes Q=(I\otimes Q)(P\otimes I).$$</div>
-<p>因此，只要两次测量之间没有引入额外的动力学演化，调换两侧局部测量的先后次序既不改变任何联合概率，也不改变最终的联合测后态。不过，条件概率本身取决于以哪一侧的结果作为筛选前提，因而在交换条件与对象时通常并不对称：例如在本例中，一旦观测到 $B=0$，由于 $p_{10}=0$，便必然有 $P(A=0\mid B=0)=1$，与前面算得的 $P(B=0\mid A=0)=2/3$ 截然不同。</p>
+<h2 id="joint/3.3">3.3 边缘概率（Marginal probability）</h2>
+<p>现在假设我只关心粒子 A 的测量结果，完全不关心粒子 B 的读数。</p>
+<p>应该如何计算？</p>
+<h3>从经典概率论的角度</h3>
+<p>当 $A=0$ 时，B 可能出现两种结果</p>
+<div class="math">$$|00\rangle,\qquad|01\rangle$$</div>
+<p>因此</p>
+<div class="math">$$\begin{aligned}
+P(A=0)
+&amp;=P(00)+P(01)\\
+&amp;=\frac12+\frac14\\
+&amp;=\frac34
+\end{aligned}$$</div>
+<p>同理</p>
+<div class="math">$$P(A=1)=0+\frac14=\frac14$$</div>
+<p>如果只关心 B</p>
+<div class="math">$$P(B=0)=\frac12+0=\frac12$$</div>
+<div class="math">$$P(B=1)=\frac14+\frac14=\frac12$$</div>
+<p>一般公式</p>
+<div class="math">$$\boxed{
+P(A=i)=\sum_jp_{ij}
+}$$</div>
+<div class="math">$$\boxed{
+P(B=j)=\sum_ip_{ij}
+}$$</div>
+<p>也就是说</p>
+<ul><li>固定行，对列求和，得到 A 的边缘概率。</li><li>固定列，对行求和，得到 B 的边缘概率。</li></ul>
+<p>这与经典联合概率分布完全一致。</p>
+<h2 id="joint/3.4">3.4 只测 A，为什么也能得到相同的边缘概率？</h2>
+<p>这里有一个值得深入思考的问题。</p>
+<p>刚才我们实际上假设同时测量了 A 和 B，然后忽略 B 的实验记录。</p>
+<p>但如果我们根本没有测量 B，只对 A 进行测量，结果会一样吗？</p>
+<p>答案是，A 的测量概率仍然相同。</p>
+<p>我们现在使用量子力学的投影算符严格推导。</p>
+<h3>单量子比特的投影算符</h3>
+<p>对于单个量子比特</p>
+<div class="math">$$P_0=|0\rangle\langle0|
+=
+\begin{pmatrix}1&amp;0\\0&amp;0\end{pmatrix}$$</div>
+<div class="math">$$P_1=|1\rangle\langle1|
+=
+\begin{pmatrix}0&amp;0\\0&amp;1\end{pmatrix}$$</div>
+<p>但是目前我们面对的是一个四维联合系统。</p>
+<p>根据上一节的张量积规则，只测量 A 时，需要将投影算符扩展到整个联合空间。</p>
+<p>定义</p>
+<div class="math">$$\boxed{
+P_0^A=|0\rangle\langle0|\otimes I
+}$$</div>
+<div class="math">$$\boxed{
+P_1^A=|1\rangle\langle1|\otimes I
+}$$</div>
+<p>这里右侧使用恒等算符 $I$，表示对 B 不施加额外测量操作。</p>
+<h3>计算 $P_0^A$ 的矩阵形式</h3>
+<div class="math">$$P_0^A=
+\begin{pmatrix}1&amp;0\\0&amp;0\end{pmatrix}
+\otimes
+\begin{pmatrix}1&amp;0\\0&amp;1\end{pmatrix}$$</div>
+<p>利用分块矩阵规则</p>
+<div class="math">$$P_0^A=
+\begin{pmatrix}
+I&amp;0\\
+0&amp;0
+\end{pmatrix}$$</div>
+<p>展开得到</p>
+<div class="math">$$\boxed{
+P_0^A=
+\begin{pmatrix}
+1&amp;0&amp;0&amp;0\\
+0&amp;1&amp;0&amp;0\\
+0&amp;0&amp;0&amp;0\\
+0&amp;0&amp;0&amp;0
+\end{pmatrix}
+}$$</div>
+<p>同理</p>
+<div class="math">$$\boxed{
+P_1^A=
+\begin{pmatrix}
+0&amp;0&amp;0&amp;0\\
+0&amp;0&amp;0&amp;0\\
+0&amp;0&amp;1&amp;0\\
+0&amp;0&amp;0&amp;1
+\end{pmatrix}
+}$$</div>
+<p>观察这两个矩阵</p>
+<ul><li>$P_0^A$ 保留前两个分量。</li><li>$P_1^A$ 保留后两个分量。</li></ul>
+<p>因为我们的计算基排列是</p>
+<div class="math">$$\underbrace{|00\rangle,|01\rangle}_{A=0},
+\quad
+\underbrace{|10\rangle,|11\rangle}_{A=1}$$</div>
+<h3>一个非常重要的联系　这实际上是简并测量</h3>
+<p>还记得我们在上一章谱分解和对易关系中讨论的简并本征空间吗？</p>
+<p>只测量 A 所对应的联合可观测量为</p>
+<div class="math">$$Z_A=Z\otimes I$$</div>
+<p>展开</p>
+<div class="math">$$\boxed{
+Z_A=
+\begin{pmatrix}
+1&amp;0&amp;0&amp;0\\
+0&amp;1&amp;0&amp;0\\
+0&amp;0&amp;-1&amp;0\\
+0&amp;0&amp;0&amp;-1
+\end{pmatrix}
+}$$</div>
+<p>它具有两个不同的本征值</p>
+<div class="math">$$\lambda_+=1,\qquad\lambda_-=-1$$</div>
+<p>而每个本征值对应一个二维本征子空间</p>
+<div class="math">$$E_+=\operatorname{span}\{|00\rangle,|01\rangle\}$$</div>
+<div class="math">$$E_-=\operatorname{span}\{|10\rangle,|11\rangle\}$$</div>
+<p>这意味着 $Z_A$ 存在二重简并。</p>
+<p>对应投影算符为</p>
+<div class="math">$$P_0^A=|00\rangle\langle00|
++|01\rangle\langle01|$$</div>
+<div class="math">$$P_1^A=|10\rangle\langle10|
++|11\rangle\langle11|$$</div>
+<p>因此</p>
+<div class="math">$$Z_A=P_0^A-P_1^A$$</div>
+<p>这正是我们之前学习的谱分解。</p>
+<table>
+<tr><th>测量结果</th><th>对应本征子空间</th><th>维数</th></tr>
+<tr><td>$A=0$</td><td>$\operatorname{span}\{\lvert00\rangle,\lvert01\rangle\}$</td><td>2</td></tr>
+<tr><td>$A=1$</td><td>$\operatorname{span}\{\lvert10\rangle,\lvert11\rangle\}$</td><td>2</td></tr>
+</table>
+<p><strong>当我们只测量 A 时，仪器只能区分第一位数字，无法区分同一个子空间内部 B 的两个计算基分量。</strong></p>
+<p>这就为 B 保留相干叠加提供了可能。</p>
+<h3>将投影算符作用于初始态</h3>
+<p>初始态</p>
+<div class="math">$$|\psi\rangle=
+\frac12\begin{pmatrix}\sqrt2\\1\\0\\1\end{pmatrix}$$</div>
+<p>假设测得 $A=0$。</p>
+<p>投影后的未归一化向量为</p>
+<div class="math">$$\begin{aligned}
+P_0^A|\psi\rangle
+&amp;=
+\frac12
+\begin{pmatrix}
+1&amp;0&amp;0&amp;0\\
+0&amp;1&amp;0&amp;0\\
+0&amp;0&amp;0&amp;0\\
+0&amp;0&amp;0&amp;0
+\end{pmatrix}
+\begin{pmatrix}\sqrt2\\1\\0\\1\end{pmatrix}\\[4pt]
+&amp;=\frac12
+\begin{pmatrix}\sqrt2\\1\\0\\0\end{pmatrix}
+\end{aligned}$$</div>
+<p>根据玻恩规则</p>
+<div class="math">$$\begin{aligned}
+P(A=0)
+&amp;=\|P_0^A|\psi\rangle\|^2\\
+&amp;=\frac24+\frac14\\
+&amp;=\boxed{\frac34}
+\end{aligned}$$</div>
+<p>这与前面通过联合概率表按行求和得到的结果完全一致。</p>
+<h2 id="joint/3.5">3.5 只测 A 时，为什么可以直接把两个概率相加？</h2>
+<p>这个问题非常重要，因为我们在讨论量子干涉时曾经反复强调，相干叠加要先将概率振幅相加，再取模平方。</p>
+<p>现在我们有两个分量</p>
+<div class="math">$$P_0^A|\psi\rangle
+=
+\frac{\sqrt2}{2}|00\rangle+
+\frac12|01\rangle$$</div>
+<p>为什么计算 $A=0$ 的概率时是</p>
+<div class="math">$$P(A=0)=\frac12+\frac14$$</div>
+<p>而不能写成</p>
+<div class="math">$$P(A=0)\overset{?}{=}
+\left|\frac{\sqrt2}{2}+\frac12\right|^2$$</div>
+<p>原因在于，这两个振幅分别对应不同的正交向量。</p>
+<p>令</p>
+<div class="math">$$|\phi\rangle=a|00\rangle+b|01\rangle$$</div>
+<p>那么</p>
+<div class="math">$$\begin{aligned}
+\langle\phi|\phi\rangle
+={}&amp;|a|^2\langle00|00\rangle\\
+&amp;+a^*b\langle00|01\rangle\\
+&amp;+b^*a\langle01|00\rangle\\
+&amp;+|b|^2\langle01|01\rangle
+\end{aligned}$$</div>
+<p>由于</p>
+<div class="math">$$\langle00|01\rangle=0$$</div>
+<p>交叉项自动消失</p>
+<div class="math">$$\boxed{
+\|a|00\rangle+b|01\rangle\|^2
+=|a|^2+|b|^2
+}$$</div>
+<p>这本质上就是希尔伯特空间中的勾股定理。</p>
+<p>但是请注意</p>
+<p><strong>在计算这次测量概率时交叉项为零，并不意味着两个分量之间的相干性已经消失。</strong></p>
+<p>两个分量依然存在于投影后的量子态中。</p>
+<p>后续如果改变 B 的测量基底，它们仍然可以产生干涉。</p>
+<p>我们稍后把 B 的分析器转到 x 方向，就能看出差别。</p>
+<h2 id="joint/3.6">3.6 条件概率（Conditional probability）</h2>
+<p>现在假设我们已经完成了一次测量，并且知道 A 的测量结果为 $0$。</p>
+<p>我们希望知道</p>
+<div class="math">$$P(B=0\mid A=0)$$</div>
+<p>这个概率是什么意思？</p>
+<p>它表示，在所有满足 $A=0$ 的实验记录中，B 同样得到 $0$ 的比例。</p>
+<h3>从样本筛选的角度理解</h3>
+<p>回顾之前假设的 1000 次实验</p>
+<table>
+<tr><th>A \ B</th><th>$B=0$</th><th>$B=1$</th><th>合计</th></tr>
+<tr><td><strong>$A=0$</strong></td><td><strong>500</strong></td><td><strong>250</strong></td><td><strong>750</strong></td></tr>
+<tr><td>$A=1$</td><td>0</td><td>250</td><td>250</td></tr>
+<tr><td>合计</td><td>500</td><td>500</td><td>1000</td></tr>
+</table>
+<p>当我们只保留 $A=0$ 的样本后，有效样本数量变成了 750。</p>
+<p>其中</p>
+<ul><li>500 个样本满足 $B=0$。</li><li>250 个样本满足 $B=1$。</li></ul>
+<p>所以</p>
+<div class="math">$$P(B=0\mid A=0)=\frac{500}{750}
+=\frac23$$</div>
+<div class="math">$$P(B=1\mid A=0)=\frac{250}{750}
+=\frac13$$</div>
+<p>根据条件概率的定义</p>
+<div class="math">$$\boxed{
+P(B=j\mid A=i)
+=
+\frac{P(A=i,B=j)}{P(A=i)}
+}$$</div>
+<p>代入本例</p>
+<div class="math">$$\boxed{
+P(B=0\mid A=0)
+=\frac{1/2}{3/4}
+=\frac23
+}$$</div>
+<p>而之前我们得到</p>
+<div class="math">$$P(B=0)=\frac12$$</div>
+<p>因此</p>
+<div class="math">$$\boxed{
+P(B=0\mid A=0)\neq P(B=0)
+}$$</div>
+<p>这说明两个粒子沿计算基测量的结果之间存在统计关联。</p>
+<h3>为什么不独立？</h3>
+<p>在经典概率论中，如果 A 和 B 独立，则</p>
+<div class="math">$$P(B=0\mid A=0)=P(B=0)$$</div>
+<p>或者等价地</p>
+<div class="math">$$P(00)=P(A=0)P(B=0)$$</div>
+<p>而本例中</p>
+<div class="math">$$P(00)=\frac12$$</div>
+<p>但</p>
+<div class="math">$$P(A=0)P(B=0)=\frac34\times\frac12=\frac38$$</div>
+<p>显然</p>
+<div class="math">$$\frac12\neq\frac38$$</div>
+<p>所以当前的测量结果不独立。</p>
+<h2 id="joint/3.7">3.7 测量 A 之后，B 的量子态究竟是什么？</h2>
+<p>接下来进入整节最核心的部分。</p>
+<p>前面我们计算了</p>
+<div class="math">$$P(B=0\mid A=0)=\frac23$$</div>
+<div class="math">$$P(B=1\mid A=0)=\frac13$$</div>
+<p>但这些只是 B 在计算基下的概率分布。</p>
+<p>如果测完 A 之后，B 还没有被测量，它的完整量子态是什么？</p>
+<p>这就需要使用量子测量公设。</p>
+<h3>第一步　投影</h3>
+<p>根据前面的计算</p>
+<div class="math">$$P_0^A|\psi\rangle
+=
+\frac{\sqrt2|00\rangle+|01\rangle}{2}$$</div>
+<p>这个向量的模平方为</p>
+<div class="math">$$p_0=\frac34$$</div>
+<h3>第二步　归一化</h3>
+<p>按照理想投影测量公设</p>
+<div class="math">$$|\psi_{A=0}\rangle=
+\frac{P_0^A|\psi\rangle}
+{\sqrt{P(A=0)}}$$</div>
+<p>代入</p>
+<div class="math">$$\begin{aligned}
+|\psi_{A=0}\rangle
+&amp;=
+\frac{
+\frac12(\sqrt2|00\rangle+|01\rangle)
+}{
+\sqrt{3/4}
+}\\
+&amp;=
+\frac{\sqrt2|00\rangle+|01\rangle}{\sqrt3}
+\end{aligned}$$</div>
+<p>得到</p>
+<div class="math">$$\boxed{
+|\psi_{A=0}\rangle=
+\frac{\sqrt2|00\rangle+|01\rangle}{\sqrt3}
+}$$</div>
+<h3>第三步　提取 A 的公共状态</h3>
+<p>注意</p>
+<div class="math">$$|00\rangle=|0\rangle_A\otimes|0\rangle_B$$</div>
+<div class="math">$$|01\rangle=|0\rangle_A\otimes|1\rangle_B$$</div>
+<p>所以</p>
+<div class="math">$$\begin{aligned}
+|\psi_{A=0}\rangle
+&amp;=\frac1{\sqrt3}
+\left(
+\sqrt2|0\rangle_A|0\rangle_B+
+|0\rangle_A|1\rangle_B
+\right)\\
+&amp;=
+|0\rangle_A\otimes
+\frac{\sqrt2|0\rangle_B+|1\rangle_B}{\sqrt3}
+\end{aligned}$$</div>
+<p>因此，测得 $A=0$ 后，B 的条件态为</p>
+<div class="math">$$\boxed{
+|\psi_{B|A=0}\rangle=
+\frac{\sqrt2|0\rangle+|1\rangle}{\sqrt3}
+}$$</div>
+<p>列向量形式</p>
+<div class="math">$$\boxed{
+|\psi_{B|A=0}\rangle=
+\begin{pmatrix}
+\sqrt{2/3}\\
+\sqrt{1/3}
+\end{pmatrix}
+}$$</div>
+<p>这个结果非常重要。</p>
+<p>测量之前，联合系统处于纠缠态。</p>
+<p>测量 A 并获得确定结果之后，在本例的理想测量条件下，联合态变成了乘积态。</p>
+<figure class="plate" data-description="测 A 后，概率为 3/4 的分支保留 B 的两个振幅，概率为 1/4 的分支只留下 B 的 |1⟩。" data-mermaid="flowchart TD
+    A[&quot;初始双比特纠缠态&quot;] --&gt; B{&quot;测量 A&quot;}
+    B --&gt;|&quot;概率 3/4&quot;| C[&quot;A = 0&quot;]
+    B --&gt;|&quot;概率 1/4&quot;| D[&quot;A = 1&quot;]
+    C --&gt; E[&quot;B 处于两个计算基态的相干叠加&quot;]
+    D --&gt; F[&quot;B 处于 |1⟩&quot;]
+    E --&gt; G[&quot;测 B 得 0，概率 2/3&quot;]
+    E --&gt; H[&quot;测 B 得 1，概率 1/3&quot;]
+    F --&gt; I[&quot;测 B 得 1，概率 1&quot;]">
+<svg viewBox="0 0 400 300" role="img" aria-label="初态相同，沿 Z 测量 A" text-anchor="middle" font-size="15">
+<text x="200" y="23">初态相同，沿 Z 测量 A</text><path d="M200 32V44H100V256M200 44H300V256" fill="none" stroke="#55968b" stroke-width="2"/>
+<a href="#joint/3.7"><rect x="6" y="60" width="188" height="43" rx="9" fill="#d9efeb"/><text x="100" y="87">A = 0　概率 3/4</text></a>
+<a href="#joint/3.10"><rect x="6" y="120" width="188" height="43" rx="9" fill="#d9efeb"/><text x="100" y="147">B 为相干叠加态</text></a>
+<a href="#joint/3.9"><rect x="6" y="180" width="188" height="43" rx="9" fill="#d9efeb"/><text x="100" y="207">测 Z 得 0、1</text></a>
+<a href="#joint/3.6"><rect x="6" y="240" width="188" height="43" rx="9" fill="#d9efeb"/><text x="100" y="267">概率分别为 2/3、1/3</text></a>
+<a href="#joint/3.7"><rect x="206" y="60" width="188" height="43" rx="9" fill="#e3edfb"/><text x="300" y="87">A = 1　概率 1/4</text></a>
+<a href="#joint/3.10"><rect x="206" y="120" width="188" height="43" rx="9" fill="#e3edfb"/><text x="300" y="147">B 处于 |1⟩</text></a>
+<a href="#joint/3.9"><rect x="206" y="180" width="188" height="43" rx="9" fill="#e3edfb"/><text x="300" y="207">测 Z 必得 1</text></a>
+<a href="#joint/3.6"><rect x="206" y="240" width="188" height="43" rx="9" fill="#e3edfb"/><text x="300" y="267">概率为 1</text></a></svg>
+<figcaption>测 A 后，概率为 3/4 的分支保留 B 的两个振幅，概率为 1/4 的分支只留下 B 的 |1⟩。点击各项可回到推导。</figcaption></figure>
+<h3>如果测得 $A=1$ 呢？</h3>
+<p>对应投影算符</p>
+<div class="math">$$\begin{aligned}P_1^A&amp;=\begin{pmatrix}
+0&amp;0&amp;0&amp;0\\
+0&amp;0&amp;0&amp;0\\
+0&amp;0&amp;0&amp;1
+\end{pmatrix}\\&amp;\quad+\begin{pmatrix}
+0&amp;0&amp;0&amp;0\\
+0&amp;0&amp;0&amp;0\\
+0&amp;0&amp;1&amp;0\\
+0&amp;0&amp;0&amp;0
+\end{pmatrix}\end{aligned}$$</div>
+<p>更直接地写</p>
+<div class="math">$$P_1^A=|10\rangle\langle10|+|11\rangle\langle11|$$</div>
+<p>作用于初始态</p>
+<div class="math">$$P_1^A|\psi\rangle=\frac12|11\rangle$$</div>
+<p>测量概率</p>
+<div class="math">$$P(A=1)=\frac14$$</div>
+<p>归一化后</p>
+<div class="math">$$|\psi_{A=1}\rangle=|11\rangle$$</div>
+<p>即</p>
+<div class="math">$$|\psi_{A=1}\rangle=
+|1\rangle_A\otimes|1\rangle_B$$</div>
+<p>因此</p>
+<div class="math">$$\boxed{
+|\psi_{B|A=1}\rangle=|1\rangle_B
+}$$</div>
+<p>此时测量 B 必然得到 1。</p>
+<p>将两种结果整理</p>
+<table>
+<tr><th>A 的测量结果</th><th>出现概率</th><th>B 的条件态</th><th>$P(B=0\mid A)$</th></tr>
+<tr><td>$A=0$</td><td>$3/4$</td><td>$\frac{\sqrt2\lvert0\rangle+\lvert1\rangle}{\sqrt3}$</td><td>$2/3$</td></tr>
+<tr><td>$A=1$</td><td>$1/4$</td><td>$\lvert1\rangle$</td><td>$0$</td></tr>
+</table>
+<p>这说明，对于一个纠缠态，不同的局部测量结果可以对应另一个子系统的不同条件态。</p>
+<h2 id="joint/3.8">3.8 为什么条件概率要除以 $p$，而条件态要除以 $\sqrt p$？</h2>
+<p>这里很容易将经典概率与量子概率振幅混淆。</p>
+<p>观察两个公式。</p>
+<h3>条件概率</h3>
+<div class="math">$$P(B=j\mid A=i)
+=\frac{|c_{ij}|^2}{p_i}$$</div>
+<h3>条件态的概率振幅</h3>
+<div class="math">$$c_{j|i}=\frac{c_{ij}}{\sqrt{p_i}}$$</div>
+<p>两者之间的关系是</p>
+<div class="math">$$|c_{j|i}|^2
+=
+\left|\frac{c_{ij}}{\sqrt{p_i}}\right|^2
+=\frac{|c_{ij}|^2}{p_i}$$</div>
+<p>因为量子概率等于振幅的模平方，所以归一化向量时必须除以概率的平方根。</p>
+<p>本例中</p>
+<div class="math">$$\frac{1/\sqrt2}{\sqrt{3/4}}
+=\sqrt{\frac23}$$</div>
+<div class="math">$$\frac{1/2}{\sqrt{3/4}}
+=\sqrt{\frac13}$$</div>
+<p>因此</p>
+<div class="math">$$|\psi_{B|A=0}\rangle=
+\sqrt{\frac23}|0\rangle+
+\sqrt{\frac13}|1\rangle$$</div>
+<p>随后测量 B</p>
+<div class="math">$$P(B=0\mid A=0)
+=\left|\sqrt{\frac23}\right|^2
+=\frac23$$</div>
+<p>两种计算方式完全一致。</p>
+<p>不过，态向量额外保留了相对相位信息。这是条件概率本身无法提供的。</p>
+<h2 id="joint/3.9">3.9 条件量子态为什么比条件概率包含更多信息？</h2>
+<p>这是本节最具有量子力学特色的地方。</p>
+<p>我们已经得到</p>
+<div class="math">$$|\psi_{B|A=0}\rangle=
+\frac{\sqrt2|0\rangle+|1\rangle}{\sqrt3}$$</div>
+<p>如果沿 $z$ 方向测量</p>
+<div class="math">$$P(+z\mid A=0)=\frac23$$</div>
+<div class="math">$$P(-z\mid A=0)=\frac13$$</div>
+<p>但假设我们改变测量方向，沿 $x$ 方向测量 B，会得到什么结果？</p>
+<h3>沿 X 基测量 B</h3>
+<p>我们知道</p>
+<div class="math">$$|+\rangle=\frac{|0\rangle+|1\rangle}{\sqrt2}$$</div>
+<p>所以</p>
+<div class="math">$$P(+x\mid A=0)
+=
+|\langle+|\psi_{B|A=0}\rangle|^2$$</div>
+<p>计算概率振幅</p>
+<div class="math">$$\begin{aligned}
+\langle+|\psi_{B|A=0}\rangle
+&amp;=
+\frac1{\sqrt2}
+\begin{pmatrix}1&amp;1\end{pmatrix}
+\frac1{\sqrt3}
+\begin{pmatrix}\sqrt2\\1\end{pmatrix}\\
+&amp;=\frac{\sqrt2+1}{\sqrt6}
+\end{aligned}$$</div>
+<p>因此</p>
+<div class="math">$$\boxed{
+P(+x\mid A=0)
+=\frac{(\sqrt2+1)^2}{6}
+}$$</div>
+<p>展开</p>
+<div class="math">$$=\frac{3+2\sqrt2}{6}$$</div>
+<div class="math">$$\boxed{P(+x\mid A=0)\approx97.14\%}$$</div>
+<p>类似地</p>
+<div class="math">$$P(-x\mid A=0)
+=\frac{(\sqrt2-1)^2}{6}$$</div>
+<div class="math">$$\boxed{P(-x\mid A=0)\approx2.86\%}$$</div>
+<p>所以</p>
+<table>
+<tr><th>B 的测量方向</th><th>正结果概率</th><th>负结果概率</th></tr>
+<tr><td>$Z$</td><td>66.67%</td><td>33.33%</td></tr>
+<tr><td>$X$</td><td>97.14%</td><td>2.86%</td></tr>
+<tr><td>$Y$</td><td>50%</td><td>50%</td></tr>
+</table>
+<p>这说明测量 A 后，B 仍然具有很强的量子相干性。</p>
+<h3>如果将相对相位改变一下呢？</h3>
+<p>考虑另一个量子态</p>
+<div class="math">$$|\widetilde\psi\rangle=
+\frac{\sqrt2|00\rangle-|01\rangle+|11\rangle}{2}$$</div>
+<p>它与开头的初始态仅相差 $|01\rangle$ 分量前面的一个负号。</p>
+<p>在计算基下进行联合测量，它的联合概率表依然是</p>
+<div class="math">$$\begin{pmatrix}
+1/2&amp;1/4\\
+0&amp;1/4
+\end{pmatrix}$$</div>
+<p>因此</p>
+<div class="math">$$P(B=0\mid A=0)=\frac23$$</div>
+<div class="math">$$P(B=1\mid A=0)=\frac13$$</div>
+<p>完全没有发生变化。</p>
+<p>然而测得 $A=0$ 之后，B 的条件态为</p>
+<div class="math">$$|\widetilde\psi_{B|A=0}\rangle
+=\frac{\sqrt2|0\rangle-|1\rangle}{\sqrt3}$$</div>
+<p>沿 $x$ 方向测量</p>
+<div class="math">$$P(+x\mid A=0)
+=\frac{(\sqrt2-1)^2}{6}$$</div>
+<p>仅有</p>
+<div class="math">$$\boxed{2.86\%}$$</div>
+<p>对比这两个条件态</p>
+<table>
+<tr><th></th><th>条件态一</th><th>条件态二</th></tr>
+<tr><td>量子态</td><td>$\frac{\sqrt2\lvert0\rangle+\lvert1\rangle}{\sqrt3}$</td><td>$\frac{\sqrt2\lvert0\rangle-\lvert1\rangle}{\sqrt3}$</td></tr>
+<tr><td>相对相位</td><td>$0$</td><td>$\pi$</td></tr>
+<tr><td>$P(+z)$</td><td>66.67%</td><td>66.67%</td></tr>
+<tr><td>$P(-z)$</td><td>33.33%</td><td>33.33%</td></tr>
+<tr><td>$P(+x)$</td><td><strong>97.14%</strong></td><td><strong>2.86%</strong></td></tr>
+<tr><td>$P(-x)$</td><td>2.86%</td><td>97.14%</td></tr>
+</table>
+<p>这再一次说明</p>
+<p><strong>即使已经知道完整的计算基联合概率分布，也不一定能够重建完整的联合量子态。</strong></p>
+<p>因为在取模平方的过程中，相对相位信息被丢掉了。</p>
+<h2 id="joint/3.10">3.10 把 B 的两个条件态画在布洛赫球上</h2>
+<p>我们可以将刚才得到的 B 的条件态映射到布洛赫球上。</p>
+<p>已知</p>
+<div class="math">$$|\psi_{B|A=0}\rangle=
+\begin{pmatrix}
+\sqrt{2/3}\\
+\sqrt{1/3}
+\end{pmatrix}$$</div>
+<p>回忆<a href="#qubit/1.5">布洛赫向量的坐标公式</a></p>
+<div class="math">$$\mathbf r=
+\begin{pmatrix}
+2\operatorname{Re}(\alpha^*\beta)\\
+2\operatorname{Im}(\alpha^*\beta)\\
+|\alpha|^2-|\beta|^2
+\end{pmatrix}$$</div>
+<p>因此</p>
+<div class="math">$$r_x=2\sqrt{\frac23}\sqrt{\frac13}
+=\frac{2\sqrt2}{3}$$</div>
+<div class="math">$$r_y=0$$</div>
+<div class="math">$$r_z=\frac23-\frac13=\frac13$$</div>
+<p>得到</p>
+<div class="math">$$\boxed{
+\mathbf r_{B|A=0}
+=
+\left(
+\frac{2\sqrt2}{3},0,\frac13
+\right)
+}$$</div>
+<p>数值约为</p>
+<div class="math">$$\mathbf r_{B|A=0}\approx(0.943,0,0.333)$$</div>
+<p>计算其长度</p>
+<div class="math">$$|\mathbf r|^2=\frac89+\frac19=1$$</div>
+<p>因此它是一个球面纯态。</p>
+<p>由于它的 $x$ 坐标非常接近 1，说明这个状态非常接近 $|+x\rangle$。</p>
+<p>利用布洛赫球上的测量概率公式</p>
+<div class="math">$$P(+x)=\frac{1+r_x}{2}$$</div>
+<p>得到</p>
+<div class="math">$$P(+x)=\frac12+\frac{\sqrt2}{3}
+\approx97.14\%$$</div>
+<p>而当测得 $A=1$ 时</p>
+<div class="math">$$|\psi_{B|A=1}\rangle=|1\rangle$$</div>
+<p>因此</p>
+<div class="math">$$\mathbf r_{B|A=1}=(0,0,-1)$$</div>
+<p>两个条件态在布洛赫球上对应不同的点。这里两个向量的 y 分量都为零，我们沿着 y 轴看过去，就可以在同一个圆里看清它们的位置。</p>
+<figure class="plate" data-description="布洛赫球的 xz 截面上，A 为 0 时 B 的坐标为 (2√2/3,0,1/3)，A 为 1 时 B 在南极。两向量的夹角约为 109.5°，没有相差 180°。">
+<svg viewBox="0 0 360 302" role="img" aria-label="B 的两个条件态在布洛赫球的 xz 截面上" font-size="14" text-anchor="middle">
+<circle cx="166" cy="145" r="120" fill="#eff7f5" stroke="#77a99f"/>
+<path d="M166 20V270M31 145H310" fill="none" stroke="#8caaa9"/>
+<text x="166" y="15">+z</text><text x="322" y="150">+x</text><text x="18" y="150">−x</text>
+<path d="M166 145L279.137 105" stroke="#00756a" stroke-width="3"/><circle cx="279.137" cy="105" r="5" fill="#00756a"/><text x="296" y="87">A = 0</text>
+<path d="M166 145V265" stroke="#bd621f" stroke-width="3"/><circle cx="166" cy="265" r="5" fill="#bd621f"/><text x="166" y="290">A = 1　(−z)</text>
+<path d="M201.83 132.33A38 38 0 0 1 166 183" stroke="#466584" fill="none"/><text x="225" y="185">109.5°</text></svg>
+<figcaption>两点都在球面上，却没有落在同一直径的两端。它们各自代表纯态，彼此有非零的重叠。</figcaption></figure>
+<p>从这个角度再看两态的内积。</p>
+<p>直接代入两个列向量可得</p>
+<div class="math">$$\langle\psi_{B|A=1}|\psi_{B|A=0}\rangle
+=\frac1{\sqrt3}$$</div>
+<p>所以即使我们知道 A 可能出现两个结果，对应的 B 条件态也不一定构成一组正交基。</p>
+<h2 id="joint/3.11">3.11 只测量 A 与同时测量 A、B 再忽略 B，有什么区别？</h2>
+<p>这个问题特别值得关注，因为它将上一章的简并测量、密度矩阵以及相干性全部联系起来。</p>
+<h3>情况一　只测量 A，并选取 $A=0$</h3>
+<p>此时我们得到 B 的纯态</p>
+<div class="math">$$|\psi_B\rangle=
+\frac{\sqrt2|0\rangle+|1\rangle}{\sqrt3}$$</div>
+<p>密度矩阵为</p>
+<div class="math">$$\begin{aligned}
+\rho_B^{(1)}
+&amp;=|\psi_B\rangle\langle\psi_B|\\
+&amp;=\boxed{
+\frac13
+\begin{pmatrix}
+2&amp;\sqrt2\\
+\sqrt2&amp;1
+\end{pmatrix}
+}
+\end{aligned}$$</div>
+<p>它具有非零非对角元，说明在计算基下仍然保留相干性。</p>
+<h3>情况二　同时测量 A、B，选取 $A=0$，但忽略 B 的记录</h3>
+<p>这时，在 $A=0$ 的样本中</p>
+<ul><li>$2/3$ 的概率 B 已经被投影到 $|0\rangle$。</li><li>$1/3$ 的概率 B 已经被投影到 $|1\rangle$。</li></ul>
+<p>由于 B 已经完成了测量并且记录被忽略，其状态是统计混合态</p>
+<div class="math">$$\rho_B^{(2)}
+=
+\frac23|0\rangle\langle0|
++\frac13|1\rangle\langle1|$$</div>
+<p>即</p>
+<div class="math">$$\boxed{
+\rho_B^{(2)}
+=\frac13
+\begin{pmatrix}
+2&amp;0\\
+0&amp;1
+\end{pmatrix}
+}$$</div>
+<p>现在对比</p>
+<table>
+<tr><th></th><th>只测量 A</th><th>测量 A、B 后忽略 B 的记录</th></tr>
+<tr><td>$P(A=0)$</td><td>75%</td><td>75%</td></tr>
+<tr><td>条件下 $P(B=0)$</td><td>$2/3$</td><td>$2/3$</td></tr>
+<tr><td>条件下 $P(B=1)$</td><td>$1/3$</td><td>$1/3$</td></tr>
+<tr><td>后续测得 $+x$</td><td><strong>97.14%</strong></td><td><strong>50%</strong></td></tr>
+<tr><td>B 的纯度</td><td>1</td><td>$5/9$</td></tr>
+<tr><td>B 的状态类型</td><td>纯态</td><td>混合态</td></tr>
+</table>
+<p>所以，前面计算条件态时有一个关键的实验前提。</p>
+<blockquote>在读出 $A=0$ 时尚未对 B 实施测量。</blockquote>
+<p>虽然两种实验对 A 的统计结果完全相同，但它们对 B 的状态产生了不同影响。</p>
+<p>这也与上一章一般测量中的结论吻合　相同的读数概率并不能唯一确定测量后的状态。</p>
+<h2 id="joint/3.12">3.12 如何直接从联合态提取 B 的条件态？</h2>
+<p>前面我们先构造四阶投影矩阵，再投影、归一化、提取 A 的公共因子。</p>
+<p>其实还有一种在量子计算中非常常用的简洁写法，称为<strong>部分内积（Partial inner product）</strong>。</p>
+<h3>从一般的双比特态出发</h3>
+<p>设</p>
+<div class="math">$$\begin{aligned}|\psi\rangle&amp;=c_{00}|00\rangle+
+c_{01}|01\rangle\\
+&amp;\quad+c_{10}|10\rangle+
+c_{11}|11\rangle\end{aligned}$$</div>
+<p>按照 A 的取值重新分组</p>
+<div class="math">$$\begin{aligned}
+|\psi\rangle
+={}&amp;|0\rangle_A\otimes
+(c_{00}|0\rangle_B+c_{01}|1\rangle_B)\\
+&amp;+|1\rangle_A\otimes
+(c_{10}|0\rangle_B+c_{11}|1\rangle_B)
+\end{aligned}$$</div>
+<p>现在对 A 所在的部分左乘 $\langle0|$，同时保持 B 不变</p>
+<div class="math">$$(\langle0|_A\otimes I_B)|\psi\rangle$$</div>
+<p>利用</p>
+<div class="math">$$\langle0|0\rangle=1,\qquad
+\langle0|1\rangle=0$$</div>
+<p>得到</p>
+<div class="math">$$\boxed{
+(\langle0|_A\otimes I_B)|\psi\rangle
+=c_{00}|0\rangle_B+c_{01}|1\rangle_B
+}$$</div>
+<p>这里得到的是一个二维向量，而原来的联合态是一个四维向量。</p>
+<p>从矩阵角度来看</p>
+<div class="math">$$\langle0|\otimes I=
+\begin{pmatrix}1&amp;0\end{pmatrix}\otimes I$$</div>
+<p>因此</p>
+<div class="math">$$\langle0|\otimes I=
+\begin{pmatrix}
+1&amp;0&amp;0&amp;0\\
+0&amp;1&amp;0&amp;0
+\end{pmatrix}$$</div>
+<p>这是一个 $2\times4$ 矩阵。</p>
+<p>作用于联合态</p>
+<div class="math">$$\begin{pmatrix}
+1&amp;0&amp;0&amp;0\\
+0&amp;1&amp;0&amp;0
+\end{pmatrix}
+\begin{pmatrix}
+c_{00}\\c_{01}\\c_{10}\\c_{11}
+\end{pmatrix}
+=
+\begin{pmatrix}
+c_{00}\\c_{01}
+\end{pmatrix}$$</div>
+<p>因此，可以直接写出条件态</p>
+<div class="math">$$\boxed{
+|\psi_{B|A=0}\rangle=
+\frac{
+c_{00}|0\rangle+c_{01}|1\rangle
+}{
+\sqrt{|c_{00}|^2+|c_{01}|^2}
+}
+}$$</div>
+<p>相应地</p>
+<div class="math">$$\boxed{
+|\psi_{B|A=1}\rangle=
+\frac{
+c_{10}|0\rangle+c_{11}|1\rangle
+}{
+\sqrt{|c_{10}|^2+|c_{11}|^2}
+}
+}$$</div>
+<p>以上公式要求相应的条件事件概率非零。</p>
+<h3>更一般的公式</h3>
+<p>如果测量 A 的任意归一化基向量 $|u\rangle$，那么 B 的未归一化条件态为</p>
+<div class="math">$$|\widetilde\psi_{B|u}\rangle
+=(\langle u|_A\otimes I_B)|\psi\rangle$$</div>
+<p>测量概率</p>
+<div class="math">$$\boxed{
+p_u=\|(\langle u|_A\otimes I_B)|\psi\rangle\|^2
+}$$</div>
+<p>条件态</p>
+<div class="math">$$\boxed{
+|\psi_{B|u}\rangle=
+\frac{(\langle u|_A\otimes I_B)|\psi\rangle}
+{\sqrt{p_u}}
+}$$</div>
+<p>这个公式在以后学习贝尔态、量子隐形传态和施密特分解时非常有用。</p>
+<h2 id="joint/3.13">3.13 如果测量 A，但是不知道 A 的结果呢？</h2>
+<p>把两组粒子重新放在一起，不告诉我们每一对的 A 读数，B 一侧又会看到什么？</p>
+<p>前面我们得到了</p>
+<div class="math">$$P(A=0)=\frac34$$</div>
+<p>对应 B 的条件态</p>
+<div class="math">$$|\psi_0\rangle=
+\frac{\sqrt2|0\rangle+|1\rangle}{\sqrt3}$$</div>
+<p>以及</p>
+<div class="math">$$P(A=1)=\frac14$$</div>
+<p>对应 B 的条件态</p>
+<div class="math">$$|\psi_1\rangle=|1\rangle$$</div>
+<p>假设我们没有得到 A 的测量记录，那么应该如何描述 B？</p>
+<p>根据上一章的密度矩阵理论，需要对两个条件态进行统计混合</p>
+<div class="math">$$\rho_B=
+\frac34|\psi_0\rangle\langle\psi_0|
++\frac14|\psi_1\rangle\langle\psi_1|$$</div>
+<p>代入</p>
+<div class="math">$$\begin{aligned}
+\rho_B
+&amp;=\frac34\cdot\frac13
+\begin{pmatrix}
+2&amp;\sqrt2\\
+\sqrt2&amp;1
+\end{pmatrix}
++\frac14
+\begin{pmatrix}0&amp;0\\0&amp;1\end{pmatrix}
+\end{aligned}$$</div>
+<p>得到</p>
+<div class="math">$$\boxed{
+\rho_B=
+\begin{pmatrix}
+\frac12&amp;\frac{\sqrt2}{4}\\
+\frac{\sqrt2}{4}&amp;\frac12
+\end{pmatrix}
+}$$</div>
+<p>观察这个矩阵，可以立即得到</p>
+<div class="math">$$P(B=0)=\frac12$$</div>
+<div class="math">$$P(B=1)=\frac12$$</div>
+<p>这与之前通过边缘概率得到的结果一致。</p>
+<p>但是，它在 $X$ 方向上的概率为</p>
+<div class="math">$$\begin{aligned}
+P(+x)
+&amp;=\frac12+\operatorname{Re}(\rho_{01})\\
+&amp;=\frac12+\frac{\sqrt2}{4}\\
+&amp;\approx85.36\%
+\end{aligned}$$</div>
+<p>因此，虽然 B 在计算基下两个结果等概率出现，它并不是最大混合态 $I/2$。</p>
+<p>对应的布洛赫向量为</p>
+<div class="math">$$\mathbf r_B=
+\left(\frac{\sqrt2}{2},0,0\right)$$</div>
+<p>其纯度为</p>
+<div class="math">$$\begin{aligned}
+\mathcal P_B
+&amp;=\frac{1+|\mathbf r_B|^2}{2}\\
+&amp;=\frac{1+1/2}{2}\\
+&amp;=\boxed{\frac34}
+\end{aligned}$$</div>
+<p>这里出现了一个非常重要的量子信息现象</p>
+<blockquote>这个例子中，初始联合态是纯态，单独看 B 却得到混合态。</blockquote>
+<p>这正是下一步理解量子纠缠与约化密度矩阵的核心。</p>
+<h2 id="joint/3.14">3.14 测量 A 会不会改变远处 B 的状态？</h2>
+<p>经过前面的推导，你可能会产生一个疑惑。</p>
+<p>初始时</p>
+<div class="math">$$P(B=0)=\frac12$$</div>
+<p>但是知道 $A=0$ 后</p>
+<div class="math">$$P(B=0\mid A=0)=\frac23$$</div>
+<p>知道 $A=1$ 后</p>
+<div class="math">$$P(B=0\mid A=1)=0$$</div>
+<p>那么是不是意味着，我们可以通过测量 A 来控制 B 的测量结果？</p>
+<p>这里必须区分两个概念</p>
+<ul><li>已经获得 A 的测量结果，并按照结果筛选样本。</li><li>没有获得 A 的测量记录，只在 B 一侧进行统计。</li></ul>
+<p>如果 B 的观察者不知道 A 的结果，那么根据全概率公式</p>
+<div class="math">$$\begin{aligned}
+P(B=0)
+&amp;=P(A=0)P(0_B\mid0_A)\\
+&amp;\quad+P(A=1)P(0_B\mid1_A)\\
+&amp;=\frac34\times\frac23+\frac14\times0\\
+&amp;=\frac12
+\end{aligned}$$</div>
+<p>依然和测量 A 之前相同。</p>
+<p>把 B 的任意一个测量结果记作投影 $Q$，把 A 侧的完整投影测量记作 $\{P_i\}$。如果不筛选 A 的读数，B 侧看到的概率就是</p>
+<div class="math">$$\begin{aligned}
+\sum_i P(i,Q)&amp;=\sum_i\langle\psi|P_i\otimes Q|\psi\rangle\\
+&amp;=\langle\psi|I\otimes Q|\psi\rangle .
+\end{aligned}$$</div>
+<p>最后一行恰好是根本没有测 A 时的概率。这个等式对 B 的每个测量方向都成立。我们在<a href="#qubit/1.15">量子态层析</a>中已经看到，三个方向的概率就能确定 B 的密度矩阵。在后面讨论偏迹时，我们会直接从联合密度矩阵算出这个局部态。</p>
+<p>这也是量子信息中的<strong>无信号原理（No-signalling principle）</strong>在这个实验中的体现。</p>
+<p>即使两个粒子处于纠缠态，也不能仅依靠这种局部测量实现超光速信息传递。</p>
+<h2 id="joint/3.15">3.15 为什么先测 A 与先测 B 的结果相同？</h2>
+<p>下面固定两侧的测量基，假设两次理想投影测量之间没有额外演化，也不根据先得到的结果调整另一台仪器。</p>
+<p>这与我们在上一章学习的对易关系直接相关。</p>
+<p>假设</p>
+<ul><li>$P$ 是作用于粒子 A 的投影算符。</li><li>$Q$ 是作用于粒子 B 的投影算符。</li></ul>
+<p>扩展到联合空间</p>
+<div class="math">$$P_A=P\otimes I$$</div>
+<div class="math">$$Q_B=I\otimes Q$$</div>
+<p>根据张量积的混合乘积规则</p>
+<div class="math">$$(A\otimes B)(C\otimes D)
+=AC\otimes BD$$</div>
+<p>于是</p>
+<div class="math">$$\begin{aligned}
+P_AQ_B
+&amp;=(P\otimes I)(I\otimes Q)\\
+&amp;=P\otimes Q
+\end{aligned}$$</div>
+<p>反过来</p>
+<div class="math">$$\begin{aligned}
+Q_BP_A
+&amp;=(I\otimes Q)(P\otimes I)\\
+&amp;=P\otimes Q
+\end{aligned}$$</div>
+<p>因此</p>
+<div class="math">$$\boxed{
+[P\otimes I,I\otimes Q]=0
+}$$</div>
+<p>即作用于不同子系统的局部投影算符一定对易。</p>
+<h3>从联合概率的角度证明</h3>
+<p>假设先测量 A，然后测量 B。</p>
+<p>对应联合概率为</p>
+<div class="math">$$p_{A\rightarrow B}
+=\|(I\otimes Q)(P\otimes I)|\psi\rangle\|^2$$</div>
+<p>反过来</p>
+<div class="math">$$p_{B\rightarrow A}
+=\|(P\otimes I)(I\otimes Q)|\psi\rangle\|^2$$</div>
+<p>由于两个投影算符对易</p>
+<div class="math">$$\boxed{
+p_{A\rightarrow B}=p_{B\rightarrow A}
+}$$</div>
+<p>并且，对于同一对非零概率的指定结果，最终归一化联合态都为</p>
+<div class="math">$$\boxed{
+|\psi_{\mathrm{final}}\rangle=
+\frac{(P\otimes Q)|\psi\rangle}
+{\sqrt{p_{AB}}}
+}$$</div>
+<p>前提是两次测量之间没有加入额外的演化或依赖前次读数的控制操作，并且测量设置保持固定。</p>
+<p>两种顺序得到的未归一化向量也相同，都是 $(P\otimes Q)|\psi\rangle$。只要这对读数的概率非零，除以同一个范数后，联合测后态也相同。</p>
+<h3>即使 A 测 X、B 测 Z，也对易吗？</h3>
+<p>答案是肯定的。</p>
+<p>对于同一个量子比特</p>
+<div class="math">$$[X,Z]=-2iY\neq0$$</div>
+<p>但是对于两个不同量子比特</p>
+<div class="math">$$\begin{aligned}
+[X\otimes I,I\otimes Z]
+&amp;=(X\otimes I)(I\otimes Z)\\
+&amp;\quad-(I\otimes Z)(X\otimes I)\\
+&amp;=X\otimes Z-X\otimes Z\\
+&amp;=0
+\end{aligned}$$</div>
+<p>所以</p>
+<table>
+<tr><th>测量组合</th><th>是否对易</th></tr>
+<tr><td>对 A 测量 $X$，再对 A 测量 $Z$</td><td>否</td></tr>
+<tr><td>对 A 测量 $X$，再对 B 测量 $Z$</td><td>是</td></tr>
+<tr><td>对 A 测量 $Z$，再对 B 测量 $Z$</td><td>是</td></tr>
+<tr><td>对 A 测量 $X$，再对 B 测量 $Y$</td><td>是</td></tr>
+</table>
+<p>这一点在后续学习贝尔不等式、量子通信和多比特电路时非常重要。</p>
+<h2 id="joint/3.16">3.16 既然测量顺序不重要，为什么条件概率却不对称？</h2>
+<p>既然两台仪器可以交换次序，我们能把条件概率竖线两边也交换吗？</p>
+<p>我们已经计算过</p>
+<div class="math">$$P(B=0\mid A=0)=\frac23$$</div>
+<p>但反过来</p>
+<div class="math">$$P(A=0\mid B=0)$$</div>
+<p>等于多少？</p>
+<p>回顾联合概率表</p>
+<table>
+<tr><th>A \ B</th><th>$B=0$</th><th>$B=1$</th><th>合计</th></tr>
+<tr><td>$A=0$</td><td>$1/2$</td><td>$1/4$</td><td>$3/4$</td></tr>
+<tr><td>$A=1$</td><td>$0$</td><td>$1/4$</td><td>$1/4$</td></tr>
+<tr><td>合计</td><td>$1/2$</td><td>$1/2$</td><td>$1$</td></tr>
+</table>
+<p>根据条件概率公式</p>
+<div class="math">$$\begin{aligned}
+P(A=0\mid B=0)
+&amp;=\frac{P(00)}{P(B=0)}\\
+&amp;=\frac{1/2}{1/2}\\
+&amp;=1
+\end{aligned}$$</div>
+<p>因此</p>
+<div class="math">$$\boxed{
+P(B=0\mid A=0)=\frac23
+}$$</div>
+<p>而</p>
+<div class="math">$$\boxed{
+P(A=0\mid B=0)=1
+}$$</div>
+<p>为什么会这样？</p>
+<p>因为两种条件概率的分母不同，选取的样本总体也不同。</p>
+<figure class="plate" data-description="左右两列使用同一批记录。分子都是约 500 对同时读到 00 的粒子，分母分别是约 750 对和 500 对。" data-mermaid="flowchart TD
+    S[&quot;全部 1000 对粒子&quot;] --&gt; A[&quot;筛选 A = 0&quot;]
+    S --&gt; B[&quot;筛选 B = 0&quot;]
+    A --&gt; C[&quot;保留约 750 对&quot;]
+    B --&gt; D[&quot;保留约 500 对&quot;]
+    C --&gt; E[&quot;其中约 500 对满足 B = 0&quot;]
+    D --&gt; F[&quot;其中约 500 对满足 A = 0&quot;]
+    E --&gt; G[&quot;条件概率 2/3&quot;]
+    F --&gt; H[&quot;条件概率 1&quot;]">
+<svg viewBox="0 0 400 300" role="img" aria-label="同一批 1000 对粒子的记录" text-anchor="middle" font-size="15">
+<text x="200" y="23">同一批 1000 对粒子的记录</text><path d="M200 32V44H100V256M200 44H300V256" fill="none" stroke="#55968b" stroke-width="2"/>
+<a href="#joint/3.6"><rect x="6" y="60" width="188" height="43" rx="9" fill="#d9efeb"/><text x="100" y="87">筛选 A = 0</text></a>
+<a href="#joint/3.3"><rect x="6" y="120" width="188" height="43" rx="9" fill="#d9efeb"/><text x="100" y="147">约 750 对</text></a>
+<a href="#joint/3.2"><rect x="6" y="180" width="188" height="43" rx="9" fill="#d9efeb"/><text x="100" y="207">其中 B = 0 约 500 对</text></a>
+<a href="#joint/3.16"><rect x="6" y="240" width="188" height="43" rx="9" fill="#d9efeb"/><text x="100" y="267">500 / 750 = 2/3</text></a>
+<a href="#joint/3.6"><rect x="206" y="60" width="188" height="43" rx="9" fill="#e3edfb"/><text x="300" y="87">筛选 B = 0</text></a>
+<a href="#joint/3.3"><rect x="206" y="120" width="188" height="43" rx="9" fill="#e3edfb"/><text x="300" y="147">约 500 对</text></a>
+<a href="#joint/3.2"><rect x="206" y="180" width="188" height="43" rx="9" fill="#e3edfb"/><text x="300" y="207">其中 A = 0 约 500 对</text></a>
+<a href="#joint/3.16"><rect x="206" y="240" width="188" height="43" rx="9" fill="#e3edfb"/><text x="300" y="267">500 / 500 = 1</text></a></svg>
+<figcaption>左右两列使用同一批记录。分子都是约 500 对同时读到 00 的粒子，分母分别是约 750 对和 500 对。点击各项可回到推导。</figcaption></figure>
+<p>但两者对应的联合概率始终相同</p>
+<div class="math">$$\begin{aligned}
+P(00)
+&amp;=P(A=0)P(B=0\mid A=0)\\
+&amp;=\frac34\times\frac23\\
+&amp;=\frac12
+\end{aligned}$$</div>
+<p>反过来</p>
+<div class="math">$$\begin{aligned}
+P(00)
+&amp;=P(B=0)P(A=0\mid B=0)\\
+&amp;=\frac12\times1\\
+&amp;=\frac12
+\end{aligned}$$</div>
+<p>这就是经典概率论中的贝叶斯关系</p>
+<div class="math">$$\boxed{
+P(B\mid A)P(A)=P(A\mid B)P(B)
+}$$</div>
+<p>所以，测量顺序与条件概率的条件方向是两个不同概念。</p>
+<ul><li><strong>测量顺序</strong>讨论的是物理操作的先后次序。</li><li><strong>条件方向</strong>讨论的是以哪一组实验记录作为统计总体。</li></ul>
+<h2 id="joint/3.17">3.17 将本节的计算方法推广到任意双比特纯态</h2>
+<p>假设一般的双比特纯态为</p>
+<div class="math">$$|\psi\rangle=
+a|00\rangle+b|01\rangle+c|10\rangle+d|11\rangle$$</div>
+<p>对应列向量</p>
+<div class="math">$$|\psi\rangle=
+\begin{pmatrix}a\\b\\c\\d\end{pmatrix}$$</div>
+<p>满足</p>
+<div class="math">$$|a|^2+|b|^2+|c|^2+|d|^2=1$$</div>
+<p>那么以下结果可以直接使用。</p>
+<h3>联合概率</h3>
+<div class="math">$$\boxed{
+P=
+\begin{pmatrix}
+|a|^2&amp;|b|^2\\
+|c|^2&amp;|d|^2
+\end{pmatrix}
+}$$</div>
+<h3>边缘概率</h3>
+<div class="math">$$\boxed{
+\begin{aligned}
+P(A=0)&amp;=|a|^2+|b|^2\\
+P(A=1)&amp;=|c|^2+|d|^2\\
+P(B=0)&amp;=|a|^2+|c|^2\\
+P(B=1)&amp;=|b|^2+|d|^2
+\end{aligned}
+}$$</div>
+<h3>条件概率</h3>
+<p>例如</p>
+<div class="math">$$\boxed{
+P(B=0\mid A=0)
+=\frac{|a|^2}{|a|^2+|b|^2}
+}$$</div>
+<div class="math">$$\boxed{
+P(A=0\mid B=0)
+=\frac{|a|^2}{|a|^2+|c|^2}
+}$$</div>
+<h3>条件量子态</h3>
+<p>以下条件态和上面的条件概率都要求筛选事件的概率大于零。若系数矩阵的某一行全为零，A 的相应结果就不会出现，不能把这一行归一化。</p>
+<p>测得 $A=0$</p>
+<div class="math">$$\boxed{
+|\psi_{B|A=0}\rangle=
+\frac{a|0\rangle+b|1\rangle}
+{\sqrt{|a|^2+|b|^2}}
+}$$</div>
+<p>测得 $A=1$</p>
+<div class="math">$$\boxed{
+|\psi_{B|A=1}\rangle=
+\frac{c|0\rangle+d|1\rangle}
+{\sqrt{|c|^2+|d|^2}}
+}$$</div>
+<p>测得 $B=0$</p>
+<div class="math">$$\boxed{
+|\psi_{A|B=0}\rangle=
+\frac{a|0\rangle+c|1\rangle}
+{\sqrt{|a|^2+|c|^2}}
+}$$</div>
+<p>测得 $B=1$</p>
+<div class="math">$$\boxed{
+|\psi_{A|B=1}\rangle=
+\frac{b|0\rangle+d|1\rangle}
+{\sqrt{|b|^2+|d|^2}}
+}$$</div>
+<p>以上条件公式都要求分母非零。</p>
+<p>你会发现，其实可以直接通过振幅系数矩阵理解</p>
+<div class="math">$$C=\begin{pmatrix}
+a&amp;b\\
+c&amp;d
+\end{pmatrix}$$</div>
+<table>
+<tr><th>操作</th><th>计算方法</th></tr>
+<tr><td>测得 $A=0$ 后求 B 的条件态</td><td>提取第一行，转为列向量并归一化</td></tr>
+<tr><td>测得 $A=1$ 后求 B 的条件态</td><td>提取第二行，转为列向量并归一化</td></tr>
+<tr><td>测得 $B=0$ 后求 A 的条件态</td><td>提取第一列并归一化</td></tr>
+<tr><td>测得 $B=1$ 后求 A 的条件态</td><td>提取第二列并归一化</td></tr>
+</table>
+<p>这是手算双比特局部测量时非常方便的一种方法。</p>
+<h2 id="joint/3.18">3.18 联合测量知识图谱与核心公式</h2>
+<figure class="plate" data-description="联合分布按行列求和给出边缘概率，筛选后得到条件概率。局部投影后保留读数可以预测换基干涉，忽略读数则对条件态加权混合。" data-mermaid="flowchart TD
+    A[&quot;双量子比特联合态&quot;] --&gt; B[&quot;联合测量&quot;]
+    A --&gt; C[&quot;局部测量&quot;]
+    B --&gt; D[&quot;联合概率分布&quot;]
+    D --&gt; E[&quot;按行或列求和&quot;]
+    E --&gt; F[&quot;边缘概率&quot;]
+    D --&gt; G[&quot;筛选实验记录并重新归一化&quot;]
+    G --&gt; H[&quot;条件概率&quot;]
+    C --&gt; I[&quot;局部投影算符&quot;]
+    I --&gt; J[&quot;投影向量的模平方&quot;]
+    J --&gt; F
+    I --&gt; K[&quot;投影后重新归一化&quot;]
+    K --&gt; L[&quot;条件量子态&quot;]
+    L --&gt; H
+    L --&gt; M[&quot;相对相位与其他基底下的干涉&quot;]
+    C --&gt; N[&quot;忽略局部测量结果&quot;]
+    N --&gt; O[&quot;另一子系统的约化密度矩阵&quot;]">
+<svg viewBox="0 0 400 300" role="img" aria-label="双比特联合纯态" text-anchor="middle" font-size="15">
+<text x="200" y="23">双比特联合纯态</text><path d="M200 32V44H100V71M200 44H300V71" fill="none" stroke="#55968b" stroke-width="2"/>
+<a href="#joint/3.2"><rect x="6" y="60" width="188" height="43" rx="9" fill="#d9efeb"/><text x="100" y="87">联合测量</text></a>
+<a href="#joint/3.3"><rect x="6" y="120" width="188" height="43" rx="9" fill="#d9efeb"/><text x="100" y="147">对行或列求和</text></a>
+<a href="#joint/3.6"><rect x="6" y="180" width="188" height="43" rx="9" fill="#d9efeb"/><text x="100" y="207">筛选并归一化</text></a>
+<a href="#joint/3.16"><rect x="6" y="240" width="188" height="43" rx="9" fill="#d9efeb"/><text x="100" y="267">比较两个条件方向</text></a>
+<a href="#joint/3.4"><rect x="206" y="60" width="188" height="43" rx="9" fill="#e3edfb"/><text x="300" y="87">局部投影与边缘概率</text></a>
+<a href="#joint/3.7"><rect x="206" y="120" width="188" height="43" rx="9" fill="#e3edfb"/><text x="300" y="147">保留读数，求条件态</text></a>
+<a href="#joint/3.9"><rect x="206" y="180" width="188" height="43" rx="9" fill="#e3edfb"/><text x="300" y="207">换基观察相对相位</text></a>
+<a href="#joint/3.13"><rect x="206" y="240" width="188" height="43" rx="9" fill="#e3edfb"/><text x="300" y="267">忽略读数，求局部态</text></a></svg>
+<figcaption>联合分布按行列求和给出边缘概率，筛选后得到条件概率。局部投影后保留读数可以预测换基干涉，忽略读数则对条件态加权混合。点击各项可回到推导。</figcaption></figure>
+<h3>核心公式汇总</h3>
+<table>
+<tr><th>概念</th><th>数学表达</th></tr>
+<tr><td>联合纯态</td><td>$\lvert\psi\rangle=\sum_{ij}c_{ij}\lvert ij\rangle$</td></tr>
+<tr><td>联合概率</td><td>$p_{ij}=\lvert c_{ij}\rvert^2$</td></tr>
+<tr><td>A 的边缘概率</td><td>$P(A=i)=\sum_j p_{ij}$</td></tr>
+<tr><td>B 的边缘概率</td><td>$P(B=j)=\sum_i p_{ij}$</td></tr>
+<tr><td>条件概率</td><td>$P(B=j\mid A=i)=p_{ij}/P(A=i)$</td></tr>
+<tr><td>A 的局部投影算符</td><td>$P_i^A=\lvert i\rangle\langle i\rvert\otimes I$</td></tr>
+<tr><td>B 的局部投影算符</td><td>$P_j^B=I\otimes\lvert j\rangle\langle j\rvert$</td></tr>
+<tr><td>局部测量概率</td><td>$p_i=\Vert P_i^A\lvert\psi\rangle\Vert^2$</td></tr>
+<tr><td>联合条件态</td><td>$P_i^A\lvert\psi\rangle/\sqrt{p_i}$</td></tr>
+<tr><td>B 的条件态</td><td>$(\langle i\rvert\otimes I)\lvert\psi\rangle/\sqrt{p_i}$</td></tr>
+<tr><td>局部投影算符对易</td><td>$[P\otimes I,I\otimes Q]=0$</td></tr>
+</table>
+<h2 id="joint/3.19">3.19 从联合概率到局部状态</h2>
+<h3>① 联合概率、边缘概率与条件概率遵循经典概率论的运算规则</h3>
+<p>一旦测量基底确定，量子力学通过玻恩规则产生一个经典概率分布。</p>
+<p>随后我们可以使用熟悉的全概率公式、边缘概率和贝叶斯公式进行统计分析。</p>
+<h3>② 局部测量在联合空间中通常是一种简并测量</h3>
+<div class="math">$$P_0^A=|0\rangle\langle0|\otimes I$$</div>
+<p>它保留整个 $A=0$ 的二维子空间，因此 B 的不同计算基分量仍然可以保持相干性。</p>
+<h3>③ 条件量子态包含比条件概率更多的信息</h3>
+<div class="math">$$|\psi_{B|A=0}\rangle=
+\frac{\sqrt2|0\rangle+|1\rangle}{\sqrt3}$$</div>
+<p>这个表达式既包含计算基测量的条件概率，也包含能够影响其他测量基底的相对相位信息。</p>
+<h3>④ 不同子系统上的局部测量对易，但两个系统的结果仍然可以高度关联</h3>
+<div class="math">$$[P\otimes I,I\otimes Q]=0$$</div>
+<p>与</p>
+<div class="math">$$P(A,B)\neq P(A)P(B)$$</div>
+<p>完全可以同时成立。</p>
+<p>前者是算符的代数性质，后者是量子态产生的统计性质。</p>
+<p>最后，把同一批粒子在三种不同条件下的状态放在一起。</p>
+<p>初始联合纯态</p>
+<div class="math">$$|\psi\rangle_{AB}
+=\frac{\sqrt2|00\rangle+|01\rangle+|11\rangle}{2}$$</div>
+<p>测得 $A=0$ 后，B 的条件纯态</p>
+<div class="math">$$|\psi_{B|A=0}\rangle=
+\frac{\sqrt2|0\rangle+|1\rangle}{\sqrt3}$$</div>
+<p>不知道 A 的测量结果时，B 的局部混合态</p>
+<div class="math">$$\rho_B=
+\begin{pmatrix}
+1/2&amp;\sqrt2/4\\
+\sqrt2/4&amp;1/2
+\end{pmatrix}$$</div>
+<p><strong>整体可以具有完全确定的纯态描述，局部却只能通过混合态描述，而一旦获得另一侧的特定测量结果，局部又能够具有确定的条件纯态。</strong></p>
+<p>理解这个现象，就已经触及了量子纠缠的核心。下一节<a href="#bell">《可分离态、纠缠态与贝尔态》</a>将正式研究这种联合系统中特有的量子关联。</p>
 </template>

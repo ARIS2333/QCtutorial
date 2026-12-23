@@ -1,0 +1,646 @@
+<template id="pure"><h1>纯态、混合态与密度矩阵</h1>
+<div class="abstract"><strong>摘要</strong><p>从抛硬币制备粒子的例子区分相干叠加与统计混合，说明何时相加概率振幅、何时加权平均概率。由全概率公式推导密度矩阵，解释非对角元与相对相位的联系。讨论厄米性、半正定性和迹归一，利用谱分解说明这些条件为何充分。区分制备概率与本征值，用幂等性和纯度判断纯态与混合态，并说明同一密度矩阵可以来自不同的制备方式。</p></div>
+<p>在前面几节中，我们一直使用复希尔伯特空间中的一个单位向量描述量子态。例如，对于一个自旋为 $1/2$ 的粒子，我们可以写成</p>
+<div class="math">$$|\psi\rangle=\alpha|0\rangle+\beta|1\rangle$$</div>
+<p>这里仍然约定 $|0\rangle=|+z\rangle$，$|1\rangle=|-z\rangle$。</p>
+<p>一个粒子如果只经过前面讨论的幺正演化，我们总能沿着这个态向量算下去。如果我们连它是怎样制备的都不知道呢？</p>
+<p>例如，假设我每次都抛一枚均匀的硬币，根据硬币朝上的一面决定如何制备粒子。</p>
+<ul><li>正面，制备 $|0\rangle$。</li><li>反面，制备 $|1\rangle$。</li></ul>
+<p>制备结束后，我没有告诉你抛硬币的结果。</p>
+<blockquote>现在我把这个粒子交给你。你应该如何描述它的状态？</blockquote>
+<p>能否直接写成</p>
+<div class="math">$$|\psi\rangle=\frac{|0\rangle+|1\rangle}{\sqrt2}$$</div>
+<p>答案是<strong>不能</strong>。</p>
+<p>如果沿 $z$ 方向测量，两种情况下得到 $0$ 和 $1$ 的概率明明都是 $1/2$。为什么不能这样写呢？</p>
+<p>理解这个问题，我们就会很自然地引入密度矩阵（Density matrix）。</p>
+<p><a href="#pure/12.3">为什么一个态向量不够用？</a>　<a href="#pure/12.4">密度矩阵是如何推导出来的？</a></p>
+<p><a href="#pure/12.5">制备概率就是本征值吗？</a>　<a href="#pure/12.6">怎样判断一个态是不是纯态？</a></p>
+<h2 id="pure/12.1" data-previous="pure/10.1">12.1 相干叠加与统计混合</h2>
+<p>我们首先回到之前讨论了很多次的<a href="#intro">施特恩–盖拉赫实验</a>。为了看清楚概率振幅是如何抵消的，先把刚才的 $z$ 和 $x$ 两个方向交换一下。</p>
+<h3>情况 A　相干叠加（Coherent superposition）</h3>
+<p>每一次实验，我们都制备同一个量子态</p>
+<div class="math">$$|\psi\rangle=
+\frac{|+x\rangle+|-x\rangle}{\sqrt2}$$</div>
+<p>根据之前的基底变换关系</p>
+<div class="math">$$|+x\rangle=\frac{|+z\rangle+|-z\rangle}{\sqrt2}$$</div>
+<div class="math">$$|-x\rangle=\frac{|+z\rangle-|-z\rangle}{\sqrt2}$$</div>
+<p>代入得到</p>
+<div class="math">$$\begin{aligned}
+|\psi\rangle
+&amp;=\frac12(|+z\rangle+|-z\rangle)\\
+&amp;\quad+\frac12(|+z\rangle-|-z\rangle)\\
+&amp;=|+z\rangle
+\end{aligned}$$</div>
+<p>因此，这实际上是一个确定的 $|+z\rangle$ 态。</p>
+<h3>情况 B　统计混合（Statistical mixture）</h3>
+<p>假设我们有一个粒子制备装置，每次随机选择</p>
+<div class="math">$$\begin{cases}
+|+x\rangle &amp; 50\%\\
+|-x\rangle &amp; 50\%
+\end{cases}$$</div>
+<p>如果没有获得具体的制备记录，我们只能知道这两个状态出现的概率。</p>
+<p>这就是一个混合态（Mixed state）。</p>
+<h3>沿 $x$ 方向测量，能否区分这两种制备方式？</h3>
+<p>如果只测量 $S_x$，两种情况完全相同。</p>
+<table>
+<tr><th>制备方式</th><th>$P(+x)$</th><th>$P(-x)$</th></tr>
+<tr><td>相干叠加</td><td>50%</td><td>50%</td></tr>
+<tr><td>统计混合</td><td>50%</td><td>50%</td></tr>
+</table>
+<p>如果只看这张表，很容易认为这两种制备方式是等价的。</p>
+<p>现在从两台装置各取一批新制备的粒子，直接测量 $S_z$。这里没有先测一次 $S_x$，这一点很重要。</p>
+<h3>沿 $z$ 方向测量相干叠加态</h3>
+<p>由于</p>
+<div class="math">$$|\psi\rangle=|+z\rangle$$</div>
+<p>所以</p>
+<div class="math">$$P(+z)=1,\qquad P(-z)=0$$</div>
+<p>从概率振幅的角度计算</p>
+<div class="math">$$\begin{aligned}
+P(+z)
+&amp;=\left|\frac12+\frac12\right|^2\\
+&amp;=1
+\end{aligned}$$</div>
+<p>而</p>
+<div class="math">$$\begin{aligned}
+P(-z)
+&amp;=\left|\frac12-\frac12\right|^2\\
+&amp;=0
+\end{aligned}$$</div>
+<p>这里发生了相长干涉和相消干涉。</p>
+<h3>沿 $z$ 方向测量统计混合态</h3>
+<p>对于随机制备的粒子，$+x$ 和 $-x$ 表示装置实际选择的两个互斥的制备结果。因此可以使用概率论中的全概率公式</p>
+<div class="math">$$\begin{aligned}
+P(+z)
+&amp;=P(+x)P(+z|+x)\\
+&amp;\quad+P(-x)P(+z|-x)\\
+&amp;=\frac12\times\frac12+\frac12\times\frac12\\
+&amp;=\frac12
+\end{aligned}$$</div>
+<p>同理</p>
+<div class="math">$$\begin{aligned}P(-z)&amp;=P(+x)P(-z\mid+x)\\&amp;\quad+P(-x)P(-z\mid-x)\\&amp;=\tfrac14+\tfrac14=\tfrac12\end{aligned}$$</div>
+<figure class="plate spectrum-figure" data-description="相干叠加态为 +z，另一组等概率制备 +x 和 −x。沿 x 测量两组的正负结果各占 50%。沿 z 测量，前一组 100% 为正，后一组正负各占 50%。">
+<svg viewBox="0 0 420 246" role="img" aria-label="对两台装置各自制备的粒子分批测量。沿 x 测量，两组的统计完全一样。把分析器转向 z，就能看出差别。" font-size="17" text-anchor="middle">
+<g fill="#154f49" font-weight="600"><text x="210" y="28">沿 x 方向测量</text><text x="210" y="150">沿 z 方向测量</text></g><text x="52" y="65" fill="#193f3f">相干叠加</text><rect x="103" y="44" width="300" height="30" rx="4" fill="#e6b364"/><rect x="103" y="44" width="150" height="30" rx="3" fill="#106c61"/><text x="178" y="65" fill="#fff">+x　50%</text><text x="328" y="65" fill="#432b16">−x　50%</text>
+<text x="52" y="103" fill="#193f3f">统计混合</text><rect x="103" y="82" width="300" height="30" rx="4" fill="#e6b364"/><rect x="103" y="82" width="150" height="30" rx="3" fill="#106c61"/><text x="178" y="103" fill="#fff">+x　50%</text><text x="328" y="103" fill="#432b16">−x　50%</text>
+<text x="52" y="187" fill="#193f3f">相干叠加</text><rect x="103" y="166" width="300" height="30" rx="4" fill="#e6b364"/><rect x="103" y="166" width="300" height="30" rx="3" fill="#106c61"/><text x="253" y="187" fill="#fff">+z　100%</text>
+<text x="52" y="225" fill="#193f3f">统计混合</text><rect x="103" y="204" width="300" height="30" rx="4" fill="#e6b364"/><rect x="103" y="204" width="150" height="30" rx="3" fill="#106c61"/><text x="178" y="225" fill="#fff">+z　50%</text><text x="328" y="225" fill="#432b16">−z　50%</text>
+
+</svg>
+<figcaption>图 0.23　对两台装置各自制备的粒子分批测量。沿 x 测量，两组的统计完全一样。把分析器转向 z，就能看出差别。</figcaption>
+</figure>
+<h2 id="pure/12.2" data-previous="pure/10.2">12.2 什么时候加概率振幅，什么时候加概率？</h2>
+<p>我们把刚才计算 $P(-z)$ 的两行式子放在一起看。</p>
+<div class="math">$$\begin{aligned}P_A(-z)&amp;=\left|\tfrac12-\tfrac12\right|^2=0\\[3pt]P_B(-z)&amp;=\left|\tfrac12\right|^2+\left|-\tfrac12\right|^2=\tfrac12\end{aligned}$$</div>
+<p>两个式子里都有一个负号。为什么到了第二行，这个负号就不起作用了？</p>
+<p>把两个分量对同一个结果贡献的振幅分别记作 $a$ 和 $b$。在上面的例子里，$a=1/2$，$b=-1/2$。</p>
+<p><strong>相干叠加先将概率振幅相加，再取模平方。</strong></p>
+<div class="math">$$P_{\mathrm{coherent}}=|a+b|^2$$</div>
+<p><strong>统计混合对各个制备条件下的概率进行加权求和。</strong></p>
+<p>这里两种制备的权重已经包含在模平方中。例如 $|a|^2$ 等于选中 $+x$ 的概率 $1/2$ 乘以从 $+x$ 测得 $-z$ 的条件概率 $1/2$。因此</p>
+<div class="math">$$P_{\mathrm{mixed}}=|a|^2+|b|^2$$</div>
+<p>将第一式展开</p>
+<div class="math">$$\begin{aligned}
+|a+b|^2&amp;=|a|^2+|b|^2\\
+&amp;\quad+\underbrace{a^*b+ab^*}_{\text{干涉项}}\\
+&amp;=|a|^2+|b|^2\\
+&amp;\quad+2\operatorname{Re}(a^*b)
+\end{aligned}$$</div>
+<p>决定两者差异的正是最后的干涉项。</p>
+<p>这一项包含了两个概率振幅之间的相对相位信息。</p>
+<p>假设只改变第二个分量的符号，把 $|+x\rangle$ 和 $|-x\rangle$ 之间的加号换成减号，会怎么样呢？</p>
+<div class="math">$$\frac{|+x\rangle-|-x\rangle}{\sqrt2}=|-z\rangle$$</div>
+<p>沿 $x$ 方向测量，两个结果依然各占一半。沿 $z$ 方向测量，原来一次都不会出现的 $-z$，现在每一次都会出现。</p>
+<h2 id="pure/12.3" data-previous="pure/10.3">12.3 为什么原来的态向量不够用了？</h2>
+<p>现在回到抛硬币的例子。我们已经知道，若直接写成 $|+\rangle=(|0\rangle+|1\rangle)/\sqrt2=|+x\rangle$，沿 $x$ 方向就一定得到 $+x$。而硬币无论哪一面朝上，沿 $x$ 方向得到 $+x$ 的概率都只有 $1/2$。</p>
+<blockquote>那么，会不会只是我们刚才选取的相对相位不合适呢？</blockquote>
+<p>假设我们尝试使用一个普通的态向量描述等概率制备 $|0\rangle$ 和 $|1\rangle$ 的统计混合</p>
+<div class="math">$$|\psi\rangle=\alpha|0\rangle+\beta|1\rangle$$</div>
+<p>由于 $Z$ 基测量概率均为 $1/2$，必须满足</p>
+<div class="math">$$|\alpha|^2=|\beta|^2=\frac12$$</div>
+<p>忽略整体相位后，最一般的形式为</p>
+<div class="math">$$|\psi\rangle=
+\frac{|0\rangle+e^{i\varphi}|1\rangle}{\sqrt2}$$</div>
+<p>这里我们允许相对相位 $\varphi$ 任意取值。</p>
+<p>根据<a href="#precession/11.3">上一节自旋进动的计算</a>，有</p>
+<div class="math">$$P(+x)=\frac{1+\cos\varphi}{2}$$</div>
+<div class="math">$$P(+y)=\frac{1+\sin\varphi}{2}$$</div>
+<p>例如取 $\varphi=\pi/2$，沿 $x$ 方向测量的问题确实解决了。但是这个态恰好是 $|+y\rangle$，沿 $y$ 方向测量一定得到 $+y$。</p>
+<p>而对于等概率制备 $|0\rangle$ 和 $|1\rangle$ 的统计混合，沿 $x,y,z$ 三个方向分别测量，两个结果都应该各占一半。</p>
+<p>因此，我们希望同时满足</p>
+<div class="math">$$\frac{1+\cos\varphi}{2}=\frac12$$</div>
+<div class="math">$$\frac{1+\sin\varphi}{2}=\frac12$$</div>
+<p>即</p>
+<div class="math">$$\begin{cases}
+\cos\varphi=0\\
+\sin\varphi=0
+\end{cases}$$</div>
+<p>显然不可能，因为</p>
+<div class="math">$$\cos^2\varphi+\sin^2\varphi=1$$</div>
+<p>因此，<strong>无论怎样选取相对相位，都不存在一个单量子比特态向量，能够描述这个统计混合。</strong></p>
+<p>如果每次制备时都重新随机选取一个相位呢？这时我们已经在给一组不同的态向量分配概率了。接下来的问题就是，如何把这一组态向量和相应的概率写在一起？</p>
+<h2 id="pure/12.4" data-previous="pure/10.4">12.4 密度矩阵是如何推导出来的？</h2>
+<p>我们已经有了两种概率。一种来自抛硬币，另一种来自量子测量。只要把这两种概率放进同一个计算中，密度矩阵就会自然地出现。</p>
+<h3>建立一般的制备模型</h3>
+<p>假设某个装置具有多种可能的制备结果</p>
+<table>
+<tr><th>制备状态</th><th>制备概率</th></tr>
+<tr><td>$\lvert\psi_1\rangle$</td><td>$q_1$</td></tr>
+<tr><td>$\lvert\psi_2\rangle$</td><td>$q_2$</td></tr>
+<tr><td>$\vdots$</td><td>$\vdots$</td></tr>
+<tr><td>$\lvert\psi_n\rangle$</td><td>$q_n$</td></tr>
+</table>
+<p>其中</p>
+<div class="math">$$q_j\geq0,\qquad \sum_jq_j=1$$</div>
+<p>这里需要特别区分两种概率。</p>
+<ul><li>$q_j$ 是制备装置选择第 $j$ 个状态的经典概率。</li><li>$|\langle u|\psi_j\rangle|^2$ 是给定量子态之后，测得结果 $u$ 的量子概率。</li></ul>
+<p>这些 $|\psi_j\rangle$ 不要求相互正交，也不要求线性无关。</p>
+<h3>使用全概率公式</h3>
+<p>现在我们进行一次测量，考虑测得归一化基向量 $|u\rangle$ 所对应结果的概率。</p>
+<p>如果已知系统处于 $|\psi_j\rangle$，那么根据玻恩规则</p>
+<div class="math">$$P(u|\psi_j)=|\langle u|\psi_j\rangle|^2$$</div>
+<p>由于我们不知道实际的制备结果，因此</p>
+<div class="math">$$P(u)=\sum_jq_j|\langle u|\psi_j\rangle|^2$$</div>
+<p>将模平方展开</p>
+<div class="math">$$P(u)=
+\sum_jq_j
+\langle u|\psi_j\rangle
+\langle\psi_j|u\rangle$$</div>
+<p>利用矩阵乘法的结合律</p>
+<div class="math">$$P(u)=
+\sum_jq_j
+\langle u|
+\left(|\psi_j\rangle\langle\psi_j|\right)
+|u\rangle$$</div>
+<p>提取公共的 $\langle u|$ 和 $|u\rangle$</p>
+<div class="math">$$P(u)=
+\langle u|
+\left(
+\sum_jq_j|\psi_j\rangle\langle\psi_j|
+\right)
+|u\rangle$$</div>
+<p>注意，括号里的量只和制备有关。无论我们接下来想测量 $S_x$、$S_y$ 还是 $S_z$，这一部分都完全相同。</p>
+<p>我们把它记作 $\rho$，称为<strong>密度矩阵（Density matrix）</strong>。</p>
+<div class="math">$$\boxed{
+\rho=\sum_jq_j|\psi_j\rangle\langle\psi_j|
+}$$</div>
+<p>就得到了</p>
+<div class="math">$$\boxed{P(u)=\langle u|\rho|u\rangle}$$</div>
+<p>这就是密度矩阵的来源。</p>
+<p>从数学角度来看，它是若干个纯态投影算符的加权平均。</p>
+<h3>什么是纯态（Pure state）？</h3>
+<p>如果一个量子状态能够由单个归一化态向量描述</p>
+<div class="math">$$|\psi\rangle$$</div>
+<p>那么它就是纯态。</p>
+<p>例如</p>
+<div class="math">$$|0\rangle,\qquad |1\rangle$$</div>
+<div class="math">$$|+\rangle=\frac{|0\rangle+|1\rangle}{\sqrt2}$$</div>
+<div class="math">$$|+y\rangle=\frac{|0\rangle+i|1\rangle}{\sqrt2}$$</div>
+<p>全部都是纯态。</p>
+<p>其中最后两个例子尤其值得注意。</p>
+<p><strong>纯态完全可以是叠加态，也完全可以具有随机的测量结果。</strong></p>
+<p>纯态意味着可以使用一个态向量完整描述系统的量子状态。</p>
+<h3>如何构造纯态的密度矩阵？</h3>
+<p>如果每次制备的都是相同的状态，那么</p>
+<div class="math">$$q_1=1$$</div>
+<p>因此密度矩阵的一般公式退化为</p>
+<div class="math">$$\boxed{\rho=|\psi\rangle\langle\psi|}$$</div>
+<p>这正是我们在<a href="#operators">线性算符与谱分解</a>中遇到的秩一正交投影算符。</p>
+<p>假设</p>
+<div class="math">$$|\psi\rangle=
+\begin{pmatrix}\alpha\\\beta\end{pmatrix}$$</div>
+<p>对应的 bra 为</p>
+<div class="math">$$\langle\psi|=
+\begin{pmatrix}\alpha^*&amp;\beta^*\end{pmatrix}$$</div>
+<p>于是</p>
+<div class="math">$$\begin{aligned}
+\rho
+&amp;=\begin{pmatrix}\alpha\\\beta\end{pmatrix}
+\begin{pmatrix}\alpha^*&amp;\beta^*\end{pmatrix}\\
+&amp;=
+\boxed{
+\begin{pmatrix}
+|\alpha|^2&amp;\alpha\beta^*\\
+\alpha^*\beta&amp;|\beta|^2
+\end{pmatrix}
+}
+\end{aligned}$$</div>
+<p>在下面的矩阵中，我们用 $1,2$ 表示第几行、第几列。第一行对应 $|0\rangle$，第二行对应 $|1\rangle$。</p>
+<p>其中不同位置的元素具有不同的物理意义</p>
+<table>
+<tr><th>矩阵元素</th><th>数学表达</th><th>物理意义</th></tr>
+<tr><td>$\rho_{11}$</td><td>$\lvert\alpha\rvert^2$</td><td>测得 $\lvert0\rangle$ 的概率</td></tr>
+<tr><td>$\rho_{22}$</td><td>$\lvert\beta\rvert^2$</td><td>测得 $\lvert1\rangle$ 的概率</td></tr>
+<tr><td>$\rho_{12}$</td><td>$\alpha\beta^*$</td><td>相干项</td></tr>
+<tr><td>$\rho_{21}$</td><td>$\alpha^*\beta$</td><td>相干项的复共轭</td></tr>
+</table>
+<p>这里的概率和相干项都是相对于当前选取的基底而言的。</p>
+<h3>为什么非对角元包含相对相位信息？</h3>
+<p>将两个概率振幅写为极坐标形式</p>
+<div class="math">$$\alpha=r_0e^{i\theta_0}$$</div>
+<div class="math">$$\beta=r_1e^{i\theta_1}$$</div>
+<p>代入密度矩阵</p>
+<div class="math">$$\rho=
+\begin{pmatrix}
+r_0^2&amp;r_0r_1e^{i(\theta_0-\theta_1)}\\
+r_0r_1e^{i(\theta_1-\theta_0)}&amp;r_1^2
+\end{pmatrix}$$</div>
+<p>定义相对相位</p>
+<div class="math">$$\varphi=\theta_1-\theta_0$$</div>
+<p>则</p>
+<div class="math">$$\boxed{
+\rho=
+\begin{pmatrix}
+r_0^2&amp;r_0r_1e^{-i\varphi}\\
+r_0r_1e^{i\varphi}&amp;r_1^2
+\end{pmatrix}
+}$$</div>
+<p>可以看到</p>
+<ul><li>对角元只包含振幅模平方。</li><li>当两个振幅都不为零时，非对角元的辐角给出了相对相位信息。</li><li>整体相位已经自动消失。</li></ul>
+<p>事实上，如果</p>
+<div class="math">$$|\psi'\rangle=e^{i\gamma}|\psi\rangle$$</div>
+<p>那么</p>
+<div class="math">$$\begin{aligned}
+\rho'
+&amp;=|\psi'\rangle\langle\psi'|\\
+&amp;=e^{i\gamma}|\psi\rangle
+\langle\psi|e^{-i\gamma}\\
+&amp;=|\psi\rangle\langle\psi|\\
+&amp;=\rho
+\end{aligned}$$</div>
+<p>这说明密度矩阵天然消除了整体相位造成的表示冗余。</p>
+<h3>抛硬币制备的混合态，密度矩阵是什么？</h3>
+<p>现在重新考虑最开始的情况</p>
+<div class="math">$$\begin{cases}
+|0\rangle&amp;50\%\\
+|1\rangle&amp;50\%
+\end{cases}$$</div>
+<p>根据密度矩阵定义</p>
+<div class="math">$$\rho=
+\frac12|0\rangle\langle0|
++\frac12|1\rangle\langle1|$$</div>
+<p>展开</p>
+<div class="math">$$\begin{aligned}
+\rho
+&amp;=\frac12
+\begin{pmatrix}1&amp;0\\0&amp;0\end{pmatrix}
++\frac12
+\begin{pmatrix}0&amp;0\\0&amp;1\end{pmatrix}\\
+&amp;=\frac12
+\begin{pmatrix}1&amp;0\\0&amp;1\end{pmatrix}
+\end{aligned}$$</div>
+<p>因此</p>
+<div class="math">$$\boxed{\rho_{\mathrm{mixed}}=\frac I2}$$</div>
+<p>这个特殊的混合态称为<strong>最大混合态（Maximally mixed state）</strong>。</p>
+<p>现在对比两个 $Z$ 基测量概率完全相同的状态。</p>
+<h3>相干叠加态</h3>
+<div class="math">$$|\psi\rangle=\frac{|0\rangle+|1\rangle}{\sqrt2}$$</div>
+<div class="math">$$\boxed{
+\rho_{\mathrm{pure}}
+=\frac12
+\begin{pmatrix}
+1&amp;1\\
+1&amp;1
+\end{pmatrix}
+}$$</div>
+<h3>统计混合态</h3>
+<div class="math">$$\rho_{\mathrm{mixed}}
+=\frac12|0\rangle\langle0|
++\frac12|1\rangle\langle1|$$</div>
+<div class="math">$$\boxed{
+\rho_{\mathrm{mixed}}
+=\frac12
+\begin{pmatrix}
+1&amp;0\\
+0&amp;1
+\end{pmatrix}
+}$$</div>
+<p>两个矩阵具有完全相同的对角元，区别集中在非对角元。</p>
+<p>我们可以直接计算测得 $|+\rangle$ 的概率。</p>
+<p>对于任意二维密度矩阵</p>
+<div class="math">$$\begin{aligned}
+P(+)
+&amp;=\langle+|\rho|+\rangle\\
+&amp;=\frac12
+\begin{pmatrix}1&amp;1\end{pmatrix}
+\begin{pmatrix}
+\rho_{11}&amp;\rho_{12}\\
+\rho_{21}&amp;\rho_{22}
+\end{pmatrix}
+\begin{pmatrix}1\\1\end{pmatrix}\\
+&amp;=\frac12(\rho_{11}+\rho_{12}+\rho_{21}+\rho_{22})
+\end{aligned}$$</div>
+<p>由于</p>
+<div class="math">$$\rho_{11}+\rho_{22}=1$$</div>
+<p>并且</p>
+<div class="math">$$\rho_{21}=\rho_{12}^*$$</div>
+<p>所以</p>
+<div class="math">$$\boxed{P(+x)=\frac12+\operatorname{Re}(\rho_{12})}$$</div>
+<p>分别代入</p>
+<table>
+<tr><th>制备方式</th><th>$\rho_{12}$</th><th>$P(+x)$</th></tr>
+<tr><td>相干叠加态</td><td>$1/2$</td><td>100%</td></tr>
+<tr><td>最大混合态</td><td>$0$</td><td>50%</td></tr>
+</table>
+<p>这就直接展示了非对角元如何影响其他基底下的测量概率。这里 $|+\rangle$ 就是 $|+x\rangle$。</p>
+<p>那么，非对角元的虚部又体现在哪里呢？</p>
+<p>只要把测量方向改为 $y$，用 $|+y\rangle=(1,i)^{\mathsf T}/\sqrt2$ 代入同一个公式，就得到</p>
+<div class="math">$$\begin{aligned}P(+y)&amp;=\tfrac12(1+i\rho_{12}-i\rho_{21})\\&amp;=\boxed{\tfrac12-\operatorname{Im}(\rho_{12})}\end{aligned}$$</div>
+<p>例如，对 $|+y\rangle$ 本身，$\rho_{12}=-i/2$。于是 $P(+x)=1/2$，而 $P(+y)=1$。这正好解释了为什么前面只测 $x,z$ 还不能排除所有可能的纯态。</p>
+<h2 id="pure/12.5" data-previous="pure/10.5">12.5 密度矩阵的三个基本性质</h2>
+<p>一个合法的密度矩阵必须同时满足以下三个条件</p>
+<div class="math">$$\boxed{
+\begin{aligned}
+\rho^\dagger&amp;=\rho\\
+\operatorname{Tr}(\rho)&amp;=1\\
+\rho&amp;\succeq0
+\end{aligned}
+}$$</div>
+<p>我们分别理解它们。</p>
+<h3>厄米性（Hermiticity）</h3>
+<p>对于任意纯态投影算符</p>
+<div class="math">$$(|\psi_j\rangle\langle\psi_j|)^\dagger
+=|\psi_j\rangle\langle\psi_j|$$</div>
+<p>由于 $q_j$ 是实数</p>
+<div class="math">$$\begin{aligned}
+\rho^\dagger
+&amp;=\left(\sum_jq_j|\psi_j\rangle\langle\psi_j|\right)^\dagger\\
+&amp;=\sum_jq_j|\psi_j\rangle\langle\psi_j|\\
+&amp;=\rho
+\end{aligned}$$</div>
+<p>因此密度矩阵一定是厄米矩阵。</p>
+<p>根据<a href="#operators/3.5">谱定理</a>，它的本征值都是实数，并且可以被幺正对角化。</p>
+<h3>归一化（Normalization）</h3>
+<p>矩阵的迹定义为主对角元素之和</p>
+<div class="math">$$\operatorname{Tr}(A)=\sum_i A_{ii}$$</div>
+<p>对于外积，有一个非常有用的公式。设 $|u\rangle$ 和 $|v\rangle$ 在同一组正交归一基下的分量分别为 $u_i,v_i$。外积的第 $i$ 个对角元恰好是 $u_i v_i^*$，把它们加起来就得到内积 $\sum_i v_i^*u_i$。</p>
+<div class="math">$$\boxed{
+\operatorname{Tr}(|u\rangle\langle v|)
+=\langle v|u\rangle
+}$$</div>
+<p>因此</p>
+<div class="math">$$\operatorname{Tr}(|\psi_j\rangle\langle\psi_j|)
+=\langle\psi_j|\psi_j\rangle=1$$</div>
+<p>对于密度矩阵</p>
+<div class="math">$$\begin{aligned}
+\operatorname{Tr}(\rho)
+&amp;=\sum_jq_j\operatorname{Tr}(|\psi_j\rangle\langle\psi_j|)\\
+&amp;=\sum_jq_j\\
+&amp;=1
+\end{aligned}$$</div>
+<p>即</p>
+<div class="math">$$\boxed{\operatorname{Tr}(\rho)=1}$$</div>
+<p>物理意义很直接，在任意完整正交归一测量基底下，所有结果的概率之和都是 1。</p>
+<h3>半正定性（Positive semidefinite）</h3>
+<p>对于任意向量 $|u\rangle$</p>
+<div class="math">$$\begin{aligned}
+\langle u|\rho|u\rangle
+&amp;=\sum_jq_j\langle u|\psi_j\rangle
+\langle\psi_j|u\rangle\\
+&amp;=\sum_jq_j|\langle u|\psi_j\rangle|^2\\
+&amp;\geq0
+\end{aligned}$$</div>
+<p>因此</p>
+<div class="math">$$\boxed{\rho\succeq0}$$</div>
+<p>对于归一化的 $|u\rangle$，这个表达式恰好就是相应的投影测量概率。</p>
+<p>半正定性保证不会出现负概率。</p>
+<p>进一步，假设 $|\lambda_j\rangle$ 是归一化本征向量，即</p>
+<div class="math">$$\rho|\lambda_j\rangle
+=\lambda_j|\lambda_j\rangle$$</div>
+<p>那么</p>
+<div class="math">$$\langle\lambda_j|\rho|\lambda_j\rangle
+=\lambda_j\geq0$$</div>
+<p>所以密度矩阵的所有本征值都是非负实数。</p>
+<p>结合迹为 1</p>
+<div class="math">$$\boxed{
+\lambda_j\geq0,\qquad \sum_j\lambda_j=1
+}$$</div>
+<p>你会发现，这些本征值恰好满足概率分布的要求。</p>
+<h3>反过来，满足这三个条件就一定是密度矩阵吗？</h3>
+<p>这个问题可以直接用谱分解来回答。</p>
+<p>由于密度矩阵是厄米矩阵，根据谱定理</p>
+<div class="math">$$\boxed{
+\rho=\sum_j\lambda_j
+|\lambda_j\rangle\langle\lambda_j|
+}$$</div>
+<p>其中 $|\lambda_j\rangle$ 表示对应的正交归一本征向量。</p>
+<p>又因为</p>
+<div class="math">$$\lambda_j\geq0,\qquad\sum_j\lambda_j=1$$</div>
+<p>所以这个谱分解天然可以解释为一种统计制备方式。以概率 $\lambda_j$ 制备相应的本征态，就得到了原来的矩阵。这说明前面三个条件也是充分的。</p>
+<p>例如</p>
+<div class="math">$$\rho=
+\begin{pmatrix}
+0.8&amp;0\\
+0&amp;0.2
+\end{pmatrix}$$</div>
+<p>可以解释为</p>
+<div class="math">$$\rho=0.8|0\rangle\langle0|
++0.2|1\rangle\langle1|$$</div>
+<p>即</p>
+<ul><li>80% 的概率制备 $|0\rangle$。</li><li>20% 的概率制备 $|1\rangle$。</li></ul>
+<p>不过这里有一个容易混淆的地方。</p>
+<h3>一般的混合态分解</h3>
+<div class="math">$$\rho=\sum_jq_j|\psi_j\rangle\langle\psi_j|$$</div>
+<h3>密度矩阵的谱分解</h3>
+<div class="math">$$\rho=\sum_j\lambda_j|\lambda_j\rangle\langle\lambda_j|$$</div>
+<p>两者形式看起来完全相同，但要求不同。</p>
+<table>
+<tr><th>比较项目</th><th>一般统计分解</th><th>谱分解</th></tr>
+<tr><td>权重</td><td>制备概率 $q_j$</td><td>本征值 $\lambda_j$</td></tr>
+<tr><td>状态是否必须正交</td><td>否</td><td>是，选取正交归一本征基</td></tr>
+<tr><td>状态数量</td><td>可以超过空间维数</td><td>每个基向量一项时等于空间维数</td></tr>
+<tr><td>是否唯一</td><td>通常不唯一</td><td>本征值及对应的本征子空间唯一</td></tr>
+</table>
+<p>特别注意，一般制备概率 $q_j$ 不一定等于密度矩阵的本征值。</p>
+<h3>如果制备的两个态并不正交呢？</h3>
+<p>还是抛刚才那枚硬币。正面照旧制备 $|0\rangle$，反面改为制备 $|+x\rangle$。两个制备概率仍然都是 $1/2$。</p>
+<div class="math">$$\begin{aligned}\rho&amp;=\tfrac12|0\rangle\langle0|+\tfrac12|+x\rangle\langle+x|\\&amp;=\begin{pmatrix}3/4&amp;1/4\\1/4&amp;1/4\end{pmatrix}\end{aligned}$$</div>
+<p>如果两个本征值也是 $1/2$，根据完备性关系，这个矩阵应该等于 $I/2$。可是现在沿 $z$ 方向测量，得到 $+z$ 的概率已经是 $3/4$ 了。</p>
+<p>直接解特征方程</p>
+<div class="math">$$\det(\rho-\lambda I)=\lambda^2-\lambda+\tfrac18=0$$</div>
+<p>得到</p>
+<div class="math">$$\boxed{\lambda_\pm=\frac{1\pm1/\sqrt2}{2}}$$</div>
+<p>同一台装置，硬币给出的两个概率是 $0.5,0.5$，密度矩阵的两个本征值却约为 $0.854,0.146$。</p>
+<h2 id="pure/12.6" data-previous="pure/10.6">12.6 如何判断纯态与混合态？</h2>
+<p>现在假设我直接给你一个密度矩阵，却没有告诉你它是如何制备出来的。</p>
+<blockquote>能否通过非对角元是否为零，判断一个量子态是纯态还是混合态？</blockquote>
+<p>答案是不能。</p>
+<p>因为矩阵表示依赖于基底，而一个状态是否为纯态是与基底无关的物理性质。</p>
+<h3>同一个纯态在不同基底下的表示</h3>
+<p>考虑</p>
+<div class="math">$$|\psi\rangle=|+z\rangle$$</div>
+<p>在 $z$ 基底下</p>
+<div class="math">$$[\rho]_{\mathcal B_z}
+=
+\begin{pmatrix}
+1&amp;0\\
+0&amp;0
+\end{pmatrix}$$</div>
+<p>在 $x$ 基底下，由于</p>
+<div class="math">$$|+z\rangle=
+\frac{|+x\rangle+|-x\rangle}{\sqrt2}$$</div>
+<p>因此</p>
+<div class="math">$$[\rho]_{\mathcal B_x}
+=
+\frac12
+\begin{pmatrix}
+1&amp;1\\
+1&amp;1
+\end{pmatrix}$$</div>
+<p>同一个纯态，在一个基底下具有非零非对角元，在另一个基底下则完全是对角矩阵。</p>
+<p>反过来，混合态也可以具有非零非对角元。</p>
+<p>例如，在计算基下考虑下面的矩阵</p>
+<div class="math">$$\rho=
+\begin{pmatrix}
+0.5&amp;0.3\\
+0.3&amp;0.5
+\end{pmatrix}$$</div>
+<p>它的两个本征值为</p>
+<div class="math">$$\lambda_1=0.8,\qquad\lambda_2=0.2$$</div>
+<p>在 $x$ 基底下，这个矩阵就是 $\operatorname{diag}(0.8,0.2)$。也就是说，以 $80\%$ 的概率制备 $|+x\rangle$，以 $20\%$ 的概率制备 $|-x\rangle$，就可以得到这个混合态。</p>
+<p>所以我们需要寻找一个与基底无关的判断指标。</p>
+<h3>纯态有一个特别重要的性质</h3>
+<p>如果</p>
+<div class="math">$$\rho=|\psi\rangle\langle\psi|$$</div>
+<p>那么</p>
+<div class="math">$$\begin{aligned}
+\rho^2
+&amp;=|\psi\rangle\langle\psi|
+|\psi\rangle\langle\psi|\\
+&amp;=|\psi\rangle
+\underbrace{\langle\psi|\psi\rangle}_{1}
+\langle\psi|\\
+&amp;=|\psi\rangle\langle\psi|\\
+&amp;=\rho
+\end{aligned}$$</div>
+<p>因此</p>
+<div class="math">$$\boxed{\rho^2=\rho}$$</div>
+<p>还记得这个性质吗？</p>
+<p>它就是我们之前学习过的投影算符的幂等性（Idempotence）。</p>
+<p>纯态密度矩阵恰好是一个秩一投影算符。</p>
+<p>于是</p>
+<div class="math">$$\operatorname{Tr}(\rho^2)
+=\operatorname{Tr}(\rho)=1$$</div>
+<p>这就启发我们定义一个新的物理量。</p>
+<h3>纯度（Purity）</h3>
+<p>定义</p>
+<div class="math">$$\boxed{
+\mathcal P=\operatorname{Tr}(\rho^2)
+}$$</div>
+<p>根据谱分解</p>
+<div class="math">$$\rho=\sum_i\lambda_i
+|\lambda_i\rangle\langle\lambda_i|$$</div>
+<p>有</p>
+<div class="math">$$\rho^2=\sum_i\lambda_i^2
+|\lambda_i\rangle\langle\lambda_i|$$</div>
+<p>因此</p>
+<div class="math">$$\boxed{
+\mathcal P=\sum_i\lambda_i^2
+}$$</div>
+<p>对于单量子比特</p>
+<div class="math">$$\lambda_1+\lambda_2=1$$</div>
+<p>所以</p>
+<div class="math">$$\begin{aligned}
+\mathcal P
+&amp;=\lambda_1^2+\lambda_2^2\\
+&amp;=\lambda_1^2+(1-\lambda_1)^2\\
+&amp;=2\left(\lambda_1-\frac12\right)^2+\frac12
+\end{aligned}$$</div>
+<p>得到范围</p>
+<div class="math">$$\boxed{
+\frac12\leq\mathcal P\leq1
+}$$</div>
+<p>不同本征值对应的纯度如下</p>
+<table>
+<tr><th>$\lambda_1$</th><th>$\lambda_2$</th><th>纯度</th><th>状态</th></tr>
+<tr><td>1.0</td><td>0.0</td><td>1.00</td><td>纯态</td></tr>
+<tr><td>0.9</td><td>0.1</td><td>0.82</td><td>混合态</td></tr>
+<tr><td>0.8</td><td>0.2</td><td>0.68</td><td>混合态</td></tr>
+<tr><td>0.7</td><td>0.3</td><td>0.58</td><td>混合态</td></tr>
+<tr><td>0.6</td><td>0.4</td><td>0.52</td><td>混合态</td></tr>
+<tr><td>0.5</td><td>0.5</td><td>0.50</td><td>最大混合态</td></tr>
+</table>
+<p>刚才那个非对角元为 $0.3$ 的混合态，纯度正好是 $0.8^2+0.2^2=0.68$。而等概率制备 $|0\rangle$ 和 $|+x\rangle$ 的例子，纯度为 $\lambda_+^2+\lambda_-^2=1-2\times1/8=0.75$。</p>
+<p>对于一般的 $d$ 维量子系统，由于每个 $\lambda_i$ 都在 $0$ 和 $1$ 之间，$\lambda_i^2\leq\lambda_i$，求和就得到了上界 $1$。等号要求每个本征值只能取 $0$ 或 $1$，而它们的和是 $1$，所以只能有一个本征值为 $1$。</p>
+<p>下界也可以用配方得到</p>
+<div class="math">$$\sum_{i=1}^d\left(\lambda_i-\frac1d\right)^2=\mathcal P-\frac1d\geq0$$</div>
+<p>当且仅当所有本征值都等于 $1/d$，也就是 $\rho=I/d$ 时，取到下界。因此</p>
+<div class="math">$$\boxed{
+\frac1d\leq\operatorname{Tr}(\rho^2)\leq1
+}$$</div>
+<h3>为什么纯度与基底无关？</h3>
+<p>回忆我们之前学习过的基底变换</p>
+<div class="math">$$\rho'=P^\dagger\rho P$$</div>
+<p>其中 $P$ 为幺正矩阵。</p>
+<p>于是</p>
+<div class="math">$$\begin{aligned}
+(\rho')^2
+&amp;=P^\dagger\rho PP^\dagger\rho P\\
+&amp;=P^\dagger\rho^2P
+\end{aligned}$$</div>
+<p>这里会用到迹的循环性质。为什么可以把最左边的矩阵挪到最右边呢？把矩阵乘法展开就能看到</p>
+<div class="math">$$\begin{aligned}\operatorname{Tr}(AB)&amp;=\sum_{i,j}A_{ij}B_{ji}\\&amp;=\sum_{j,i}B_{ji}A_{ij}\\&amp;=\operatorname{Tr}(BA)\end{aligned}$$</div>
+<p>把 $BC$ 看成一个整体，同样得到</p>
+<div class="math">$$\operatorname{Tr}(ABC)=\operatorname{Tr}(BCA)$$</div>
+<p>得到</p>
+<div class="math">$$\begin{aligned}
+\operatorname{Tr}[(\rho')^2]
+&amp;=\operatorname{Tr}(P^\dagger\rho^2P)\\
+&amp;=\operatorname{Tr}(\rho^2PP^\dagger)\\
+&amp;=\operatorname{Tr}(\rho^2)
+\end{aligned}$$</div>
+<p>所以</p>
+<div class="math">$$\boxed{\mathcal P'=\mathcal P}$$</div>
+<p>纯度确实是一个与基底选择无关的量。</p>
+<p>对于合法的密度矩阵，下列条件彼此等价</p>
+<div class="math">$$\boxed{
+\begin{aligned}
+&amp;\rho\text{ 为纯态}\\
+\iff\;&amp;\rho^2=\rho\\
+\iff\;&amp;\operatorname{Tr}(\rho^2)=1\\
+\iff\;&amp;\operatorname{rank}(\rho)=1\\
+\iff\;&amp;\text{本征值为 }1,0,\ldots,0
+\end{aligned}
+}$$</div>
+<h3>为什么同一个混合态可以具有不同的制备方式？</h3>
+<p>假设有两台制备装置。</p>
+<h3>装置 A</h3>
+<p>等概率制备 $|+z\rangle$ 和 $|-z\rangle$。</p>
+<div class="math">$$\begin{aligned}
+\rho_A
+&amp;=\frac12|+z\rangle\langle+z|
++\frac12|-z\rangle\langle-z|\\
+&amp;=\frac12I
+\end{aligned}$$</div>
+<h3>装置 B</h3>
+<p>等概率制备 $|+x\rangle$ 和 $|-x\rangle$。</p>
+<div class="math">$$\begin{aligned}
+\rho_B
+&amp;=\frac12|+x\rangle\langle+x|
++\frac12|-x\rangle\langle-x|\\
+&amp;=\frac12I
+\end{aligned}$$</div>
+<p>于是</p>
+<div class="math">$$\boxed{\rho_A=\rho_B}$$</div>
+<p>两种装置的制备过程明明不同，为什么最终得到相同的量子态？</p>
+<p>回忆完备性关系</p>
+<div class="math">$$\sum_i|a_i\rangle\langle a_i|=I$$</div>
+<p>对于任意一组完整正交归一基，等概率混合都可以得到</p>
+<div class="math">$$\rho=\frac Id$$</div>
+<p>因此，单量子比特的最大混合态具有如下性质</p>
+<div class="math">$$\begin{aligned}\tfrac12(P_{+z}+P_{-z})&amp;=\tfrac12(P_{+x}+P_{-x})\\&amp;=\tfrac12(P_{+y}+P_{-y})\\&amp;=I/2\end{aligned}$$</div>
+<p>对于任意归一化向量 $|u\rangle$</p>
+<div class="math">$$\begin{aligned}
+P(u)
+&amp;=\langle u|\frac I2|u\rangle\\
+&amp;=\frac12\langle u|u\rangle\\
+&amp;=\frac12
+\end{aligned}$$</div>
+<p>无论沿哪个方向测量，结果都各占一半。</p>
+<p>这意味着，仅通过对粒子本身进行测量，无法判断它究竟来自哪一台制备装置。可是，如果同时给你装置 A 的制备记录，你就能按记录把粒子分成两组，每一组的 $z$ 测量结果都完全确定。</p>
+<p><strong>密度矩阵完整描述了系统当前能够表现出来的测量统计，但通常不能唯一记录系统的制备历史。</strong></p>
+<p>回到最初抛硬币的例子。我们不知道硬币的结果，所以用 $I/2$ 描述手中的粒子。是不是只要遇到混合态，就一定有一枚我们没有看到的“硬币”呢？</p>
+<p>等到我们学习<a href="#bell">量子纠缠</a>和<a href="#partial">约化密度矩阵</a>时，会遇到一个更有意思的现象。</p>
+<p><strong>一个双量子比特系统整体处于纯态，其中的每一个量子比特单独来看，却可能都处于最大混合态。</strong></p>
+<p>这时，即使我们完全知道整体的态向量，也不能给其中一个量子比特单独写出一个态向量。这也是后面讨论偏迹、冯诺依曼熵、量子信道和量子纠错时还会反复使用密度矩阵的原因。</p>
+<p>现在我们已经能写下混合态的矩阵了。下一步是看一看，经过一次测量或一段时间演化以后，矩阵里的各个元素会怎样变化。</p>
+</template>

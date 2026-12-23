@@ -1,7 +1,7 @@
 <template id="spin-angle"><h1>任意方向的自旋测量与半角公式</h1>
-<div class="abstract"><strong>摘要</strong><p>沿单位向量 $\mathbf n$ 的自旋分量为 $S_{\mathbf n}=\mathbf n\cdot\mathbf S$。求解其本征方程可以得到自旋 $1/2$ 系统的半角关系。若初态为 $|+z\rangle$，正、负自旋的测量概率分别为 $\cos^2(\theta/2)$ 和 $\sin^2(\theta/2)$。</p></div>
+<div class="abstract"><strong>摘要</strong><p>从 xz 平面内的测量方向出发，构造自旋分量算符并求解本征值和本征向量，解释物理方向夹角与量子态射线夹角之间的半角关系。推导两个出口的概率，再推广到三维方向，比较不同初态下方位角对测量概率的影响。引入任意维数的互无偏基，说明对自旋 $1/2$，测量轴相互垂直时两组基才互无偏，普通的非正交并不保证等概率。</p></div>
 <blockquote>为什么沿任意方向测量时，本征向量中会出现 $\theta/2$？</blockquote>
-<h2>6.1 构造任意方向的自旋算符</h2>
+<h2 id="spin-angle/6.1">6.1 构造任意方向的自旋算符</h2>
 <p>定义自旋矢量算符</p>
 <div class="math">$$\mathbf S=(S_x,S_y,S_z)$$</div>
 <p>对于任意单位方向向量</p>
@@ -26,7 +26,7 @@ S_{\mathbf n}=
 \end{pmatrix}
 }$$</div>
 <p>特别注意，此时改变了物理空间中的测量方向，矩阵表示仍然采用 $z$ 基底。</p>
-<h2>6.2 求解本征值</h2>
+<h2 id="spin-angle/6.2">6.2 求解本征值</h2>
 <p>令</p>
 <div class="math">$$A=\frac2\hbar S_{\mathbf n}$$</div>
 <p>求解特征方程</p>
@@ -38,7 +38,7 @@ S_{\mathbf n}=
 <p>恢复自旋算符的量纲，本征值为</p>
 <div class="math">$$\boxed{\lambda_\pm=\pm\frac{\hbar}{2}}$$</div>
 <p>无论选择哪个方向测量，自旋分量的两个可能读数始终相同。</p>
-<h2>6.3 求解本征向量</h2>
+<h2 id="spin-angle/6.3">6.3 求解本征向量</h2>
 <p>设正本征向量为</p>
 <div class="math">$$|+\mathbf n\rangle=
 \begin{pmatrix}a\\b\end{pmatrix}$$</div>
@@ -80,7 +80,7 @@ S_{\mathbf n}=
 }$$</div>
 <p>这里可以看到，<strong>半角 $\theta/2$ 直接来源于本征方程中两个分量的比值。</strong></p>
 <p>在端点 $\theta=0,\pi$，不能直接除以 $\sin\theta$。分别代入原来的矩阵，得到 $S_z$ 和 $-S_z$，对应的正本征态分别为 $|+z\rangle$ 和 $|-z\rangle$。上述结果在两个端点同样成立。</p>
-<h2>6.4 半角关系的几何意义</h2>
+<h2 id="spin-angle/6.4">6.4 半角关系的几何意义</h2>
 <p>在当前实系数的二维截面内，物理空间中的测量方向转过 $\theta$，相应的正本征向量转过 $\theta/2$。</p>
 <p>若考虑整体相位的任意性，两个归一化态所对应的射线夹角可定义为 $\arccos|\langle u|v\rangle|$。</p>
 <table>
@@ -98,7 +98,7 @@ S_{\mathbf n}=
 }$$</div>
 <p>例如，物理空间中的 $x$ 轴和 $z$ 轴相互垂直，而 $|+x\rangle$ 和 $|+z\rangle$ 对应的态夹角为 $45^\circ$。</p>
 <p>这就解释了第二节中两个不同空间的内积关系。</p>
-<h2>6.5 任意方向的测量概率</h2>
+<h2 id="spin-angle/6.5">6.5 任意方向的测量概率</h2>
 <p>假设初始态为</p>
 <div class="math">$$|\psi\rangle=|+z\rangle$$</div>
 <p>沿与 $z$ 轴成 $\theta$ 角的方向测量。</p>
@@ -132,25 +132,16 @@ P(-\mathbf n)&amp;=\sin^2\frac\theta2
 <label for="spin-angle-input">分析器与 +z 的夹角 θ</label>
 <input id="spin-angle-input" type="range" min="0" max="180" value="60" step="1">
 <output class="values" for="spin-angle-input"></output>
-<figcaption>图 0.3　拖动滑块。左图转过 90° 时，右图只转了 45°。要让正出口态与初态正交，左图要一直转到反向。</figcaption></figure>
-<h3>特殊角度</h3>
-<table>
-<tr><th>测量方向夹角</th><th>正自旋概率</th><th>负自旋概率</th></tr>
-<tr><td>$0^\circ$</td><td>100%</td><td>0%</td></tr>
-<tr><td>$30^\circ$</td><td>93.3%</td><td>6.7%</td></tr>
-<tr><td>$60^\circ$</td><td>75%</td><td>25%</td></tr>
-<tr><td>$90^\circ$</td><td>50%</td><td>50%</td></tr>
-<tr><td>$120^\circ$</td><td>25%</td><td>75%</td></tr>
-<tr><td>$150^\circ$</td><td>6.7%</td><td>93.3%</td></tr>
-<tr><td>$180^\circ$</td><td>0%</td><td>100%</td></tr>
-</table>
-<h2>6.6 方位角与相对相位</h2>
+<figcaption>图 0.7　拖动滑块。左图转过 90° 时，右图只转了 45°。要让正出口态与初态正交，左图要一直转到反向。</figcaption></figure>
+<h2 id="spin-angle/6.6">6.6 方位角与相对相位</h2>
 <p>对于三维空间中的任意单位向量</p>
 <div class="math">$$\mathbf n=(\sin\theta\cos\varphi,\sin\theta\sin\varphi,\cos\theta)$$</div>
 <p>令 $\boldsymbol\sigma=(X,Y,Z)$，则</p>
-<div class="math">$$\frac2\hbar[S_{\mathbf n}]_z=\mathbf n\cdot\boldsymbol\sigma
-=\begin{pmatrix}\cos\theta&e^{-i\varphi}\sin\theta\\
-e^{i\varphi}\sin\theta&-\cos\theta\end{pmatrix}.$$</div>
+<div class="math">$$\begin{aligned}
+\frac2\hbar[S_{\mathbf n}]_z&amp;=\mathbf n\cdot\boldsymbol\sigma\\
+&amp;=\begin{pmatrix}\cos\theta&e^{-i\varphi}\sin\theta\\
+e^{i\varphi}\sin\theta&-\cos\theta\end{pmatrix}
+\end{aligned}$$</div>
 <p>正本征向量的两个分量满足</p>
 <div class="math">$$e^{-i\varphi}b\sin\theta=(1-\cos\theta)a$$</div>
 <p>因此，在 $0&lt;\theta&lt;\pi$ 时</p>
@@ -163,4 +154,85 @@ e^{i\varphi}\sin\theta&-\cos\theta\end{pmatrix}.$$</div>
 <p>如果初态为 $|+x\rangle$，则</p>
 <div class="math">$$\begin{aligned}P(+\mathbf n)&amp;=|\langle+\mathbf n|+x\rangle|^2\\&amp;=\frac12\left|\cos\frac\theta2+e^{-i\varphi}\sin\frac\theta2\right|^2\\&amp;=\frac{1+\sin\theta\cos\varphi}{2}\end{aligned}$$</div>
 <p>此时方位角 $\varphi$ 也会影响测量概率。</p>
+<h2 id="spin-angle/6.7" data-previous="uncertainty/8.1">6.7 两组测量基在什么情况下互无偏？</h2>
+<p>我们知道，沿 $x$ 方向测量 $|+z\rangle$，两条通道各占一半。能不能把原因简单归结为 $|+x\rangle$ 和 $|+z\rangle$ 不正交呢？</p>
+<p>如果两个向量完全重合，它们当然也不正交，可这时正通道的概率是 $1$。所以还得看它们的内积有多大。</p>
+<h3>为什么强调既不正交，也不共线？</h3>
+<p>假设有两个归一化量子态</p>
+<div class="math">$$|\psi\rangle,\quad|\phi\rangle$$</div>
+<p>根据柯西–施瓦茨不等式（Cauchy–Schwarz inequality）</p>
+<div class="math">$$0\leq|\langle\phi|\psi\rangle|\leq1$$</div>
+<p>记 $r=|\langle\phi|\psi\rangle|$。对处于 $|\psi\rangle$ 的粒子，筛选 $|\phi\rangle$ 的通过概率有以下三种情况。</p>
+<table>
+<tr><th>几何关系</th><th>内积模</th><th>投影概率</th></tr>
+<tr><td>正交</td><td>$0$</td><td>0%</td></tr>
+<tr><td>既不正交也不共线</td><td>$0&lt;r&lt;1$</td><td>$r^2$</td></tr>
+<tr><td>共线</td><td>$1$</td><td>100%</td></tr>
+</table>
+<p>特别注意，在复希尔伯特空间中，共线的归一化向量可以相差一个整体相位</p>
+<div class="math">$$|\phi\rangle=e^{i\gamma}|\psi\rangle$$</div>
+<p>它们代表相同的物理纯态。</p>
+<p>对于 $|+x\rangle$ 和 $|+z\rangle$</p>
+<div class="math">$$\boxed{
+0&lt;|\langle+z|+x\rangle|
+=\frac1{\sqrt2}&lt;1
+}$$</div>
+<p>因此，测量 $S_z$ 时，两个结果都具有非零概率。</p>
+<h3>什么是互无偏基（MUB）？</h3>
+<p>我们再往前走一步。两个结果都有可能出现，为什么这里又恰好各占一半呢？</p>
+<p>这就涉及<strong>互无偏基（Mutually Unbiased Bases，MUB）</strong>。</p>
+<p>我们将 $x$ 基底和 $z$ 基底之间的所有内积排列起来</p>
+<div class="math">$$\begin{pmatrix}
+\langle+z|+x\rangle&amp;\langle+z|-x\rangle\\
+\langle-z|+x\rangle&amp;\langle-z|-x\rangle
+\end{pmatrix}$$</div>
+<p>得到</p>
+<div class="math">$$\frac1{\sqrt2}
+\begin{pmatrix}
+1&amp;1\\
+1&amp;-1
+\end{pmatrix}$$</div>
+<p>这恰好就是<a href="#basis-change">第五节</a>中将 $x$ 基底下的坐标转换到 $z$ 基底下的 Hadamard 矩阵。它的每一列都给出了一个 $x$ 本征态在 $z$ 基底下的两个概率振幅。</p>
+<p>要得到概率，我们对每个元素分别取模平方。注意，这里和计算矩阵乘积 $H^\dagger H$ 是两种不同的运算。</p>
+<div class="math">$$\begin{pmatrix}
+\frac12&amp;\frac12\\
+\frac12&amp;\frac12
+\end{pmatrix}$$</div>
+<p>这意味着</p>
+<table>
+<tr><th>初始态</th><th>测量 $+z$</th><th>测量 $-z$</th></tr>
+<tr><td>$\lvert+x\rangle$</td><td>50%</td><td>50%</td></tr>
+<tr><td>$\lvert-x\rangle$</td><td>50%</td><td>50%</td></tr>
+</table>
+<p>反过来也成立</p>
+<table>
+<tr><th>初始态</th><th>测量 $+x$</th><th>测量 $-x$</th></tr>
+<tr><td>$\lvert+z\rangle$</td><td>50%</td><td>50%</td></tr>
+<tr><td>$\lvert-z\rangle$</td><td>50%</td><td>50%</td></tr>
+</table>
+<p>因此，如果你制备了其中一组基底的某一个基向量，在另一组基底下测量时，所有测量结果等概率出现。</p>
+<h3>一般化定义</h3>
+<p>在 $d$ 维希尔伯特空间中，假设存在两组正交归一基</p>
+<div class="math">$$\mathcal B_A=\{|a_1\rangle,\ldots,|a_d\rangle\}$$</div>
+<div class="math">$$\mathcal B_B=\{|b_1\rangle,\ldots,|b_d\rangle\}$$</div>
+<p>如果对于任意 $i,j$，均满足</p>
+<div class="math">$$\boxed{
+|\langle a_i|b_j\rangle|^2=\frac1d
+}$$</div>
+<p>那么它们就是互无偏基。</p>
+<p>对于单量子比特，$d=2$，所以概率为 $1/2$。</p>
+<p>事实上，泡利矩阵 $X,Y,Z$ 的三组本征基两两互无偏。</p>
+<h3>互无偏与普通非正交的区别</h3>
+<p>现在用刚才的半角公式，把几组特殊角度的结果放在一起。</p>
+<table>
+<tr><th>夹角</th><th>正自旋概率</th><th>负自旋概率</th><th>是否互无偏</th></tr>
+<tr><td>$0^\circ$</td><td>100%</td><td>0%</td><td>否</td></tr>
+<tr><td>$30^\circ$</td><td>93.3%</td><td>6.7%</td><td>否</td></tr>
+<tr><td>$60^\circ$</td><td>75%</td><td>25%</td><td>否</td></tr>
+<tr><td>$90^\circ$</td><td>50%</td><td>50%</td><td>是</td></tr>
+<tr><td>$120^\circ$</td><td>25%</td><td>75%</td><td>否</td></tr>
+<tr><td>$150^\circ$</td><td>6.7%</td><td>93.3%</td><td>否</td></tr>
+<tr><td>$180^\circ$</td><td>0%</td><td>100%</td><td>否</td></tr>
+</table>
+<p>例如，夹角为 $60^\circ$ 时，两种结果都有可能出现，但概率分别是 $3/4$ 和 $1/4$。当夹角为 $90^\circ$ 时，这两个概率才相等。对于自旋 $1/2$，两组测量基互无偏恰好对应两条测量轴在物理空间中相互垂直。</p>
 </template>

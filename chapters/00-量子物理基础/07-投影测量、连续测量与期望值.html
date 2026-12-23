@@ -1,20 +1,14 @@
 <template id="measure"><h1>投影测量、连续测量与期望值</h1>
-<div class="abstract"><strong>摘要</strong><p>玻恩规则给出各种测量结果出现的概率，投影测量公设给出获得某一结果后的量子态。通过简并测量的例子说明测量装置能否分辨子空间内的基态会怎样影响后续测量。再以连续自旋测量为例，分别计算条件概率与联合概率，并区分单次测量读数、期望值和标准差。</p></div>
+<div class="abstract"><strong>摘要</strong><p>用玻恩规则和 Lüders 投影规则分别计算读数概率与测后态。沿用三维简并例子，比较只测本征值和先分辨子空间内部状态再合并读数对后续测量的影响。列出常用自旋投影，区分算符作用和实际测量。回到连续自旋筛选，区分条件概率与联合概率，讨论中间测量角度的影响。由读数分布推导期望值、方差和标准差，区分统计平均与单次读数。</p></div>
 <p>量子测量需要回答两个不同的问题。</p>
 <ol><li>测量之前，如何计算各种结果出现的概率？</li><li>测量之后，系统处于什么状态？</li></ol>
 <p>这分别由玻恩规则和投影测量公设回答。</p>
-<h2>7.1 玻恩规则（Born rule）</h2>
-<p>设量子态为</p>
-<div class="math">$$|\psi\rangle=\sum_i c_i|a_i\rangle$$</div>
-<p>其中 $\{|a_i\rangle\}$ 是正交归一测量基底。</p>
-<p>那么</p>
-<div class="math">$$c_i=\langle a_i|\psi\rangle$$</div>
-<p>测量得到相应结果的概率为</p>
+<h2 id="measure/7.1">7.1 玻恩规则（Born rule）</h2>
+<p>在<a href="#vectors">第二节</a>中，我们已经用内积求过某一个通道的概率。把测量基写成 $\{|a_i\rangle\}$，那么 $|\psi\rangle$ 在第 $i$ 个方向上的坐标就是 $c_i=\langle a_i|\psi\rangle$。因此</p>
 <div class="math">$$\boxed{
 p_i=|\langle a_i|\psi\rangle|^2
 }$$</div>
-<p>即量子态在相应测量基向量上的投影振幅的模平方。</p>
-<h2>7.2 投影算符（Projection operator）</h2>
+<h2 id="measure/7.2">7.2 投影算符（Projection operator）</h2>
 <p>对于归一化本征向量 $|a_i\rangle$，定义</p>
 <div class="math">$$\boxed{P_i=|a_i\rangle\langle a_i|}$$</div>
 <p>投影算符满足</p>
@@ -26,7 +20,7 @@ p_i=|\langle a_i|\psi\rangle|^2
 <div class="math">$$\boxed{
 p_i=\langle\psi|P_i|\psi\rangle
 }$$</div>
-<h2>7.3 投影测量公设</h2>
+<h2 id="measure/7.3">7.3 投影测量公设</h2>
 <p>如果实际测量得到了结果 $i$，测量后的归一化状态为</p>
 <div class="math">$$\boxed{
 |\psi'\rangle=
@@ -37,24 +31,61 @@ p_i=\langle\psi|P_i|\psi\rangle
 <p>这是经典线性代数中的投影操作与量子测量之间的直接联系。</p>
 <p>这里要求 $p_i&gt;0$。若 $p_i=0$，相应结果不可能出现。</p>
 <p>对于简并本征值 $a$，只需将 $P_i$ 换成对应整个本征子空间的投影 $P_a$。理想投影测量保留该子空间内部各分量的相对振幅。</p>
-<h3>读数相同，测量后的状态也相同吗？</h3>
-<p>回到<a href="#operators/3.8">第三节的三维例子</a>。我们仍然取</p>
+<h3>读数确定以后，为什么还能得到一个叠加态？</h3>
+<p>上述更新公式称为 Lüders 投影规则。我们用它算完<a href="#operators/3.8">第三节留下的三维例子</a>。仍然取</p>
 <div class="math">$$\begin{aligned}
 A&amp;=\operatorname{diag}(2,2,5)\\
 |\psi\rangle&amp;=\frac{|e_1\rangle+|e_2\rangle+|e_3\rangle}{\sqrt3}
 \end{aligned}$$</div>
+<p>读数 $2$ 对应整个 $e_1,e_2$ 平面，读数 $5$ 对应 $e_3$ 轴。因此 $P_2=\operatorname{diag}(1,1,0)$，$P_5=\operatorname{diag}(0,0,1)$。分别进行投影，得到</p>
+<div class="math">$$P_2|\psi\rangle=\frac1{\sqrt3}\begin{pmatrix}1\\1\\0\end{pmatrix}$$</div>
+<div class="math">$$P_5|\psi\rangle=\frac1{\sqrt3}\begin{pmatrix}0\\0\\1\end{pmatrix}$$</div>
+<p>那么测量得到 $2$ 的概率为</p>
+<div class="math">$$p(2)=\langle\psi|P_2|\psi\rangle
+=\frac23$$</div>
+<p>测量得到 $5$ 的概率为</p>
+<div class="math">$$p(5)=\frac13$$</div>
+<p>如果进行理想的 Lüders 投影测量，并且得到读数 $2$，测量后的状态为</p>
+<div class="math">$$|\psi'\rangle=
+\frac{P_2|\psi\rangle}{\sqrt{p(2)}}
+=
+\frac1{\sqrt2}
+\begin{pmatrix}1\\1\\0\end{pmatrix}$$</div>
+<p>如果得到读数 $5$，则测量后的状态为 $|e_3\rangle$。</p>
+<figure class="plate spectrum-figure" data-description="初态三个分量均为 1/√3。前两个基向量同属本征值 2 的子空间，测得 2 的概率为 2/3，测后态为 (1,1,0)/√2。读数 5 的概率为 1/3，测后态为 (0,0,1)。">
+<svg viewBox="0 0 400 262" role="img" aria-label="三个本征向量，两个测量结果。读数 2 对应的投影保留了前两个分量。" font-size="17" text-anchor="middle">
+<defs><marker id="degenerateArrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#527d77"/></marker></defs>
+<g fill="none" stroke="#527d77" stroke-width="1.7" marker-end="url(#degenerateArrow)"><path d="M200 41V56H114V73"/><path d="M200 41V56H309V73"/><path d="M114 140V169"/><path d="M309 140V169"/></g>
+
+<rect x="75" y="3" width="250" height="38" rx="9" fill="#126c61" stroke="#126c61"/><text x="200" y="28" fill="#fff">初态  (1, 1, 1) ∕ √3</text>
+<rect x="9" y="76" width="210" height="64" rx="9" fill="#fff6e3" stroke="#d8a451"/><text x="114" y="103" fill="#805119">保留前两个分量</text><text x="114" y="125" fill="#805119">(1, 1, 0) ∕ √3</text>
+<rect x="224.5" y="76" width="169" height="64" rx="9" fill="#e5f0ff" stroke="#8eafd3"/><text x="309" y="103" fill="#2e567e">保留第三个分量</text><text x="309" y="125" fill="#2e567e">(0, 0, 1) ∕ √3</text>
+<rect x="9" y="172" width="210" height="84" rx="9" fill="#fff6e3" stroke="#d8a451"/><text x="114" y="198" fill="#805119">读数 2　概率 ⅔</text><text x="114" y="220" fill="#805119">归一化后</text><text x="114" y="242" fill="#805119">(1, 1, 0) ∕ √2</text>
+<rect x="224.5" y="172" width="169" height="84" rx="9" fill="#e5f0ff" stroke="#8eafd3"/><text x="309" y="198" fill="#2e567e">读数 5　概率 ⅓</text><text x="309" y="220" fill="#2e567e">归一化后</text><text x="309" y="242" fill="#2e567e">(0, 0, 1)</text>
+</svg>
+<figcaption>图 0.8　三个本征向量，两个测量结果。读数 2 对应的投影保留了前两个分量。</figcaption>
+</figure>
+<blockquote>已经测得了确定的本征值 $2$，为什么测量后的状态仍然可以是一个叠加态？</blockquote>
+<p>因为读数 $2$ 只确定了量子态属于哪一个本征子空间。对于这一理想测量，$|e_1\rangle$ 和 $|e_2\rangle$ 对应同一个结果，它们之间的相对振幅得以保留。</p>
+<p>例如，把初态的第二个分量改为 $e^{i\varphi}/\sqrt3$，测得 $2$ 的概率仍然为 $2/3$，但测量后的状态变为</p>
+<div class="math">$$|\psi_2\rangle=\frac{|e_1\rangle+e^{i\varphi}|e_2\rangle}{\sqrt2}$$</div>
+<p>这正是简并测量在量子纠错中的重要意义。理想的综合征测量需要区分不同的错误子空间，同时保留同一子空间内逻辑态的叠加信息。</p>
+<h3>如果仪器还分辨了子空间内部的两个方向呢？</h3>
+<p>回到三个分量同相的初态。</p>
 <p>假设有两台仪器，第一台只能区分本征值 $2$ 和 $5$。第二台可以区分三个基态，但把前两种结果都显示为 $2$。</p>
 <p>两台仪器显示 $2$ 的概率都是 $2/3$。我们只保留显示 $2$ 的那些粒子，再让它们通过同一个筛选装置。这个装置只允许下面这个态通过</p>
-<div class="math">$$|s\rangle=\frac{|e_1\rangle+|e_2\rangle}{\sqrt2},\qquad P_s=|s\rangle\langle s|$$</div>
-<p><strong>第一台仪器进行理想投影测量。</strong>由第三节的计算，测量后的状态恰好就是 $|s\rangle$，因此</p>
+<div class="math">$$|s\rangle=\frac{|e_1\rangle+|e_2\rangle}{\sqrt2}$$</div>
+<div class="math">$$P_s=|s\rangle\langle s|$$</div>
+<p><strong>第一台仪器进行理想投影测量。</strong>由刚才的计算，测量后的状态恰好就是 $|s\rangle$，因此</p>
 <div class="math">$$p(\text{通过}\mid 2)=|\langle s|s\rangle|^2=1$$</div>
 <p><strong>第二台仪器先分别测出三个基态，再合并读数。</strong>在显示 $2$ 的粒子中，一半处于 $|e_1\rangle$，另一半处于 $|e_2\rangle$。因此</p>
 <div class="math">$$\begin{aligned}
-p(\text{通过}\mid 2)&amp;=\tfrac12|\langle s|e_1\rangle|^2+\tfrac12|\langle s|e_2\rangle|^2\\
-&amp;=\tfrac12\cdot\tfrac12+\tfrac12\cdot\tfrac12=\boxed{\tfrac12}
+p(\text{通过}\mid 2)&amp;=\tfrac12|\langle s|e_1\rangle|^2\\
+&amp;\quad+\tfrac12|\langle s|e_2\rangle|^2\\
+&amp;=\tfrac14+\tfrac14=\boxed{\tfrac12}
 \end{aligned}$$</div>
 <p>为什么有这个差别？第一台仪器保留了两个分量之间的相对相位。第二台仪器已经测出了粒子属于哪一个基态，即使随后删去这条记录，也无法使两个分量重新发生干涉。</p>
-<h2>7.4 常用投影算符</h2>
+<h2 id="measure/7.4">7.4 常用投影算符</h2>
 <p>采用 $z$ 基底</p>
 <div class="math">$$P_{+z}=
 \begin{pmatrix}1&amp;0\\0&amp;0\end{pmatrix}$$</div>
@@ -75,30 +106,44 @@ P_{\pm\mathbf n}
 <div class="math">$$S_z=\frac{\hbar}{2}(P_{+z}-P_{-z})$$</div>
 <p>这里也体现了厄米算符的谱分解。</p>
 <p>其中，$P_{+z}$ 的本征值为 $1$ 和 $0$，分别表示是否属于 $+z$ 本征子空间。$S_z$ 的本征值则是实际的自旋分量读数 $\pm\hbar/2$。</p>
-<h2>7.5 连续测量实验</h2>
+<h3>算符作用和实际测量会给出同一个态吗？</h3>
+<p>还记得<a href="#operators/3.9">直接把 $S_z$ 作用到一个态上</a>会得到什么吗？这一次我们取一个具体的输入态 $|+x\rangle$。</p>
+<p>假设</p>
+<div class="math">$$|\psi\rangle=|+x\rangle
+=\frac1{\sqrt2}
+\begin{pmatrix}1\\1\end{pmatrix}$$</div>
+<p>直接运算</p>
+<div class="math">$$\begin{aligned}
+S_z|+x\rangle
+&amp;=\frac{\hbar}{2\sqrt2}
+\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix}
+\begin{pmatrix}1\\1\end{pmatrix}\\
+&amp;=\frac{\hbar}{2\sqrt2}
+\begin{pmatrix}1\\-1\end{pmatrix}\\
+&amp;=\frac{\hbar}{2}|-x\rangle
+\end{aligned}$$</div>
+<p>而实际测量 $S_z$</p>
+<div class="math">$$|+x\rangle
+\xrightarrow{\text{测量 }S_z}
+\begin{cases}
+|+z\rangle &amp; 50\%\\
+|-z\rangle &amp; 50\%
+\end{cases}$$</div>
+<p>即使将上面计算得到的 $S_z|+x\rangle$ 归一化，也只会得到 $|-x\rangle$。而实际测量 $S_z$ 后，粒子将处于 $|+z\rangle$ 或 $|-z\rangle$。</p>
+<table>
+<tr><th></th><th>算符作用</th><th>实际投影测量</th></tr>
+<tr><td>数学表达</td><td>$A|\psi\rangle$</td><td>$P_a|\psi\rangle/\sqrt{p(a)}$</td></tr>
+<tr><td>运算结果</td><td>向量</td><td>经典读数及测量后状态</td></tr>
+<tr><td>是否具有随机性</td><td>否</td><td>通常有</td></tr>
+<tr><td>是否自动归一化</td><td>否</td><td>测量后状态需要归一化</td></tr>
+<tr><td>是否保留所有本征分量</td><td>取决于本征值</td><td>只保留与读数对应的分量</td></tr>
+</table>
+<h2 id="measure/7.5">7.5 连续测量实验</h2>
 <p>下面回到<a href="#intro">施特恩–盖拉赫实验</a>，假设两次测量之间没有其他演化。</p>
-<h3>实验 A　连续两次测量 $z$</h3>
-<p>第一次测量并筛选得到</p>
-<div class="math">$$|\psi_0\rangle=|+z\rangle$$</div>
-<p>第二次测量 $z$</p>
-<div class="math">$$P(+z)=|\langle+z|+z\rangle|^2=1$$</div>
-<div class="math">$$P(-z)=|\langle-z|+z\rangle|^2=0$$</div>
-<p>在没有其他演化的情况下，理想投影测量具有可重复性。</p>
-<h3>实验 B　先测量 $z$，再测量 $x$</h3>
-<p>初始态</p>
-<div class="math">$$|\psi_0\rangle=|+z\rangle$$</div>
-<p>将其在 $x$ 基底下展开</p>
-<div class="math">$$|\psi_0\rangle=
-\frac{|+x\rangle+|-x\rangle}{\sqrt2}$$</div>
-<p>因此</p>
-<div class="math">$$P(+x)=P(-x)=\frac12$$</div>
-<p>如果只保留 $+x$ 通道，测量后的状态为</p>
-<div class="math">$$|\psi_1\rangle=|+x\rangle$$</div>
-<h3>实验 C　依次测量 $z$、$x$、$z$</h3>
+<p>如果粒子最初处于 $|+z\rangle$，直接复测 $S_z$，所有粒子都从原来的通道出来。现在，在两台 $z$ 分析器中间插入一台 $x$ 分析器。我们用投影算符把<a href="#intro">第一节</a>的粒子数从头算一遍。</p>
+<h3>依次测量 $z$、$x$、$z$</h3>
 <p>假设已经制备了 1000 个处于 $|+z\rangle$ 的粒子。</p>
-<p>如<a href="#intro">图 0.1a</a> 所示，中间只保留 $+x$ 通道。</p>
-<blockquote>为什么最初明明是 $+z$，最后重新测量 $z$ 时却不再全部是 $+z$？</blockquote>
-<p>下面通过矩阵运算完整验证。</p>
+<p>如<a href="#intro">图 0.2</a> 所示，中间只保留 $+x$ 通道。</p>
 <h3>第一步　初始态</h3>
 <div class="math">$$|\psi_0\rangle=
 \begin{pmatrix}1\\0\end{pmatrix}$$</div>
@@ -143,15 +188,16 @@ P(+z\mid+x)=P(-z\mid+x)=\frac12
 <tr><td>最初制备的全部 $+z$ 粒子</td><td>1000</td><td>$1/4$</td></tr>
 </table>
 <p>因此，最后测得 $-z$ 的粒子数平均为 $500\times1/2=1000\times1/4=250$。</p>
-<h2>7.6 中间测量方向的影响</h2>
+<h2 id="measure/7.6">7.6 中间测量方向的影响</h2>
 <p>将中间的测量方向由 $x$ 改为与 $+z$ 成 $\theta$ 角的方向 $\mathbf n$，只保留 $+\mathbf n$ 通道。</p>
 <p>根据<a href="#spin-angle">半角公式</a>，当 $0\leq\theta&lt;\pi$ 时</p>
-<div class="math">$$P(+\mathbf n)=\cos^2\frac\theta2,\qquad P(-z\mid+\mathbf n)=\sin^2\frac\theta2$$</div>
+<div class="math">$$P(+\mathbf n)=\cos^2\frac\theta2$$</div>
+<div class="math">$$P(-z\mid+\mathbf n)=\sin^2\frac\theta2$$</div>
 <p>因此联合概率为</p>
 <div class="math">$$\boxed{P(+\mathbf n,-z)=\cos^2\frac\theta2\sin^2\frac\theta2=\frac14\sin^2\theta}$$</div>
 <p>当 $\theta=90^\circ$ 时，联合概率达到最大值 $1/4$。</p>
 <p>当 $\theta=180^\circ$ 时，没有粒子通过中间的正通道，联合概率为零。此时不能定义上述条件概率。</p>
-<h2>7.7 期望值（Expectation value）</h2>
+<h2 id="measure/7.7">7.7 期望值（Expectation value）</h2>
 <p>量子力学中，可观测量的期望值定义为</p>
 <div class="math">$$\boxed{\langle A\rangle=\langle\psi|A|\psi\rangle}$$</div>
 <p>将谱分解 $A=\sum_a aP_a$ 代入，得到</p>
@@ -175,7 +221,7 @@ P(+z\mid+x)=P(-z\mid+x)=\frac12
 <p>例如，当 $\theta=60^\circ$ 时</p>
 <ul><li>单次测量结果为 $+\hbar/2$ 或 $-\hbar/2$。</li><li>对应概率为 75% 和 25%。</li><li>大量测量的平均值为 $\hbar/4$。</li></ul>
 <p><strong>期望值并不一定是单次测量可能得到的读数。</strong></p>
-<h2>7.8 方差与标准差</h2>
+<h2 id="measure/7.8">7.8 方差与标准差</h2>
 <p>测量结果相对于期望值的离散程度可以用方差表示。</p>
 <div class="math">$$\begin{aligned}
 (\Delta A)^2&=\sum_a p_a(a-\langle A\rangle)^2\\

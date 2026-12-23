@@ -1,22 +1,1191 @@
 <template id="tensor"><h1>张量积与多比特计算基</h1>
-<div class="abstract"><strong>摘要</strong><p>本节利用张量积将单比特基矢构造为多比特计算基，明确双比特系统按 $|AB\rangle$ 排位与 $00,01,10,11$ 的坐标次序。通过乘积态展开与单侧算符 $X\otimes I$ 翻转左位的分块矩阵算例，说明多比特态空间的指数维数增长以及局部操作在联合空间中的矩阵表示规则。</p></div>
-<h2>联合记录与态空间</h2>
-<p>上一节用三维布洛赫球完整刻画了单个量子比特的状态，但量子计算与量子信息处理真正展现威力之处在于多个比特组成的复合系统。设想用两台分析器分别测量粒子 A 和粒子 B 的自旋：每完成一次实验，都会同时记录下一对读数；既然每台仪器各有两条输出通道，联合记录便有 $2\times 2=4$ 种可能，因此描述这对粒子的态空间相应地需要四个基矢。</p>
-<p>需要注意区分物理空间与希尔伯特态空间：两台分析器在三维空间中各自拥有独立的朝向与坐标系，而联合态的四个分量对应的则是四种可能的结果组合。当两侧都沿计算基测量时，本书约定比特值 $0$ 表示自旋向上、$1$ 表示自旋向下；若在后续讨论中需要记录泡利算符的本征值，同一对通道则分别记作 $+1$ 和 $-1$。</p>
-<h2>两个系统的基矢</h2>
-<p>为了避免在多比特运算中混淆次序，本书约定态符号中左边的数字标记粒子 A，右边的数字标记粒子 B，并用 $\otimes$ 表示张量积（tensor product）。例如 $|01\rangle=|0\rangle_A\otimes|1\rangle_B$ 表示粒子 A 沿 $z$ 轴向上、粒子 B 沿 $z$ 轴向下。在将双比特态写成四维列向量时，全章统一按 $00,01,10,11$ 的字典序排列四个分量，如图 1.2 所示。</p>
-<figure data-description="00、01、10、11 分别对应第 1 至 4 分量。" class="plate"><svg viewBox="0 0 520 208" role="img" aria-label="左位标记 A，右位标记 B。固定 A 后，B 依次取 0 和 1。"><text x="48" y="60" text-anchor="middle" fill="#234843" font-size="18">A = 0</text><line x1="87" y1="54" x2="136" y2="25" stroke="#87aaa5" stroke-width="2"/><line x1="87" y1="54" x2="136" y2="74" stroke="#87aaa5" stroke-width="2"/><text x="175" y="30" text-anchor="middle" fill="#234843" font-size="18">B = 0</text><line x1="212" y1="24" x2="262" y2="24" stroke="#87aaa5" stroke-width="2"/><rect x="262" y="6" width="84" height="37" rx="7" fill="#087267"/><text x="304" y="30" text-anchor="middle" fill="white" font-size="18">|00⟩</text><text x="430" y="30" text-anchor="middle" fill="#234843" font-size="18">第 1 分量</text><text x="175" y="79" text-anchor="middle" fill="#234843" font-size="18">B = 1</text><line x1="212" y1="73" x2="262" y2="73" stroke="#87aaa5" stroke-width="2"/><rect x="262" y="55" width="84" height="37" rx="7" fill="#087267"/><text x="304" y="79" text-anchor="middle" fill="white" font-size="18">|01⟩</text><text x="430" y="79" text-anchor="middle" fill="#234843" font-size="18">第 2 分量</text><text x="48" y="158" text-anchor="middle" fill="#234843" font-size="18">A = 1</text><line x1="87" y1="152" x2="136" y2="123" stroke="#87aaa5" stroke-width="2"/><line x1="87" y1="152" x2="136" y2="172" stroke="#87aaa5" stroke-width="2"/><text x="175" y="128" text-anchor="middle" fill="#234843" font-size="18">B = 0</text><line x1="212" y1="122" x2="262" y2="122" stroke="#87aaa5" stroke-width="2"/><rect x="262" y="104" width="84" height="37" rx="7" fill="#087267"/><text x="304" y="128" text-anchor="middle" fill="white" font-size="18">|10⟩</text><text x="430" y="128" text-anchor="middle" fill="#234843" font-size="18">第 3 分量</text><text x="175" y="177" text-anchor="middle" fill="#234843" font-size="18">B = 1</text><line x1="212" y1="171" x2="262" y2="171" stroke="#87aaa5" stroke-width="2"/><rect x="262" y="153" width="84" height="37" rx="7" fill="#087267"/><text x="304" y="177" text-anchor="middle" fill="white" font-size="18">|11⟩</text><text x="430" y="177" text-anchor="middle" fill="#234843" font-size="18">第 4 分量</text></svg><figcaption>图 1.2　左位标记 A，右位标记 B；固定 A 的取值后，B 依次取 0 和 1，排成四个分量。</figcaption></figure>
-<p>当两个粒子互不影响、分别独立制备在 $|a\rangle=\alpha|0\rangle+\beta|1\rangle$ 和 $|b\rangle=\gamma|0\rangle+\delta|1\rangle$ 时，它们的联合态记作乘积态 $|a\rangle\otimes|b\rangle$。因为张量积对左右两个因子都满足线性分配律，展开即得</p>
-<div class="math">$$|a\rangle\otimes|b\rangle=\alpha\gamma|00\rangle+\alpha\delta|01\rangle+\beta\gamma|10\rangle+\beta\delta|11\rangle.$$</div>
-<p>例如，取 $|a\rangle=|+\rangle_A$、$|b\rangle=|1\rangle_B$，乘积态便是 $|+\rangle_A|1\rangle_B=(|01\rangle+|11\rangle)/\sqrt2$，对应列向量 $(0,1,0,1)^T/\sqrt2$。注意到其中仅有的两个非零分量在第二位上都是 $1$，这与物理直觉一致：无论对 A 测得什么结果，沿计算基测量 B 都必然得到 $1$。</p>
-<h2>一般的联合态</h2>
-<p>为了在联合空间中计算投影与概率，还需规定内积规则：两个乘积基矢的内积等于各自局部内积的乘积，例如 $\langle01|11\rangle=\langle0|1\rangle\langle1|1\rangle=0$。由此立刻看出，$|00\rangle,|01\rangle,|10\rangle,|11\rangle$ 彼此正交且长度为 $1$，构成四维复空间的一组正交归一基。根据叠加原理，任意双比特纯态都可以写成这四个基矢的线性组合：</p>
-<div class="math">$$|\psi\rangle=\sum_{i,j=0}^1 c_{ij}|ij\rangle,\qquad \sum_{i,j}|c_{ij}|^2=1.$$</div>
-<p>并非所有满足归一化条件的振幅数组 $\{c_{ij}\}$ 都能还原成单个乘积态，这一点正是后续引入纠缠态的根源。将这一构造推广到 $n$ 个量子比特，每增添一个比特，原有的每一种联合记录都要一分为二，态空间维数随之翻倍，因此描述一般 $n$ 比特纯态需要 $2^n$ 个复振幅。不过，尽管态矢量在指数维空间中演化，一次计算基测量最终仍只输出一个长度为 $n$ 的经典比特串。</p>
-<h2>只对一个粒子施加操作</h2>
-<p>在复合系统中，实验者常常只对其中的一个粒子施加操作而让另一个粒子保持不变。为此，算符的张量积由它在乘积态上的作用规则 $(M\otimes N)|ab\rangle=(M|a\rangle)\otimes(N|b\rangle)$ 定义，并按线性延拓到所有叠加态。例如，仅对 A 施加泡利 $X$ 翻转、对 B 施加恒等算符 $I$，或反之仅翻转 B，分别给出</p>
-<div class="math">$$(X\otimes I)|01\rangle=|11\rangle,\qquad (I\otimes X)|01\rangle=|00\rangle.$$</div>
-<p>在按 $00,01,10,11$ 排序的矩阵表示中，这种张量积对应简洁的分块构造：把左边矩阵 $M$ 的每一个矩阵元 $m_{ij}$ 替换为一整块子矩阵 $m_{ij}N$。以 $X\otimes I$ 为例，</p>
-<div class="math">$$X\otimes I=\begin{pmatrix}0&I\\I&0\end{pmatrix}=\begin{pmatrix}0&0&1&0\\0&0&0&1\\1&0&0&0\\0&1&0&0\end{pmatrix},$$</div>
-<p>其中每个 $0$ 块代表二阶零矩阵。对照列向量的排列次序不难看出，前两个分量对应 $A=0$、后两个分量对应 $A=1$，因此交换上下两个分块恰好翻转了左位 A，同时原封不动地保留了每个分块内部关于右位 B 的顺序。</p>
+<div class="abstract"><strong>摘要</strong><p>从双自旋的联合读数引出张量积，比较直和、内积与外积，按左 A 右 B 的约定构造计算基。通过乘积态和贝尔态说明联合振幅、边缘概率与双比特纯态的行列式判据，讨论多比特空间维数和经典模拟开销。由矩阵元推导分块规则，手算单侧翻转和 Hadamard 门，解释不同子系统的局部操作为何对易，并推广到独立制备的密度矩阵。</p></div>
+<p>在<a href="#qubit/1.19">上一节的最后</a>，我们留下了一个问题。既然一个布洛赫球就能描述一个量子比特，为什么把两个球放在一起，还不足以描述两个量子比特？</p>
+<p>在此前的学习中，我们已经能够完整描述一个量子比特</p>
+<div class="math">$$|\psi\rangle=\alpha|0\rangle+\beta|1\rangle
+=\begin{pmatrix}\alpha\\\beta\end{pmatrix}$$</div>
+<p>其所处的希尔伯特空间为</p>
+<div class="math">$$\mathcal H=\mathbb C^2$$</div>
+<p>现在假设我们拥有两个量子比特 $A,B$，它们分别处于</p>
+<div class="math">$$|a\rangle=\alpha|0\rangle+\beta|1\rangle$$</div>
+<div class="math">$$|b\rangle=\gamma|0\rangle+\delta|1\rangle$$</div>
+<p>那么自然产生以下几个问题</p>
+<ul><li>如何用一个数学对象描述两个量子比特组成的整体系统？</li><li>为什么两个二维空间组合之后变成四维空间？</li><li>什么是张量积（Tensor product），为什么需要它？</li><li>如何判断一个双比特态能否拆分为两个单比特态？</li><li>如果只对其中一个量子比特施加量子门，如何写出整个系统的演化矩阵？</li></ul>
+<p><a href="#tensor/2.3">构造四个基向量</a>　<a href="#tensor/2.8">判断乘积态</a>　<a href="#tensor/2.12">比较两种翻转</a>　<a href="#tensor/2.16">知识图谱与公式</a></p>
+<h2 id="tensor/2.1">2.1 为什么多量子比特系统需要张量积？</h2>
+<h3>从两个自旋粒子的联合测量出发</h3>
+<p>回到我们最熟悉的施特恩–盖拉赫实验。</p>
+<p>假设现在有两个电子，分别记作 $A$ 和 $B$，我们分别使用两台分析器沿 $z$ 方向测量它们的自旋。</p>
+<p>对于每一个电子，测量结果都有两种可能</p>
+<div class="math">$$|0\rangle\equiv|+z\rangle$$</div>
+<div class="math">$$|1\rangle\equiv|-z\rangle$$</div>
+<p>那么两个电子的联合测量结果共有四种可能。</p>
+<table>
+<tr><th>粒子 A</th><th>粒子 B</th><th>联合计算基</th><th>自旋方向</th></tr>
+<tr><td>$0$</td><td>$0$</td><td>$\lvert00\rangle$</td><td>$\uparrow\uparrow$</td></tr>
+<tr><td>$0$</td><td>$1$</td><td>$\lvert01\rangle$</td><td>$\uparrow\downarrow$</td></tr>
+<tr><td>$1$</td><td>$0$</td><td>$\lvert10\rangle$</td><td>$\downarrow\uparrow$</td></tr>
+<tr><td>$1$</td><td>$1$</td><td>$\lvert11\rangle$</td><td>$\downarrow\downarrow$</td></tr>
+</table>
+<figure data-mermaid="flowchart TD
+    S[&quot;双量子比特系统 AB&quot;] --&gt; A0[&quot;A = 0&quot;]
+    S --&gt; A1[&quot;A = 1&quot;]
+    A0 --&gt; B00[&quot;B = 0&quot;]
+    A0 --&gt; B01[&quot;B = 1&quot;]
+    A1 --&gt; B10[&quot;B = 0&quot;]
+    A1 --&gt; B11[&quot;B = 1&quot;]
+    B00 --&gt; C00[&quot;|00⟩&quot;]
+    B01 --&gt; C01[&quot;|01⟩&quot;]
+    B10 --&gt; C10[&quot;|10⟩&quot;]
+    B11 --&gt; C11[&quot;|11⟩&quot;]" data-description="00、01、10、11 分别对应第 1 至 4 分量。" class="plate"><svg viewBox="0 0 520 208" role="img" aria-label="左位标记 A，右位标记 B。固定 A 后，B 依次取 0 和 1。"><text x="48" y="60" text-anchor="middle" fill="#234843" font-size="18">A = 0</text><line x1="87" y1="54" x2="136" y2="25" stroke="#87aaa5" stroke-width="2"/><line x1="87" y1="54" x2="136" y2="74" stroke="#87aaa5" stroke-width="2"/><text x="175" y="30" text-anchor="middle" fill="#234843" font-size="18">B = 0</text><line x1="212" y1="24" x2="262" y2="24" stroke="#87aaa5" stroke-width="2"/><rect x="262" y="6" width="84" height="37" rx="7" fill="#087267"/><text x="304" y="30" text-anchor="middle" fill="white" font-size="18">|00⟩</text><text x="430" y="30" text-anchor="middle" fill="#234843" font-size="18">第 1 分量</text><text x="175" y="79" text-anchor="middle" fill="#234843" font-size="18">B = 1</text><line x1="212" y1="73" x2="262" y2="73" stroke="#87aaa5" stroke-width="2"/><rect x="262" y="55" width="84" height="37" rx="7" fill="#087267"/><text x="304" y="79" text-anchor="middle" fill="white" font-size="18">|01⟩</text><text x="430" y="79" text-anchor="middle" fill="#234843" font-size="18">第 2 分量</text><text x="48" y="158" text-anchor="middle" fill="#234843" font-size="18">A = 1</text><line x1="87" y1="152" x2="136" y2="123" stroke="#87aaa5" stroke-width="2"/><line x1="87" y1="152" x2="136" y2="172" stroke="#87aaa5" stroke-width="2"/><text x="175" y="128" text-anchor="middle" fill="#234843" font-size="18">B = 0</text><line x1="212" y1="122" x2="262" y2="122" stroke="#87aaa5" stroke-width="2"/><rect x="262" y="104" width="84" height="37" rx="7" fill="#087267"/><text x="304" y="128" text-anchor="middle" fill="white" font-size="18">|10⟩</text><text x="430" y="128" text-anchor="middle" fill="#234843" font-size="18">第 3 分量</text><text x="175" y="177" text-anchor="middle" fill="#234843" font-size="18">B = 1</text><line x1="212" y1="171" x2="262" y2="171" stroke="#87aaa5" stroke-width="2"/><rect x="262" y="153" width="84" height="37" rx="7" fill="#087267"/><text x="304" y="177" text-anchor="middle" fill="white" font-size="18">|11⟩</text><text x="430" y="177" text-anchor="middle" fill="#234843" font-size="18">第 4 分量</text></svg><figcaption>图 1.2　左位标记 A，右位标记 B，固定 A 的取值后，B 依次取 0 和 1，排成四个分量。</figcaption></figure>
+<p>我们需要为每一种正交的联合计算基状态提供一个独立的概率振幅。</p>
+<p>因此，一般的双量子比特纯态可以写成</p>
+<div class="math">$$\boxed{
+\begin{aligned}|\psi\rangle&amp;=c_{00}|00\rangle+
+c_{01}|01\rangle\\
+&amp;\quad+c_{10}|10\rangle+
+c_{11}|11\rangle\end{aligned}
+}$$</div>
+<p>相应的列向量表示为</p>
+<div class="math">$$\boxed{
+|\psi\rangle=
+\begin{pmatrix}
+c_{00}\\
+c_{01}\\
+c_{10}\\
+c_{11}
+\end{pmatrix}
+}$$</div>
+<p>此时需要的是一个四维复希尔伯特空间</p>
+<div class="math">$$\mathcal H_{AB}=\mathbb C^4$$</div>
+<p>量子力学使用张量积来构造复合系统的状态空间</p>
+<div class="math">$$\boxed{
+\mathcal H_{AB}=\mathcal H_A\otimes\mathcal H_B
+}$$</div>
+<p>由于</p>
+<div class="math">$$\mathcal H_A=\mathbb C^2,\qquad
+\mathcal H_B=\mathbb C^2$$</div>
+<p>所以</p>
+<div class="math">$$\boxed{
+\mathbb C^2\otimes\mathbb C^2
+\cong\mathbb C^4
+}$$</div>
+<p>严格来说，复合系统采用张量积空间是量子力学的基本结构之一。四种联合测量记录为这种结构提供了物理直觉。</p>
+<h3>为什么是维数相乘，而不是相加？</h3>
+<p>这个问题值得特别讨论，因为对于两个量子比特</p>
+<div class="math">$$2+2=4$$</div>
+<div class="math">$$2\times2=4$$</div>
+<p>两种结果恰好相同，很容易产生误解。</p>
+<p>我们来比较线性代数中两种常见的空间组合方式。</p>
+<h3>直和（Direct sum）</h3>
+<div class="math">$$V\oplus W$$</div>
+<p>满足</p>
+<div class="math">$$\dim(V\oplus W)=\dim V+\dim W$$</div>
+<h3>张量积（Tensor product）</h3>
+<div class="math">$$V\otimes W$$</div>
+<p>满足</p>
+<div class="math">$$\boxed{
+\dim(V\otimes W)=\dim V\cdot\dim W
+}$$</div>
+<p>两者的区别可以通过基底来理解。</p>
+<p>假设</p>
+<div class="math">$$\mathcal B_A=\{|0\rangle_A,|1\rangle_A\}$$</div>
+<div class="math">$$\mathcal B_B=\{|0\rangle_B,|1\rangle_B\}$$</div>
+<p>直和空间的基底分别来自两个原空间，而张量积空间的基底由两个原空间的基向量进行所有可能的组合得到。</p>
+<p>对于三个量子比特，区别就非常明显了</p>
+<div class="math">$$2+2+2=6$$</div>
+<p>而联合测量的可能结果为</p>
+<div class="math">$$2\times2\times2=8$$</div>
+<p>分别是</p>
+<div class="math">$$|000\rangle,|001\rangle,|010\rangle,|011\rangle$$</div>
+<div class="math">$$|100\rangle,|101\rangle,|110\rangle,|111\rangle$$</div>
+<p>因此复合系统的维数遵循乘法规则。</p>
+<table>
+<tr><th>量子比特数量</th><th>直和维数</th><th>张量积维数</th></tr>
+<tr><td>1</td><td>2</td><td>2</td></tr>
+<tr><td>2</td><td>4</td><td>4</td></tr>
+<tr><td>3</td><td>6</td><td>8</td></tr>
+<tr><td>4</td><td>8</td><td>16</td></tr>
+<tr><td>5</td><td>10</td><td>32</td></tr>
+<tr><td>10</td><td>20</td><td>1024</td></tr>
+</table>
+<h2 id="tensor/2.2">2.2 什么是张量积（Tensor product）？</h2>
+<p>先从具体的列向量运算入手。</p>
+<p>在选定基底后，张量积的矩阵表示称为克罗内克积（Kronecker product）。</p>
+<p>假设有两个列向量</p>
+<div class="math">$$|a\rangle=
+\begin{pmatrix}
+\alpha\\
+\beta
+\end{pmatrix}$$</div>
+<div class="math">$$|b\rangle=
+\begin{pmatrix}
+\gamma\\
+\delta
+\end{pmatrix}$$</div>
+<p>它们的张量积定义出的坐标排列为</p>
+<div class="math">$$|a\rangle\otimes|b\rangle
+=
+\begin{pmatrix}
+\alpha|b\rangle\\
+\beta|b\rangle
+\end{pmatrix}$$</div>
+<p>展开</p>
+<div class="math">$$\boxed{
+\begin{pmatrix}\alpha\\\beta\end{pmatrix}
+\otimes
+\begin{pmatrix}\gamma\\\delta\end{pmatrix}
+=
+\begin{pmatrix}
+\alpha\gamma\\
+\alpha\delta\\
+\beta\gamma\\
+\beta\delta
+\end{pmatrix}
+}$$</div>
+<p>计算的规律非常简单</p>
+<p>先取左侧向量的第一个元素，乘以右侧的整个向量；再取左侧向量的第二个元素，乘以右侧整个向量，最后按顺序排列。</p>
+<p>换一种方式观察</p>
+<table>
+<tr><th></th><th>B 的第一个分量 $\gamma$</th><th>B 的第二个分量 $\delta$</th></tr>
+<tr><td>A 的第一个分量 $\alpha$</td><td>$\alpha\gamma$</td><td>$\alpha\delta$</td></tr>
+<tr><td>A 的第二个分量 $\beta$</td><td>$\beta\gamma$</td><td>$\beta\delta$</td></tr>
+</table>
+<p>按照从左到右、从上到下的顺序读取</p>
+<div class="math">$$\begin{pmatrix}
+\alpha\gamma\\
+\alpha\delta\\
+\beta\gamma\\
+\beta\delta
+\end{pmatrix}$$</div>
+<p>这恰好对应</p>
+<div class="math">$$00,\quad01,\quad10,\quad11$$</div>
+<p>的排列次序。</p>
+<h3>张量积、内积和外积有什么区别？</h3>
+<p>我们之前已经接触过两种向量乘法，现在引入了第三种。建议明确区分。</p>
+<p>设两个向量都属于 $\mathbb C^2$。</p>
+<table>
+<tr><th>运算</th><th>数学表达</th><th>结果</th><th>主要用途</th></tr>
+<tr><td>内积</td><td>$\langle a\vert b\rangle$</td><td>一个复数</td><td>概率振幅、正交性</td></tr>
+<tr><td>外积</td><td>$\lvert a\rangle\langle b\rvert$</td><td>$2\times2$ 矩阵</td><td>构造算符、密度矩阵</td></tr>
+<tr><td>张量积</td><td>$\lvert a\rangle\otimes\lvert b\rangle$</td><td>$4\times1$ 列向量</td><td>构造联合量子态</td></tr>
+</table>
+<p>具体展开如下。</p>
+<h3>内积（Inner product）</h3>
+<div class="math">$$\langle a|b\rangle
+=
+\begin{pmatrix}\alpha^*&amp;\beta^*\end{pmatrix}
+\begin{pmatrix}\gamma\\\delta\end{pmatrix}$$</div>
+<div class="math">$$=\alpha^*\gamma+\beta^*\delta$$</div>
+<h3>外积（Outer product）</h3>
+<div class="math">$$|a\rangle\langle b|=
+\begin{pmatrix}\alpha\\\beta\end{pmatrix}
+\begin{pmatrix}\gamma^*&amp;\delta^*\end{pmatrix}$$</div>
+<div class="math">$$=
+\begin{pmatrix}
+\alpha\gamma^*&amp;\alpha\delta^*\\
+\beta\gamma^*&amp;\beta\delta^*
+\end{pmatrix}$$</div>
+<h3>张量积（Tensor product）</h3>
+<div class="math">$$|a\rangle\otimes|b\rangle
+=
+\begin{pmatrix}
+\alpha\gamma\\
+\alpha\delta\\
+\beta\gamma\\
+\beta\delta
+\end{pmatrix}$$</div>
+<p>注意，两个 ket 的张量积运算中没有对其中一个向量取复共轭。</p>
+<h2 id="tensor/2.3">2.3 如何构造双量子比特计算基？</h2>
+<p>我们从最基本的两个单比特计算基开始</p>
+<div class="math">$$|0\rangle=\begin{pmatrix}1\\0\end{pmatrix}$$</div>
+<div class="math">$$|1\rangle=\begin{pmatrix}0\\1\end{pmatrix}$$</div>
+<p>本书规定左边是粒子 $A$，右边是粒子 $B$</p>
+<div class="math">$$|AB\rangle=|A\rangle\otimes|B\rangle$$</div>
+<p>在不引起歧义时，以下三种写法等价</p>
+<div class="math">$$\boxed{
+|0\rangle_A\otimes|1\rangle_B
+=|0\rangle_A|1\rangle_B
+=|01\rangle
+}$$</div>
+<p>现在分别计算四种组合。</p>
+<h3>构造 $|00\rangle$</h3>
+<div class="math">$$\begin{aligned}
+|00\rangle
+&amp;=|0\rangle\otimes|0\rangle\\
+&amp;=
+\begin{pmatrix}1\\0\end{pmatrix}
+\otimes
+\begin{pmatrix}1\\0\end{pmatrix}\\
+&amp;=
+\boxed{\begin{pmatrix}1\\0\\0\\0\end{pmatrix}}
+\end{aligned}$$</div>
+<h3>构造 $|01\rangle$</h3>
+<div class="math">$$\begin{aligned}
+|01\rangle
+&amp;=|0\rangle\otimes|1\rangle\\
+&amp;=
+\begin{pmatrix}1\\0\end{pmatrix}
+\otimes
+\begin{pmatrix}0\\1\end{pmatrix}\\
+&amp;=
+\boxed{\begin{pmatrix}0\\1\\0\\0\end{pmatrix}}
+\end{aligned}$$</div>
+<h3>构造 $|10\rangle$</h3>
+<div class="math">$$\begin{aligned}
+|10\rangle
+&amp;=|1\rangle\otimes|0\rangle\\
+&amp;=
+\begin{pmatrix}0\\1\end{pmatrix}
+\otimes
+\begin{pmatrix}1\\0\end{pmatrix}\\
+&amp;=
+\boxed{\begin{pmatrix}0\\0\\1\\0\end{pmatrix}}
+\end{aligned}$$</div>
+<h3>构造 $|11\rangle$</h3>
+<div class="math">$$\begin{aligned}
+|11\rangle
+&amp;=|1\rangle\otimes|1\rangle\\
+&amp;=
+\begin{pmatrix}0\\1\end{pmatrix}
+\otimes
+\begin{pmatrix}0\\1\end{pmatrix}\\
+&amp;=
+\boxed{\begin{pmatrix}0\\0\\0\\1\end{pmatrix}}
+\end{aligned}$$</div>
+<p>因此，双比特计算基为</p>
+<div class="math">$$\boxed{
+\mathcal B_{AB}=
+\{|00\rangle,|01\rangle,|10\rangle,|11\rangle\}
+}$$</div>
+<p>这恰好就是四维复向量空间中的标准正交归一基。</p>
+<h2 id="tensor/2.4">2.4 为什么计算基的排列顺序非常重要？</h2>
+<p>还记得上一章的基底变换吗？现在我们甚至不用改变基向量，只把它们的顺序调换一下。</p>
+<p>假设给定一个四维列向量</p>
+<div class="math">$$|\psi\rangle=
+\begin{pmatrix}
+a\\b\\c\\d
+\end{pmatrix}$$</div>
+<p>按照本书的基底约定</p>
+<div class="math">$$\mathcal B=(|00\rangle,|01\rangle,|10\rangle,|11\rangle)$$</div>
+<p>那么</p>
+<div class="math">$$|\psi\rangle=
+a|00\rangle+b|01\rangle+c|10\rangle+d|11\rangle$$</div>
+<p>每个坐标对应的物理含义为</p>
+<table>
+<tr><th>向量位置</th><th>数组索引</th><th>基向量</th><th>A</th><th>B</th><th>概率振幅</th></tr>
+<tr><td>第 1 个</td><td>0</td><td>$\lvert00\rangle$</td><td>0</td><td>0</td><td>$a$</td></tr>
+<tr><td>第 2 个</td><td>1</td><td>$\lvert01\rangle$</td><td>0</td><td>1</td><td>$b$</td></tr>
+<tr><td>第 3 个</td><td>2</td><td>$\lvert10\rangle$</td><td>1</td><td>0</td><td>$c$</td></tr>
+<tr><td>第 4 个</td><td>3</td><td>$\lvert11\rangle$</td><td>1</td><td>1</td><td>$d$</td></tr>
+</table>
+<p>观察可以发现，数组索引恰好就是对应二进制字符串的十进制数值</p>
+<div class="math">$$00_2=0$$</div>
+<div class="math">$$01_2=1$$</div>
+<div class="math">$$10_2=2$$</div>
+<div class="math">$$11_2=3$$</div>
+<p>因此，对于</p>
+<div class="math">$$|ij\rangle$$</div>
+<p>它在列向量中的零起始索引为</p>
+<div class="math">$$\boxed{k=2i+j}$$</div>
+<p>本书中采用的排列方式意味着</p>
+<ul><li>左侧的 $A$ 是高位。</li><li>右侧的 $B$ 是低位。</li><li>固定 $A$ 时，$B$ 优先变化。</li></ul>
+<p>如果采用另外的基底排列顺序，同一个物理状态的坐标排列也会发生变化，相应的算符矩阵也需要进行调整。</p>
+<p>这延续了我们之前的结论</p>
+<p><strong>量子态和算符本身具有抽象意义，具体列向量与矩阵的表示依赖于有序基底。</strong></p>
+<h2 id="tensor/2.5">2.5 乘积态（Product state）</h2>
+<h3>两个独立量子比特如何组合？</h3>
+<p>假设粒子 $A$ 处于</p>
+<div class="math">$$|a\rangle_A=\alpha|0\rangle_A+\beta|1\rangle_A$$</div>
+<p>粒子 $B$ 处于</p>
+<div class="math">$$|b\rangle_B=\gamma|0\rangle_B+\delta|1\rangle_B$$</div>
+<p>如果两个系统独立制备，那么它们的联合态为</p>
+<div class="math">$$|\psi\rangle_{AB}=|a\rangle_A\otimes|b\rangle_B$$</div>
+<p>代入</p>
+<div class="math">$$|\psi\rangle_{AB}=
+(\alpha|0\rangle+\beta|1\rangle)
+\otimes
+(\gamma|0\rangle+\delta|1\rangle)$$</div>
+<p>利用张量积的双线性性质（Bilinearity）</p>
+<div class="math">$$\begin{aligned}
+|\psi\rangle_{AB}
+&amp;=\alpha\gamma|0\rangle\otimes|0\rangle\\
+&amp;\quad+\alpha\delta|0\rangle\otimes|1\rangle\\
+&amp;\quad+\beta\gamma|1\rangle\otimes|0\rangle\\
+&amp;\quad+\beta\delta|1\rangle\otimes|1\rangle
+\end{aligned}$$</div>
+<p>得到</p>
+<div class="math">$$\boxed{
+\begin{aligned}|\psi\rangle_{AB}&amp;=\alpha\gamma|00\rangle+
+\alpha\delta|01\rangle\\
+&amp;\quad+\beta\gamma|10\rangle+
+\beta\delta|11\rangle\end{aligned}
+}$$</div>
+<p>用列向量表示</p>
+<div class="math">$$\boxed{
+|\psi\rangle_{AB}=
+\begin{pmatrix}
+\alpha\gamma\\
+\alpha\delta\\
+\beta\gamma\\
+\beta\delta
+\end{pmatrix}
+}$$</div>
+<p>你可以将其理解为普通代数中的分配律</p>
+<div class="math">$$(a+b)(c+d)=ac+ad+bc+bd$$</div>
+<p>只不过这里相乘的对象是不同子系统的态向量，使用张量积将它们组合起来。</p>
+<h3>张量积为什么具有这种物理意义？</h3>
+<p>根据玻恩规则</p>
+<div class="math">$$P(00)=|\alpha\gamma|^2$$</div>
+<p>因此</p>
+<div class="math">$$P(00)=|\alpha|^2|\gamma|^2$$</div>
+<p>而我们知道</p>
+<div class="math">$$P(A=0)=|\alpha|^2$$</div>
+<div class="math">$$P(B=0)=|\gamma|^2$$</div>
+<p>所以</p>
+<div class="math">$$\boxed{
+P(00)=P(A=0)P(B=0)
+}$$</div>
+<p>这恰好就是经典概率论中两个独立事件的联合概率公式。</p>
+<p>同理</p>
+<table>
+<tr><th>联合结果</th><th>概率振幅</th><th>测量概率</th></tr>
+<tr><td>$00$</td><td>$\alpha\gamma$</td><td>$\lvert\alpha\rvert^2\lvert\gamma\rvert^2$</td></tr>
+<tr><td>$01$</td><td>$\alpha\delta$</td><td>$\lvert\alpha\rvert^2\lvert\delta\rvert^2$</td></tr>
+<tr><td>$10$</td><td>$\beta\gamma$</td><td>$\lvert\beta\rvert^2\lvert\gamma\rvert^2$</td></tr>
+<tr><td>$11$</td><td>$\beta\delta$</td><td>$\lvert\beta\rvert^2\lvert\delta\rvert^2$</td></tr>
+</table>
+<p>因此，乘积态的张量积结构自然表现出了两个独立制备系统的测量统计特征。</p>
+<h3>为什么乘积态自动满足归一化？</h3>
+<p>由于单比特态满足</p>
+<div class="math">$$|\alpha|^2+|\beta|^2=1$$</div>
+<div class="math">$$|\gamma|^2+|\delta|^2=1$$</div>
+<p>所以</p>
+<div class="math">$$\begin{aligned}
+\langle\psi|\psi\rangle
+&amp;=|\alpha\gamma|^2+|\alpha\delta|^2\\
+&amp;\quad+|\beta\gamma|^2+|\beta\delta|^2\\
+&amp;=(|\alpha|^2+|\beta|^2)
+(|\gamma|^2+|\delta|^2)\\
+&amp;=1
+\end{aligned}$$</div>
+<p>更一般地</p>
+<div class="math">$$\boxed{
+\||a\rangle\otimes|b\rangle\|
+=\||a\rangle\|\cdot\||b\rangle\|
+}$$</div>
+<h2 id="tensor/2.6">2.6 典型的乘积态算例</h2>
+<h3>$|+\rangle_A|1\rangle_B$</h3>
+<p>我们知道</p>
+<div class="math">$$|+\rangle=|+x\rangle=
+\frac{|0\rangle+|1\rangle}{\sqrt2}$$</div>
+<p>因此</p>
+<div class="math">$$\begin{aligned}
+|\psi\rangle
+&amp;=|+\rangle_A\otimes|1\rangle_B\\
+&amp;=\frac1{\sqrt2}
+(|0\rangle+|1\rangle)\otimes|1\rangle\\
+&amp;=\frac1{\sqrt2}(|01\rangle+|11\rangle)
+\end{aligned}$$</div>
+<p>列向量表示为</p>
+<div class="math">$$\boxed{
+|\psi\rangle=\frac1{\sqrt2}
+\begin{pmatrix}
+0\\1\\0\\1
+\end{pmatrix}
+}$$</div>
+<p>测量概率为</p>
+<table>
+<tr><th>联合结果</th><th>概率振幅</th><th>测量概率</th></tr>
+<tr><td>$00$</td><td>0</td><td>0%</td></tr>
+<tr><td>$01$</td><td>$1/\sqrt2$</td><td>50%</td></tr>
+<tr><td>$10$</td><td>0</td><td>0%</td></tr>
+<tr><td>$11$</td><td>$1/\sqrt2$</td><td>50%</td></tr>
+</table>
+<p>注意两个非零分量</p>
+<div class="math">$$|01\rangle,\qquad|11\rangle$$</div>
+<p>它们的右侧数字始终为 $1$。</p>
+<p>这意味着</p>
+<div class="math">$$P(B=1)=1$$</div>
+<p>而左侧数字既可能是 $0$，也可能是 $1$。</p>
+<p>因此</p>
+<div class="math">$$P(A=0)=P(A=1)=\frac12$$</div>
+<p>这与最初的制备条件完全一致。</p>
+<h3>两个量子比特都处于 $|+\rangle$</h3>
+<p>假设</p>
+<div class="math">$$|\psi\rangle=|+\rangle\otimes|+\rangle$$</div>
+<p>那么</p>
+<div class="math">$$\begin{aligned}
+|\psi\rangle
+&amp;=\frac1{\sqrt2}(|0\rangle+|1\rangle)
+\otimes
+\frac1{\sqrt2}(|0\rangle+|1\rangle)\\
+&amp;=\frac12
+(|00\rangle+|01\rangle+|10\rangle+|11\rangle)
+\end{aligned}$$</div>
+<p>即</p>
+<div class="math">$$\boxed{
+|++\rangle=\frac12
+\begin{pmatrix}
+1\\1\\1\\1
+\end{pmatrix}
+}$$</div>
+<p>四种结果出现的概率均为</p>
+<div class="math">$$P(00)=P(01)=P(10)=P(11)=\frac14$$</div>
+<p>这个状态称为均匀叠加态（Uniform superposition）。</p>
+<p>以后学习许多量子算法时，第一步就是通过对所有量子比特施加 Hadamard 门来制备这样的状态。</p>
+<p>尽管该状态包含全部四个计算基分量，它仍然是一个乘积态，两个比特之间没有纠缠。</p>
+<h3>一个具有不同概率和复数相位的例子</h3>
+<p>设</p>
+<div class="math">$$|a\rangle=
+\frac{\sqrt3}{2}|0\rangle+\frac12|1\rangle$$</div>
+<div class="math">$$|b\rangle=
+\frac1{\sqrt2}|0\rangle+
+\frac{i}{\sqrt2}|1\rangle$$</div>
+<p>第二个量子比特实际上处于 $|+y\rangle$。</p>
+<p>联合态为</p>
+<div class="math">$$|\psi\rangle=
+\begin{pmatrix}\sqrt3/2\\1/2\end{pmatrix}
+\otimes
+\begin{pmatrix}1/\sqrt2\\i/\sqrt2\end{pmatrix}$$</div>
+<p>得到</p>
+<div class="math">$$\boxed{
+|\psi\rangle=
+\frac1{2\sqrt2}
+\begin{pmatrix}
+\sqrt3\\
+i\sqrt3\\
+1\\
+i
+\end{pmatrix}
+}$$</div>
+<p>测量概率为</p>
+<table>
+<tr><th>结果</th><th>概率</th></tr>
+<tr><td>$00$</td><td>$3/8=37.5\%$</td></tr>
+<tr><td>$01$</td><td>$3/8=37.5\%$</td></tr>
+<tr><td>$10$</td><td>$1/8=12.5\%$</td></tr>
+<tr><td>$11$</td><td>$1/8=12.5\%$</td></tr>
+</table>
+<p>如果只关心粒子 $A$</p>
+<div class="math">$$P(A=0)=P(00)+P(01)=\frac34$$</div>
+<p>如果只关心粒子 $B$</p>
+<div class="math">$$P(B=0)=P(00)+P(10)=\frac12$$</div>
+<p>这就是联合概率分布中的边缘概率（Marginal probability）。</p>
+<p>把第二个比特中的 $i$ 改成 $-i$，上表会改变吗？四个振幅的模长都没变，所以表中的概率完全相同。可是把 B 的分析器转到 y 方向，原来的 $|+y\rangle$ 必定给出正结果，改过的 $|-y\rangle$ 必定给出负结果。</p>
+<h2 id="tensor/2.7">2.7 张量积空间中的内积与正交性</h2>
+<p>四个计算基向量为什么彼此正交？我们先来计算两个乘积态的内积。</p>
+<p>对于两个乘积态</p>
+<div class="math">$$|a\rangle\otimes|b\rangle$$</div>
+<p>以及</p>
+<div class="math">$$|c\rangle\otimes|d\rangle$$</div>
+<p>它们的内积满足</p>
+<div class="math">$$\boxed{
+(\langle a|\otimes\langle b|)
+(|c\rangle\otimes|d\rangle)
+=
+\langle a|c\rangle\langle b|d\rangle
+}$$</div>
+<p>简写为</p>
+<div class="math">$$\boxed{\langle ab|cd\rangle=
+\langle a|c\rangle\langle b|d\rangle}$$</div>
+<p>这一条规则非常重要，后续计算多比特投影概率时会经常使用。</p>
+<h3>验证两个计算基向量正交</h3>
+<p>例如</p>
+<div class="math">$$\langle01|11\rangle$$</div>
+<p>将其展开</p>
+<div class="math">$$\begin{aligned}
+\langle01|11\rangle
+&amp;=(\langle0|\otimes\langle1|)
+(|1\rangle\otimes|1\rangle)\\
+&amp;=\langle0|1\rangle\langle1|1\rangle\\
+&amp;=0\times1\\
+&amp;=0
+\end{aligned}$$</div>
+<p>同理</p>
+<div class="math">$$\langle00|01\rangle=1\times0=0$$</div>
+<div class="math">$$\langle00|11\rangle=0\times0=0$$</div>
+<p>只要两个计算基字符串中有任意一位不同，它们的内积就为零。</p>
+<p>因此，一般地</p>
+<div class="math">$$\boxed{
+\langle ij|kl\rangle=\delta_{ik}\delta_{jl}
+}$$</div>
+<p>对于 $n$ 个量子比特</p>
+<div class="math">$$\boxed{
+\langle x_1\cdots x_n|y_1\cdots y_n\rangle
+=\prod_{k=1}^n\delta_{x_ky_k}
+}$$</div>
+<p>这保证了所有多比特计算基向量构成完整的正交归一基。</p>
+<h2 id="tensor/2.8">2.8 一般的联合态与量子纠缠的起源</h2>
+<p>接下来进入本节最重要的物理内容。</p>
+<p>我们已经知道，两个独立制备的量子比特可以写成乘积态</p>
+<div class="math">$$|\psi\rangle=
+|a\rangle\otimes|b\rangle$$</div>
+<p>展开后</p>
+<div class="math">$$\begin{aligned}|\psi\rangle&amp;=\alpha\gamma|00\rangle+
+\alpha\delta|01\rangle\\
+&amp;\quad+\beta\gamma|10\rangle+
+\beta\delta|11\rangle\end{aligned}$$</div>
+<p>但是根据量子叠加原理，四维空间中的任意归一化向量都可以作为双量子比特纯态</p>
+<div class="math">$$\boxed{
+\begin{aligned}|\psi\rangle&amp;=c_{00}|00\rangle+
+c_{01}|01\rangle\\
+&amp;\quad+c_{10}|10\rangle+
+c_{11}|11\rangle\end{aligned}
+}$$</div>
+<p>其中</p>
+<div class="math">$$\sum_{i,j}|c_{ij}|^2=1$$</div>
+<p>那么是否任意这样的四维向量，都可以拆解成两个二维向量的张量积？</p>
+<p>答案是不能。</p>
+<p>这正是量子纠缠（Quantum entanglement）的数学起源。</p>
+<h3>如何判断一个双比特纯态是否为乘积态？</h3>
+<p>如果一个双比特纯态能够分解为</p>
+<div class="math">$$|\psi\rangle=
+(\alpha|0\rangle+\beta|1\rangle)
+\otimes
+(\gamma|0\rangle+\delta|1\rangle)$$</div>
+<p>那么必须满足</p>
+<div class="math">$$\begin{cases}
+c_{00}=\alpha\gamma\\
+c_{01}=\alpha\delta\\
+c_{10}=\beta\gamma\\
+c_{11}=\beta\delta
+\end{cases}$$</div>
+<p>观察这四个方程</p>
+<div class="math">$$c_{00}c_{11}=\alpha\beta\gamma\delta$$</div>
+<div class="math">$$c_{01}c_{10}=\alpha\beta\gamma\delta$$</div>
+<p>因此一定有</p>
+<div class="math">$$\boxed{
+c_{00}c_{11}-c_{01}c_{10}=0
+}$$</div>
+<p>把四个概率振幅重新排列成一个系数矩阵</p>
+<div class="math">$$C=
+\begin{pmatrix}
+c_{00}&amp;c_{01}\\
+c_{10}&amp;c_{11}
+\end{pmatrix}$$</div>
+<p>对于乘积态</p>
+<div class="math">$$C=
+\begin{pmatrix}\alpha\\\beta\end{pmatrix}
+\begin{pmatrix}\gamma&amp;\delta\end{pmatrix}$$</div>
+<p>因此这个矩阵的秩为 1。反过来，如果行列式为零，归一化保证 $C$ 不会是零矩阵。取任意一个非零列向量 $u$，两列就分别是它的某个倍数，记为 $v_0u$ 和 $v_1u$。于是 $C=uv^{\mathsf T}$，也就把联合振幅拆成了两个向量的乘积。把 $u$ 的长度移到 $v$ 上，就得到两个归一化的单比特态。</p>
+<p>对于归一化双比特纯态，可以得到一个充分必要条件</p>
+<div class="math">$$\boxed{
+\begin{aligned}
+\det C=0&amp;\iff\text{乘积态}\\
+\det C\neq0&amp;\iff\text{纠缠态}
+\end{aligned}
+}$$</div>
+<p>注意，这里的 $C$ 是重新排列得到的振幅系数矩阵，与密度矩阵 $\rho$ 是两个不同的数学对象。</p>
+<h3>一个典型的纠缠态　Bell 态</h3>
+<p>考虑</p>
+<div class="math">$$\boxed{
+|\Phi^+\rangle=\frac{|00\rangle+|11\rangle}{\sqrt2}
+}$$</div>
+<p>列向量为</p>
+<div class="math">$$|\Phi^+\rangle=
+\frac1{\sqrt2}
+\begin{pmatrix}1\\0\\0\\1\end{pmatrix}$$</div>
+<p>对应系数矩阵</p>
+<div class="math">$$C=\frac1{\sqrt2}
+\begin{pmatrix}
+1&amp;0\\0&amp;1
+\end{pmatrix}$$</div>
+<p>计算行列式</p>
+<div class="math">$$\det C=\frac12\neq0$$</div>
+<p>因此</p>
+<div class="math">$$\boxed{
+|\Phi^+\rangle\neq|a\rangle\otimes|b\rangle
+}$$</div>
+<p>不存在两个单量子比特纯态，使它们的张量积等于这个联合态。</p>
+<p>再从测量统计上观察</p>
+<table>
+<tr><th>联合结果</th><th>$\lvert++\rangle$</th><th>$\lvert\Phi^+\rangle$</th></tr>
+<tr><td>$00$</td><td>25%</td><td>50%</td></tr>
+<tr><td>$01$</td><td>25%</td><td>0%</td></tr>
+<tr><td>$10$</td><td>25%</td><td>0%</td></tr>
+<tr><td>$11$</td><td>25%</td><td>50%</td></tr>
+<tr><td>$P(A=0)$</td><td>50%</td><td>50%</td></tr>
+<tr><td>$P(B=0)$</td><td>50%</td><td>50%</td></tr>
+</table>
+<p>如果单独沿计算基测量 $A$ 或 $B$，两种状态都得到均匀概率分布。</p>
+<p>但是联合测量时</p>
+<ul><li>对于 $|++\rangle$，两个结果彼此独立。</li><li>对于 $|\Phi^+\rangle$，两个结果始终相同。</li></ul>
+<p>这说明联合态中还包含了两个子系统之间的关联信息。</p>
+<p>不过，仅凭这一组测量基底中的完全关联还不足以证明量子纠缠，经典统计混合也可以产生同样的计算基统计。这里我们已经通过纯态系数矩阵的秩严格证明了纠缠。</p>
+<h3>为什么两个布洛赫球无法完整描述双比特系统？</h3>
+<p>上一节我们已经知道，一个单量子比特纯态具有两个独立实参数。</p>
+<p>两个单量子比特纯态的乘积态最多具有</p>
+<div class="math">$$2+2=4$$</div>
+<p>个独立实参数。</p>
+<p>但是一般双量子比特纯态具有四个复数振幅</p>
+<div class="math">$$c_{00},c_{01},c_{10},c_{11}$$</div>
+<p>共八个实参数。</p>
+<p>去掉归一化条件和整体相位</p>
+<div class="math">$$8-1-1=6$$</div>
+<p>因此</p>
+<table>
+<tr><th>系统</th><th>纯态的独立实参数数量</th></tr>
+<tr><td>单量子比特</td><td>2</td></tr>
+<tr><td>两个单比特纯态的乘积态</td><td>4</td></tr>
+<tr><td>一般双比特纯态</td><td>6</td></tr>
+<tr><td>一般三比特纯态</td><td>14</td></tr>
+</table>
+<p>可以看到，乘积态只能覆盖整个双比特纯态空间的一部分。</p>
+<p>这就是为什么两个独立的布洛赫球无法完整描述一般双比特联合态。</p>
+<h2 id="tensor/2.9">2.9 多量子比特态空间为什么呈指数增长？</h2>
+<p>将前面的结构推广到 $n$ 个量子比特</p>
+<div class="math">$$\mathcal H=
+\underbrace{
+\mathbb C^2\otimes\mathbb C^2
+\otimes\cdots\otimes\mathbb C^2
+}_{n\text{ 个量子比特}}$$</div>
+<p>根据张量积的维数公式</p>
+<div class="math">$$\boxed{\dim\mathcal H=2^n}$$</div>
+<p>因此一个一般的 $n$ 比特纯态可以写为</p>
+<div class="math">$$\boxed{
+|\psi\rangle=\sum_{x=0}^{2^n-1}c_x|x\rangle
+}$$</div>
+<p>这里 $|x\rangle$ 表示整数 $x$ 对应的 $n$ 位二进制计算基。</p>
+<p>满足</p>
+<div class="math">$$\sum_{x=0}^{2^n-1}|c_x|^2=1$$</div>
+<h3>三比特计算基</h3>
+<p>对于三个量子比特</p>
+<div class="math">$$\begin{aligned}
+|\psi\rangle={}&amp;c_{000}|000\rangle+c_{001}|001\rangle\\
+&amp;+c_{010}|010\rangle+c_{011}|011\rangle\\
+&amp;+c_{100}|100\rangle+c_{101}|101\rangle\\
+&amp;+c_{110}|110\rangle+c_{111}|111\rangle
+\end{aligned}$$</div>
+<p>对应八维复向量。</p>
+<h3>经典计算机模拟所需要的存储空间</h3>
+<p>假设使用双精度复数 `complex128` 存储每个概率振幅，需要 16 字节。</p>
+<p>那么直接存储一般纯态所需的内存约为</p>
+<div class="math">$$16\times2^n\text{ bytes}$$</div>
+<table>
+<tr><th>量子比特数</th><th>复振幅数量</th><th>直接存储态向量所需内存</th></tr>
+<tr><td>1</td><td>2</td><td>32 B</td></tr>
+<tr><td>2</td><td>4</td><td>64 B</td></tr>
+<tr><td>3</td><td>8</td><td>128 B</td></tr>
+<tr><td>10</td><td>1,024</td><td>16 KiB</td></tr>
+<tr><td>20</td><td>1,048,576</td><td>16 MiB</td></tr>
+<tr><td>30</td><td>约 $10^9$</td><td>16 GiB</td></tr>
+<tr><td>40</td><td>约 $10^{12}$</td><td>16 TiB</td></tr>
+<tr><td>50</td><td>约 $10^{15}$</td><td>16 PiB</td></tr>
+</table>
+<p>这就是为什么经典计算机直接模拟一般量子系统会面临严重的维数增长问题。</p>
+<p>对于密度矩阵，存储开销还要更大</p>
+<div class="math">$$\rho\in\mathbb C^{2^n\times2^n}$$</div>
+<p>其矩阵元素数量为</p>
+<div class="math">$$\boxed{4^n}$$</div>
+<p>当然，具有特殊结构的量子态，例如乘积态，可以通过更紧凑的方式表示，并不总是需要显式存储所有振幅。</p>
+<h3>指数维度是否意味着可以一次读取指数数量的信息？</h3>
+<p>不能。</p>
+<p>虽然 $n$ 个量子比特的纯态可以拥有 $2^n$ 个复振幅，但一次完整的计算基测量只会得到一个长度为 $n$ 的经典比特串。</p>
+<p>例如</p>
+<div class="math">$$|\psi\rangle=\frac12
+(|00\rangle+|01\rangle+|10\rangle+|11\rangle)$$</div>
+<p>一次测量只能返回以下结果之一</p>
+<div class="math">$$00,\quad01,\quad10,\quad11$$</div>
+<p>因此，指数维状态空间本身并不能直接保证量子计算加速。</p>
+<p>量子算法需要通过精心设计的幺正演化与干涉，使所需信息能够通过有限次数的测量有效提取。</p>
+<h2 id="tensor/2.10">2.10 算符的张量积　如何只操作一个量子比特？</h2>
+<p>这是本节从数学过渡到量子电路最重要的部分。</p>
+<p>假设现在有一个双比特系统</p>
+<div class="math">$$|\psi\rangle=|a\rangle_A\otimes|b\rangle_B$$</div>
+<p>我们希望只对粒子 $A$ 施加 Pauli-X 门，同时保持粒子 $B$ 不变。</p>
+<p>对于单量子比特</p>
+<div class="math">$$X=\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}$$</div>
+<p>但是双量子比特联合态是一个四维列向量。</p>
+<p>显然无法直接进行</p>
+<div class="math">$$(2\times2)(4\times1)$$</div>
+<p>的矩阵乘法。</p>
+<p>我们需要将这个单比特算符扩展为一个作用在四维联合态空间上的算符。</p>
+<p>这就要使用算符的张量积。</p>
+<h3>算符张量积的定义</h3>
+<p>设 $M$ 作用于系统 $A$，$N$ 作用于系统 $B$。</p>
+<p>那么联合算符定义为</p>
+<div class="math">$$\boxed{
+\begin{gathered}(M\otimes N)(|a\rangle\otimes|b\rangle)\\
+=(M|a\rangle)\otimes(N|b\rangle)\end{gathered}
+}$$</div>
+<p>简写为</p>
+<div class="math">$$(M\otimes N)|ab\rangle
+=(M|a\rangle)\otimes(N|b\rangle)$$</div>
+<p>如果我们只想操作 $A$</p>
+<div class="math">$$\boxed{M_A=M\otimes I}$$</div>
+<p>如果只想操作 $B$</p>
+<div class="math">$$\boxed{N_B=I\otimes N}$$</div>
+<p>这里的恒等算符</p>
+<div class="math">$$I=\begin{pmatrix}1&amp;0\\0&amp;1\end{pmatrix}$$</div>
+<p>表示对应子系统不施加额外操作。</p>
+<table>
+<tr><th>对 A 的操作</th><th>对 B 的操作</th><th>联合算符</th></tr>
+<tr><td>$X$</td><td>不变</td><td>$X\otimes I$</td></tr>
+<tr><td>不变</td><td>$X$</td><td>$I\otimes X$</td></tr>
+<tr><td>$H$</td><td>不变</td><td>$H\otimes I$</td></tr>
+<tr><td>不变</td><td>$Z$</td><td>$I\otimes Z$</td></tr>
+<tr><td>$X$</td><td>$Z$</td><td>$X\otimes Z$</td></tr>
+<tr><td>$H$</td><td>$H$</td><td>$H\otimes H$</td></tr>
+</table>
+<p>这里 $H$ 表示 Hadamard 门。</p>
+<h2 id="tensor/2.11">2.11 如何手算两个矩阵的张量积？</h2>
+<p>假设</p>
+<div class="math">$$M=
+\begin{pmatrix}
+a&amp;b\\
+c&amp;d
+\end{pmatrix}$$</div>
+<div class="math">$$N=
+\begin{pmatrix}
+e&amp;f\\
+g&amp;h
+\end{pmatrix}$$</div>
+<p>那么</p>
+<div class="math">$$\boxed{
+M\otimes N=
+\begin{pmatrix}
+aN&amp;bN\\
+cN&amp;dN
+\end{pmatrix}
+}$$</div>
+<p>将每一个分块展开</p>
+<div class="math">$$\boxed{
+M\otimes N=
+\begin{pmatrix}
+ae&amp;af&amp;be&amp;bf\\
+ag&amp;ah&amp;bg&amp;bh\\
+ce&amp;cf&amp;de&amp;df\\
+cg&amp;ch&amp;dg&amp;dh
+\end{pmatrix}
+}$$</div>
+<p>如果</p>
+<div class="math">$$M\in\mathbb C^{m\times n}$$</div>
+<div class="math">$$N\in\mathbb C^{p\times q}$$</div>
+<p>那么</p>
+<div class="math">$$M\otimes N\in\mathbb C^{mp\times nq}$$</div>
+<p>这里不要求两个矩阵具有相同维数，也不要求满足普通矩阵乘法的维数匹配条件。</p>
+<h3>为什么矩阵张量积会具有这种分块结构？</h3>
+<p>我们从矩阵元出发，看看每一块究竟是怎样排出来的。</p>
+<p>回忆第三节的公式</p>
+<div class="math">$$[A]_{ij}=\langle b_i|A|b_j\rangle$$</div>
+<p>对于双比特联合算符，矩阵元为</p>
+<div class="math">$$\langle ij|M\otimes N|kl\rangle$$</div>
+<p>利用算符张量积的定义</p>
+<div class="math">$$\begin{aligned}
+&amp;\langle ij|M\otimes N|kl\rangle\\
+&amp;=(\langle i|\otimes\langle j|)
+(M|k\rangle\otimes N|l\rangle)\\
+&amp;=\langle i|M|k\rangle
+\langle j|N|l\rangle
+\end{aligned}$$</div>
+<p>因此</p>
+<div class="math">$$\boxed{
+\langle ij|M\otimes N|kl\rangle
+=M_{ik}N_{jl}
+}$$</div>
+<p>在本书的基底排序下</p>
+<div class="math">$$\boxed{
+[M\otimes N]_{2i+j,\;2k+l}
+=M_{ik}N_{jl}
+}$$</div>
+<p>这里采用零起始索引。</p>
+<p>由于固定左侧指标 $i,k$ 后，右侧指标 $j,l$ 会遍历整个 $N$ 矩阵，因此自然得到</p>
+<div class="math">$$M\otimes N=
+\begin{pmatrix}
+M_{00}N&amp;M_{01}N\\
+M_{10}N&amp;M_{11}N
+\end{pmatrix}$$</div>
+<p>所以这种分块矩阵的构造方式，实际上来自联合基底的排列规则以及局部算符的作用定义。</p>
+<h2 id="tensor/2.12">2.12 重点算例　$X\otimes I$ 与 $I\otimes X$</h2>
+<h3>只翻转左侧量子比特 A</h3>
+<p>我们知道</p>
+<div class="math">$$X=\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}$$</div>
+<p>因此</p>
+<div class="math">$$\begin{aligned}
+X\otimes I
+&amp;=
+\begin{pmatrix}
+0I&amp;1I\\
+1I&amp;0I
+\end{pmatrix}\\
+&amp;=
+\begin{pmatrix}
+0&amp;I\\
+I&amp;0
+\end{pmatrix}
+\end{aligned}$$</div>
+<p>展开</p>
+<div class="math">$$\boxed{
+X\otimes I=
+\begin{pmatrix}
+0&amp;0&amp;1&amp;0\\
+0&amp;0&amp;0&amp;1\\
+1&amp;0&amp;0&amp;0\\
+0&amp;1&amp;0&amp;0
+\end{pmatrix}
+}$$</div>
+<p>假设输入为一般双比特纯态</p>
+<div class="math">$$|\psi\rangle=
+\begin{pmatrix}
+a\\b\\c\\d
+\end{pmatrix}$$</div>
+<p>那么</p>
+<div class="math">$$\begin{aligned}
+(X\otimes I)|\psi\rangle
+&amp;=
+\begin{pmatrix}
+0&amp;0&amp;1&amp;0\\
+0&amp;0&amp;0&amp;1\\
+1&amp;0&amp;0&amp;0\\
+0&amp;1&amp;0&amp;0
+\end{pmatrix}
+\begin{pmatrix}a\\b\\c\\d\end{pmatrix}\\
+&amp;=\boxed{
+\begin{pmatrix}c\\d\\a\\b\end{pmatrix}
+}
+\end{aligned}$$</div>
+<p>我们看到，前两个分量和后两个分量作为整体交换了位置。</p>
+<p>为什么这恰好是翻转 $A$？</p>
+<p>因为原来的振幅排列为</p>
+<div class="math">$$\begin{pmatrix}
+a\\b\\c\\d
+\end{pmatrix}
+=
+\begin{pmatrix}
+c_{00}\\c_{01}\\c_{10}\\c_{11}
+\end{pmatrix}$$</div>
+<p>其中</p>
+<div class="math">$$\underbrace{\begin{pmatrix}a\\b\end{pmatrix}}_{A=0}
+\qquad
+\underbrace{\begin{pmatrix}c\\d\end{pmatrix}}_{A=1}$$</div>
+<p>分别对应 $A=0$ 和 $A=1$ 的两个分块。</p>
+<p>交换两个分块，就实现了左侧比特翻转。</p>
+<p>具体效果为</p>
+<div class="math">$$\begin{aligned}
+|00\rangle&amp;\longrightarrow|10\rangle\\
+|01\rangle&amp;\longrightarrow|11\rangle\\
+|10\rangle&amp;\longrightarrow|00\rangle\\
+|11\rangle&amp;\longrightarrow|01\rangle
+\end{aligned}$$</div>
+<h3>只翻转右侧量子比特 B</h3>
+<p>考虑</p>
+<div class="math">$$I\otimes X$$</div>
+<p>根据分块构造</p>
+<div class="math">$$I\otimes X=
+\begin{pmatrix}
+X&amp;0\\
+0&amp;X
+\end{pmatrix}$$</div>
+<p>展开</p>
+<div class="math">$$\boxed{
+I\otimes X=
+\begin{pmatrix}
+0&amp;1&amp;0&amp;0\\
+1&amp;0&amp;0&amp;0\\
+0&amp;0&amp;0&amp;1\\
+0&amp;0&amp;1&amp;0
+\end{pmatrix}
+}$$</div>
+<p>作用于一般联合态</p>
+<div class="math">$$(I\otimes X)
+\begin{pmatrix}a\\b\\c\\d\end{pmatrix}
+=
+\boxed{
+\begin{pmatrix}b\\a\\d\\c\end{pmatrix}
+}$$</div>
+<p>这一次，每个分块内部的两个分量相互交换。</p>
+<p>具体效果为</p>
+<div class="math">$$\begin{aligned}
+|00\rangle&amp;\longrightarrow|01\rangle\\
+|01\rangle&amp;\longrightarrow|00\rangle\\
+|10\rangle&amp;\longrightarrow|11\rangle\\
+|11\rangle&amp;\longrightarrow|10\rangle
+\end{aligned}$$</div>
+<p>将两种操作放在一起</p>
+<table>
+<tr><th>输入态</th><th>$X\otimes I$</th><th>$I\otimes X$</th><th>$X\otimes X$</th></tr>
+<tr><td>$\lvert00\rangle$</td><td>$\lvert10\rangle$</td><td>$\lvert01\rangle$</td><td>$\lvert11\rangle$</td></tr>
+<tr><td>$\lvert01\rangle$</td><td>$\lvert11\rangle$</td><td>$\lvert00\rangle$</td><td>$\lvert10\rangle$</td></tr>
+<tr><td>$\lvert10\rangle$</td><td>$\lvert00\rangle$</td><td>$\lvert11\rangle$</td><td>$\lvert01\rangle$</td></tr>
+<tr><td>$\lvert11\rangle$</td><td>$\lvert01\rangle$</td><td>$\lvert10\rangle$</td><td>$\lvert00\rangle$</td></tr>
+</table>
+<p>这也说明了一个非常重要的性质</p>
+<div class="math">$$\boxed{X\otimes I\neq I\otimes X}$$</div>
+<p>一般而言，张量积不满足直接交换律。</p>
+<h2 id="tensor/2.13">2.13 进一步的算例　Hadamard 门如何作用于双比特系统？</h2>
+<p>回顾 Hadamard 门</p>
+<div class="math">$$H=\frac1{\sqrt2}
+\begin{pmatrix}
+1&amp;1\\
+1&amp;-1
+\end{pmatrix}$$</div>
+<p>满足</p>
+<div class="math">$$H|0\rangle=|+\rangle$$</div>
+<div class="math">$$H|1\rangle=|-\rangle$$</div>
+<h3>只对 A 施加 Hadamard 门</h3>
+<div class="math">$$H\otimes I=
+\frac1{\sqrt2}
+\begin{pmatrix}
+I&amp;I\\
+I&amp;-I
+\end{pmatrix}$$</div>
+<p>展开</p>
+<div class="math">$$\boxed{
+H\otimes I=
+\frac1{\sqrt2}
+\begin{pmatrix}
+1&amp;0&amp;1&amp;0\\
+0&amp;1&amp;0&amp;1\\
+1&amp;0&amp;-1&amp;0\\
+0&amp;1&amp;0&amp;-1
+\end{pmatrix}
+}$$</div>
+<p>假设初始态为</p>
+<div class="math">$$|\psi_0\rangle=|00\rangle$$</div>
+<p>那么</p>
+<div class="math">$$\begin{aligned}
+(H\otimes I)|00\rangle
+&amp;=(H|0\rangle)\otimes(I|0\rangle)\\
+&amp;=|+\rangle|0\rangle\\
+&amp;=\frac{|00\rangle+|10\rangle}{\sqrt2}
+\end{aligned}$$</div>
+<p>即</p>
+<div class="math">$$\boxed{
+|\psi_1\rangle=
+\frac1{\sqrt2}
+\begin{pmatrix}1\\0\\1\\0\end{pmatrix}
+}$$</div>
+<h3>同时对两个量子比特施加 Hadamard 门</h3>
+<div class="math">$$H\otimes H=
+\frac12
+\begin{pmatrix}
+1&amp;1&amp;1&amp;1\\
+1&amp;-1&amp;1&amp;-1\\
+1&amp;1&amp;-1&amp;-1\\
+1&amp;-1&amp;-1&amp;1
+\end{pmatrix}$$</div>
+<p>作用于 $|00\rangle$</p>
+<div class="math">$$\begin{aligned}
+&amp;(H\otimes H)|00\rangle\\
+&amp;=(H|0\rangle)\otimes(H|0\rangle)\\
+&amp;=|+\rangle\otimes|+\rangle\\
+&amp;=\frac12(|00\rangle+|01\rangle+|10\rangle+|11\rangle)
+\end{aligned}$$</div>
+<p>推广到 $n$ 个量子比特</p>
+<div class="math">$$\boxed{
+H^{\otimes n}|0\rangle^{\otimes n}
+=
+\frac1{\sqrt{2^n}}
+\sum_{x=0}^{2^n-1}|x\rangle
+}$$</div>
+<p>这里</p>
+<div class="math">$$H^{\otimes n}
+=\underbrace{H\otimes H\otimes\cdots\otimes H}_{n\text{ 个}}$$</div>
+<p>这个公式以后在量子算法中会频繁出现。</p>
+<h2 id="tensor/2.14">2.14 张量积的几个重要运算性质</h2>
+<p>下面这些性质建议在这一节掌握，因为以后计算量子电路时会大量使用。</p>
+<h3>双线性</h3>
+<div class="math">$$(A+B)\otimes C=A\otimes C+B\otimes C$$</div>
+<div class="math">$$A\otimes(B+C)=A\otimes B+A\otimes C$$</div>
+<p>以及</p>
+<div class="math">$$(\alpha A)\otimes(\beta B)
+=\alpha\beta(A\otimes B)$$</div>
+<h3>结合律</h3>
+<p>在自然的空间对应下</p>
+<div class="math">$$(A\otimes B)\otimes C
+=A\otimes(B\otimes C)$$</div>
+<p>因此通常直接写成</p>
+<div class="math">$$A\otimes B\otimes C$$</div>
+<h3>混合乘积性质</h3>
+<p>这是我认为最值得记住的张量积公式</p>
+<div class="math">$$\boxed{
+(A\otimes B)(C\otimes D)
+=(AC)\otimes(BD)
+}$$</div>
+<p>只要矩阵维数匹配，就可以使用。</p>
+<p>例如</p>
+<div class="math">$$\begin{aligned}
+(X\otimes I)(H\otimes Z)
+&amp;=(XH)\otimes(IZ)\\
+&amp;=XH\otimes Z
+\end{aligned}$$</div>
+<p>这意味着，对于彼此独立的局部操作，我们可以分别在各自子系统上进行计算，再构造联合操作。</p>
+<h3>共轭转置</h3>
+<div class="math">$$\boxed{
+(A\otimes B)^\dagger
+=A^\dagger\otimes B^\dagger
+}$$</div>
+<p>因此，如果 $U,V$ 都是幺正矩阵</p>
+<div class="math">$$\begin{aligned}
+(U\otimes V)^\dagger(U\otimes V)
+&amp;=(U^\dagger U)\otimes(V^\dagger V)\\
+&amp;=I\otimes I\\
+&amp;=I_4
+\end{aligned}$$</div>
+<p>所以两个幺正算符的张量积依然是幺正算符。</p>
+<h3>作用于不同子系统的局部算符一定对易</h3>
+<p>这一点恰好能够与上一章对易关系联系起来。</p>
+<p>考虑</p>
+<div class="math">$$A\otimes I$$</div>
+<p>以及</p>
+<div class="math">$$I\otimes B$$</div>
+<p>计算</p>
+<div class="math">$$\begin{aligned}
+(A\otimes I)(I\otimes B)
+&amp;=(AI)\otimes(IB)\\
+&amp;=A\otimes B
+\end{aligned}$$</div>
+<p>交换顺序</p>
+<div class="math">$$\begin{aligned}
+(I\otimes B)(A\otimes I)
+&amp;=(IA)\otimes(BI)\\
+&amp;=A\otimes B
+\end{aligned}$$</div>
+<p>因此</p>
+<div class="math">$$\boxed{
+[A\otimes I,I\otimes B]=0
+}$$</div>
+<p>这非常有意思。</p>
+<p>对于同一个自旋粒子</p>
+<div class="math">$$[S_x,S_z]\neq0$$</div>
+<p>但对于两个不同的粒子</p>
+<div class="math">$$\boxed{
+[S_x\otimes I,I\otimes S_z]=0
+}$$</div>
+<p>因此，我们完全可以同时确定粒子 $A$ 的 $x$ 方向自旋和粒子 $B$ 的 $z$ 方向自旋。</p>
+<p>例如乘积态</p>
+<div class="math">$$|+x\rangle_A\otimes|+z\rangle_B$$</div>
+<p>就是这两个联合算符的共同本征态。</p>
+<p>这与上一章关于共同本征基和相容可观测量的结论完全一致。</p>
+<h2 id="tensor/2.15">2.15 张量积与密度矩阵的关系</h2>
+<p>如果独立制备的两个量子比特中有一个是混合态，还能用张量积吗？</p>
+<p>如果两个系统独立制备，分别具有密度矩阵</p>
+<div class="math">$$\rho_A,\qquad\rho_B$$</div>
+<p>那么联合密度矩阵为</p>
+<div class="math">$$\boxed{\rho_{AB}=\rho_A\otimes\rho_B}$$</div>
+<p>对于两个纯态</p>
+<div class="math">$$\rho_A=|a\rangle\langle a|$$</div>
+<div class="math">$$\rho_B=|b\rangle\langle b|$$</div>
+<p>则</p>
+<div class="math">$$\begin{aligned}
+\rho_{AB}
+&amp;=(|a\rangle\otimes|b\rangle)
+(\langle a|\otimes\langle b|)\\
+&amp;=(|a\rangle\langle a|)
+\otimes(|b\rangle\langle b|)\\
+&amp;=\rho_A\otimes\rho_B
+\end{aligned}$$</div>
+<p>例如，两个独立的最大混合态</p>
+<div class="math">$$\rho_A=\frac{I_2}{2}$$</div>
+<div class="math">$$\rho_B=\frac{I_2}{2}$$</div>
+<p>它们的联合态为</p>
+<div class="math">$$\begin{aligned}
+\rho_{AB}
+&amp;=\frac{I_2}{2}\otimes\frac{I_2}{2}\\
+&amp;=\frac14I_4
+\end{aligned}$$</div>
+<p>即</p>
+<div class="math">$$\rho_{AB}=
+\frac14
+\begin{pmatrix}
+1&amp;0&amp;0&amp;0\\
+0&amp;1&amp;0&amp;0\\
+0&amp;0&amp;1&amp;0\\
+0&amp;0&amp;0&amp;1
+\end{pmatrix}$$</div>
+<p>这就是双量子比特的最大混合态。</p>
+<p>其纯度为</p>
+<div class="math">$$\mathcal P=\operatorname{Tr}(\rho_{AB}^2)
+=\frac14$$</div>
+<p>与上一章得到的 $d$ 维最大混合态纯度为 $1/d$ 完全一致。</p>
+<p>需要特别注意，一般的联合密度矩阵未必可以分解为 $\rho_A\otimes\rho_B$。对于混合态，即使无法这样分解，也可能仅仅存在经典关联，因此不能直接用这个条件判断混合态是否纠缠。</p>
+<h2 id="tensor/2.16">2.16 张量积知识图谱与核心公式</h2>
+<figure class="plate" data-mermaid="flowchart TD
+    A[&quot;单量子比特空间 C²&quot;] --&gt; B[&quot;张量积&quot;]
+    B --&gt; C[&quot;双比特联合空间 C⁴&quot;]
+    C --&gt; D[&quot;四个计算基&quot;]
+    D --&gt; E[&quot;一般联合纯态&quot;]
+    E --&gt; F[&quot;可以分解为单个张量积&quot;]
+    E --&gt; G[&quot;无法分解为单个张量积&quot;]
+    F --&gt; H[&quot;乘积态&quot;]
+    G --&gt; I[&quot;纠缠态&quot;]
+    B --&gt; J[&quot;算符的张量积&quot;]
+    J --&gt; K[&quot;只操作 A&quot;]
+    J --&gt; L[&quot;只操作 B&quot;]
+    J --&gt; M[&quot;同时进行局部操作&quot;]
+    K --&gt; N[&quot;多量子比特电路&quot;]
+    L --&gt; N
+    M --&gt; N
+    C --&gt; O[&quot;推广到 n 个量子比特&quot;]
+    O --&gt; P[&quot;2ⁿ 维希尔伯特空间&quot;]" data-description="计算基的顺序同时决定联合态振幅的排列和局部算符的分块。左支讨论乘积态、纠缠态与维数增长，右支讨论作用于不同量子比特的门及其对易性。"><svg viewBox="0 0 380 400" role="img" aria-label="从单比特到联合态与局部操作，点击节点可跳转" font-size="14" text-anchor="middle">
+<path d="M190 39V60M190 100V120H96V340M190 120H284V340" stroke="#658e86" stroke-width="2" fill="none"/>
+<a href="#tensor/2.1"><rect x="104" y="4" width="172" height="40" rx="9" fill="#daeee9"/><text x="190" y="29">两个单比特空间</text></a>
+<a href="#tensor/2.3"><rect x="104" y="60" width="172" height="40" rx="9" fill="#daeee9"/><text x="190" y="85">张量积与四个计算基</text></a>
+<a href="#tensor/2.5"><rect x="10" y="138" width="172" height="40" rx="9" fill="#daeee9"/><text x="96" y="163">联合态的振幅</text></a>
+<a href="#tensor/2.10"><rect x="198" y="138" width="172" height="40" rx="9" fill="#e2ebfa"/><text x="284" y="163">算符的张量积</text></a>
+<a href="#tensor/2.8"><rect x="10" y="202" width="172" height="40" rx="9" fill="#daeee9"/><text x="96" y="227">乘积态与纠缠态</text></a>
+<a href="#tensor/2.12"><rect x="198" y="202" width="172" height="40" rx="9" fill="#e2ebfa"/><text x="284" y="227">翻转 A 或 B</text></a>
+<a href="#tensor/2.9"><rect x="10" y="266" width="172" height="40" rx="9" fill="#daeee9"/><text x="96" y="291">推广到 n 个比特</text></a>
+<a href="#tensor/2.13"><rect x="198" y="266" width="172" height="40" rx="9" fill="#e2ebfa"/><text x="284" y="291">单侧与双侧 H 门</text></a>
+<a href="#tensor/2.15"><rect x="10" y="330" width="172" height="40" rx="9" fill="#daeee9"/><text x="96" y="355">独立制备的密度矩阵</text></a>
+<a href="#tensor/2.14"><rect x="198" y="330" width="172" height="40" rx="9" fill="#e2ebfa"/><text x="284" y="355">局部操作的次序</text></a></svg><figcaption>从同一组基底出发，左边读态向量，右边读操作矩阵。点击节点可回到对应推导。</figcaption></figure>
+<h3>核心公式汇总</h3>
+<table>
+<tr><th>概念</th><th>数学表达</th></tr>
+<tr><td>联合希尔伯特空间</td><td>$\mathcal H_{AB}=\mathcal H_A\otimes\mathcal H_B$</td></tr>
+<tr><td>空间维数</td><td>$\dim(\mathcal H_{AB})=d_Ad_B$</td></tr>
+<tr><td>联合计算基</td><td>$\lvert ij\rangle=\lvert i\rangle_A\otimes\lvert j\rangle_B$</td></tr>
+<tr><td>双比特纯态</td><td>$\lvert\psi\rangle=\sum_{i,j}c_{ij}\lvert ij\rangle$</td></tr>
+<tr><td>归一化</td><td>$\sum_{i,j}\lvert c_{ij}\rvert^2=1$</td></tr>
+<tr><td>乘积态振幅</td><td>$c_{ij}=a_ib_j$</td></tr>
+<tr><td>双比特纯态可分解条件</td><td>$c_{00}c_{11}=c_{01}c_{10}$</td></tr>
+<tr><td>张量积内积</td><td>$\langle ab\vert cd\rangle=\langle a\vert c\rangle\langle b\vert d\rangle$</td></tr>
+<tr><td>张量积算符作用</td><td>$(M\otimes N)\lvert ab\rangle=M\lvert a\rangle\otimes N\lvert b\rangle$</td></tr>
+<tr><td>混合乘积性质</td><td>$(A\otimes B)(C\otimes D)=AC\otimes BD$</td></tr>
+<tr><td>共轭转置</td><td>$(A\otimes B)^\dagger=A^\dagger\otimes B^\dagger$</td></tr>
+<tr><td>局部算符对易</td><td>$[A\otimes I,I\otimes B]=0$</td></tr>
+<tr><td>独立制备的密度矩阵</td><td>$\rho_{AB}=\rho_A\otimes\rho_B$</td></tr>
+<tr><td>$n$ 比特空间维数</td><td>$2^n$</td></tr>
+</table>
+<h2 id="tensor/2.17">2.17 从联合态回到两个子系统</h2>
+<h3>① 张量积是构造复合系统的数学工具</h3>
+<div class="math">$$\boxed{
+\mathcal H_{AB}=\mathcal H_A\otimes\mathcal H_B
+}$$</div>
+<p>每一个联合基向量对应一种完整的测量结果组合。</p>
+<h3>② 多比特态向量的每个坐标表示联合概率振幅</h3>
+<div class="math">$$\boxed{
+|\psi\rangle=
+\begin{pmatrix}
+c_{00}\\c_{01}\\c_{10}\\c_{11}
+\end{pmatrix}
+}$$</div>
+<p>其中的四个复数分别对应四个联合结果的振幅。前两个坐标并不代表粒子 $A$ 的独立态向量，后两个坐标也不代表粒子 $B$ 的独立态向量。</p>
+<h3>③ 有些联合纯态无法拆成乘积态</h3>
+<div class="math">$$\boxed{
+|\psi\rangle_{AB}\neq
+|a\rangle_A\otimes|b\rangle_B
+}$$</div>
+<p>这种不可分解性正是纯态纠缠的数学定义。</p>
+<h3>④ 对局部系统的操作需要扩展到整个联合空间</h3>
+<div class="math">$$\boxed{
+M_A=M\otimes I,\qquad
+M_B=I\otimes M
+}$$</div>
+<p>这种扩展保证了量子门能够正确地作用于多比特联合态，包括已经发生纠缠的状态。</p>
+<p>回到开头，把这两种表达式放在一起看。</p>
+<div class="math">$$\underbrace{
+(\alpha|0\rangle+\beta|1\rangle)
+\otimes
+(\gamma|0\rangle+\delta|1\rangle)
+}_{\text{两个单比特纯态的乘积}}$$</div>
+<p>与</p>
+<div class="math">$$\underbrace{
+c_{00}|00\rangle+c_{01}|01\rangle+
+c_{10}|10\rangle+c_{11}|11\rangle
+}_{\text{一般双比特纯态}}$$</div>
+<p>前者一定可以展开为后者，后者却未必能够分解为前者。</p>
+<p><strong>正是这个数学上的不对称性，使得复合量子系统能够拥有超出各个子系统独立状态描述的关联结构。</strong></p>
+<p>下一节<a href="#joint">《联合测量与条件概率》</a>会进一步讨论，我们如何从一个四维联合态向量中，计算只测量其中一个粒子的概率，以及测量粒子 $A$ 之后粒子 $B$ 的状态如何确定。这也是理解量子纠缠之前最重要的一步。</p>
 </template>

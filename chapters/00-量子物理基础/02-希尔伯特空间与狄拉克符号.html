@@ -1,6 +1,6 @@
 <template id="vectors"><h1>希尔伯特空间与狄拉克符号</h1>
-<div class="abstract"><strong>摘要</strong><p>自旋 $1/2$ 系统的纯态可以用二维复希尔伯特空间中的单位向量表示。狄拉克符号中的内积给出概率振幅，外积可以构造投影算符。整体相位不影响测量概率，相对相位则能够通过其他基底下的测量加以区分。</p></div>
-<h2>2.1 两个不同的空间</h2>
+<div class="abstract"><strong>摘要</strong><p>区分测量方向所在的三维物理空间和描述自旋纯态的二维复希尔伯特空间，说明物理方向的夹角与态向量的正交性有何不同。把两个自旋 z 本征态记作计算基，介绍归一化、左矢与右矢、共轭转置、内积和外积。由内积得到概率振幅和测量概率，由外积构造投影算符与完备性关系。比较整体相位和相对相位，说明仅凭一组基底下的概率通常不能确定纯态。</p></div>
+<h2 id="vectors/2.1">2.1 两个不同的空间</h2>
 <table>
 <tr><th></th><th>物理空间</th><th>自旋希尔伯特空间</th></tr>
 <tr><td>英文</td><td>Physical space</td><td>Hilbert space</td></tr>
@@ -17,7 +17,7 @@
 <p>物理空间中方向相反的 $+z$ 和 $-z$，对应着两个正交的量子态。</p>
 <div class="math">$$\langle+z|-z\rangle=0$$</div>
 <p>而对于物理空间中相互垂直的 $x$ 轴和 $z$ 轴，我们将在引入概率振幅后看到，$|+x\rangle$ 和 $|+z\rangle$ 并不正交。</p>
-<h2>2.2 量子态（Quantum state）</h2>
+<h2 id="vectors/2.2">2.2 量子态（Quantum state）</h2>
 <p>希尔伯特空间（Hilbert space）是完备的内积空间。本章讨论有限维复向量空间，完备性自动满足。</p>
 <p>能够用一个归一化态矢量描述的量子态称为<strong>纯态（Pure state）</strong>。</p>
 <p>自旋 $1/2$ 系统的任意纯态可以表示为</p>
@@ -35,7 +35,7 @@
 <div class="math">$$\boxed{|\psi\rangle=\alpha|0\rangle+\beta|1\rangle}$$</div>
 <p>其中 $\alpha,\beta$ 称为概率振幅（Probability amplitude）。</p>
 <p>$|0\rangle$ 和 $|1\rangle$ 构成量子比特的计算基（Computational basis）。</p>
-<h2>2.3 狄拉克符号（Dirac notation）</h2>
+<h2 id="vectors/2.3">2.3 狄拉克符号（Dirac notation）</h2>
 <h3>右矢（Ket）</h3>
 <p>选取有序正交归一基 $\mathcal B_z=(|0\rangle,|1\rangle)$。</p>
 <p>在这组基底下，右矢 $|\psi\rangle$ 的坐标为</p>
@@ -51,7 +51,7 @@
 <p>特别地，</p>
 <div class="math">$$\langle\psi|\psi\rangle=|\alpha|^2+|\beta|^2=1$$</div>
 <p>这就是态矢量的归一化条件。</p>
-<h2>2.4 概率振幅与测量概率</h2>
+<h2 id="vectors/2.4">2.4 概率振幅与测量概率</h2>
 <p>由于 $|0\rangle$ 和 $|1\rangle$ 正交归一，我们有</p>
 <div class="math">$$\begin{aligned}\langle0|\psi\rangle&amp;=\alpha\langle0|0\rangle+\beta\langle0|1\rangle=\alpha,\\ \langle1|\psi\rangle&amp;=\alpha\langle1|0\rangle+\beta\langle1|1\rangle=\beta.\end{aligned}$$</div>
 <p>根据玻恩规则，测量概率等于相应概率振幅的模平方。</p>
@@ -68,7 +68,7 @@
 <p>因此</p>
 <div class="math">$$\boxed{|\langle+x|+z\rangle|=\frac1{\sqrt2}\neq0}$$</div>
 <p>物理上相互垂直的测量方向，对应的正自旋态并不正交。</p>
-<h2>2.5 外积与投影算符</h2>
+<h2 id="vectors/2.5">2.5 外积与投影算符</h2>
 <p>将左矢和右矢的顺序交换，得到的数学对象也随之改变。</p>
 <table>
 <tr><th>数学表达</th><th>运算</th><th>结果</th></tr>
@@ -84,7 +84,7 @@
 <p>两式相加，恰好还原原来的态矢量。因此</p>
 <div class="math">$$\boxed{|0\rangle\langle0|+|1\rangle\langle1|=I}$$</div>
 <p>这称为正交归一基的完备性关系。</p>
-<h2>2.6 整体相位与相对相位</h2>
+<h2 id="vectors/2.6">2.6 整体相位与相对相位</h2>
 <p>对于任意测量基矢 $|u\rangle$，都有</p>
 <div class="math">$$|\langle u|e^{i\gamma}|\psi\rangle|^2=|\langle u|\psi\rangle|^2$$</div>
 <p>因此，相差一个整体相位 $e^{i\gamma}$ 的两个态矢量描述同一个物理状态。</p>

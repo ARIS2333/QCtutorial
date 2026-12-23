@@ -1,39 +1,8 @@
 <template id="interference"><h1>从自旋实验到量子干涉</h1>
-<div class="abstract"><strong>摘要</strong><p>基底变换、幺正演化与投影测量是三个不同的概念。以 Hadamard 矩阵为例，同一个矩阵既可以描述坐标变换，也可以表示实际的量子门。通过比较两个 Hadamard 门之间有无测量的情况，可以直接理解概率振幅的相长干涉与相消干涉。</p></div>
-<h2>12.1 基底变换、幺正演化与量子测量的区别</h2>
-<table>
-<tr><th></th><th>基底变换</th><th>幺正演化</th><th>投影测量</th></tr>
-<tr><td>英文</td><td>Change of basis</td><td>Unitary evolution</td><td>Projective measurement</td></tr>
-<tr><td>数学表达</td><td>$\psi'=P^\dagger\psi$</td><td>$\lvert\psi'\rangle=U\lvert\psi\rangle$</td><td>$\frac{P_i\lvert\psi\rangle}{\sqrt{p_i}}$</td></tr>
-<tr><td>物理状态是否改变</td><td>否</td><td>通常改变</td><td>通常改变</td></tr>
-<tr><td>是否可逆</td><td>是</td><td>是</td><td>一般不可逆</td></tr>
-<tr><td>是否产生随机读数</td><td>否</td><td>否</td><td>是，或确定结果</td></tr>
-<tr><td>是否保持相干性</td><td>是</td><td>是</td><td>不同测量结果间的相干性通常丢失</td></tr>
-<tr><td>本质</td><td>改变数学描述</td><td>控制量子态演化</td><td>获取测量结果并更新状态</td></tr>
-</table>
-<p>表中 $P$ 为基底变换矩阵，$P_i$ 为测量结果 $i$ 对应的投影算符。测后态公式假设 $p_i&gt;0$。</p>
-<p>尤其需要注意，基底变换和幺正演化可能使用完全相同的矩阵，但它们的物理含义不同。</p>
-<p>例如 Hadamard 矩阵</p>
-<div class="math">$$H=\frac1{\sqrt2}
-\begin{pmatrix}1&amp;1\\1&amp;-1\end{pmatrix}$$</div>
-<p>作为基底变换时</p>
-<div class="math">$$[|+z\rangle]_{\mathcal B_x}
-=H[|+z\rangle]_{\mathcal B_z}$$</div>
-<p>物理状态依然是 $|+z\rangle$。</p>
-<p>作为实际量子门时</p>
-<div class="math">$$H|+z\rangle=|+x\rangle$$</div>
-<p>物理状态发生改变。</p>
-<p>这分别对应线性代数中的被动变换（Passive transformation）和主动变换（Active transformation）。</p>
-<p>例如，对于同一个矩阵运算</p>
-<div class="math">$$\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}
-\begin{pmatrix}1\\0\end{pmatrix}
-=\frac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}.$$</div>
-<p>如果右侧是 $x$ 基底下的坐标，则对应的物理状态为</p>
-<div class="math">$$\frac{|+x\rangle+|-x\rangle}{\sqrt2}=|+z\rangle$$</div>
-<p>如果右侧仍然是 $z$ 基底下的坐标，则对应的物理状态为</p>
-<div class="math">$$\frac{|+z\rangle+|-z\rangle}{\sqrt2}=|+x\rangle$$</div>
-<p><strong>仅从列向量的数值，无法判断物理状态是否发生了变化。</strong></p>
-<h2>12.2 物理语言与量子计算语言的对应关系</h2>
+<div class="abstract"><strong>摘要</strong><p>把自旋态、分析器、通道筛选和演化对应到量子比特、测量基、后选择与量子门，区分换基、幺正演化和投影测量。用两个 Hadamard 门重现连续自旋实验，比较中间不测量、筛选一个结果和忽略读数时的输出，解释概率振幅的相长与相消干涉。汇总态向量与密度矩阵的常用公式，归纳状态、演化、测量和复合系统四条公设，初步引入张量积与纠缠。</p></div>
+<p>还记得<a href="#intro">第一节</a>的 1000 个粒子吗？最初我们只知道挡住了哪一束，屏上还有多少个粒子。现在把磁场、挡板和接收屏都换成电路符号，原来的实验还能认出来吗？</p>
+<blockquote>已知 $H^2=I$，为什么在两个 Hadamard 门中间放一台测量仪，最后就会有一半的粒子走到另一个出口？</blockquote>
+<h2 id="interference/16.1">16.1 物理语言与量子计算语言的对应关系</h2>
 <table>
 <tr><th>量子物理</th><th>量子计算</th></tr>
 <tr><td>自旋 $1/2$ 系统</td><td>Qubit</td></tr>
@@ -50,7 +19,29 @@
 <tr><td>概率振幅的相互增强与抵消</td><td>Quantum interference</td></tr>
 </table>
 <p>沿 $z$ 方向的两个自旋读数为 $\pm\hbar/2$，相应的 Pauli $Z$ 测量读数为 $\pm1$。在量子电路中，通常将这两个结果分别记录为经典比特 $0$ 和 $1$。</p>
-<h2>12.3 Hadamard 门</h2>
+<h2 id="interference/16.2">16.2 基底变换、幺正演化与量子测量的区别</h2>
+<table>
+<tr><th></th><th>基底变换</th><th>幺正演化</th><th>投影测量</th></tr>
+<tr><td>英文</td><td>Change of basis</td><td>Unitary evolution</td><td>Projective measurement</td></tr>
+<tr><td>数学表达</td><td>$\psi'=P^\dagger\psi$</td><td>$\lvert\psi'\rangle=U\lvert\psi\rangle$</td><td>$\frac{P_i\lvert\psi\rangle}{\sqrt{p_i}}$</td></tr>
+<tr><td>物理状态是否改变</td><td>否</td><td>通常改变</td><td>通常改变</td></tr>
+<tr><td>是否可逆</td><td>是</td><td>是</td><td>一般不可逆</td></tr>
+<tr><td>是否产生随机读数</td><td>否</td><td>否</td><td>是，或确定结果</td></tr>
+<tr><td>是否保持相干性</td><td>是</td><td>是</td><td>不同测量结果间的相干性通常丢失</td></tr>
+<tr><td>是否保持任意两态的内积</td><td>是</td><td>是</td><td>一般否</td></tr>
+<tr><td>本质</td><td>改变数学描述</td><td>控制量子态演化</td><td>获取测量结果并更新状态</td></tr>
+</table>
+<p>表中 $P$ 为基底变换矩阵，$P_i$ 为测量结果 $i$ 对应的投影算符。测后态公式假设 $p_i&gt;0$。</p>
+<p>尤其需要注意，基底变换和幺正演化可能使用完全相同的矩阵，但它们的物理含义不同。</p>
+<p><a href="#basis-change/5.5">第五节</a>曾经把同一列数放在两组基底里读。下面这两行中的 $H$ 数值完全相同。</p>
+<p>作为基底变换时</p>
+<div class="math">$$[|+z\rangle]_{\mathcal B_x}
+=H[|+z\rangle]_{\mathcal B_z}$$</div>
+<p>物理状态依然是 $|+z\rangle$。</p>
+<p>作为实际量子门时</p>
+<div class="math">$$H|+z\rangle=|+x\rangle$$</div>
+<p>物理状态发生改变。</p>
+<h2 id="interference/16.3">16.3 Hadamard 门</h2>
 <p>Hadamard 门满足</p>
 <div class="math">$$H|0\rangle=|+\rangle$$</div>
 <div class="math">$$H|1\rangle=|-\rangle$$</div>
@@ -68,7 +59,7 @@
 <g stroke="#a54b27" fill="#fff6ed" stroke-width="1.5"><rect x="309" y="23" width="44" height="42" rx="5"/><rect x="309" y="119" width="44" height="42" rx="5"/><rect x="148" y="119" width="44" height="42" rx="5"/></g>
 <g fill="#914224"><text x="331" y="50">M<tspan dy="4" font-size="12">Z</tspan></text><text x="331" y="146">M<tspan dy="4" font-size="12">Z</tspan></text><text x="170" y="146">M<tspan dy="4" font-size="12">Z</tspan></text><text x="170" y="198">忽略读数</text></g>
 <text x="22" y="50">|0⟩</text><text x="22" y="146">|0⟩</text><text x="170" y="33">|+⟩</text><text x="395" y="50">必得 0</text><text x="395" y="135">0 或 1</text><text x="395" y="156">各一半</text>
-</svg><figcaption>图 0.6　下路中间的双线表示经典读数，后面的门不依赖它。两路都保留全部粒子，末端的统计却不同。</figcaption></figure>
+</svg><figcaption>图 0.35　下路中间的双线表示经典读数，后面的门不依赖它。两路都保留全部粒子，末端的统计却不同。</figcaption></figure>
 <h3>情况 A　连续施加两个 H 门</h3>
 <div class="math">$$|0\rangle
 \xrightarrow{H}|+\rangle
@@ -77,11 +68,13 @@
 <div class="math">$$P(0)=1$$</div>
 <p>将两次 Hadamard 变换完整展开</p>
 <div class="math">$$\begin{aligned}
-H H|0\rangle
+H^2|0\rangle
 &=\frac{H|0\rangle+H|1\rangle}{\sqrt2}\\
 &=\frac{|0\rangle+|1\rangle}{2}+\frac{|0\rangle-|1\rangle}{2}\\
 &=\left(\frac12+\frac12\right)|0\rangle
-+\left(\frac12-\frac12\right)|1\rangle.
+\\
+&\quad+\left(\frac12-\frac12\right)|1\rangle\\
+&=|0\rangle
 \end{aligned}$$</div>
 <p>其中</p>
 <ul><li>$|0\rangle$ 对应的两个概率振幅相长干涉。</li><li>$|1\rangle$ 对应的两个概率振幅相消干涉。</li></ul>
@@ -104,7 +97,7 @@ H H|0\rangle
 <tr><td>$H\rightarrow M_Z\rightarrow H$</td><td>50%</td><td>50%</td></tr>
 </table>
 <p>这正好对应我们前面讨论的连续自旋测量实验中的干涉现象。</p>
-<h2>12.4 与连续自旋测量实验的对应关系</h2>
+<h2 id="interference/16.4">16.4 与连续自旋测量实验的对应关系</h2>
 <p>这一对应关系还可以通过投影算符直接验证。</p>
 <div class="math">$$\begin{aligned}
 H|0\rangle\langle0|H&=|+\rangle\langle+|=P_{+x},\\
@@ -112,21 +105,13 @@ H|1\rangle\langle1|H&=|-\rangle\langle-|=P_{-x}.
 \end{aligned}$$</div>
 <p>因此，先施加 $H$ 门，进行一次计算基测量，再施加 $H$ 门，等价于对初始态进行一次 $x$ 基底下的理想投影测量。</p>
 <p>如果只保留中间测得 $0$ 的结果，就对应于第一节中只保留 $+x$ 通道的实验。</p>
-<p>以最初制备的 1000 个 $+z$ 粒子为例，三种情况的理论平均计数如下。</p>
-<table><tr><th>中间做了什么</th><th>到达末台</th><th>末台 $-z$</th></tr>
-<tr><td>只用 $x$ 基展开</td><td>1000</td><td>0</td></tr>
-<tr><td>测 $x$，只保留正出口</td><td>500</td><td>250</td></tr>
-<tr><td>测 $x$，忽略结果</td><td>1000</td><td>500</td></tr></table>
-<h2>12.5 有限维量子力学的四条基本公设</h2>
-<table><tr><th>问题</th><th>有限维量子系统的基本规定</th></tr>
-<tr><td>状态</td><td>纯态用单位向量表示，整体相位无关。一般状态用迹为 1 的半正定密度矩阵表示。</td></tr>
-<tr><td>演化</td><td>封闭系统按幺正算符演化，纯态变为 $U\lvert\psi\rangle$。</td></tr>
-<tr><td>测量</td><td>测量算符决定各结果的概率以及按结果更新的状态。</td></tr>
-<tr><td>复合</td><td>联合空间为 $\mathcal H_A\otimes\mathcal H_B$，称为张量积空间。</td></tr></table>
-<p>例如，两个自旋 $1/2$ 系统各有两个基向量，其联合空间有四个基向量，分别记为 $|00\rangle,|01\rangle,|10\rangle,|11\rangle$。</p>
-<p>如果两个粒子分别独立制备为 $|+\rangle$，沿 $z$ 方向测量时，两者同时得到正自旋的概率为 $(1/2)(1/2)=1/4$。</p>
-<p>联合空间中还存在不能分解为两个独立纯态的联合纯态。这是下一章讨论<a href="#tensor">张量积</a>和量子纠缠的基础。</p>
-<h2>12.6 核心公式速查表</h2>
+<p>如果把电路最后的读数 $1$ 对应到 $-z$ 通道，<a href="#density-dynamics/13.2">三条实验路径</a>恰好给出了下面的计数。表中每次都从 1000 个 $|0\rangle$ 出发，列出的是理论平均值。</p>
+<table><tr><th>两道门之间</th><th>到达末台</th><th>末台 $-z$</th></tr>
+<tr><td>不测量</td><td>1000</td><td>0</td></tr>
+<tr><td>测 $Z$，只选 $0$</td><td>500</td><td>250</td></tr>
+<tr><td>测 $Z$，忽略结果</td><td>1000</td><td>500</td></tr></table>
+<p>第二行和第三行，最后测得 $1$ 的条件概率都是一半。差别在于第二道门接收到多少粒子。第一行的两个振幅却在第二道门里恰好抵消了。</p>
+<h2 id="interference/16.5">16.5 从自旋到量子电路的公式速查</h2>
 <table>
 <tr><th>概念</th><th>核心公式</th></tr>
 <tr><td>量子态</td><td>$\lvert\psi\rangle=\alpha\lvert0\rangle+\beta\lvert1\rangle$</td></tr>
@@ -139,7 +124,7 @@ H|1\rangle\langle1|H&=|-\rangle\langle-|=P_{-x}.
 <tr><td>概率振幅</td><td>$c_i=\langle a_i\vert\psi\rangle$</td></tr>
 <tr><td>玻恩规则</td><td>$p_i=\lvert\langle a_i\vert\psi\rangle\rvert^2$</td></tr>
 <tr><td>投影算符</td><td>$P_i=\lvert a_i\rangle\langle a_i\rvert$</td></tr>
-<tr><td>测量后状态</td><td>$\lvert\psi'\rangle=P_i\lvert\psi\rangle/\sqrt{p_i}$</td></tr>
+<tr><td>测量后状态（$p_i&gt;0$）</td><td>$\lvert\psi'\rangle=P_i\lvert\psi\rangle/\sqrt{p_i}$</td></tr>
 <tr><td>期望值</td><td>$\langle A\rangle=\langle\psi\rvert A\lvert\psi\rangle$</td></tr>
 <tr><td>对易子</td><td>$[A,B]=AB-BA$</td></tr>
 <tr><td>自旋对易关系</td><td>$[S_z,S_x]=i\hbar S_y$</td></tr>
@@ -149,29 +134,23 @@ H|1\rangle\langle1|H&=|-\rangle\langle-|=P_{-x}.
 <tr><td>幺正演化</td><td>$\lvert\psi'\rangle=U\lvert\psi\rangle$</td></tr>
 </table>
 <p>最后三个与角度相关的公式均假设初始态为 $|+z\rangle$。</p>
-<h2>12.7 这一阶段最重要的五个认识</h2>
-<h3>① 状态向量与坐标表示需要区分</h3>
-<p>同一个量子态可以在不同基底下具有不同的坐标。</p>
-<div class="math">$$|+z\rangle
-=\frac{|+x\rangle+|-x\rangle}{\sqrt2}$$</div>
-<h3>② 算符与矩阵表示需要区分</h3>
-<p>一个抽象算符在不同基底下具有不同的矩阵表示，本征值保持不变。</p>
-<div class="math">$$A'=P^\dagger AP$$</div>
-<h3>③ 量子态的确定性与测量基有关</h3>
-<p>一个完全已知的纯态，依然可能对某个物理量给出随机测量结果。</p>
-<div class="math">$$P(+z|+z)=1$$</div>
-<div class="math">$$P(+x|+z)=\frac12$$</div>
-<h3>④ 量子测量会更新系统的状态</h3>
-<p>知道测量概率只是完整测量过程的一半，还必须考虑测量后的状态。</p>
-<div class="math">$$|\psi\rangle\longrightarrow
-\frac{P_i|\psi\rangle}{\sqrt{p_i}}$$</div>
-<h3>⑤ 量子计算操作的是概率振幅</h3>
-<p>概率振幅包含大小和相位，可以相互增强，也可以相互抵消。</p>
-<p>一般情况下，先将概率振幅相加再取模平方，与直接将概率相加，会相差一个干涉项。</p>
-<div class="math">$$\boxed{|\alpha+\beta|^2=|\alpha|^2+|\beta|^2+2\operatorname{Re}(\alpha^*\beta)}$$</div>
-<p>例如，当 $\alpha=1/2$、$\beta=-1/2$ 时</p>
-<div class="math">$$|\alpha|^2+|\beta|^2=\frac12,\qquad 2\operatorname{Re}(\alpha^*\beta)=-\frac12$$</div>
-<p>因此 $|\alpha+\beta|^2=0$。</p>
-<p>这正是两个 <a href="#hadamard">Hadamard 门</a> 连续作用时，最终测得 $1$ 的概率为零的原因。</p>
+<p>把态向量换成密度矩阵，把投影测量推广到一般测量，仍然可以问同样的三个问题。下面的条件状态假设 $p_m&gt;0$。</p>
+<div class="math">$$\boxed{
+\begin{aligned}
+\text{量子状态}&amp;\longrightarrow\rho\\
+\text{幺正演化}&amp;\longrightarrow U\rho U^\dagger\\
+\text{读数概率}&amp;\longrightarrow\operatorname{Tr}(\rho E_m)\\
+\text{条件状态}&amp;\longrightarrow\frac{\sum_kM_{mk}\rho M_{mk}^\dagger}{p_m}
+\end{aligned}
+}$$</div>
+<h2 id="interference/16.6">16.6 有限维量子力学的四条基本公设</h2>
+<table><tr><th>问题</th><th>有限维量子系统的基本规定</th></tr>
+<tr><td>状态</td><td>纯态用单位向量表示，整体相位无关。一般状态用迹为 1 的半正定密度矩阵表示。</td></tr>
+<tr><td>演化</td><td>封闭系统按幺正算符演化，纯态变为 $U\lvert\psi\rangle$。</td></tr>
+<tr><td>测量</td><td>测量算符决定各结果的概率以及按结果更新的状态。</td></tr>
+<tr><td>复合</td><td>联合空间为 $\mathcal H_A\otimes\mathcal H_B$，称为张量积空间。</td></tr></table>
+<p>例如，两个自旋 $1/2$ 系统各有两个基向量，其联合空间有四个基向量，分别记为 $|00\rangle,|01\rangle,|10\rangle,|11\rangle$。</p>
+<p>如果两个粒子分别独立制备为 $|+\rangle$，沿 $z$ 方向测量时，两者同时得到正自旋的概率为 $(1/2)(1/2)=1/4$。</p>
+<p>联合空间中还存在不能分解为两个独立纯态的联合纯态。这是下一章讨论<a href="#tensor">张量积</a>和量子纠缠的基础。</p>
 <p>下一章将从<a href="#qubit">量子比特与布洛赫球</a>出发，进一步讨论量子态的几何表示。</p>
 </template>

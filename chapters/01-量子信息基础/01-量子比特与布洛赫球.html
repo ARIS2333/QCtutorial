@@ -1,31 +1,1036 @@
 <template id="qubit"><h1>量子比特与布洛赫球</h1>
-<div class="abstract"><strong>摘要</strong><p>对单个量子比特分别沿三个正交方向实施自旋测量，所得概率差 $r_k=2P(+k)-1$ 唯一确定一个三维布洛赫向量，从而在几何上将纯态映射至单位球面、将统计混合对应为向量的加权平均，并给出纯度公式 $\operatorname{Tr}(\rho^2)=(1+|\mathbf r|^2)/2$。文末通过一组三轴测量频率重建密度矩阵的算例，具体说明了布洛赫向量长度、态纯度与非对角相干项之间的联系。</p></div>
-<h2>从三个测量概率到一个空间点</h2>
-<p>在物理实现中，电子的两个自旋态或光子的两个正交偏振态都可以承载一个量子比特（qubit）。只要在系统的二维状态空间中选定两个正交归一的基准态，并依次记为 $|0\rangle$ 与 $|1\rangle$，便建立起了计算基；对于自旋 $1/2$ 粒子，习惯沿用 $S_z$ 的两个本征态作为这组计算基。</p>
-<p>上一章已经指出，单比特的一般状态既可能是纯态，也可能是统计混合态，需要用二阶密度矩阵来完整刻画。为了把抽象的矩阵元素转化为直观的几何图像，可以设想制备大量处于同一状态的量子比特，将它们分成三组，分别沿空间中相互正交的 $x,y,z$ 轴做自旋测量。在每一组测量中，将测得正、负结果的概率之差记为</p>
-<div class="math">$$r_k=P(+k)-P(-k)=2P(+k)-1,\qquad k=x,y,z.$$</div>
-<p>这三个位于 $[-1,1]$ 之间的实数合起来构成布洛赫向量 $\mathbf r=(r_x,r_y,r_z)$。其分量含义非常直观：沿某一坐标轴的分量为 $1$ 表示必得正结果，为 $-1$ 表示必得负结果，而分量为 $0$ 则意味着正、负两种结果等可能出现。</p>
-<h2>纯态与球面</h2>
-<p>先考察纯态 $|\psi\rangle=\alpha|0\rangle+\beta|1\rangle$ 对应的布洛赫向量。由于归一化条件 $|\alpha|^2+|\beta|^2=1$ 约束了两个复振幅的模长，可以把它们参数化为 $\cos(\theta/2)$ 和 $\sin(\theta/2)$，其中极角满足 $0\leq\theta\leq\pi$；再略去不影响任何测量概率的整体相位，单比特纯态便可写成</p>
-<div class="math">$$|\psi\rangle=\cos\frac{\theta}{2}|0\rangle+e^{i\varphi}\sin\frac{\theta}{2}|1\rangle.$$</div>
-<p>接下来将这一参数化代入<a href="#spin">三个方向的测量基</a>，即可算出三个坐标分量。沿 $x$ 轴测量时，正、负结果的振幅分别为 $(\alpha+\beta)/\sqrt2$ 与 $(\alpha-\beta)/\sqrt2$，故其概率差为</p>
-<div class="math">$$r_x=\frac{|\alpha+\beta|^2-|\alpha-\beta|^2}{2}
-=2\operatorname{Re}(\alpha^*\beta),$$</div>
-<p>其中 $\operatorname{Re}$ 和 $\operatorname{Im}$ 分别表示复数的实部和虚部。类似地，沿 $y$ 轴的正、负投影振幅为 $(\alpha\mp i\beta)/\sqrt2$，相减可得 $r_y=2\operatorname{Im}(\alpha^*\beta)$；而沿 $z$ 轴直接给出 $r_z=|\alpha|^2-|\beta|^2$。将极角 $\theta$ 与方位角 $\varphi$ 代入这三个表达式，便得到</p>
-<div class="math">$$\mathbf r=(\sin\theta\cos\varphi,\ \sin\theta\sin\varphi,\ \cos\theta).$$</div>
-<p>这恰是三维空间中单位球面的球坐标方程，说明所有单比特纯态都落在半径为 $1$ 的球面——即布洛赫球面——上。振幅中之所以出现半角 $\theta/2$，是因为测量概率取决于振幅的模平方，利用倍角恒等式 $\cos^2(\theta/2)-\sin^2(\theta/2)=\cos\theta$ 后，球面上的极角正好加倍。在这一映射下，计算基的两个态 $|0\rangle$ 与 $|1\rangle$ 分别对应北极和南极，空间中原本正交的一对量子态在球面上处于直径两端。</p>
-<h2>赤道上的相位变化</h2>
-<p>球坐标中的极角 $\theta$ 控制了计算基上两个分量的权重比例，而方位角 $\varphi$ 则纯粹记录它们之间的相对相位。若固定 $\theta=\pi/2$ 使两个振幅等模，仅改变相对相位 $\varphi$，代表量子态的点便会沿着布洛赫球的赤道匀速转动。由 $P(+k)=(1+r_k)/2$ 立刻得出</p>
-<div class="math">$$P(+z)=\frac12,\qquad P(+x)=\frac{1+\cos\varphi}{2}.$$</div>
+<div class="abstract"><strong>摘要</strong><p>从单量子比特的自由度和三轴测量出发，推导纯态的球坐标表示，解释半角、相对相位与两态重叠概率的关系。用泡利矩阵展开密度矩阵，由本征值和纯度说明球面、球内与球心的物理意义。利用任意方向的测量概率和三轴频率完成量子态层析，讨论抽样误差，并比较幺正旋转、投影测量和退相位的几何效果，说明单比特表示为何不足以描述双比特关联。</p></div>
+<p>从这一节开始，我们正式从量子力学基础进入量子信息与量子计算。</p>
+<p>上一章我们讨论了希尔伯特空间、态向量、泡利矩阵、密度矩阵、投影测量以及幺正演化。实际上，这些知识已经足以让我们从头构造出布洛赫球，而不需要将它当作一个额外的几何模型来记忆。</p>
+<p>把前面的实验放到一起看，有几个问题其实彼此相关。</p>
+<ul><li>为什么自旋本征向量中总是出现半角 $\theta/2$？</li><li>为什么物理空间中的 $x,z$ 方向相互垂直，但 $|+x\rangle$ 和 $|+z\rangle$ 却不正交？</li><li>为什么改变相对相位能够影响测量概率？</li><li>为什么纯态和混合态具有不同的纯度？</li><li>为什么幺正演化可以理解为空间中的旋转？</li></ul>
+<p><strong>布洛赫球将这些抽象的数学关系统一成了一个三维几何模型。</strong></p>
+<p><a href="#qubit/1.4">从三组读数构造坐标</a>　<a href="#qubit/1.9">改变赤道上的相位</a>　<a href="#qubit/1.15">手算量子态层析</a>　<a href="#qubit/1.18">核心公式速查</a></p>
+<h2 id="qubit/1.1">1.1 什么是量子比特（Qubit）？</h2>
+<h3>从电子自旋到量子比特</h3>
+<p>在前面的章节中，我们始终使用电子自旋作为物理模型</p>
+<div class="math">$$|+z\rangle=\begin{pmatrix}1\\0\end{pmatrix},
+\qquad
+|-z\rangle=\begin{pmatrix}0\\1\end{pmatrix}$$</div>
+<p>现在，我们将其抽象为一种信息载体。</p>
+<p>定义</p>
+<div class="math">$$\boxed{
+|0\rangle\equiv|+z\rangle,\qquad
+|1\rangle\equiv|-z\rangle
+}$$</div>
+<p>这组正交归一基称为计算基（Computational basis）。</p>
+<p>量子比特并不局限于电子自旋，任何能够有效提供二维量子态空间的物理系统，都有可能用来实现量子比特。</p>
+<table>
+<tr><th>物理系统</th><th>$\lvert0\rangle$ 的一种选择</th><th>$\lvert1\rangle$ 的一种选择</th></tr>
+<tr><td>电子自旋</td><td>自旋向上</td><td>自旋向下</td></tr>
+<tr><td>光子偏振</td><td>水平偏振</td><td>垂直偏振</td></tr>
+<tr><td>超导量子比特</td><td>基态</td><td>第一激发态</td></tr>
+<tr><td>离子阱量子比特</td><td>某个内部能级</td><td>另一个内部能级</td></tr>
+</table>
+<p>虽然物理实现不同，但在理想的二维状态空间中，它们遵循相同的量子信息数学框架。</p>
+<h3>经典比特与量子比特</h3>
+<p>经典比特具有两个可能的确定状态</p>
+<div class="math">$$b\in\{0,1\}$$</div>
+<p>单量子比特的一般纯态为</p>
+<div class="math">$$\boxed{|\psi\rangle=\alpha|0\rangle+\beta|1\rangle}$$</div>
+<p>其中</p>
+<div class="math">$$\alpha,\beta\in\mathbb C$$</div>
+<p>且满足归一化条件</p>
+<div class="math">$$|\alpha|^2+|\beta|^2=1$$</div>
+<p>沿计算基测量时</p>
+<div class="math">$$P(0)=|\alpha|^2$$</div>
+<div class="math">$$P(1)=|\beta|^2$$</div>
+<p>根据上一章的知识，我们还知道，量子态中包含相对相位信息，而这个信息无法仅通过计算基下的测量直接获得。</p>
+<p>那么，有没有一种几何方法，能够同时表示概率振幅的模长和相对相位？</p>
+<p>这就是布洛赫球要解决的问题。</p>
+<h2 id="qubit/1.2">1.2 为什么二维复向量可以用三维球面表示？</h2>
+<p>这是理解布洛赫球的第一个关键问题。</p>
+<p>我们明明一直在使用</p>
+<div class="math">$$\mathcal H=\mathbb C^2$$</div>
+<p>描述单量子比特，为什么现在突然可以使用三维实空间中的一个球面来表示它？</p>
+<p>这里首先需要分析一个纯态到底具有多少个独立的实参数。</p>
+<h3>计算量子态的自由度</h3>
+<p>假设</p>
+<div class="math">$$|\psi\rangle=
+\begin{pmatrix}\alpha\\\beta\end{pmatrix}$$</div>
+<p>由于 $\alpha,\beta$ 都是复数，可以写成</p>
+<div class="math">$$\alpha=a+bi$$</div>
+<div class="math">$$\beta=c+di$$</div>
+<p>因此最开始具有四个实参数</p>
+<div class="math">$$a,b,c,d$$</div>
+<h3>第一个约束　归一化</h3>
+<p>量子态必须满足</p>
+<div class="math">$$|\alpha|^2+|\beta|^2=1$$</div>
+<p>也就是</p>
+<div class="math">$$a^2+b^2+c^2+d^2=1$$</div>
+<p>这减少了一个自由度。</p>
+<h3>第二个约束　整体相位不可观测</h3>
+<p>我们之前已经证明</p>
+<div class="math">$$|\psi\rangle$$</div>
+<p>和</p>
+<div class="math">$$e^{i\gamma}|\psi\rangle$$</div>
+<p>描述相同的物理纯态。</p>
+<p>因此还可以消去一个实参数。</p>
+<p>最终得到</p>
+<div class="math">$$\boxed{4-1-1=2}$$</div>
+<p>一个单量子比特的纯态只具有两个独立的实自由度。</p>
+<table>
+<tr><th>数学条件</th><th>剩余实自由度</th></tr>
+<tr><td>两个任意复数</td><td>4</td></tr>
+<tr><td>满足归一化条件</td><td>3</td></tr>
+<tr><td>忽略整体相位</td><td>2</td></tr>
+</table>
+<p>而我们知道，一个三维单位球面上的点恰好可以通过两个角度确定</p>
+<ul><li>极角 $\theta$。</li><li>方位角 $\varphi$。</li></ul>
+<p>因此，从自由度的角度来看，单量子比特纯态具有用球面表示的可能性。</p>
+<p>接下来我们进行严格的数学构造。</p>
+<h2 id="qubit/1.3">1.3 如何得到布洛赫球的参数化公式？</h2>
+<p>我们先写出要推导的结果。</p>
+<div class="math">$$\boxed{
+|\psi\rangle=
+\cos\frac\theta2|0\rangle+
+e^{i\varphi}\sin\frac\theta2|1\rangle
+}$$</div>
+<p>这个公式以后会频繁出现。我们从最一般的态向量开始推导。</p>
+<h3>将复数振幅写成极坐标形式</h3>
+<p>设</p>
+<div class="math">$$\alpha=r_0e^{i\gamma_0}$$</div>
+<div class="math">$$\beta=r_1e^{i\gamma_1}$$</div>
+<p>其中</p>
+<div class="math">$$r_0,r_1\geq0$$</div>
+<p>那么</p>
+<div class="math">$$|\psi\rangle=
+r_0e^{i\gamma_0}|0\rangle+
+r_1e^{i\gamma_1}|1\rangle$$</div>
+<p>提取整体相位</p>
+<div class="math">$$|\psi\rangle=
+e^{i\gamma_0}
+\left(
+r_0|0\rangle+
+r_1e^{i(\gamma_1-\gamma_0)}|1\rangle
+\right)$$</div>
+<p>令</p>
+<div class="math">$$\varphi=\gamma_1-\gamma_0$$</div>
+<p>忽略整体相位后</p>
+<div class="math">$$|\psi\rangle\sim
+r_0|0\rangle+r_1e^{i\varphi}|1\rangle$$</div>
+<p>这里的 $\varphi$ 就是两个概率振幅之间的相对相位。</p>
+<h3>利用归一化条件</h3>
+<p>由于</p>
+<div class="math">$$r_0^2+r_1^2=1$$</div>
+<p>自然可以使用三角函数进行参数化。</p>
+<p>我们暂时先引入一个角度 $u$</p>
+<div class="math">$$r_0=\cos u,\qquad r_1=\sin u$$</div>
+<p>其中</p>
+<div class="math">$$0\leq u\leq\frac\pi2$$</div>
+<p>于是</p>
+<div class="math">$$|\psi\rangle=
+\cos u|0\rangle+
+e^{i\varphi}\sin u|1\rangle$$</div>
+<p>这个表达式已经能够描述任意单量子比特纯态。</p>
+<p>现在令</p>
+<div class="math">$$u=\frac\theta2$$</div>
+<p>得到</p>
+<div class="math">$$\boxed{
+|\psi\rangle=
+\cos\frac\theta2|0\rangle+
+e^{i\varphi}\sin\frac\theta2|1\rangle
+}$$</div>
+<p>其中</p>
+<div class="math">$$0\leq\theta\leq\pi,\qquad
+0\leq\varphi&lt;2\pi$$</div>
+<p>为什么最终我们偏偏选择 $\theta/2$？</p>
+<p>这就需要进一步研究测量概率和球面坐标之间的关系。</p>
+<h2 id="qubit/1.4">1.4 布洛赫向量是如何定义出来的？</h2>
+<p>要给球上的点定坐标，我们先回到自旋分析器，看看实验中究竟能测到什么。</p>
+<p>假设我们能够制备大量处于同一个量子态的粒子，将其分为三组。</p>
+<figure class="plate" data-description="同样制备的量子比特分为三组，分别测 X、Y、Z。每组用正负读数的概率差估计一个坐标，三组共同确定布洛赫向量。" data-mermaid="flowchart TD
+    A[&quot;大量相同制备的量子比特&quot;] --&gt; B[&quot;第一组测量 X&quot;]
+    A --&gt; C[&quot;第二组测量 Y&quot;]
+    A --&gt; D[&quot;第三组测量 Z&quot;]
+    B --&gt; E[&quot;计算正负结果的概率差 rₓ&quot;]
+    C --&gt; F[&quot;计算正负结果的概率差 rᵧ&quot;]
+    D --&gt; G[&quot;计算正负结果的概率差 r_z&quot;]
+    E --&gt; H[&quot;构造三维布洛赫向量 r&quot;]
+    F --&gt; H
+    G --&gt; H">
+<svg viewBox="0 0 360 190" role="img" aria-label="三组独立测量重建布洛赫向量" text-anchor="middle" font-size="14"><path d="M180 30V48H62V133L180 156L298 133V48H180V156" fill="none" stroke="#50958f" stroke-width="2"/><text x="180" y="22">同样制备的量子比特</text><g transform="translate(62 63)"><rect x="-53" width="106" height="64" rx="9" fill="#deeeeb"/><text y="23">测 X</text><text y="47">P(+x) − P(−x)</text></g><g transform="translate(180 63)"><rect x="-53" width="106" height="64" rx="9" fill="#deeeeb"/><text y="23">测 Y</text><text y="47">P(+y) − P(−y)</text></g><g transform="translate(298 63)"><rect x="-53" width="106" height="64" rx="9" fill="#deeeeb"/><text y="23">测 Z</text><text y="47">P(+z) − P(−z)</text></g><text x="180" y="178">布洛赫向量 (rₓ, rᵧ, r_z)</text></svg>
+<figcaption>三条支路分别使用独立的样本。每组提供一个坐标。</figcaption></figure>
+<p>注意，我们使用三组相同制备的量子比特，避免连续进行不相容测量造成的状态更新。</p>
+<p>定义</p>
+<div class="math">$$r_x=P(+x)-P(-x)$$</div>
+<div class="math">$$r_y=P(+y)-P(-y)$$</div>
+<div class="math">$$r_z=P(+z)-P(-z)$$</div>
+<p>由于</p>
+<div class="math">$$P(+k)+P(-k)=1$$</div>
+<p>因此</p>
+<div class="math">$$\boxed{r_k=2P(+k)-1}$$</div>
+<p>反过来</p>
+<div class="math">$$\boxed{
+P(+k)=\frac{1+r_k}{2}
+}$$</div>
+<p>于是我们可以构造一个三维实向量</p>
+<div class="math">$$\boxed{
+\mathbf r=
+\begin{pmatrix}
+r_x\\r_y\\r_z
+\end{pmatrix}
+}$$</div>
+<p>这就是布洛赫向量（Bloch vector）。</p>
+<h3>每个坐标分量有什么物理意义？</h3>
+<p>例如 $r_z$</p>
+<table>
+<tr><th>$r_z$</th><th>$P(+z)$</th><th>$P(-z)$</th><th>物理含义</th></tr>
+<tr><td>$1$</td><td>100%</td><td>0%</td><td>确定测得 $+z$</td></tr>
+<tr><td>$0.6$</td><td>80%</td><td>20%</td><td>偏向 $+z$</td></tr>
+<tr><td>$0$</td><td>50%</td><td>50%</td><td>两种结果等概率</td></tr>
+<tr><td>$-0.6$</td><td>20%</td><td>80%</td><td>偏向 $-z$</td></tr>
+<tr><td>$-1$</td><td>0%</td><td>100%</td><td>确定测得 $-z$</td></tr>
+</table>
+<p>所以，布洛赫向量的每个坐标实际上描述了相应测量方向上的概率偏置。</p>
+<h3>它与泡利矩阵的期望值有什么关系？</h3>
+<p>回忆泡利矩阵 $Z$ 的谱分解</p>
+<div class="math">$$Z=|0\rangle\langle0|-|1\rangle\langle1|$$</div>
+<p>它的本征值为 $+1,-1$。</p>
+<p>因此期望值为</p>
+<div class="math">$$\begin{aligned}
+\langle Z\rangle
+&amp;=(+1)P(+z)+(-1)P(-z)\\
+&amp;=P(+z)-P(-z)\\
+&amp;=r_z
+\end{aligned}$$</div>
+<p>同理</p>
+<div class="math">$$r_x=\langle X\rangle$$</div>
+<div class="math">$$r_y=\langle Y\rangle$$</div>
+<p>因此</p>
+<div class="math">$$\boxed{
+\mathbf r=
+\begin{pmatrix}
+\langle X\rangle\\
+\langle Y\rangle\\
+\langle Z\rangle
+\end{pmatrix}
+}$$</div>
+<p>对于电子自旋系统，由于</p>
+<div class="math">$$S_k=\frac{\hbar}{2}\sigma_k$$</div>
+<p>所以</p>
+<div class="math">$$\boxed{
+\langle\mathbf S\rangle=\frac{\hbar}{2}\mathbf r
+}$$</div>
+<p>你会发现，这实际上就是我们在薛定谔方程那一节讨论拉莫尔进动时计算过的自旋期望值向量。</p>
+<h2 id="qubit/1.5">1.5 从态向量严格推导布洛赫球坐标</h2>
+<p>现在我们拥有两种数学描述。</p>
+<p>一种是二维复希尔伯特空间中的态向量</p>
+<div class="math">$$|\psi\rangle=
+\begin{pmatrix}\alpha\\\beta\end{pmatrix}$$</div>
+<p>另一种是三维实空间中的布洛赫向量</p>
+<div class="math">$$\mathbf r=(r_x,r_y,r_z)$$</div>
+<p>我们希望建立两者之间的映射。</p>
+<h3>推导 $r_z$</h3>
+<p>由于</p>
+<div class="math">$$r_z=\langle Z\rangle$$</div>
+<p>所以</p>
+<div class="math">$$\begin{aligned}
+r_z
+&amp;=\langle\psi|Z|\psi\rangle\\
+&amp;=
+\begin{pmatrix}\alpha^*&amp;\beta^*\end{pmatrix}
+\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix}
+\begin{pmatrix}\alpha\\\beta\end{pmatrix}\\
+&amp;=|\alpha|^2-|\beta|^2
+\end{aligned}$$</div>
+<p>即</p>
+<div class="math">$$\boxed{r_z=|\alpha|^2-|\beta|^2}$$</div>
+<h3>推导 $r_x$</h3>
+<p>对于泡利矩阵</p>
+<div class="math">$$X=\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}$$</div>
+<p>有</p>
+<div class="math">$$\begin{aligned}
+r_x
+&amp;=\langle\psi|X|\psi\rangle\\
+&amp;=
+\begin{pmatrix}\alpha^*&amp;\beta^*\end{pmatrix}
+\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}
+\begin{pmatrix}\alpha\\\beta\end{pmatrix}\\
+&amp;=\alpha^*\beta+\beta^*\alpha
+\end{aligned}$$</div>
+<p>注意</p>
+<div class="math">$$\beta^*\alpha=(\alpha^*\beta)^*$$</div>
+<p>利用复数性质</p>
+<div class="math">$$z+z^*=2\operatorname{Re}(z)$$</div>
+<p>得到</p>
+<div class="math">$$\boxed{
+r_x=2\operatorname{Re}(\alpha^*\beta)
+}$$</div>
+<h3>推导 $r_y$</h3>
+<p>对于</p>
+<div class="math">$$Y=\begin{pmatrix}0&amp;-i\\i&amp;0\end{pmatrix}$$</div>
+<p>有</p>
+<div class="math">$$\begin{aligned}
+r_y
+&amp;=\langle\psi|Y|\psi\rangle\\
+&amp;=-i\alpha^*\beta+i\beta^*\alpha\\
+&amp;=-i(\alpha^*\beta-\beta^*\alpha)
+\end{aligned}$$</div>
+<p>利用</p>
+<div class="math">$$z-z^*=2i\operatorname{Im}(z)$$</div>
+<p>得到</p>
+<div class="math">$$\boxed{
+r_y=2\operatorname{Im}(\alpha^*\beta)
+}$$</div>
+<p>最终，我们得到了纯态与布洛赫向量之间的一般转换公式</p>
+<div class="math">$$\boxed{
+\mathbf r=
+\begin{pmatrix}
+2\operatorname{Re}(\alpha^*\beta)\\
+2\operatorname{Im}(\alpha^*\beta)\\
+|\alpha|^2-|\beta|^2
+\end{pmatrix}
+}$$</div>
+<p>这个公式可以将任意归一化单量子比特态向量映射到三维实空间。</p>
+<h2 id="qubit/1.6">1.6 为什么所有纯态恰好位于单位球面？</h2>
+<p>现在将之前的参数化公式代入</p>
+<div class="math">$$\alpha=\cos\frac\theta2$$</div>
+<div class="math">$$\beta=e^{i\varphi}\sin\frac\theta2$$</div>
+<p>首先</p>
+<div class="math">$$\begin{aligned}
+\alpha^*\beta
+&amp;=\cos\frac\theta2\sin\frac\theta2e^{i\varphi}\\
+&amp;=\frac12\sin\theta e^{i\varphi}\\
+&amp;=\frac12\sin\theta(\cos\varphi+i\sin\varphi)
+\end{aligned}$$</div>
+<p>因此</p>
+<div class="math">$$r_x=\sin\theta\cos\varphi$$</div>
+<div class="math">$$r_y=\sin\theta\sin\varphi$$</div>
+<p>另一方面</p>
+<div class="math">$$\begin{aligned}
+r_z
+&amp;=\cos^2\frac\theta2-\sin^2\frac\theta2\\
+&amp;=\cos\theta
+\end{aligned}$$</div>
+<p>最终得到</p>
+<div class="math">$$\boxed{
+\mathbf r=
+\begin{pmatrix}
+\sin\theta\cos\varphi\\
+\sin\theta\sin\varphi\\
+\cos\theta
+\end{pmatrix}
+}$$</div>
+<p>这个公式是不是非常熟悉？</p>
+<p>它恰好是三维单位球面的球坐标方程。</p>
+<p>进一步计算向量长度</p>
+<div class="math">$$\begin{aligned}
+|\mathbf r|^2
+&amp;=r_x^2+r_y^2+r_z^2\\
+&amp;=\sin^2\theta\cos^2\varphi
+\\
+&amp;\quad+\sin^2\theta\sin^2\varphi
++\cos^2\theta\\
+&amp;=\sin^2\theta+\cos^2\theta\\
+&amp;=1
+\end{aligned}$$</div>
+<p>因此</p>
+<div class="math">$$\boxed{|\mathbf r|=1}$$</div>
+<p>这就严格证明了，任意单量子比特纯态都对应单位球面上的一个点。</p>
+<h3>为什么会出现半角？现在可以彻底解释了</h3>
+<p>还记得一开始我们暂时使用的参数 $u$ 吗？</p>
+<div class="math">$$|\psi\rangle=\cos u|0\rangle+e^{i\varphi}\sin u|1\rangle$$</div>
+<p>如果使用这个参数，那么</p>
+<div class="math">$$r_z=\cos^2u-\sin^2u=\cos2u$$</div>
+<p>同理</p>
+<div class="math">$$r_x=\sin2u\cos\varphi$$</div>
+<div class="math">$$r_y=\sin2u\sin\varphi$$</div>
+<p>所以</p>
+<div class="math">$$\mathbf r=
+\begin{pmatrix}
+\sin2u\cos\varphi\\
+\sin2u\sin\varphi\\
+\cos2u
+\end{pmatrix}$$</div>
+<p>也就是说，布洛赫球上的极角为</p>
+<div class="math">$$\theta=2u$$</div>
+<p>因此</p>
+<div class="math">$$u=\frac\theta2$$</div>
+<p>最终才得到我们熟悉的</p>
+<div class="math">$$\boxed{
+|\psi\rangle=
+\cos\frac\theta2|0\rangle+
+e^{i\varphi}\sin\frac\theta2|1\rangle
+}$$</div>
+<p>这里的半角关系来自态向量到测量概率和期望值的二次映射。</p>
+<p>此前我们通过求解任意方向自旋算符的本征方程得到了相同结果，现在又通过布洛赫球的几何构造得到了它。</p>
+<h2 id="qubit/1.7">1.7 如何理解布洛赫球上的六个特殊点？</h2>
+<p>我们最熟悉的三组泡利矩阵本征态，恰好对应布洛赫球三个坐标轴的正负方向。</p>
+<table>
+<tr><th>量子态</th><th>态向量</th><th>$\theta$</th><th>$\varphi$</th><th>布洛赫向量</th></tr>
+<tr><td>$\lvert0\rangle=\lvert+z\rangle$</td><td>$\begin{pmatrix}1\\0\end{pmatrix}$</td><td>$0^\circ$</td><td>任意</td><td>$(0,0,1)$</td></tr>
+<tr><td>$\lvert1\rangle=\lvert-z\rangle$</td><td>$\begin{pmatrix}0\\1\end{pmatrix}$</td><td>$180^\circ$</td><td>任意</td><td>$(0,0,-1)$</td></tr>
+<tr><td>$\lvert+x\rangle$</td><td>$\frac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}$</td><td>$90^\circ$</td><td>$0^\circ$</td><td>$(1,0,0)$</td></tr>
+<tr><td>$\lvert-x\rangle$</td><td>$\frac1{\sqrt2}\begin{pmatrix}1\\-1\end{pmatrix}$</td><td>$90^\circ$</td><td>$180^\circ$</td><td>$(-1,0,0)$</td></tr>
+<tr><td>$\lvert+y\rangle$</td><td>$\frac1{\sqrt2}\begin{pmatrix}1\\i\end{pmatrix}$</td><td>$90^\circ$</td><td>$90^\circ$</td><td>$(0,1,0)$</td></tr>
+<tr><td>$\lvert-y\rangle$</td><td>$\frac1{\sqrt2}\begin{pmatrix}1\\-i\end{pmatrix}$</td><td>$90^\circ$</td><td>$270^\circ$</td><td>$(0,-1,0)$</td></tr>
+</table>
+<p>现在我们可以明确两个角度的物理意义。</p>
+<h3>极角 $\theta$</h3>
+<p>控制计算基中两个概率振幅的模长比例</p>
+<div class="math">$$P(0)=\cos^2\frac\theta2$$</div>
+<div class="math">$$P(1)=\sin^2\frac\theta2$$</div>
+<p>当 $\theta$ 从 $0$ 逐渐增加到 $\pi$，状态从北极移动到南极。</p>
+<h3>方位角 $\varphi$</h3>
+<p>控制两个概率振幅之间的相对相位</p>
+<div class="math">$$\varphi=\arg\beta-\arg\alpha$$</div>
+<p>固定 $\theta$ 并改变 $\varphi$，状态沿着球面上的同一纬线移动。</p>
+<p>此时 $Z$ 基测量概率保持不变，但 $X,Y$ 基测量概率通常会发生变化。</p>
+<p>在南北两极，由于只有一个非零振幅，相对相位没有独立的物理意义。</p>
+<h2 id="qubit/1.8">1.8 布洛赫球与希尔伯特空间的区别</h2>
+<p>还记得上一章中物理方向与自旋态的夹角吗？</p>
+<h3>两个空间中的几何关系不同</h3>
+<table>
+<tr><th></th><th>单量子比特希尔伯特空间</th><th>布洛赫球</th></tr>
+<tr><td>数学空间</td><td>$\mathbb C^2$</td><td>$\mathbb R^3$ 中的单位球体</td></tr>
+<tr><td>状态表示</td><td>复向量或密度矩阵</td><td>三维实向量</td></tr>
+<tr><td>纯态</td><td>归一化向量，忽略整体相位</td><td>单位球面上的点</td></tr>
+<tr><td>正交纯态</td><td>内积为零</td><td>球面直径两端</td></tr>
+<tr><td>相同物理纯态</td><td>可以相差整体相位</td><td>同一个球面点</td></tr>
+<tr><td>混合态</td><td>密度矩阵</td><td>球体内部的点</td></tr>
+</table>
+<p>例如</p>
+<div class="math">$$|0\rangle=\begin{pmatrix}1\\0\end{pmatrix},
+\quad
+|1\rangle=\begin{pmatrix}0\\1\end{pmatrix}$$</div>
+<p>在希尔伯特空间中</p>
+<div class="math">$$\langle0|1\rangle=0$$</div>
+<p>二者正交。</p>
+<p>但是在布洛赫球上</p>
+<div class="math">$$\mathbf r_0=(0,0,1)$$</div>
+<div class="math">$$\mathbf r_1=(0,0,-1)$$</div>
+<p>二者夹角为 $180^\circ$。</p>
+<p>另一方面</p>
+<div class="math">$$|\langle0|+x\rangle|
+=\frac1{\sqrt2}$$</div>
+<p>它们在布洛赫球上却相差 $90^\circ$。</p>
+<h3>两个纯态的内积与布洛赫球夹角</h3>
+<p>实际上，存在一个非常重要的通用公式。</p>
+<p>设两个纯态为</p>
+<div class="math">$$|\psi\rangle,\qquad|\phi\rangle$$</div>
+<p>对应的布洛赫向量分别为</p>
+<div class="math">$$\mathbf r,\qquad\mathbf s$$</div>
+<p>把测量轴选在 $\mathbf s$ 方向，正本征态就是 $|\phi\rangle$。根据<a href="#spin-angle/6.5">半角公式</a>，输入 $|\psi\rangle$ 时，正结果的概率只取决于两条轴的夹角。把夹角的余弦写成单位向量的点积，就得到</p>
+<div class="math">$$\boxed{
+|\langle\phi|\psi\rangle|^2
+=\frac{1+\mathbf r\cdot\mathbf s}{2}
+}$$</div>
+<p>如果两个向量之间的夹角为 $\gamma$，由于二者都是单位向量，</p>
+<div class="math">$$\mathbf r\cdot\mathbf s=\cos\gamma$$</div>
+<p>因此</p>
+<div class="math">$$\boxed{
+|\langle\phi|\psi\rangle|^2
+=\frac{1+\cos\gamma}{2}
+=\cos^2\frac\gamma2
+}$$</div>
+<p>这就是我们之前推导的任意方向自旋测量公式的几何版本。</p>
+<table>
+<tr><th>布洛赫球夹角 $\gamma$</th><th>希尔伯特空间内积模</th><th>投影概率</th></tr>
+<tr><td>$0^\circ$</td><td>$1$</td><td>100%</td></tr>
+<tr><td>$60^\circ$</td><td>$\sqrt3/2$</td><td>75%</td></tr>
+<tr><td>$90^\circ$</td><td>$1/\sqrt2$</td><td>50%</td></tr>
+<tr><td>$120^\circ$</td><td>$1/2$</td><td>25%</td></tr>
+<tr><td>$180^\circ$</td><td>$0$</td><td>0%</td></tr>
+</table>
+<p>因此，前面讨论的非正交性、互无偏基、半角公式，实际上都可以通过布洛赫球上的几何关系直接理解。</p>
+<h2 id="qubit/1.9">1.9 赤道上的相位变化</h2>
+<p>现在固定两个振幅的模长，只改变相对相位。</p>
+<p>固定</p>
+<div class="math">$$\theta=\frac\pi2$$</div>
+<p>此时</p>
+<div class="math">$$\cos\frac\theta2=\sin\frac\theta2=\frac1{\sqrt2}$$</div>
+<p>所以</p>
+<div class="math">$$\boxed{
+|\psi\rangle=
+\frac{|0\rangle+e^{i\varphi}|1\rangle}{\sqrt2}
+}$$</div>
+<p>对应的布洛赫向量为</p>
+<div class="math">$$\mathbf r=(\cos\varphi,\sin\varphi,0)$$</div>
+<p>这正好是布洛赫球赤道上的一个点。</p>
+<p>由于</p>
+<div class="math">$$P(+k)=\frac{1+r_k}{2}$$</div>
+<p>所以</p>
+<div class="math">$$\boxed{
+\begin{aligned}
+P(+x)&amp;=\frac{1+\cos\varphi}{2}\\
+P(+y)&amp;=\frac{1+\sin\varphi}{2}\\
+P(+z)&amp;=\frac12
+\end{aligned}
+}$$</div>
+<h3>$\varphi=60^\circ$ 算例</h3>
+<p>当</p>
+<div class="math">$$\varphi=60^\circ=\frac\pi3$$</div>
+<p>量子态为</p>
+<div class="math">$$|\psi\rangle=
+\frac{|0\rangle+e^{i\pi/3}|1\rangle}{\sqrt2}$$</div>
+<p>布洛赫向量为</p>
+<div class="math">$$\mathbf r=
+\left(
+\frac12,\frac{\sqrt3}{2},0
+\right)$$</div>
+<p>于是</p>
+<div class="math">$$P(+x)=\frac{1+1/2}{2}=75\%$$</div>
+<div class="math">$$P(+y)=\frac{1+\sqrt3/2}{2}\approx93.3\%$$</div>
+<div class="math">$$P(+z)=50\%$$</div>
+<p>现在把相位从 $60^\circ$ 调到 $300^\circ$。两次的余弦相同，正弦却变了符号。只看 x 和 z 两组读数，能分清这两个态吗？沿 y 测量，正结果的概率从 93.3% 变为 6.7%。</p>
 <div id="phase-figure"></div>
-<p>从上式与图示可以看出，尽管 $\varphi$ 变化时沿 $z$ 轴的测量统计纹丝不动，沿 $x$ 轴的干涉条纹却随之剧烈起伏：当 $\varphi=0$ 时，两个振幅同相叠加，态矢量正是 $|+\rangle$，沿 $+x$ 测得正结果的概率为 $1$；当 $\varphi=\pi$ 时，两项在 $|+\rangle$ 方向上恰好相消干涉，测得 $+x$ 的概率降为零。这两个彼此正交的态在 $z$ 基下却呈现完全相同的概率分布，由此可见，单一测量基下的概率统计通常不足以确定一个量子态，必须借助不同方向的测量来读取其中的相位信息。</p>
-<h2>球内的点与统计混合</h2>
-<p>纯态占据了整个单位球面，那么球体内部的点对应什么物理状态？当实验以不同概率混合多种制备方式时，各个方向上的测量概率会按相同权重做线性平均，于是布洛赫向量也随之取对应的加权平均。举例来说，以概率 $p$ 制备北极态 $|0\rangle$、以概率 $1-p$ 制备南极态 $|1\rangle$，所得混合态的布洛赫向量就是 $(0,0,2p-1)$，它沿着连接南北两极的直径移动；当 $p=1/2$ 时，两者的偏置恰好抵消，落于球心原点。推而广之，球内任意一点总可以视为同一直径两端两个纯态按适当比例混合的结果。</p>
-<p>为了在代数上统一描述球面与球内的所有状态，可以把纯态的外积 $|\psi\rangle\langle\psi|$ 改写成 $r_x,r_y,r_z$ 的线性函数，再结合<a href="#pure">密度矩阵的加权规则</a>，由此得到同时适用于纯态与混合态的通用表达：</p>
-<div class="math">$$\rho=\frac12\begin{pmatrix}1+r_z&r_x-ir_y\\r_x+ir_y&1-r_z\end{pmatrix}.$$</div>
-<p>将这一矩阵平方后求迹，不难算出态纯度为 $\operatorname{Tr}(\rho^2)=(1+|\mathbf r|^2)/2$。这一关系把代数纯度与几何半径紧密联系在一起：向量长度 $|\mathbf r|=1$ 的球面恰对应纯度为 $1$ 的纯态，球心 $|\mathbf r|=0$ 则对应纯度最低（$1/2$）的最大混合态，球内其余各点则按半径平方单调反映纯度的高低。同时，上式也表明单比特的密度矩阵完全由 $(r_x,r_y,r_z)$ 决定，因此只要测出三个正交方向上的自旋概率，便足以反推出完整的密度矩阵——这一实验重建方法称为量子态层析。</p>
-<h2>从测量频率重建一个态</h2>
-<p>设想对三组同样制备的粒子分别沿 $x,y,z$ 轴各测量 $100$ 次，记录到自旋向上的次数依次为 $80$、$50$ 和 $70$。用观测频率近似真实概率，算得布洛赫向量的三个分量分别为 $r_x=2(0.8)-1=0.6$、$r_y=0$ 以及 $r_z=2(0.7)-1=0.4$。将它们代入密度矩阵公式，即得重建结果</p>
-<div class="math">$$\rho=\frac12\begin{pmatrix}1.4&0.6\\0.6&0.6\end{pmatrix}=\begin{pmatrix}0.7&0.3\\0.3&0.3\end{pmatrix}.$$</div>
-<p>审视这一矩阵的结构可以清楚看到各元素扮演的角色：主对角元 $0.7$ 与 $0.3$ 直接反映了沿 $z$ 轴测得向上和向下的概率，但若舍去非对角元，沿 $x$ 轴测得向上的概率就会退化为 $1/2$；正是保留了非对角元 $0.3$，才有 $\langle+|\rho|+\rangle=(0.7+0.3+0.3+0.3)/2=0.8$，准确还原了第一组实验的观测频率。进一步计算可知，该重建态的纯度为 $(1+0.6^2+0.4^2)/2=0.76$，布洛赫向量长度小于 $1$，落在球体内部，因而表示一个部分相干的混合态。需要留意的是，在真实实验中，有限次抽样的统计涨落有时会使直接估算出的布洛赫向量长度略大于 $1$；此时若生硬套用上述公式，所得矩阵会出现负本征值，不再满足密度矩阵的半正定要求，实际层析分析中往往需要在布洛赫球内部对观测数据进行约束拟合，以确保重建结果对应合法的物理态。</p>
+<p>观察一个完整周期</p>
+<table>
+<tr><th>相对相位 $\varphi$</th><th>$P(+x)$</th><th>$P(+y)$</th><th>$P(+z)$</th></tr>
+<tr><td>$0^\circ$</td><td>100%</td><td>50%</td><td>50%</td></tr>
+<tr><td>$30^\circ$</td><td>93.3%</td><td>75%</td><td>50%</td></tr>
+<tr><td>$60^\circ$</td><td>75%</td><td>93.3%</td><td>50%</td></tr>
+<tr><td>$90^\circ$</td><td>50%</td><td>100%</td><td>50%</td></tr>
+<tr><td>$180^\circ$</td><td>0%</td><td>50%</td><td>50%</td></tr>
+<tr><td>$270^\circ$</td><td>50%</td><td>0%</td><td>50%</td></tr>
+<tr><td>$360^\circ$</td><td>100%</td><td>50%</td><td>50%</td></tr>
+</table>
+<h3>与薛定谔方程的联系</h3>
+<p>还记得<a href="#precession/11.3">上一章的拉莫尔进动</a>吗？</p>
+<p>当</p>
+<div class="math">$$H=\frac{\hbar\omega}{2}Z$$</div>
+<p>初始态为</p>
+<div class="math">$$|\psi(0)\rangle=|+x\rangle$$</div>
+<p>时间演化后，忽略整体相位</p>
+<div class="math">$$|\psi(t)\rangle\sim
+\frac{|0\rangle+e^{i\omega t}|1\rangle}{\sqrt2}$$</div>
+<p>这里恰好有</p>
+<div class="math">$$\varphi=\omega t$$</div>
+<p>所以</p>
+<div class="math">$$\boxed{
+\mathbf r(t)=
+(\cos\omega t,\sin\omega t,0)
+}$$</div>
+<p>这就是布洛赫向量在赤道上绕 $z$ 轴做匀速圆周运动。</p>
+<p>我们至此可以将同一个过程用三种语言进行描述</p>
+<table>
+<tr><th>描述方式</th><th>时间演化</th></tr>
+<tr><td>希尔伯特空间</td><td>两个分量积累不同相位</td></tr>
+<tr><td>布洛赫球</td><td>布洛赫向量绕 $z$ 轴旋转</td></tr>
+<tr><td>测量统计</td><td>$X,Y$ 测量概率周期性变化</td></tr>
+</table>
+<h2 id="qubit/1.10">1.10 如何将密度矩阵映射到布洛赫球？</h2>
+<p>前面我们推导的都是纯态。</p>
+<p>但是上一章已经告诉我们，单个态向量不能描述所有量子态。</p>
+<p>那么混合态在布洛赫球上如何表示？</p>
+<p>这个问题需要从一般密度矩阵出发。</p>
+<h3>一般的二维密度矩阵</h3>
+<p>根据密度矩阵的三个基本性质</p>
+<div class="math">$$\rho^\dagger=\rho$$</div>
+<div class="math">$$\operatorname{Tr}\rho=1$$</div>
+<div class="math">$$\rho\succeq0$$</div>
+<p>一般的单量子比特密度矩阵可以写成</p>
+<div class="math">$$\rho=
+\begin{pmatrix}
+a&amp;c-id\\
+c+id&amp;1-a
+\end{pmatrix}$$</div>
+<p>其中 $a,c,d$ 均为实数，并满足半正定约束。</p>
+<p>这里又出现了一个很有意思的自由度问题。</p>
+<p>对于纯态，我们有两个独立实自由度。</p>
+<p>对于一般单量子比特密度矩阵，我们有三个实参数</p>
+<div class="math">$$a,c,d$$</div>
+<p>因此一般量子态可以用三维空间中的点表示，不再局限于二维球面。</p>
+<h3>为什么可以使用泡利矩阵展开密度矩阵？</h3>
+<p>考虑以下四个矩阵</p>
+<div class="math">$$I=\begin{pmatrix}1&amp;0\\0&amp;1\end{pmatrix}$$</div>
+<div class="math">$$X=\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}$$</div>
+<div class="math">$$Y=\begin{pmatrix}0&amp;-i\\i&amp;0\end{pmatrix}$$</div>
+<div class="math">$$Z=\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix}$$</div>
+<p>这四个矩阵构成了所有 $2\times2$ 厄米矩阵组成的实向量空间的一组基底。</p>
+<p>注意，这里讨论的是<strong>算符空间的基底</strong>。</p>
+<p>之前的</p>
+<div class="math">$$|0\rangle,\quad |1\rangle$$</div>
+<p>是态向量空间的基底。</p>
+<p>而现在的</p>
+<div class="math">$$I,\quad X,\quad Y,\quad Z$$</div>
+<p>是厄米算符空间的基底。</p>
+<p>这两个概念需要区分。</p>
+<p>任意二维厄米矩阵都可以写成</p>
+<div class="math">$$\rho=c_0I+c_xX+c_yY+c_zZ$$</div>
+<p>由于</p>
+<div class="math">$$\operatorname{Tr}(I)=2$$</div>
+<p>以及</p>
+<div class="math">$$\operatorname{Tr}(X)=
+\operatorname{Tr}(Y)=
+\operatorname{Tr}(Z)=0$$</div>
+<p>结合</p>
+<div class="math">$$\operatorname{Tr}(\rho)=1$$</div>
+<p>得到</p>
+<div class="math">$$c_0=\frac12$$</div>
+<p>进一步利用泡利矩阵的迹正交关系</p>
+<div class="math">$$\operatorname{Tr}(\sigma_i\sigma_j)=2\delta_{ij}$$</div>
+<p>可以得到</p>
+<div class="math">$$c_x=\frac12\operatorname{Tr}(\rho X)=\frac{r_x}{2}$$</div>
+<p>同理</p>
+<div class="math">$$c_y=\frac{r_y}{2},\qquad
+c_z=\frac{r_z}{2}$$</div>
+<p>因此</p>
+<div class="math">$$\boxed{
+\rho=\frac12(I+r_xX+r_yY+r_zZ)
+}$$</div>
+<p>引入记号</p>
+<div class="math">$$\boldsymbol\sigma=(X,Y,Z)$$</div>
+<p>则可以简写为</p>
+<div class="math">$$\boxed{
+\rho=\frac12(I+\mathbf r\cdot\boldsymbol\sigma)
+}$$</div>
+<p>这就是单量子比特最重要的密度矩阵表示公式之一。</p>
+<h3>展开为具体矩阵</h3>
+<p>代入三个泡利矩阵</p>
+<div class="math">$$\begin{aligned}
+2\rho&amp;=\begin{pmatrix}1&amp;0\\0&amp;1\end{pmatrix}
++r_x\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}\\
+&amp;\quad+r_y\begin{pmatrix}0&amp;-i\\i&amp;0\end{pmatrix}
++r_z\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix}
+\end{aligned}$$</div>
+<p>整理得到</p>
+<div class="math">$$\boxed{
+\rho=
+\frac12
+\begin{pmatrix}
+1+r_z&amp;r_x-ir_y\\
+r_x+ir_y&amp;1-r_z
+\end{pmatrix}
+}$$</div>
+<p>这个公式揭示了上一章学习的密度矩阵元素的几何意义。</p>
+<table>
+<tr><th>密度矩阵元素</th><th>布洛赫坐标</th><th>物理意义</th></tr>
+<tr><td>$\rho_{00}$</td><td>$(1+r_z)/2$</td><td>测得 0 的概率</td></tr>
+<tr><td>$\rho_{11}$</td><td>$(1-r_z)/2$</td><td>测得 1 的概率</td></tr>
+<tr><td>$\operatorname{Re}\rho_{01}$</td><td>$r_x/2$</td><td>$X$ 方向的概率偏置的一半</td></tr>
+<tr><td>$\operatorname{Im}\rho_{01}$</td><td>$-r_y/2$</td><td>与 $Y$ 方向统计有关的相干项</td></tr>
+</table>
+<p>反过来，已知密度矩阵</p>
+<div class="math">$$\rho=\begin{pmatrix}
+a&amp;b\\b^*&amp;1-a
+\end{pmatrix}$$</div>
+<p>就可以直接读出布洛赫向量</p>
+<div class="math">$$\boxed{
+\begin{aligned}
+r_x&amp;=2\operatorname{Re}(b)\\
+r_y&amp;=-2\operatorname{Im}(b)\\
+r_z&amp;=2a-1
+\end{aligned}
+}$$</div>
+<p>这里尤其注意 $r_y$ 前面的负号，因为我们使用的是右上角矩阵元 $\rho_{01}$。</p>
+<h2 id="qubit/1.11">1.11 为什么混合态位于布洛赫球内部？</h2>
+<h3>从统计混合的角度理解</h3>
+<p>假设以概率 $p$ 制备 $|0\rangle$，以概率 $1-p$ 制备 $|1\rangle$。</p>
+<p>对应的密度矩阵</p>
+<div class="math">$$\rho=p|0\rangle\langle0|+(1-p)|1\rangle\langle1|$$</div>
+<p>即</p>
+<div class="math">$$\rho=
+\begin{pmatrix}
+p&amp;0\\
+0&amp;1-p
+\end{pmatrix}$$</div>
+<p>根据前面的转换公式</p>
+<div class="math">$$\boxed{
+\mathbf r=(0,0,2p-1)
+}$$</div>
+<p>具体来看</p>
+<table>
+<tr><th>$p$</th><th>布洛赫向量</th><th>向量长度</th><th>状态</th></tr>
+<tr><td>1</td><td>$(0,0,1)$</td><td>1</td><td>北极纯态</td></tr>
+<tr><td>0.9</td><td>$(0,0,0.8)$</td><td>0.8</td><td>混合态</td></tr>
+<tr><td>0.75</td><td>$(0,0,0.5)$</td><td>0.5</td><td>混合态</td></tr>
+<tr><td>0.5</td><td>$(0,0,0)$</td><td>0</td><td>最大混合态</td></tr>
+<tr><td>0.25</td><td>$(0,0,-0.5)$</td><td>0.5</td><td>混合态</td></tr>
+<tr><td>0</td><td>$(0,0,-1)$</td><td>1</td><td>南极纯态</td></tr>
+</table>
+<p>随着概率 $p$ 的变化，量子态在南北极之间的直径上移动。</p>
+<h3>一般的统计混合对应向量的加权平均</h3>
+<p>假设</p>
+<div class="math">$$\rho=\sum_jq_j\rho_j$$</div>
+<p>每个分量的密度矩阵为</p>
+<div class="math">$$\rho_j=\frac12(I+\mathbf r_j\cdot\boldsymbol\sigma)$$</div>
+<p>代入</p>
+<div class="math">$$\begin{aligned}
+\rho
+&amp;=\sum_jq_j\frac12
+(I+\mathbf r_j\cdot\boldsymbol\sigma)\\
+&amp;=\frac12\left[
+I+\left(\sum_jq_j\mathbf r_j\right)
+\cdot\boldsymbol\sigma
+\right]
+\end{aligned}$$</div>
+<p>因此</p>
+<div class="math">$$\boxed{
+\mathbf r=\sum_jq_j\mathbf r_j
+}$$</div>
+<p>这意味着统计混合在布洛赫球上的几何操作，就是向量的加权平均。</p>
+<p>例如，等概率混合 $|+x\rangle$ 和 $|+z\rangle$</p>
+<div class="math">$$\mathbf r=
+\frac12(1,0,0)+\frac12(0,0,1)$$</div>
+<p>得到</p>
+<div class="math">$$\mathbf r=(0.5,0,0.5)$$</div>
+<p>长度为</p>
+<div class="math">$$|\mathbf r|=\frac1{\sqrt2}&lt;1$$</div>
+<p>所以这个状态位于连接 $+x$ 和 $+z$ 两个球面点的弦的中点。</p>
+<p>这里进行的是统计混合。将两个态向量相加再归一化所得到的相干叠加，通常会得到另一个球面纯态。</p>
+<h2 id="qubit/1.12">1.12 从本征值严格证明为什么半径不能超过 1</h2>
+<p>三个坐标各自在允许范围内，就一定能拼成一个量子态吗？我们来检查密度矩阵的半正定性。</p>
+<p>给定</p>
+<div class="math">$$\rho=
+\frac12
+\begin{pmatrix}
+1+r_z&amp;r_x-ir_y\\
+r_x+ir_y&amp;1-r_z
+\end{pmatrix}$$</div>
+<p>计算本征值</p>
+<div class="math">$$\det(\rho-\lambda I)=0$$</div>
+<p>得到</p>
+<div class="math">$$\left(\frac{1+r_z}{2}-\lambda\right)
+\left(\frac{1-r_z}{2}-\lambda\right)
+-\frac{r_x^2+r_y^2}{4}=0$$</div>
+<p>整理</p>
+<div class="math">$$\left(\frac12-\lambda\right)^2
+-\frac{r_x^2+r_y^2+r_z^2}{4}=0$$</div>
+<p>所以</p>
+<div class="math">$$\boxed{
+\lambda_\pm=\frac{1\pm|\mathbf r|}{2}
+}$$</div>
+<p>这是一个非常重要的关系，它将密度矩阵的谱与布洛赫向量的长度直接联系起来。</p>
+<p>由于密度矩阵必须半正定</p>
+<div class="math">$$\lambda_\pm\geq0$$</div>
+<p>特别是</p>
+<div class="math">$$\frac{1-|\mathbf r|}{2}\geq0$$</div>
+<p>因此</p>
+<div class="math">$$\boxed{|\mathbf r|\leq1}$$</div>
+<p>这就是布洛赫球半径为 1 的严格数学原因。</p>
+<table>
+<tr><th>布洛赫向量长度</th><th>密度矩阵本征值</th><th>状态类型</th></tr>
+<tr><td>$r=1$</td><td>$1,0$</td><td>纯态</td></tr>
+<tr><td>$0&lt;r&lt;1$</td><td>$(1+r)/2,(1-r)/2$</td><td>混合态</td></tr>
+<tr><td>$r=0$</td><td>$1/2,1/2$</td><td>最大混合态</td></tr>
+<tr><td>$r&gt;1$</td><td>至少一个负本征值</td><td>非法量子态</td></tr>
+</table>
+<h2 id="qubit/1.13">1.13 纯度与布洛赫向量长度</h2>
+<p>上一章我们定义了纯度</p>
+<div class="math">$$\mathcal P=\operatorname{Tr}(\rho^2)$$</div>
+<p>根据刚才推导的本征值公式</p>
+<div class="math">$$\lambda_\pm=\frac{1\pm|\mathbf r|}{2}$$</div>
+<p>所以</p>
+<div class="math">$$\begin{aligned}
+\mathcal P
+&amp;=\lambda_+^2+\lambda_-^2\\
+&amp;=\left(\frac{1+|\mathbf r|}{2}\right)^2
++\left(\frac{1-|\mathbf r|}{2}\right)^2\\
+&amp;=\frac{2+2|\mathbf r|^2}{4}
+\end{aligned}$$</div>
+<p>最终得到</p>
+<div class="math">$$\boxed{
+\mathcal P=\frac{1+|\mathbf r|^2}{2}
+}$$</div>
+<p>反过来</p>
+<div class="math">$$\boxed{
+|\mathbf r|=\sqrt{2\mathcal P-1}
+}$$</div>
+<p>这两个公式给出了纯度的几何解释。</p>
+<table>
+<tr><th>布洛赫向量长度</th><th>纯度</th></tr>
+<tr><td>1.0</td><td>1.00</td></tr>
+<tr><td>0.9</td><td>0.905</td></tr>
+<tr><td>0.8</td><td>0.82</td></tr>
+<tr><td>0.6</td><td>0.68</td></tr>
+<tr><td>0.4</td><td>0.58</td></tr>
+<tr><td>0.2</td><td>0.52</td></tr>
+<tr><td>0</td><td>0.50</td></tr>
+</table>
+<p>你可以将布洛赫球的三个几何参数理解为</p>
+<table>
+<tr><th>几何参数</th><th>描述的信息</th></tr>
+<tr><td>极角 $\theta$</td><td>布洛赫向量相对于 $z$ 轴的方向</td></tr>
+<tr><td>方位角 $\varphi$</td><td>横向相干项对应的相位</td></tr>
+<tr><td>半径 $r$</td><td>混合程度与纯度</td></tr>
+</table>
+<p>对于纯态来说，半径始终是 1，因此只需要两个角度描述。</p>
+<p>对于一般混合态，需要额外引入半径这个自由度。</p>
+<h2 id="qubit/1.14">1.14 如何利用布洛赫向量计算任意方向的测量概率？</h2>
+<p>这一部分可以把上一章的自旋测量、POVM、密度矩阵与本节统一起来。</p>
+<p>设任意测量方向为单位向量</p>
+<div class="math">$$\mathbf n=(n_x,n_y,n_z)$$</div>
+<p>对应自旋算符为</p>
+<div class="math">$$S_{\mathbf n}
+=\frac{\hbar}{2}\mathbf n\cdot\boldsymbol\sigma$$</div>
+<p>正本征态的投影算符为</p>
+<div class="math">$$P_{+\mathbf n}
+=\frac12(I+\mathbf n\cdot\boldsymbol\sigma)$$</div>
+<p>而系统当前的密度矩阵为</p>
+<div class="math">$$\rho=\frac12(I+\mathbf r\cdot\boldsymbol\sigma)$$</div>
+<p>根据测量概率公式</p>
+<div class="math">$$P(+\mathbf n)=\operatorname{Tr}(\rho P_{+\mathbf n})$$</div>
+<p>代入</p>
+<div class="math">$$P(+\mathbf n)
+=\frac14\operatorname{Tr}
+\left[
+(I+\mathbf r\cdot\boldsymbol\sigma)
+(I+\mathbf n\cdot\boldsymbol\sigma)
+\right]$$</div>
+<p>利用泡利矩阵的迹性质，可以得到</p>
+<div class="math">$$\boxed{
+P(+\mathbf n)=\frac{1+\mathbf r\cdot\mathbf n}{2}
+}$$</div>
+<p>同理</p>
+<div class="math">$$\boxed{
+P(-\mathbf n)=\frac{1-\mathbf r\cdot\mathbf n}{2}
+}$$</div>
+<p>这个公式对纯态和混合态都成立。</p>
+<p>设布洛赫向量长度为 $r$，与测量方向夹角为 $\gamma$，那么</p>
+<div class="math">$$\boxed{
+P(+\mathbf n)=\frac{1+r\cos\gamma}{2}
+}$$</div>
+<h3>情况一　纯态</h3>
+<div class="math">$$r=1$$</div>
+<p>得到</p>
+<div class="math">$$P(+\mathbf n)=\cos^2\frac\gamma2$$</div>
+<p>恢复我们之前学习的半角公式。</p>
+<h3>情况二　部分混合态</h3>
+<p>假设 $r=0.6$，即使测量方向与布洛赫向量完全一致</p>
+<div class="math">$$\gamma=0$$</div>
+<p>也只能得到</p>
+<div class="math">$$P(+\mathbf n)=\frac{1+0.6}{2}=80\%$$</div>
+<p>这说明单量子比特混合态找不到一个能够使测量结果完全确定的非简并投影测量基底。</p>
+<h3>情况三　最大混合态</h3>
+<div class="math">$$r=0$$</div>
+<p>得到</p>
+<div class="math">$$P(+\mathbf n)=\frac12$$</div>
+<p>无论沿什么方向测量，概率都是一半。</p>
+<p>这正是球心状态的物理意义。</p>
+<h2 id="qubit/1.15">1.15 量子态层析如何从测量频率重建量子态？</h2>
+<p>现在把问题反过来。如果只给出三台仪器记录的次数，我们能把量子态写出来吗？</p>
+<p>之前我们的计算方向一直是</p>
+<div class="math">$$\text{已知量子态}
+\longrightarrow
+\text{预测测量概率}$$</div>
+<p>现在我们反过来</p>
+<div class="math">$$\text{已知测量统计}
+\longrightarrow
+\text{重建量子态}$$</div>
+<p>这称为量子态层析（Quantum State Tomography，QST）。</p>
+<h3>实验数据</h3>
+<p>假设我们有一个未知的单量子比特状态。</p>
+<p>制备 300 个相同的副本，分为三组，每组 100 个，分别沿 $x,y,z$ 方向测量。</p>
+<table>
+<tr><th>测量方向</th><th>正结果次数</th><th>负结果次数</th><th>正结果频率</th></tr>
+<tr><td>$X$</td><td>80</td><td>20</td><td>0.8</td></tr>
+<tr><td>$Y$</td><td>50</td><td>50</td><td>0.5</td></tr>
+<tr><td>$Z$</td><td>70</td><td>30</td><td>0.7</td></tr>
+</table>
+<p>如何根据这些数据推断原来的密度矩阵？</p>
+<h3>第一步　重建布洛赫向量</h3>
+<p>根据</p>
+<div class="math">$$r_k=2P(+k)-1$$</div>
+<p>用实验频率估计概率，得到</p>
+<div class="math">$$r_x=2\times0.8-1=0.6$$</div>
+<div class="math">$$r_y=2\times0.5-1=0$$</div>
+<div class="math">$$r_z=2\times0.7-1=0.4$$</div>
+<p>所以</p>
+<div class="math">$$\boxed{\mathbf r=(0.6,0,0.4)}$$</div>
+<h3>第二步　重建密度矩阵</h3>
+<p>利用</p>
+<div class="math">$$\rho=
+\frac12
+\begin{pmatrix}
+1+r_z&amp;r_x-ir_y\\
+r_x+ir_y&amp;1-r_z
+\end{pmatrix}$$</div>
+<p>代入</p>
+<div class="math">$$\begin{aligned}
+\rho
+&amp;=\frac12
+\begin{pmatrix}
+1.4&amp;0.6\\
+0.6&amp;0.6
+\end{pmatrix}\\
+&amp;=
+\boxed{
+\begin{pmatrix}
+0.7&amp;0.3\\
+0.3&amp;0.3
+\end{pmatrix}
+}
+\end{aligned}$$</div>
+<h3>第三步　理解矩阵中的每个元素</h3>
+<p>首先观察对角元</p>
+<div class="math">$$\rho_{00}=0.7,\qquad\rho_{11}=0.3$$</div>
+<p>它们直接对应 $Z$ 基测量概率。</p>
+<p>如果没有测量另外两个方向，我们可能会错误地猜测系统处于以下统计混合态</p>
+<div class="math">$$\rho_{\mathrm{guess}}=
+\begin{pmatrix}
+0.7&amp;0\\
+0&amp;0.3
+\end{pmatrix}$$</div>
+<p>但这个状态预测的 $X$ 基测量概率为</p>
+<div class="math">$$P(+x)=\frac12$$</div>
+<p>与实验中的 80% 相差很大。</p>
+<p>真实数据要求我们保留非对角元</p>
+<div class="math">$$\rho_{01}=\rho_{10}=0.3$$</div>
+<p>因为</p>
+<div class="math">$$P(+x)=\frac12+\operatorname{Re}(\rho_{01})$$</div>
+<p>所以</p>
+<div class="math">$$P(+x)=0.5+0.3=0.8$$</div>
+<p>这就是通过不同方向的测量重建相干信息的过程。</p>
+<h3>第四步　计算纯度</h3>
+<p>布洛赫向量长度为</p>
+<div class="math">$$|\mathbf r|=\sqrt{0.6^2+0^2+0.4^2}$$</div>
+<p>即</p>
+<div class="math">$$|\mathbf r|=\sqrt{0.52}\approx0.7211$$</div>
+<p>因此纯度为</p>
+<div class="math">$$\boxed{
+\mathcal P=\frac{1+0.52}{2}=0.76
+}$$</div>
+<p>我们也可以使用上一章的方法验证</p>
+<div class="math">$$\rho^2=
+\begin{pmatrix}
+0.7&amp;0.3\\0.3&amp;0.3
+\end{pmatrix}^2
+=
+\begin{pmatrix}
+0.58&amp;0.30\\
+0.30&amp;0.18
+\end{pmatrix}$$</div>
+<p>于是</p>
+<div class="math">$$\operatorname{Tr}(\rho^2)=0.58+0.18=0.76$$</div>
+<p>两种计算方法完全一致。</p>
+<h3>第五步　进一步求解谱分解</h3>
+<p>根据前面推导的公式</p>
+<div class="math">$$\lambda_\pm=\frac{1\pm|\mathbf r|}{2}$$</div>
+<p>所以</p>
+<div class="math">$$\lambda_+\approx0.8606$$</div>
+<div class="math">$$\lambda_-\approx0.1394$$</div>
+<p>对应的单位方向为</p>
+<div class="math">$$\mathbf n=\frac{\mathbf r}{|\mathbf r|}
+\approx(0.8321,0,0.5547)$$</div>
+<p>因此，这个密度矩阵可以表示为</p>
+<div class="math">$$\boxed{
+\begin{aligned}
+\rho&amp;\approx0.8606|+\mathbf n\rangle\langle+\mathbf n|\\
+&amp;\quad+0.1394|-\mathbf n\rangle\langle-\mathbf n|
+\end{aligned}
+}$$</div>
+<p>从几何角度看，这正是布洛赫球上一条直径两端的两个纯态按照不同权重进行统计混合。</p>
+<p>整个重建结果可以汇总为</p>
+<table>
+<tr><th>物理量</th><th>重建结果</th></tr>
+<tr><td>布洛赫向量</td><td>$(0.6,0,0.4)$</td></tr>
+<tr><td>向量长度</td><td>$0.7211$</td></tr>
+<tr><td>密度矩阵</td><td>$\begin{pmatrix}0.7&amp;0.3\\0.3&amp;0.3\end{pmatrix}$</td></tr>
+<tr><td>本征值</td><td>$0.8606,\ 0.1394$</td></tr>
+<tr><td>纯度</td><td>$0.76$</td></tr>
+<tr><td>状态类型</td><td>混合态</td></tr>
+<tr><td>$Z$ 基下是否存在相干项</td><td>是</td></tr>
+</table>
+<h2 id="qubit/1.16">1.16 为什么实验重建的向量可能跑到球外？</h2>
+<p>先看一组似乎很合理的频率。</p>
+<p>理论上</p>
+<div class="math">$$|\mathbf r|\leq1$$</div>
+<p>但是在真实实验中，我们无法进行无限多次测量，只能使用有限样本频率估计真实概率。</p>
+<p>例如，假设某次实验得到</p>
+<div class="math">$$P(+x)\approx0.8$$</div>
+<div class="math">$$P(+y)\approx0.8$$</div>
+<div class="math">$$P(+z)\approx0.8$$</div>
+<p>于是估计得到</p>
+<div class="math">$$\widehat{\mathbf r}=(0.6,0.6,0.6)$$</div>
+<p>它的长度为</p>
+<div class="math">$$|\widehat{\mathbf r}|=\sqrt{1.08}\approx1.0392$$</div>
+<p>超过了单位球半径。</p>
+<p>如果直接计算对应密度矩阵的本征值</p>
+<div class="math">$$\lambda_-=\frac{1-1.0392}{2}
+\approx-0.0196$$</div>
+<p>出现了负本征值！</p>
+<p>这就违反了密度矩阵的半正定性。</p>
+<p>这种现象可能来自有限次抽样的统计涨落或实验误差。因此，实际量子态层析需要考虑物理约束，例如使用最大似然估计（Maximum Likelihood Estimation），在合法密度矩阵集合内寻找与实验数据相符的状态。</p>
+<p>这一点在后续编写量子计算模拟程序、分析真实量子硬件实验数据时会非常重要。</p>
+<h2 id="qubit/1.17">1.17 将前面学习的量子力学知识统一到布洛赫球上</h2>
+<p>现在回顾整个上一章，会发现大量抽象概念都具有非常自然的几何解释。</p>
+<table>
+<tr><th>量子力学概念</th><th>布洛赫球上的几何解释</th></tr>
+<tr><td>纯态</td><td>单位球面上的点</td></tr>
+<tr><td>混合态</td><td>球体内部的点</td></tr>
+<tr><td>最大混合态</td><td>球心</td></tr>
+<tr><td>正交纯态</td><td>同一直径的两个端点</td></tr>
+<tr><td>互无偏基</td><td>彼此垂直的测量轴</td></tr>
+<tr><td>计算基测量概率</td><td>由 $z$ 坐标决定</td></tr>
+<tr><td>相对相位</td><td>方位角 $\varphi$</td></tr>
+<tr><td>振幅模长比例</td><td>纯态的极角 $\theta$</td></tr>
+<tr><td>纯度</td><td>由布洛赫向量长度决定</td></tr>
+<tr><td>统计混合</td><td>向量的加权平均</td></tr>
+<tr><td>幺正演化</td><td>球体绕中心的旋转</td></tr>
+<tr><td>完全忽略结果的 $Z$ 投影测量</td><td>向量正交投影到 $z$ 轴</td></tr>
+<tr><td>$Z$ 基退相位</td><td>横向分量逐渐衰减</td></tr>
+<tr><td>量子态层析</td><td>通过三轴测量重建球内坐标</td></tr>
+</table>
+<p>尤其值得注意的是，忽略结果的 $Z$ 基投影测量</p>
+<div class="math">$$\rho=
+\frac12
+\begin{pmatrix}
+1+r_z&amp;r_x-ir_y\\
+r_x+ir_y&amp;1-r_z
+\end{pmatrix}$$</div>
+<p>测量后</p>
+<div class="math">$$\rho'=P_0\rho P_0+P_1\rho P_1$$</div>
+<p>得到</p>
+<div class="math">$$\rho'=
+\frac12
+\begin{pmatrix}
+1+r_z&amp;0\\
+0&amp;1-r_z
+\end{pmatrix}$$</div>
+<p>对应的布洛赫向量变化为</p>
+<div class="math">$$\boxed{
+(r_x,r_y,r_z)\longrightarrow(0,0,r_z)
+}$$</div>
+<p>这恰好就是普通三维欧氏空间中向 $z$ 轴进行正交投影。</p>
+<p>现在我们甚至可以从布洛赫球角度解释最早讨论的连续测量实验</p>
+<div class="math">$$|+z\rangle\longleftrightarrow(0,0,1)$$</div>
+<p>测量 $X$ 并忽略结果</p>
+<div class="math">$$(0,0,1)\longrightarrow(0,0,0)$$</div>
+<p>系统变成最大混合态。</p>
+<p>如果测量 $X$ 并选取正结果</p>
+<div class="math">$$(0,0,1)\longrightarrow(1,0,0)$$</div>
+<p>系统变成 $|+x\rangle$。</p>
+<p>虽然两种情况随后测量 $Z$ 都得到 50% 的正结果概率，但是几何位置和纯度完全不同。</p>
+<h2 id="qubit/1.18">1.18 本节核心公式速查</h2>
+<table>
+<tr><th>概念</th><th>数学表达</th></tr>
+<tr><td>单量子比特纯态</td><td>$\lvert\psi\rangle=\alpha\lvert0\rangle+\beta\lvert1\rangle$</td></tr>
+<tr><td>球坐标参数化</td><td>$\lvert\psi\rangle=\cos\frac\theta2\lvert0\rangle+e^{i\varphi}\sin\frac\theta2\lvert1\rangle$</td></tr>
+<tr><td>布洛赫向量</td><td>$\mathbf r=(\langle X\rangle,\langle Y\rangle,\langle Z\rangle)$</td></tr>
+<tr><td>概率与坐标</td><td>$r_k=2P(+k)-1$</td></tr>
+<tr><td>纯态球面坐标</td><td>$(\sin\theta\cos\varphi,\sin\theta\sin\varphi,\cos\theta)$</td></tr>
+<tr><td>态向量转布洛赫向量</td><td>$(2\operatorname{Re}\alpha^*\beta,2\operatorname{Im}\alpha^*\beta,\lvert\alpha\rvert^2-\lvert\beta\rvert^2)$</td></tr>
+<tr><td>密度矩阵</td><td>$\rho=\frac12(I+\mathbf r\cdot\boldsymbol\sigma)$</td></tr>
+<tr><td>密度矩阵本征值</td><td>$\lambda_\pm=(1\pm\lvert\mathbf r\rvert)/2$</td></tr>
+<tr><td>纯度</td><td>$\mathcal P=(1+\lvert\mathbf r\rvert^2)/2$</td></tr>
+<tr><td>任意方向测量概率</td><td>$P(+\mathbf n)=(1+\mathbf r\cdot\mathbf n)/2$</td></tr>
+<tr><td>两纯态重叠概率</td><td>$\lvert\langle\phi\vert\psi\rangle\rvert^2=(1+\mathbf r\cdot\mathbf s)/2$</td></tr>
+<tr><td>统计混合</td><td>$\mathbf r=\sum_jq_j\mathbf r_j$</td></tr>
+</table>
+<h2 id="qubit/1.19">1.19 从一个量子比特到两个量子比特</h2>
+<h3>① 布洛赫向量的三个坐标具有直接的实验意义</h3>
+<div class="math">$$\boxed{
+\mathbf r=(\langle X\rangle,\langle Y\rangle,\langle Z\rangle)
+}$$</div>
+<p>它们是三个可观测量的期望值，可以通过实际实验估计。</p>
+<h3>② 布洛赫球是二维密度矩阵的几何表示</h3>
+<div class="math">$$\boxed{
+\rho=\frac12(I+\mathbf r\cdot\boldsymbol\sigma)
+}$$</div>
+<p>只要知道三维布洛赫向量，就能够唯一确定单量子比特的完整密度矩阵。</p>
+<h3>③ 单量子比特的物理操作可以转化为几何操作</h3>
+<ul><li>量子门对应旋转。</li><li>投影测量对应条件状态更新或轴向投影。</li><li>统计混合对应向量加权平均。</li><li>退相位对应特定方向分量的收缩。</li></ul>
+<p>这就是布洛赫球在量子计算中如此有用的原因。</p>
+<p>不过，布洛赫球这种直观的三维表示具有明显的维数限制。一个量子比特的一般状态只有 $2^2-1=3$ 个独立实参数，而两个量子比特的一般状态就具有</p>
+<div class="math">$$4^2-1=15$$</div>
+<p>个独立实参数。</p>
+<p>因此，两个量子比特的整体状态通常无法仅用两个布洛赫球完整表示，其中缺失的信息正是量子比特之间的关联，包括即将学习的量子纠缠。</p>
+<p>这也自然地引出了下一节<a href="#tensor">《张量积与多比特计算基》</a>。</p>
 </template>

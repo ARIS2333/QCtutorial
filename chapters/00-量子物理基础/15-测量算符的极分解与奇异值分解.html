@@ -1,0 +1,593 @@
+<template id="measurement-factors"><h1>测量算符的极分解与奇异值分解</h1>
+<div class="abstract"><strong>摘要</strong><p>从相同 POVM 对应不同测量过程的问题出发，用极分解区分测量算符中的半正定伸缩和幺正变换，讨论不可逆时幺正因子的非唯一性。用同一个二阶矩阵手算极分解和奇异值分解，并补齐另一条测量分支。比较左右奇异向量、奇异值和本征值，说明右奇异向量与奇异值平方如何给出 POVM 元的谱分解，以及单个测量算符描述一个读数的适用范围。</p></div>
+<p>在<a href="#general-measure/14.4">红绿灯实验</a>中，我们给第一台仪器的绿灯分支乘上一个 $Z$，就得到了第二台仪器。把 $Z$ 换成任意幺正矩阵，绿灯概率仍然不会改变。</p>
+<p>那么反过来呢？如果两台装置的绿灯概率对一切输入态都相同，而且各自的绿灯分支都只用一个方阵描述，它们之间一定只差一个幺正变换吗？</p>
+<p>答案是肯定的。要看清楚“只差一个幺正变换”是怎样一回事，我们先回到复数乘法。</p>
+<p><a href="#measurement-factors/15.2">手算极分解</a>　<a href="#measurement-factors/15.5">手算奇异值分解</a>　<a href="#measurement-factors/15.7">一般测量与矩阵分解知识图谱</a></p>
+<h2 id="measurement-factors/15.1" data-previous="general-measure/11.5">15.1 极分解（Polar decomposition）</h2>
+<h3>从复数的极坐标表示理解</h3>
+<p>任意非零复数都可以写成</p>
+<div class="math">$$z=re^{i\theta}$$</div>
+<p>其中</p>
+<div class="math">$$r=|z|=\sqrt{z^*z}$$</div>
+<p>因此</p>
+<div class="math">$$z=\underbrace{e^{i\theta}}_{\text{相位旋转}}
+\underbrace{|z|}_{\text{长度伸缩}}$$</div>
+<p>复数乘法可以分解为两种作用</p>
+<ul><li>对长度进行伸缩。</li><li>对相位进行旋转。</li></ul>
+<p>矩阵的极分解可以看作这一思想向高维复向量空间的推广。</p>
+<p>对于任意方阵 $B$，可以写成</p>
+<div class="math">$$\boxed{B=WP}$$</div>
+<p>其中</p>
+<div class="math">$$\boxed{P=\sqrt{B^\dagger B}}$$</div>
+<p>是半正定厄米矩阵。</p>
+<p>而</p>
+<div class="math">$$W^\dagger W=I$$</div>
+<p>即 $W$ 是幺正矩阵。</p>
+<table>
+<tr><th>复数极分解</th><th>矩阵极分解</th></tr>
+<tr><td>$z$</td><td>$B$</td></tr>
+<tr><td>$z^*$</td><td>$B^\dagger$</td></tr>
+<tr><td>$r=\sqrt{z^*z}$</td><td>$P=\sqrt{B^\dagger B}$</td></tr>
+<tr><td>$e^{i\theta}$</td><td>$W$</td></tr>
+<tr><td>$z=e^{i\theta}r$</td><td>$B=WP$</td></tr>
+</table>
+<p>其中</p>
+<ul><li>$P$ 沿自身的正交本征方向进行非负伸缩。</li><li>$W$ 保持长度和内积，但可以改变向量方向。</li></ul>
+<p>注意，这里的 $P$ 表示半正定因子。它不一定满足 $P^2=P$，要和前面的投影算符 $P_i$ 区分开。</p>
+<h3>为什么 $P=\sqrt{B^\dagger B}$？</h3>
+<p>假设</p>
+<div class="math">$$B=WP$$</div>
+<p>那么</p>
+<div class="math">$$B^\dagger=P^\dagger W^\dagger$$</div>
+<p>由于 $P$ 是厄米矩阵</p>
+<div class="math">$$P^\dagger=P$$</div>
+<p>因此</p>
+<div class="math">$$\begin{aligned}
+B^\dagger B
+&amp;=PW^\dagger WP\\
+&amp;=PIP\\
+&amp;=P^2
+\end{aligned}$$</div>
+<p>所以</p>
+<div class="math">$$\boxed{P=\sqrt{B^\dagger B}}$$</div>
+<p>这里的平方根是矩阵的半正定平方根，根据谱分解构造。</p>
+<p>例如，假设</p>
+<div class="math">$$B^\dagger B=
+V\begin{pmatrix}
+\lambda_1&amp;0\\0&amp;\lambda_2
+\end{pmatrix}V^\dagger$$</div>
+<p>那么</p>
+<div class="math">$$\sqrt{B^\dagger B}=
+V\begin{pmatrix}
+\sqrt{\lambda_1}&amp;0\\0&amp;\sqrt{\lambda_2}
+\end{pmatrix}V^\dagger$$</div>
+<p>这就是<a href="#operators/3.10">算符函数</a>再次发挥作用。我们是对各个本征值开平方，然后用原来的本征基把矩阵写回来。</p>
+<p>当 $B$ 可逆时，可以进一步得到</p>
+<div class="math">$$W=BP^{-1}$$</div>
+<p>代回去检查一下</p>
+<div class="math">$$\begin{aligned}W^\dagger W&amp;=P^{-1}B^\dagger BP^{-1}\\&amp;=P^{-1}P^2P^{-1}\\&amp;=I\end{aligned}$$</div>
+<p>如果 $B$ 不可逆呢？这时不能直接写 $P^{-1}$。不过，对于 $P$ 的任意本征向量 $|v\rangle$，如果 $P|v\rangle=0$，就有</p>
+<div class="math">$$\|B|v\rangle\|^2=\langle v|P^2|v\rangle=0$$</div>
+<p>也就是说，这些方向经过 $P$ 之后已经变成了零向量，后面的 $W$ 怎样作用在这些方向上，都不会改变乘积 $WP$。</p>
+<p>对于其余正交归一的本征向量，设 $P|v_j\rangle=s_j|v_j\rangle$，其中 $s_j&gt;0$。把 $B|v_j\rangle$ 除以 $s_j$，就得到一组正交归一的输出向量，因为</p>
+<div class="math">$$\frac{\langle v_i|B^\dagger B|v_j\rangle}{s_i s_j}=\frac{s_j^2\langle v_i|v_j\rangle}{s_i s_j}=\delta_{ij}$$</div>
+<p>让 $W$ 把相应的输入向量送到这些输出向量，再把两边都补成完整的正交归一基，就得到了幺正矩阵。<strong>半正定因子唯一，幺正因子在零空间上的延拓可以不唯一。</strong></p>
+<h2 id="measurement-factors/15.2" data-previous="general-measure/11.5-example">15.2 手算矩阵 $B$ 的极分解</h2>
+<p>给定测量算符</p>
+<div class="math">$$B=
+\begin{pmatrix}
+0&amp;1\\
+1/2&amp;0
+\end{pmatrix}$$</div>
+<p>我们希望找到</p>
+<div class="math">$$B=WP$$</div>
+<h3>计算半正定伸缩矩阵</h3>
+<p>首先</p>
+<div class="math">$$B^\dagger=
+\begin{pmatrix}
+0&amp;1/2\\
+1&amp;0
+\end{pmatrix}$$</div>
+<p>因此</p>
+<div class="math">$$\begin{aligned}
+B^\dagger B
+&amp;=
+\begin{pmatrix}
+0&amp;1/2\\
+1&amp;0
+\end{pmatrix}
+\begin{pmatrix}
+0&amp;1\\
+1/2&amp;0
+\end{pmatrix}\\
+&amp;=
+\begin{pmatrix}
+1/4&amp;0\\
+0&amp;1
+\end{pmatrix}
+\end{aligned}$$</div>
+<p>于是</p>
+<div class="math">$$\boxed{
+P=\sqrt{B^\dagger B}
+=
+\begin{pmatrix}
+1/2&amp;0\\
+0&amp;1
+\end{pmatrix}
+}$$</div>
+<h3>计算幺正矩阵 $W$</h3>
+<p>由于 $P$ 可逆</p>
+<div class="math">$$W=BP^{-1}$$</div>
+<p>代入</p>
+<div class="math">$$\begin{aligned}
+W
+&amp;=
+\begin{pmatrix}
+0&amp;1\\
+1/2&amp;0
+\end{pmatrix}
+\begin{pmatrix}
+2&amp;0\\
+0&amp;1
+\end{pmatrix}\\
+&amp;=
+\begin{pmatrix}
+0&amp;1\\
+1&amp;0
+\end{pmatrix}
+\end{aligned}$$</div>
+<p>发现了吗？</p>
+<p>这里的 $W$ 恰好就是 Pauli-X 矩阵。</p>
+<p>因此</p>
+<div class="math">$$\boxed{
+B=
+\underbrace{\begin{pmatrix}
+0&amp;1\\1&amp;0
+\end{pmatrix}}_{W=X}
+\underbrace{\begin{pmatrix}
+1/2&amp;0\\0&amp;1
+\end{pmatrix}}_{P}
+}$$</div>
+<h3>从向量变换角度理解极分解</h3>
+<p>对于任意输入</p>
+<div class="math">$$|\psi\rangle=
+\begin{pmatrix}\alpha\\\beta\end{pmatrix}$$</div>
+<p>首先施加 $P$</p>
+<div class="math">$$P|\psi\rangle=
+\begin{pmatrix}
+\alpha/2\\
+\beta
+\end{pmatrix}$$</div>
+<p>然后施加 $W=X$</p>
+<div class="math">$$WP|\psi\rangle=
+\begin{pmatrix}
+\beta\\
+\alpha/2
+\end{pmatrix}$$</div>
+<p>因此</p>
+<div class="math">$$\begin{pmatrix}\alpha\\\beta\end{pmatrix}
+\xrightarrow{P}
+\begin{pmatrix}\alpha/2\\\beta\end{pmatrix}
+\xrightarrow{W}
+\begin{pmatrix}\beta\\\alpha/2\end{pmatrix}$$</div>
+<figure class="plate" data-description="输入 0 的长度先减半再转到方向 1。输入 1 长度不变，转到方向 0。"><svg viewBox="0 0 520 148" role="img" aria-label="输入 0 的长度先减半再转到方向 1。输入 1 长度不变，转到方向 0。"><text x="80" y="24" text-anchor="middle" font-size="17" fill="#164f4b">输入</text><line x1="40" y1="126" x2="141" y2="126" stroke="#568982" stroke-width="2"/><line x1="40" y1="126" x2="40" y2="39" stroke="#568982" stroke-width="2"/><line x1="40" y1="126" x2="108" y2="126" stroke="#087267" stroke-width="4"/><circle cx="108" cy="126" r="5" fill="#087267"/><text x="124" y="120" text-anchor="middle" font-size="17" fill="#087267">0</text><line x1="40" y1="126" x2="40" y2="58" stroke="#b44a28" stroke-width="4"/><circle cx="40" cy="58" r="5" fill="#b44a28"/><text x="56" y="52" text-anchor="middle" font-size="17" fill="#b44a28">1</text><text x="254" y="24" text-anchor="middle" font-size="17" fill="#164f4b">P · 伸缩</text><line x1="214" y1="126" x2="315" y2="126" stroke="#568982" stroke-width="2"/><line x1="214" y1="126" x2="214" y2="39" stroke="#568982" stroke-width="2"/><line x1="214" y1="126" x2="248" y2="126" stroke="#087267" stroke-width="4"/><circle cx="248" cy="126" r="5" fill="#087267"/><text x="264" y="120" text-anchor="middle" font-size="17" fill="#087267">0</text><line x1="214" y1="126" x2="214" y2="58" stroke="#b44a28" stroke-width="4"/><circle cx="214" cy="58" r="5" fill="#b44a28"/><text x="230" y="52" text-anchor="middle" font-size="17" fill="#b44a28">1</text><text x="428" y="24" text-anchor="middle" font-size="17" fill="#164f4b">W · 换向</text><line x1="388" y1="126" x2="489" y2="126" stroke="#568982" stroke-width="2"/><line x1="388" y1="126" x2="388" y2="39" stroke="#568982" stroke-width="2"/><line x1="388" y1="126" x2="388" y2="92" stroke="#087267" stroke-width="4"/><circle cx="388" cy="92" r="5" fill="#087267"/><text x="404" y="86" text-anchor="middle" font-size="17" fill="#087267">0</text><line x1="388" y1="126" x2="456" y2="126" stroke="#b44a28" stroke-width="4"/><circle cx="456" cy="126" r="5" fill="#b44a28"/><text x="472" y="120" text-anchor="middle" font-size="17" fill="#b44a28">1</text></svg><figcaption>图 0.31　同色线段跟踪同一输入基矢的去向。伸缩矩阵 $P$ 决定长度变化，幺正矩阵 $W$ 交换两个坐标方向。</figcaption></figure>
+<p>对于两个标准基向量</p>
+<table>
+<tr><th>输入</th><th>经过伸缩 $P$</th><th>经过幺正变换 $W$</th><th>结果出现概率</th></tr>
+<tr><td>$\lvert0\rangle$</td><td>$\frac12\lvert0\rangle$</td><td>$\frac12\lvert1\rangle$</td><td>25%</td></tr>
+<tr><td>$\lvert1\rangle$</td><td>$\lvert1\rangle$</td><td>$\lvert0\rangle$</td><td>100%</td></tr>
+</table>
+<p>一般输入下</p>
+<div class="math">$$\begin{aligned}
+p_B
+&amp;=\|B|\psi\rangle\|^2\\
+&amp;=\left\|
+\begin{pmatrix}\beta\\\alpha/2\end{pmatrix}
+\right\|^2\\
+&amp;=|\beta|^2+\frac14|\alpha|^2
+\end{aligned}$$</div>
+<p>我们可以看到，真正决定概率的是前面的伸缩过程。</p>
+<p>后面的幺正矩阵可以改变输出态，却不会改变该分支的概率。</p>
+<h3>为什么还需要另一个测量算符 $C$？</h3>
+<p>我们刚才始终只跟踪了一个结果 $B$。如果整台仪器只有这一个结果，那么不论送进去什么态，这个结果都应该以概率 $1$ 出现。可是</p>
+<div class="math">$$B^\dagger B=
+\begin{pmatrix}
+1/4&amp;0\\0&amp;1
+\end{pmatrix}
+\neq I$$</div>
+<p>对于输入 $|0\rangle$，结果 $B$ 发生的概率只有 25%。</p>
+<p>剩下的 75% 必须由其他测量结果承担。</p>
+<p>所以需要满足</p>
+<div class="math">$$C^\dagger C=I-B^\dagger B$$</div>
+<p>即</p>
+<div class="math">$$C^\dagger C=
+\begin{pmatrix}
+3/4&amp;0\\0&amp;0
+\end{pmatrix}$$</div>
+<p>选择半正定平方根就得到</p>
+<div class="math">$$C=\begin{pmatrix}\sqrt3/2&amp;0\\0&amp;0\end{pmatrix}$$</div>
+<p>于是</p>
+<div class="math">$$B^\dagger B+C^\dagger C=I$$</div>
+<p>对于任意输入态</p>
+<div class="math">$$\begin{aligned}p_C&amp;=\tfrac34|\alpha|^2\\p_B+p_C&amp;=|\beta|^2+(\tfrac14+\tfrac34)|\alpha|^2\\&amp;=|\beta|^2+|\alpha|^2=1\end{aligned}$$</div>
+<p>这才构成了一个完整的两结果测量。例如输入 $|+x\rangle$，两条分支在归一化之前分别是</p>
+<div class="math">$$\begin{aligned}B|+x\rangle&amp;=\frac1{\sqrt2}\begin{pmatrix}1\\1/2\end{pmatrix}\\[5pt]C|+x\rangle&amp;=\sqrt{\frac38}|0\rangle\end{aligned}$$</div>
+<p>因此有</p>
+<table>
+<tr><th>读数</th><th>概率</th><th>归一化后的状态</th></tr>
+<tr><td>$B$</td><td>$5/8$</td><td>$(2\lvert0\rangle+\lvert1\rangle)/\sqrt5$</td></tr>
+<tr><td>$C$</td><td>$3/8$</td><td>$\lvert0\rangle$</td></tr>
+</table>
+<p>如果改为输入 $|1\rangle$，那么 $C|1\rangle=0$。这时读数 $C$ 根本不会出现，当然也没有一个可以归一化的 $C$ 分支。</p>
+<h2 id="measurement-factors/15.3" data-previous="general-measure/11.5-effect">15.3 测量算符的极分解与 POVM 有什么关系？</h2>
+<p>回到刚才的问题。假设输入、输出空间的维数相同，并且每个读数只对应一个测量算符。对这个方阵作极分解</p>
+<div class="math">$$M_m=W_mP_m$$</div>
+<p>根据极分解</p>
+<div class="math">$$P_m=\sqrt{M_m^\dagger M_m}$$</div>
+<p>而 POVM 元定义为</p>
+<div class="math">$$E_m=M_m^\dagger M_m$$</div>
+<p>因此</p>
+<div class="math">$$\boxed{
+M_m=W_m\sqrt{E_m}
+}$$</div>
+<p>现在我们可以把测量算符对输入态的作用画出来了。</p>
+<figure class="plate spectrum-figure" data-description="每个结果由一个方阵描述时，先用半正定因子 √Eₘ 作用在输入态上。向量模平方给出结果概率，再施加幺正因子 Wₘ 时这个概率不变。对非零概率分支归一化得到测后态。" data-mermaid="flowchart TD
+    A[&quot;初始量子态 ψ&quot;] --> B[&quot;半正定算符 √Eₘ&quot;]
+    B --> C[&quot;重新分配不同方向的振幅&quot;]
+    C --> D[&quot;模平方决定测量概率&quot;]
+    C --> E[&quot;幺正算符 Wₘ&quot;]
+    E --> F[&quot;改变输出状态并保持长度&quot;]
+    F --> G[&quot;归一化得到条件测后态&quot;]">
+<svg viewBox="0 0 432 335" role="img" aria-label="在伸缩之后就能计算读数概率。沿右边继续计算，还需要知道仪器在这一分支施加的幺正变换。" font-size="17" text-anchor="middle">
+<defs><marker id="polar11Arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#527d77"/></marker></defs>
+<g fill="none" stroke="#527d77" stroke-width="1.7" marker-end="url(#polar11Arrow)"><path d="M216 45V66"/><path d="M216 109V130"/><path d="M216 173V191H108V206"/><path d="M216 191H324V206"/><path d="M324 261V279"/></g>
+
+<rect x="118.5" y="5" width="195" height="40" rx="9" fill="#fff" stroke="#86b6ac"/><text x="216" y="31" fill="#194e49">初始量子态 |ψ⟩</text>
+<rect x="115" y="69" width="202" height="40" rx="9" fill="#126c61" stroke="#126c61"/><text x="216" y="95" fill="#fff">半正定因子 √Eₘ</text>
+<rect x="71" y="133" width="290" height="40" rx="9" fill="#fff" stroke="#86b6ac"/><text x="216" y="159" fill="#194e49">沿各本征方向调整振幅</text>
+<rect x="10" y="209" width="196" height="52" rx="9" fill="#fff6e3" stroke="#d8a451"/><text x="108" y="230" fill="#805119">模平方</text><text x="108" y="252" fill="#805119">得到读数概率 pₘ</text>
+<rect x="226" y="209" width="196" height="52" rx="9" fill="#e5f0ff" stroke="#8eafd3"/><text x="324" y="230" fill="#2e567e">幺正因子 Wₘ</text><text x="324" y="252" fill="#2e567e">保持长度</text>
+<rect x="226" y="282" width="196" height="47" rx="9" fill="#126c61" stroke="#126c61"/><text x="324" y="311.5" fill="#fff">除以 √pₘ 得到测后态</text>
+</svg>
+<figcaption>图 0.32　在伸缩之后就能计算读数概率。沿右边继续计算，还需要知道仪器在这一分支施加的幺正变换。</figcaption>
+</figure>
+<p>于是</p>
+<div class="math">$$\begin{aligned}
+p_m
+&amp;=\|M_m|\psi\rangle\|^2\\
+&amp;=\|W_m\sqrt{E_m}|\psi\rangle\|^2\\
+&amp;=\|\sqrt{E_m}|\psi\rangle\|^2
+\end{aligned}$$</div>
+<p>由于 $W_m$ 是幺正算符，因此在计算概率时被消去了。</p>
+<p>这也严格解释了为什么已知 POVM 仍然不能确定测后态。</p>
+<p>对于每个结果仅对应一个方阵测量算符的情形</p>
+<ul><li>$E_m$ 唯一确定半正定伸缩部分。</li><li>$E_m$ 无法确定后续的幺正变换部分。</li></ul>
+<p>重新看红绿灯实验。为避免和内部过程的下标混淆，我们用上标标记第几台装置。</p>
+<div class="math">$$M_{\text{绿}}^{(1)}=I\sqrt{E_{\text{绿}}}$$</div>
+<div class="math">$$M_{\text{绿}}^{(2)}=Z\sqrt{E_{\text{绿}}}$$</div>
+<p>二者正好拥有相同的半正定因子，但具有不同的幺正因子。一般地，若 $M=W\sqrt E$，$M'=W'\sqrt E$，就有</p>
+<div class="math">$$M'=(W'W^\dagger)M$$</div>
+<p>括号里的矩阵是幺正矩阵。这就回答了本节开头的问题。</p>
+<p>第三台仪器呢？对于输入 $|+x\rangle$，它的绿灯分支输出了纯度为 $85/121$ 的混合态。单个矩阵作用在一个态向量上，只要结果非零，归一化后仍然是纯态。因此不能用同一个 $W\sqrt{E_{\text{绿}}}$ 描述第三台仪器的整个绿灯分支。</p>
+<h2 id="measurement-factors/15.4" data-previous="general-measure/11.6">15.4 奇异值分解（SVD）</h2>
+<p>极分解告诉我们，先伸缩，再做幺正变换。接下来很自然会问，沿着哪些方向伸缩？每个方向伸缩多少？最后又被送到哪个方向？</p>
+<p>在<a href="#operators/3.6">厄米矩阵的谱分解</a>中，我们写过</p>
+<div class="math">$$A=VDV^\dagger$$</div>
+<p>其中</p>
+<ul><li>$V$ 由正交归一本征向量构成。</li><li>$D$ 是本征值组成的对角矩阵。</li></ul>
+<p>但是现在的测量算符 $B$ 未必是厄米矩阵，也未必能被幺正对角化。</p>
+<p>奇异值分解（Singular Value Decomposition，SVD）允许我们分别为输入和输出选择一组正交归一基。</p>
+<div class="math">$$\boxed{B=U\Sigma V^\dagger}$$</div>
+<p>这里 $U,V$ 为幺正矩阵，$\Sigma$ 的对角元是非负实数。</p>
+<h3>如何从极分解推导 SVD？</h3>
+<p>我们已经知道</p>
+<div class="math">$$B=WP$$</div>
+<p>其中</p>
+<div class="math">$$P=\sqrt{B^\dagger B}$$</div>
+<p>由于 $P$ 是半正定厄米矩阵，根据谱定理，可以进行幺正对角化</p>
+<div class="math">$$P=V\Sigma V^\dagger$$</div>
+<p>其中</p>
+<div class="math">$$\Sigma=
+\begin{pmatrix}
+s_1&amp;0&amp;\cdots\\
+0&amp;s_2&amp;\cdots\\
+\vdots&amp;\vdots&amp;\ddots
+\end{pmatrix}$$</div>
+<p>并且</p>
+<div class="math">$$s_i\geq0$$</div>
+<p>代入极分解</p>
+<div class="math">$$B=WV\Sigma V^\dagger$$</div>
+<p>令</p>
+<div class="math">$$U=WV$$</div>
+<p>由于两个幺正矩阵相乘依然是幺正矩阵</p>
+<div class="math">$$U^\dagger U=I$$</div>
+<p>所以得到</p>
+<div class="math">$$\boxed{B=U\Sigma V^\dagger}$$</div>
+<p>这就是奇异值分解。</p>
+<p>可以看到，SVD 是极分解与半正定矩阵谱分解自然结合的结果。</p>
+<h3>如何理解左右奇异向量？</h3>
+<p>设</p>
+<div class="math">$$P|v_j\rangle=s_j|v_j\rangle$$</div>
+<p>这里 $|v_j\rangle$ 是 $P$ 的本征向量。</p>
+<p>由于</p>
+<div class="math">$$B=WP$$</div>
+<p>所以</p>
+<div class="math">$$\begin{aligned}
+B|v_j\rangle
+&amp;=WP|v_j\rangle\\
+&amp;=s_jW|v_j\rangle
+\end{aligned}$$</div>
+<p>定义</p>
+<div class="math">$$|u_j\rangle=W|v_j\rangle$$</div>
+<p>于是</p>
+<div class="math">$$\boxed{
+B|v_j\rangle=s_j|u_j\rangle
+}$$</div>
+<p>其中</p>
+<ul><li>$|v_j\rangle$ 称为右奇异向量，描述输入方向。</li><li>$|u_j\rangle$ 称为左奇异向量。当 $s_j&gt;0$ 时，它描述相应的输出方向。</li><li>$s_j$ 称为奇异值，描述伸缩倍数。</li></ul>
+<p>当 $s_j=0$ 时，$B|v_j\rangle=0$，不能靠除以 $s_j$ 求出左奇异向量。我们只需把已有的左奇异向量补成一组正交归一基。</p>
+<p>把奇异值关系和本征值方程放在一起比较一下。</p>
+<h3>本征值方程</h3>
+<div class="math">$$B|w_j\rangle=\lambda_j|w_j\rangle$$</div>
+<h3>奇异值关系</h3>
+<div class="math">$$B|v_j\rangle=s_j|u_j\rangle$$</div>
+<p>区别非常直观。</p>
+<p>本征向量要求算符作用后的非零向量仍然与输入共线。</p>
+<p>奇异向量允许输入和输出采用不同的方向。</p>
+<h3 id="measurement-factors/15.4-basis" data-previous="general-measure/11.6-basis">从基底变换的角度理解 SVD</h3>
+<p>回到我们在<a href="#basis-change">基底变换</a>中一直讨论的问题。下面的三个矩阵分别作用在什么坐标上呢？</p>
+<div class="math">$$B=U\Sigma V^\dagger$$</div>
+<p>对于任意输入向量</p>
+<div class="math">$$|\phi\rangle=U\Sigma V^\dagger|\psi\rangle$$</div>
+<p>整个运算可以拆解成三步</p>
+<figure class="plate spectrum-figure" data-description="按矩阵乘法由右向左，V† 取出右奇异基坐标 cⱼ，Σ 将每项变成 sⱼcⱼ，U 以左奇异向量为基合成输出。没有读取中间坐标。" data-mermaid="flowchart TD
+    A[&quot;原始输入向量&quot;] --> B[&quot;V† 转换到右奇异向量基底&quot;]
+    B --> C[&quot;Σ 沿各方向独立伸缩&quot;]
+    C --> D[&quot;U 使用左奇异向量重构输出&quot;]
+    D --> E[&quot;最终输出向量&quot;]">
+<svg viewBox="0 0 426 337" role="img" aria-label="从上往下看，依次作用的是 V†、Σ、U。输入和输出可以使用不同的正交归一基。" font-size="17" text-anchor="middle">
+<defs><marker id="svd11Arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#527d77"/></marker></defs>
+<g fill="none" stroke="#527d77" stroke-width="1.7" marker-end="url(#svd11Arrow)"><path d="M213 46v20"/><path d="M213 113v20"/><path d="M213 180v20"/><path d="M213 247v20"/></g>
+
+<rect x="105" y="6" width="216" height="40" rx="9" fill="#fff" stroke="#86b6ac"/><text x="213" y="32" fill="#194e49">原始输入向量 |ψ⟩</text>
+<rect x="48.5" y="69" width="329" height="44" rx="9" fill="#e5f0ff" stroke="#8eafd3"/><text x="213" y="97" fill="#2e567e">V†　取出右奇异基下的坐标 cⱼ</text>
+<rect x="48.5" y="136" width="329" height="44" rx="9" fill="#fff6e3" stroke="#d8a451"/><text x="213" y="164" fill="#805119">Σ　沿各方向伸缩，得到 sⱼcⱼ</text>
+<rect x="48.5" y="203" width="329" height="44" rx="9" fill="#e5f0ff" stroke="#8eafd3"/><text x="213" y="231" fill="#2e567e">U　沿左奇异向量组合各个分量</text>
+<rect x="105" y="270" width="216" height="48" rx="9" fill="#126c61" stroke="#126c61"/><text x="213" y="300" fill="#fff">输出向量 B|ψ⟩</text>
+</svg>
+<figcaption>图 0.33　从上往下看，依次作用的是 V†、Σ、U。输入和输出可以使用不同的正交归一基。</figcaption>
+</figure>
+<p>假设输入向量在右奇异向量基底下的第 $j$ 个坐标为 $c_j=\langle v_j|\psi\rangle$。经过 $\Sigma$，这个坐标变成 $s_jc_j$。最后用 $U$ 的各列把它们组合起来，就得到了输出向量</p>
+<div class="math">$$B|\psi\rangle=\sum_j s_jc_j|u_j\rangle$$</div>
+<p>这里是在拆解一次矩阵乘法。中途没有测量 $j$，各分量的相对相位仍然参与最后的叠加。</p>
+<p>这与之前的矩阵对角化非常相似。</p>
+<p>区别在于谱分解使用同一组输入和输出本征基，而 SVD 允许使用不同的输入基和输出基。</p>
+<table>
+<tr><th>比较项目</th><th>厄米矩阵谱分解</th><th>奇异值分解</th></tr>
+<tr><td>表达式</td><td>$A=VDV^\dagger$</td><td>$B=U\Sigma V^\dagger$</td></tr>
+<tr><td>输入基底</td><td>$V$</td><td>$V$</td></tr>
+<tr><td>输出基底</td><td>$V$</td><td>$U$</td></tr>
+<tr><td>对角元素</td><td>实数本征值</td><td>非负实数奇异值</td></tr>
+<tr><td>适用范围</td><td>厄米矩阵</td><td>任意复矩阵</td></tr>
+<tr><td>输入与输出方向</td><td>本征方向保持共线</td><td>可以不同</td></tr>
+</table>
+<p>SVD 对非方阵同样适用。对于一个 $m\times n$ 的矩阵，完整分解中的 $U$ 为 $m\times m$，$V$ 为 $n\times n$，中间的 $\Sigma$ 为 $m\times n$。下面的算例仍然使用方阵。</p>
+<h2 id="measurement-factors/15.5" data-previous="general-measure/11.7">15.5 手算矩阵 $B$ 的奇异值分解</h2>
+<p>仍然使用</p>
+<div class="math">$$B=\begin{pmatrix}
+0&amp;1\\
+1/2&amp;0
+\end{pmatrix}$$</div>
+<h3>求解右奇异向量和奇异值</h3>
+<p>我们已经知道</p>
+<div class="math">$$B^\dagger B=
+\begin{pmatrix}
+1/4&amp;0\\
+0&amp;1
+\end{pmatrix}$$</div>
+<p>奇异值是 $B^\dagger B$ 本征值的非负平方根</p>
+<div class="math">$$\boxed{s_j=\sqrt{\lambda_j(B^\dagger B)}}$$</div>
+<p>为了和前面极分解的例子逐列对照，我们按 $|0\rangle,|1\rangle$ 的次序排列，得到</p>
+<div class="math">$$s_1=\frac12,\qquad s_2=1$$</div>
+<p>对应右奇异向量</p>
+<div class="math">$$|v_1\rangle=|0\rangle$$</div>
+<div class="math">$$|v_2\rangle=|1\rangle$$</div>
+<p>所以</p>
+<div class="math">$$V=I$$</div>
+<div class="math">$$\Sigma=
+\begin{pmatrix}
+1/2&amp;0\\
+0&amp;1
+\end{pmatrix}$$</div>
+<h3>求解左奇异向量</h3>
+<p>根据</p>
+<div class="math">$$B|v_j\rangle=s_j|u_j\rangle$$</div>
+<p>对于第一个向量</p>
+<div class="math">$$B|0\rangle=\frac12|1\rangle$$</div>
+<p>所以</p>
+<div class="math">$$|u_1\rangle=|1\rangle$$</div>
+<p>对于第二个向量</p>
+<div class="math">$$B|1\rangle=|0\rangle$$</div>
+<p>所以</p>
+<div class="math">$$|u_2\rangle=|0\rangle$$</div>
+<p>将两个左奇异向量按列排列</p>
+<div class="math">$$U=
+\begin{pmatrix}
+0&amp;1\\
+1&amp;0
+\end{pmatrix}
+=X$$</div>
+<p>因此</p>
+<div class="math">$$\boxed{
+B=
+\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}
+\begin{pmatrix}1/2&amp;0\\0&amp;1\end{pmatrix}
+\begin{pmatrix}1&amp;0\\0&amp;1\end{pmatrix}
+}$$</div>
+<p>这就是该矩阵的一个 SVD。</p>
+<p>如果把奇异值从大到小排列，就要同时交换左右奇异向量的顺序。此时 $U=I$，$V=X$，$\Sigma=\operatorname{diag}(1,1/2)$。把三个矩阵乘起来，得到的仍然是同一个 $B$。</p>
+<h3>为什么奇异值不等于本征值？</h3>
+<p>我们再来计算这个矩阵的本征值。</p>
+<div class="math">$$\det(B-\lambda I)=0$$</div>
+<p>即</p>
+<div class="math">$$\begin{vmatrix}
+-\lambda&amp;1\\
+1/2&amp;-\lambda
+\end{vmatrix}=0$$</div>
+<p>得到</p>
+<div class="math">$$\lambda^2-\frac12=0$$</div>
+<p>所以</p>
+<div class="math">$$\boxed{\lambda_\pm=\pm\frac1{\sqrt2}}$$</div>
+<p>但是奇异值为</p>
+<div class="math">$$\boxed{s_1=\frac12,\qquad s_2=1}$$</div>
+<p>两者确实不同。</p>
+<table>
+<tr><th>比较项目</th><th>本征值</th><th>奇异值</th></tr>
+<tr><td>本例的数值</td><td>$\pm1/\sqrt2$</td><td>$1/2,1$</td></tr>
+<tr><td>求解方法</td><td>求 $B$ 的本征值</td><td>求 $B^\dagger B$ 的本征值再开平方</td></tr>
+<tr><td>对输入方向的要求</td><td>非零输出与输入共线</td><td>输出可以改变方向</td></tr>
+<tr><td>一般取值范围</td><td>复数</td><td>非负实数</td></tr>
+</table>
+<p>对于厄米矩阵 $A$，因为 $A^\dagger A=A^2$，所以奇异值是 $\sqrt{\lambda_j^2}=|\lambda_j|$。</p>
+<p>对于刚才这个矩阵，直接计算就会发现</p>
+<div class="math">$$\begin{aligned}B^\dagger B&amp;=\begin{pmatrix}1/4&amp;0\\0&amp;1\end{pmatrix}\\[4pt]BB^\dagger&amp;=\begin{pmatrix}1&amp;0\\0&amp;1/4\end{pmatrix}\end{aligned}$$</div>
+<p>这两个矩阵不同。我们把不满足 $B^\dagger B=BB^\dagger$ 的矩阵称为非正规矩阵。对这样的矩阵，一般不能把本征值的模直接当作奇异值。</p>
+<h2 id="measurement-factors/15.6" data-previous="general-measure/11.8">15.6 为什么 SVD 对量子测量特别有用？</h2>
+<p>先看结果 $m$ 只对应一个测量算符的情况。它的出现概率为</p>
+<div class="math">$$p_m=\|M_m|\psi\rangle\|^2$$</div>
+<p>对测量算符进行奇异值分解</p>
+<div class="math">$$M_m=U\Sigma V^\dagger$$</div>
+<p>假设将输入态在右奇异向量基底下展开</p>
+<div class="math">$$|\psi\rangle=\sum_jc_j|v_j\rangle$$</div>
+<p>那么</p>
+<div class="math">$$\begin{aligned}
+M_m|\psi\rangle
+&amp;=\sum_jc_jM_m|v_j\rangle\\
+&amp;=\sum_jc_js_j|u_j\rangle
+\end{aligned}$$</div>
+<p>现在取模平方。由于左奇异向量之间正交归一，$\langle u_i|u_j\rangle=\delta_{ij}$，不同方向之间的交叉项都消失了。</p>
+<div class="math">$$\begin{aligned}p_m&amp;=\sum_{i,j} c_i^*c_j s_i s_j\langle u_i|u_j\rangle\\&amp;=\sum_j |c_j|^2s_j^2\end{aligned}$$</div>
+<p>于是</p>
+<div class="math">$$\boxed{
+p_m=\sum_j|c_j|^2s_j^2
+}$$</div>
+<p>这就赋予了奇异值一个非常明确的物理意义。</p>
+<p>特别地，如果输入恰好是某个右奇异向量</p>
+<div class="math">$$|\psi\rangle=|v_j\rangle$$</div>
+<p>那么</p>
+<div class="math">$$\boxed{p_m=s_j^2}$$</div>
+<p>当 $s_j&gt;0$ 时，测量后的归一化状态为</p>
+<div class="math">$$\boxed{|\psi_m\rangle=|u_j\rangle}$$</div>
+<p>因此，一个测量算符的 SVD 可以直接告诉我们</p>
+<table>
+<tr><th>SVD 中的对象</th><th>量子测量中的含义</th></tr>
+<tr><td>右奇异向量 $\lvert v_j\rangle$</td><td>输入的特殊正交方向</td></tr>
+<tr><td>奇异值 $s_j$</td><td>该分量的振幅伸缩比例</td></tr>
+<tr><td>奇异值平方 $s_j^2$</td><td>输入该右奇异向量时结果 $m$ 的出现概率</td></tr>
+<tr><td>左奇异向量 $\lvert u_j\rangle$</td><td>对应非零概率分支的输出状态</td></tr>
+</table>
+<p>同时，由于测量概率必须在 0 和 1 之间，因此合法测量算符的所有奇异值满足</p>
+<div class="math">$$\boxed{0\leq s_j\leq1}$$</div>
+<p>反过来，如果一个方阵 $M$ 的奇异值都不超过 $1$，就有 $I-M^\dagger M\succeq0$。和前面补出 $C$ 的做法一样，取</p>
+<div class="math">$$N=\sqrt{I-M^\dagger M}$$</div>
+<p>就得到 $M^\dagger M+N^\dagger N=I$。所以这个条件也足以保证 $M$ 可以作为某个测量的一个分支。</p>
+<p>例如，如果把刚才的 $B$ 整体乘以 $2$，奇异值就变成 $1$ 和 $2$。输入 $|1\rangle$ 时，按模平方算出的“概率”会是 $4$。这说明 $2B$ 无法直接作为一个测量分支。</p>
+<h3>将谱分解、极分解、奇异值分解统一起来</h3>
+<p>现在把刚刚算出的三种分解写在一起。仍然考虑每个读数只对应一个方阵的情形，省略结果下标 $m$，令</p>
+<div class="math">$$M=U\Sigma V^\dagger$$</div>
+<p>那么对应的 POVM 元为</p>
+<div class="math">$$\begin{aligned}
+E
+&amp;=M^\dagger M\\
+&amp;=V\Sigma U^\dagger U\Sigma V^\dagger\\
+&amp;=V\Sigma^2V^\dagger
+\end{aligned}$$</div>
+<p>即</p>
+<div class="math">$$\boxed{E=V\Sigma^2V^\dagger}$$</div>
+<p>因此</p>
+<div class="math">$$\boxed{\sqrt E=V\Sigma V^\dagger}$$</div>
+<p>定义</p>
+<div class="math">$$W=UV^\dagger$$</div>
+<p>那么</p>
+<div class="math">$$\begin{aligned}
+W\sqrt E
+&amp;=UV^\dagger V\Sigma V^\dagger\\
+&amp;=U\Sigma V^\dagger\\
+&amp;=M
+\end{aligned}$$</div>
+<p>于是得到统一关系</p>
+<div class="math">$$\boxed{
+\begin{aligned}
+\text{奇异值分解}\quad&amp;M=U\Sigma V^\dagger\\
+\text{谱分解}\quad&amp;E=V\Sigma^2V^\dagger\\
+\text{极分解}\quad&amp;M=W\sqrt E
+\end{aligned}
+}$$</div>
+<p>这三种分解分别揭示了不同的信息。</p>
+<p>特别值得注意的是</p>
+<p><strong>从 POVM 元可以读出奇异值的平方以及对应的右奇异子空间，通常无法恢复左奇异向量。</strong></p>
+<p>如果奇异值有简并，在相应的子空间里还可以选取不同的正交归一基。例如 $E=I$ 时，每个方向的概率都是 $1$，从中根本看不出装置在输出端做了哪一个幺正变换。</p>
+<p>这就是为什么我们只能根据 POVM 推断读数概率，却无法唯一推断测量后的状态。</p>
+<h2 id="measurement-factors/15.7" data-previous="general-measure/11.9">15.7 一般测量与矩阵分解知识图谱</h2>
+<figure class="plate spectrum-figure" data-description="可见读数 m 的概率由 POVM 给出。一个读数可对应多个内部过程。单算符方阵分支可分解为 UΣV†。V 与 Σ 决定 E = VΣ²V†，U 与 V 给出 W = UV†。将 W 与 √E 组合，得到测量算符，进而预测下一次测量。" data-mermaid="flowchart TD
+    X[&quot;红绿灯测量装置&quot;] --> Y[&quot;读数概率与 POVM&quot;]
+    X --> Z[&quot;测量算符与测后态&quot;]
+    Y --> R[&quot;三种实现与内部测量分支&quot;]
+    Z --> R
+    R -->|&quot;单个方阵分支&quot;| A
+    A[&quot;测量算符 M&quot;] --> B[&quot;奇异值分解&quot;]
+    B --> C[&quot;右奇异向量 V&quot;]
+    B --> D[&quot;奇异值 Σ&quot;]
+    B --> E[&quot;左奇异向量 U&quot;]
+    C --> F[&quot;构造 POVM 元&quot;]
+    D --> F
+    F --> G[&quot;确定测量概率&quot;]
+    C --> H[&quot;构造极分解的幺正因子&quot;]
+    E --> H
+    H --> I[&quot;确定额外的状态变换&quot;]
+    G --> J[&quot;完整描述单一测量分支&quot;]
+    I --> J">
+<svg viewBox="0 0 452 640" role="group" aria-label="点击节点可跳回推导。左边可以算出灯的颜色分布，右边补上幺正变换。两边合起来才能描述图中这个单算符分支。" font-size="17" text-anchor="middle">
+<defs><marker id="map11Arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#527d77"/></marker></defs>
+<g fill="none" stroke="#527d77" stroke-width="1.7" marker-end="url(#map11Arrow)"><path d="M226 46V61H115V74"/><path d="M226 61H337V74"/><path d="M115 120V135H226V148"/><path d="M337 120V135H226V148"/><path d="M226 195V221"/><path d="M226 268V285H75V300"/><path d="M226 268V300"/><path d="M226 285H377V300"/><path d="M75 362V396"/><path d="M377 362V396"/><path d="M202 362V396"/><path d="M250 362V396"/><path d="M113 457V482"/><path d="M339 457V482"/><path d="M113 528V544H226V557"/><path d="M339 528V544H226V557"/></g>
+
+<a href="#general-measure/14.1" aria-label="红绿灯测量装置"><rect x="117" y="4" width="218" height="42" rx="9" fill="#126c61" stroke="#126c61"/><text x="226" y="31" fill="#fff">红绿灯测量装置</text></a>
+<a href="#general-measure/14.2" aria-label="读数概率与 POVM"><rect x="15" y="77" width="200" height="43" rx="9" fill="#fff" stroke="#86b6ac"/><text x="115" y="104.5" fill="#194e49">读数概率与 POVM</text></a>
+<a href="#general-measure/14.3" aria-label="测量算符与测后态"><rect x="237" y="77" width="200" height="43" rx="9" fill="#e5f0ff" stroke="#8eafd3"/><text x="337" y="104.5" fill="#2e567e">测量算符与测后态</text></a>
+<a href="#general-measure/14.7" aria-label="三种实现与内部测量分支"><rect x="92" y="151" width="268" height="44" rx="9" fill="#fff6e3" stroke="#d8a451"/><text x="226" y="179" fill="#805119">三种实现与内部测量分支</text></a>
+<a href="#measurement-factors/15.4" aria-label="单个方阵分支 M = UΣV†"><rect x="87" y="224" width="278" height="44" rx="9" fill="#126c61" stroke="#126c61"/><text x="226" y="252" fill="#fff">单个方阵分支 M = UΣV†</text></a>
+<a href="#measurement-factors/15.5" aria-label="奇异值 Σ振幅伸缩"><rect x="8" y="303" width="134" height="59" rx="9" fill="#fff6e3" stroke="#d8a451"/><text x="75" y="327.5" fill="#805119">奇异值 Σ</text><text x="75" y="349.5" fill="#805119">振幅伸缩</text></a>
+<a href="#measurement-factors/15.4-basis" aria-label="右奇异向量 V输入方向"><rect x="155" y="303" width="142" height="59" rx="9" fill="#fff" stroke="#86b6ac"/><text x="226" y="327.5" fill="#194e49">右奇异向量 V</text><text x="226" y="349.5" fill="#194e49">输入方向</text></a>
+<a href="#measurement-factors/15.5" aria-label="左奇异向量 U输出方向"><rect x="310" y="303" width="134" height="59" rx="9" fill="#e5f0ff" stroke="#8eafd3"/><text x="377" y="327.5" fill="#2e567e">左奇异向量 U</text><text x="377" y="349.5" fill="#2e567e">输出方向</text></a>
+<a href="#measurement-factors/15.6" aria-label="构造 POVM 元E = VΣ²V†"><rect x="11" y="399" width="204" height="58" rx="9" fill="#fff" stroke="#86b6ac"/><text x="113" y="423" fill="#194e49">构造 POVM 元</text><text x="113" y="445" fill="#194e49">E = VΣ²V†</text></a>
+<a href="#measurement-factors/15.1" aria-label="构造幺正因子W = UV†"><rect x="237" y="399" width="204" height="58" rx="9" fill="#e5f0ff" stroke="#8eafd3"/><text x="339" y="423" fill="#2e567e">构造幺正因子</text><text x="339" y="445" fill="#2e567e">W = UV†</text></a>
+<a href="#general-measure/14.2" aria-label="确定测量概率"><rect x="11" y="485" width="204" height="43" rx="9" fill="#fff" stroke="#86b6ac"/><text x="113" y="512.5" fill="#194e49">确定测量概率</text></a>
+<a href="#general-measure/14.3-unitary" aria-label="确定额外的状态变换"><rect x="237" y="485" width="204" height="43" rx="9" fill="#e5f0ff" stroke="#8eafd3"/><text x="339" y="512.5" fill="#2e567e">确定额外的状态变换</text></a>
+<a href="#measurement-factors/15.3" aria-label="单一测量分支 M = W√E由输入态求概率与条件状态"><rect x="68" y="560" width="316" height="65" rx="9" fill="#126c61" stroke="#126c61"/><text x="226" y="587.5" fill="#fff">单一测量分支 M = W√E</text><text x="226" y="609.5" fill="#fff">由输入态求概率与条件状态</text></a>
+</svg>
+<figcaption>图 0.34　点击节点可跳回推导。左边可以算出灯的颜色分布，右边补上幺正变换。两边合起来才能描述图中这个单算符分支。</figcaption>
+</figure>
+<h3>一般测量的公式对照</h3>
+<p>以下条件状态均假设 $p_m&gt;0$。表中单算符公式适用于每个读数对应一个算符的情形，矩阵分解部分仍以方阵为例。</p>
+<table>
+<tr><th>概念</th><th>数学表达</th></tr>
+<tr><td>POVM 半正定性</td><td>$E_m\succeq0$</td></tr>
+<tr><td>POVM 完备性</td><td>$\sum_mE_m=I$</td></tr>
+<tr><td>纯态测量概率</td><td>$p_m=\langle\psi\rvert E_m\lvert\psi\rangle$</td></tr>
+<tr><td>混合态测量概率</td><td>$p_m=\operatorname{Tr}(\rho E_m)$</td></tr>
+<tr><td>单个测量算符与 POVM 的关系</td><td>$E_m=M_m^\dagger M_m$</td></tr>
+<tr><td>测量算符完备性</td><td>$\sum_mM_m^\dagger M_m=I$</td></tr>
+<tr><td>纯态条件更新（单算符）</td><td>$\lvert\psi_m\rangle=M_m\lvert\psi\rangle/\sqrt{p_m}$</td></tr>
+<tr><td>密度矩阵条件更新（单算符）</td><td>$\rho_m=M_m\rho M_m^\dagger/p_m$</td></tr>
+<tr><td>一个结果对应多个过程</td><td>$E_m=\sum_kM_{mk}^\dagger M_{mk}$</td></tr>
+<tr><td>一般条件更新</td><td>$\rho_m=\sum_kM_{mk}\rho M_{mk}^\dagger/p_m$</td></tr>
+<tr><td>忽略结果后的状态</td><td>$\rho'=\sum_{m,k}M_{mk}\rho M_{mk}^\dagger$</td></tr>
+<tr><td>极分解</td><td>$M=W\sqrt{M^\dagger M}$</td></tr>
+<tr><td>奇异值分解</td><td>$M=U\Sigma V^\dagger$</td></tr>
+<tr><td>奇异值</td><td>$s_j=\sqrt{\lambda_j(M^\dagger M)}$</td></tr>
+<tr><td>POVM 元的谱分解</td><td>$E=V\Sigma^2V^\dagger$</td></tr>
+</table>
+<p>回到<a href="#general-measure/14.4">三台仪器</a>。第一台和第二台的绿灯分支各用一个矩阵描述，奇异值都是 $\sqrt{0.9}$ 和 $\sqrt{0.2}$。额外的 $Z$ 门改变了输出方向之间的相对符号。第三台还留下了内部读数，只有把两条分支分开计算，才能解释为什么相干项消失了。</p>
+<p><a href="#interference">下一节</a>我们会把自旋分析器换成两道 Hadamard 门，看看在两道门之间加上一次测量，原来恰好相消的两个概率振幅会发生什么变化。</p>
+</template>
