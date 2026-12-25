@@ -1,5 +1,6 @@
 <template id="basis-change"><h1>基底变换与叠加态</h1>
-<div class="abstract"><strong>摘要</strong><p>把新基向量在旧基底中的坐标按列排成幺正矩阵 $P$，推导态坐标与算符矩阵的换基规则。用 $S_x$ 在 z 基和 x 基中的不同表示联系换基与对角化，说明叠加态依赖所选基底。通过 y 基的例子解释为什么换到新基要用 $P^\dagger$，再比较用 Hadamard 矩阵改写同一个态的坐标和实际施加 Hadamard 门的区别。</p></div>
+<div class="abstract"><strong>摘要</strong><p>把新基向量在旧基底中的坐标按列排成幺正矩阵 $P$，推导并对照态坐标与算符矩阵的双向换基规则。用 $S_x$ 在 z 基和 x 基中的不同表示联系换基与对角化，说明叠加态依赖所选基底。通过 y 基的例子解释为什么换到新基要用 $P^\dagger$，再用 Hadamard 门区分主动变换与被动变换，说明同一幺正矩阵如何描述量子门和基底之间的关系。</p></div>
+<p><a href="#basis-change/5.1-rules">换基公式速查</a>　<a href="#basis-change/5.5">主动变换与被动变换</a></p>
 <h2 id="basis-change/5.1">5.1 从 $z$ 基底转换到 $x$ 基底</h2>
 <p>选取两组有序正交归一基</p>
 <div class="math">$$\mathcal B_z=(|+z\rangle,|-z\rangle)$$</div>
@@ -44,6 +45,25 @@ P=\frac1{\sqrt2}
 <text x="70" y="35">输入 · x 基</text><text x="362" y="35">输出 · x 基</text><text x="70" y="171">输入 · z 基</text><text x="362" y="171">输出 · z 基</text>
 <text x="216" y="20">[A]ₓ</text><text x="216" y="155">[A]<tspan baseline-shift="sub" font-size="12">z</tspan></text><text x="90" y="103">P</text><text x="334" y="103">P†</text>
 </svg><figcaption>图 0.6　实线绕行三步，虚线一步。两条路给出同一列输出，矩阵乘法的顺序从右往左读。</figcaption></figure>
+<h3 id="basis-change/5.1-rules">换基公式速查　什么时候用 $P$，什么时候用 $P^{-1}$？</h3>
+<p><strong>先定过渡矩阵 $P$。把新基向量用旧基底表示，按新基的顺序排成列。</strong>上例中旧基是 $z$ 基，新基是 $x$ 基，所以 $P$ 的两列依次是 $|+x\rangle$ 和 $|-x\rangle$ 在 $z$ 基下的坐标。</p>
+<p>这样构造的 $P$ 直接把<strong>新坐标变回旧坐标</strong>。下面用 $\psi$ 表示态的坐标列，用 $A$ 表示算符的矩阵，下标标明所用的基底。</p>
+<table>
+<tr><th>方向</th><th>状态向量的坐标</th></tr>
+<tr><td>旧 → 新</td><td>$\psi_{\rm new}=P^{-1}\psi_{\rm old}$</td></tr>
+<tr><td>新 → 旧</td><td>$\psi_{\rm old}=P\psi_{\rm new}$</td></tr>
+</table>
+<table>
+<tr><th>方向</th><th>算符的矩阵</th></tr>
+<tr><td>旧 → 新</td><td>$A_{\rm new}=P^{-1}A_{\rm old}P$</td></tr>
+<tr><td>新 → 旧</td><td>$A_{\rm old}=PA_{\rm new}P^{-1}$</td></tr>
+</table>
+<blockquote>新基旧表，按列排列。旧换新，向量左乘逆，算符左逆右正。</blockquote>
+<p>两组基底都正交归一时，$P^{-1}=P^\dagger$。从旧基换到新基，常用的两式就是</p>
+<div class="math">$$\boxed{\begin{aligned}
+\psi_{\rm new}&amp;=P^\dagger\psi_{\rm old}\\
+A_{\rm new}&amp;=P^\dagger A_{\rm old}P
+\end{aligned}}$$</div>
 <h2 id="basis-change/5.2">5.2 更换基底后算符的矩阵表示</h2>
 <blockquote>当我们写出 $S_x$ 的矩阵时，是否已经隐含选择了 $S_z$ 的本征向量作为基底？</blockquote>
 <p>如果指的是通常写下的那个非对角矩阵，答案是肯定的。$S_x$ 中的 $x$ 表示测量方向，而矩阵采用的基底是 $S_z$ 的本征基。</p>
@@ -94,10 +114,11 @@ H^\dagger ZH&=\frac12
 <div class="math">$$P_y^\dagger\frac1{\sqrt2}\begin{pmatrix}1\\i\end{pmatrix}
 =\frac12\begin{pmatrix}1-i^2\\1+i^2\end{pmatrix}
 =\begin{pmatrix}1\\0\end{pmatrix}.$$</div>
-<p>如果直接左乘 $P_y$，则第一项为 $(1+i)/2$，其模平方为 $1/2$。这显然与 $|+y\rangle$ 是 $S_y$ 的正本征态相矛盾。</p>
+<p>如果直接左乘 $P_y$，则第一项为 $(1+i)/2$，其模平方为 $1/2$。如果把这个数当成原态沿 $y$ 方向测得正结果的概率，就会与 $|+y\rangle$ 是 $S_y$ 的正本征态相矛盾。</p>
 <p>因此，确定基底变换的方向时，首先要明确矩阵各列表示哪一组基向量，以及这些向量是在哪一组基底下表示的。</p>
 <h2 id="basis-change/5.5">5.5 同一个 Hadamard 矩阵，粒子的状态变了吗？</h2>
-<p>假设我在纸上写下这样一次矩阵乘法</p>
+<p>初态是 $|+z
+angle$，左边的列向量是它在 $z$ 基底下的坐标。假设我在纸上写下这样一次矩阵乘法</p>
 <div class="math">$$\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}
 \begin{pmatrix}1\\0\end{pmatrix}
 =\frac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}.$$</div>
@@ -106,6 +127,17 @@ H^\dagger ZH&=\frac12
 <p>如果右侧仍然是 $z$ 基底下的坐标，则对应的物理状态为</p>
 <div class="math">$$\frac{|+z\rangle+|-z\rangle}{\sqrt2}=|+x\rangle$$</div>
 <p><strong>仅从列向量的数值，无法判断物理状态是否发生了变化。</strong></p>
-<p>前一种写法叫作被动变换（Passive transformation）。后一种是在固定基底下真正施加了一道量子门，叫作主动变换（Active transformation）。</p>
+<p>前一种是被动变换，后一种是主动变换。</p>
+<h3>同一个幺正矩阵，为什么主动变换用 $U$，被动变换用 $U^\dagger$？</h3>
+<p>把上面的 $z$ 基和 $x$ 基换成任意两组有序正交归一基 $\mathcal B=(|e_1\rangle,\ldots,|e_n\rangle)$ 和 $\mathcal B'=(|f_1\rangle,\ldots,|f_n\rangle)$。仍按<a href="#basis-change/5.1-rules">5.1 的约定</a>，把新基矢在旧基底下的坐标按列排列。这里把过渡矩阵 $P$ 记作 $U$。</p>
+<div class="math">$$U=\big([|f_1\rangle]_{\mathcal B},\ldots,[|f_n\rangle]_{\mathcal B}\big)$$</div>
+<p>反过来，任意幺正矩阵的列都正交归一。给定旧基底，把一个量子门的矩阵一列一列读出来，就得到一组新基矢的坐标。</p>
+<p><strong>主动变换（Active）</strong>　固定旧基底，实际施加量子门。第 $i$ 个旧基矢的坐标只有第 $i$ 项为 1，左乘 $U$ 恰好取出第 $i$ 列。因此这个门把 $|e_i\rangle$ 变成 $|f_i\rangle$。</p>
+<div class="math">$$\boxed{\psi'=U\psi}$$</div>
+<p><strong>被动变换（Passive）</strong>　保持同一个物理态，改用新基底写它。由于 $U$ 把新坐标还原为旧坐标，从旧坐标求新坐标就要反过来。</p>
+<div class="math">$$\boxed{\psi_{\rm new}=U^\dagger\psi_{\rm old}}$$</div>
+<p>这也解释了<a href="#basis-change/5.4">刚才的 $P_y$ 算例</a>。直接左乘 $P_y$，算出的是施加这道门以后在原基底下的坐标。要把原来的态写到 $y$ 基底下，才用 $P_y^\dagger$。Hadamard 矩阵恰好满足 $H=H^\dagger=H^{-1}$，所以两次计算写在纸上完全一样。</p>
+<blockquote>新基矢，旧坐标，按列排。主动左乘正变换，被动左乘逆变换。</blockquote>
+<p>以后用密度矩阵表示量子态时，这个区别仍然保留。两种写法可以在<a href="#density-dynamics/13.3-rules">13.3 的对照表</a>里一起查到。</p>
 <p>到这里，我们已经能在 $x,y,z$ 三个方向之间换基了。要是把分析器停在 $z$ 轴和 $x$ 轴中间，新的两个基向量又该怎么写呢？</p>
 </template>

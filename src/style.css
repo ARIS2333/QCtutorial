@@ -4,7 +4,7 @@
 nav h3{font-size:13px;color:#14685d;margin:16px 0 5px 14px;padding-left:10px;border-left:2px solid #76afa6;font-weight:600}
 .plate{display:block}.plate svg{display:block;height:auto;max-width:550px;margin:0 auto 12px}.plate label,.values{display:block;float:none;text-align:center}.plate input{display:block;width:85%;margin:12px auto}.values{margin:10px 0;font-variant-numeric:tabular-nums}.plate figcaption{line-height:1.65}
 .quantum{display:block;padding:18px 8px}.quantum svg{display:block;max-width:100%;height:auto;margin:0 auto 12px}.quantum figcaption{padding:0 10px;line-height:1.6}pre{padding:20px;color:#e6f4f2;background:#17373c;border-radius:10px;overflow:auto;font:15px/1.65 ui-monospace,monospace}article th{padding:9px}
-#export-md{margin-left:auto;color:var(--green);white-space:nowrap;font-weight:600}
+#export-md{color:var(--green);white-space:nowrap;font-weight:600}
 #export-md:hover{border-color:var(--green)}
 @media(max-width:540px){#crumb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}header{gap:6px}header button{flex-shrink:0;padding:9px 6px;font-size:13px}}
 
@@ -32,3 +32,77 @@ nav h3{font-size:13px;color:#14685d;margin:16px 0 5px 14px;padding-left:10px;bor
  .physics-notes :is(th,td){padding:7px 5px}
  .physics-notes .spin-angles{padding:12px 5px}
 }
+
+/* 阅读导航 */
+:root{--header-height:68px;--outline-width:clamp(232px,19vw,310px)}
+header{position:sticky;top:0;z-index:4;background:white;padding:12px 3%;line-height:1.5}
+#menu{display:block}
+header button{flex-shrink:0}
+#crumb{color:#385954;overflow-wrap:anywhere}
+#course nav details details{padding:0 0 0 10px}
+#course nav details details summary{padding:10px 0;color:#14685d;font-size:13px}
+#course nav details details :is(a,div){padding-left:17px}
+#course summary::marker{color:#648e86}
+#course nav a.active{font-weight:600}
+#outline-toggle{display:none}
+#outline{position:fixed;right:0;top:var(--header-height);bottom:0;width:var(--outline-width);display:flex;flex-direction:column;padding:26px 10px 20px 16px;border-left:1px solid #e2ebe9;background:white;z-index:2}
+#outline strong{padding:0 10px 14px;font-size:14px;color:#365d56}
+#sections{overflow:auto;padding:0 6px 8px 0;overscroll-behavior:contain;scrollbar-width:thin}
+#sections a{padding:7px 10px;line-height:1.55;color:#37514f;overflow-wrap:anywhere}
+#sections .subheading{padding-left:23px;color:#607774;font-size:13px}
+#sections a[aria-current]{color:#08675e;background:#e6f3f0;box-shadow:inset 3px 0 #087267;font-weight:600}
+article :is(h2,h3)[id],article.physics-notes :is(h2,h3)[id]{scroll-margin-top:calc(var(--header-height) + 14px)}
+@media(min-width:851px){
+ .hide-course #course{display:none}
+ .hide-course main{margin-left:0}
+}
+@media(min-width:1151px){
+ main{padding-right:var(--outline-width)}
+ header{margin-right:calc(-1 * var(--outline-width))}
+ article{width:90%}
+}
+@media(max-width:1150px){
+ #outline{display:none;width:min(360px,100%);box-shadow:-6px 10px 24px #193d3514}
+ .show-outline #outline{display:flex}
+ #outline-toggle{display:block}
+ #course{top:var(--header-height)}
+}
+@media(min-width:851px) and (max-width:1150px){#course{top:0}}
+@media(max-width:680px){
+ header{flex-wrap:wrap;gap:6px;padding:8px 3%}
+ #crumb{order:1;flex-basis:100%;white-space:normal;overflow:visible;font-size:12px}
+ header button{font-size:12px;padding:7px 6px}
+}
+#export-dialog{width:min(440px,94vw);padding:22px;border:0;border-radius:16px;color:inherit;box-shadow:0 16px 60px #112e3030}
+#export-dialog::backdrop{background:#102e3059}
+#export-dialog h2{margin:0;font-size:20px}
+#export-dialog p{font-size:13px;color:#526c67;margin:8px 0 16px}
+#export-dialog fieldset{display:grid;gap:8px;padding:0;margin:0;border:none;min-width:0}
+#export-dialog legend{padding:0 0 8px;font-weight:600;font-size:14px}
+#export-dialog label{display:flex;gap:10px;align-items:flex-start;padding:11px;border:1px solid #d8e3df;border-radius:10px;cursor:pointer;font-weight:600}
+#export-dialog label:has(:checked){border-color:var(--green);background:#ecf7f4}
+#export-dialog input{margin:4px 0;width:auto;flex:none}
+#export-dialog small{margin:4px 0 0;font-weight:400;line-height:1.5;letter-spacing:0}
+#export-dialog form>div{display:flex;justify-content:flex-end;gap:10px}
+#export-dialog button[value=download]{background:var(--green);color:white;border-color:var(--green)}
+
+#reading-size{display:flex;align-items:stretch;flex:none;margin-left:auto;border:1px solid #d8e3df;border-radius:8px;color:var(--green)}
+#reading-size button{border:0;padding:0;width:32px;min-height:36px;font-size:18px}
+#reading-size #reset-size{width:52px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+#reading-size button:disabled{opacity:.35;cursor:default;background:white}
+article{--scale:1;font-size:calc(18px * var(--scale));overflow-wrap:anywhere}
+article figure,article .turn{font-size:calc(16px * var(--scale))}
+article figcaption{font-size:calc(14px * var(--scale))}
+article pre{font-size:calc(15px * var(--scale))}
+@media(max-width:850px){article{font-size:calc(17px * var(--scale))}}
+@media(max-width:1040px){
+ header{flex-wrap:wrap;gap:6px}
+ #crumb{order:1;flex-basis:100%}
+}
+@media(max-width:410px){
+ #reading-size{order:2}
+ #crumb{order:2;flex:1;min-width:0}
+ #export-md{margin-left:auto}
+}
+
+.logo b span{letter-spacing:0;transform:translateY(-5.5px)}

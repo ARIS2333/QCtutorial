@@ -1,4 +1,4 @@
-const $=s=>document.querySelector(s), page=$('article'), nav=$('nav')
+const $=s=>document.querySelector(s), page=$('article'), nav=$('#course nav')
 const lessons=Object.fromEntries(
  [...document.querySelectorAll('template[data-lesson]')].map(t=>[t.dataset.lesson,t.id])
 )
@@ -21,31 +21,101 @@ const topics=Object.fromEntries(order.map(id=>{
  const src=document.getElementById(id).content
  return [id,[...src.querySelectorAll('h2,h3,blockquote,.abstract p')].map(el=>el.textContent.toLowerCase())]
 }))
+const folded=new Set()
 function catalog(){
  const q=$('#search').value.trim().toLowerCase()
+ const branch=(key,title,body,open)=>body
+  ?'<details data-key="'+key+'" '+(q||open?'open':'')+'><summary>'+title+'</summary>'+body+'</details>':''
  nav.innerHTML='<small>课程目录</small>'+stages.map(([t,list],i)=>{
- let group='',heading=''
- const items=list.map((x,j)=>{
-  const label=groups[i]?.[j]
-  if(label){group=label;heading='<h3>'+label+'</h3>'}
-  const number=String(i).padStart(2,'0')+'/'+x.slice(0,2)
-  const id=lessons[i+'-'+j]
-  if(![number,t,group,x].some(v=>v.toLowerCase().includes(q)) && !topics[id]?.some(v=>v.includes(q)))return ''
-  const row=heading+(id?'<a href="#'+id+'">'+x+'</a>':'<div>'+x+'</div>')
-  heading=''
-  return row
- }).join('')
- return items?'<details '+(!i||q?'open':'')+'><summary>0' +i+'　'+t+'</summary>'+items+'</details>':''
+  const units=[]
+  list.forEach((entry,j)=>{
+   const label=groups[i]?.[j]
+   if(label||!units.length)units.push({label:label||'',key:i+'-'+j,rows:[]})
+   const unit=units[units.length-1],id=lessons[i+'-'+j]
+   const number=String(i).padStart(2,'0')+'/'+entry.slice(0,2)
+   if(![number,t,unit.label,entry].some(v=>v.toLowerCase().includes(q))&&!topics[id]?.some(v=>v.includes(q)))return
+   unit.rows.push(id?'<a href="#'+id+'">'+entry+'</a>':'<div>'+entry+'</div>')
+  })
+  const body=units.map(({label,key,rows})=>label?branch(key,label,rows.join(''),!folded.has(key)):rows.join('')).join('')
+  return branch(String(i),String(i).padStart(2,'0')+'　'+t,body,expanded.has(String(i)))
  }).join('')+'<footer>灰色条目为待开课内容</footer>'
  mark()
 }
+const expanded=new Set()
+nav.addEventListener('toggle',e=>{
+ if($('#search').value.trim()||!e.target.matches('details'))return
+ const {open,dataset:{key}}=e.target
+ if(key.includes('-'))open?folded.delete(key):folded.add(key)
+ else open?expanded.add(key):expanded.delete(key)
+},true)
 function mark(){
  nav.querySelectorAll('a').forEach(a=>a.classList.toggle('active',a.hash==='#'+current()))
  const active=nav.querySelector('.active')
- if(active) active.closest('details').open=true
+ for(let el=active?.parentElement;el&&el!==nav;el=el.parentElement)if(el.matches('details'))el.open=true
 }
-function experiment(){
- $('#phase-figure').insertAdjacentHTML('afterbegin',`<figure data-description="等幅叠加态的布洛赫向量沿赤道转动。沿 x 和 y 测得正结果的概率分别为 (1+cos φ)/2 和 (1+sin φ)/2，沿 z 始终为一半。">
+const sections=$('#sections'), header=$('header')
+const mobile=matchMedia('(max-width:850px)'), narrow=matchMedia('(max-width:1150px)')
+function panels(panel){
+ document.body.classList.toggle('show',panel==='course'&&mobile.matches)
+ document.body.classList.toggle('show-outline',panel==='outline'&&narrow.matches)
+ $('#menu').setAttribute('aria-expanded',mobile.matches?panel==='course':!document.body.classList.contains('hide-course'))
+ $('#outline-toggle').setAttribute('aria-expanded',panel==='outline')
+ if(panel==='outline')revealHeading(sections.children[activeHeading])
+}
+let headings=[],activeHeading=-1,scheduled=false
+function updateOutline(){
+ scheduled=false
+ const top=header.getBoundingClientRect().bottom+24
+ let index=-1
+ for(const h of headings){
+  if(h.getBoundingClientRect().top>top)break
+  index++
+ }
+ if(window.scrollY+innerHeight>=document.documentElement.scrollHeight-2)index=headings.length-1
+ if(index===activeHeading)return
+ sections.children[activeHeading]?.removeAttribute('aria-current')
+ activeHeading=index
+ const link=sections.children[index]
+ if(!link){sections.scrollTop=0;return}
+ link.setAttribute('aria-current','location')
+ revealHeading(link)
+}
+function revealHeading(link){
+ if(!link)return
+ const box=link.getBoundingClientRect(),frame=sections.getBoundingClientRect()
+ if(box.bottom>frame.bottom||box.top<frame.top)sections.scrollTop+=box.top-frame.top-frame.height/3
+}
+function scheduleOutline(){
+ if(!scheduled){scheduled=true;requestAnimationFrame(updateOutline)}
+}
+function buildOutline(id){
+ headings=[...page.querySelectorAll('h2,h3')]
+ activeHeading=-1
+ sections.replaceChildren(...headings.map((heading,k)=>{
+  if(!heading.id)heading.id=id+'/heading-'+(k+1)
+  const link=document.createElement('a')
+  link.href='#'+heading.id
+  link.className=heading.tagName==='H3'?'subheading':''
+  link.textContent=heading.textContent
+  return link
+ }))
+ sections.scrollTop=0
+}
+function measureHeader(){
+ document.documentElement.style.setProperty('--header-height',header.offsetHeight+'px')
+ scheduleOutline()
+}
+new ResizeObserver(measureHeader).observe(header)
+window.addEventListener('scroll',scheduleOutline,{passive:true})
+window.addEventListener('resize',scheduleOutline)
+for(const media of [mobile,narrow])media.addEventListener('change',()=>panels())
+function jump(){
+ const target=document.getElementById(sectionId())
+ if(target&&page.contains(target))target.scrollIntoView()
+ else window.scrollTo(0,0)
+ scheduleOutline()
+}
+const phaseFigureHTML=`<figure data-description="等幅叠加态的布洛赫向量沿赤道转动。沿 x 和 y 测得正结果的概率分别为 (1+cos φ)/2 和 (1+sin φ)/2，沿 z 始终为一半。">
  <svg viewBox="0 0 240 220" role="img" aria-label="布洛赫球赤道上的量子态">
  <defs><radialGradient id="glow" cx=".3" cy=".25" r=".8"><stop stop-color="white"/><stop offset="1" stop-color="#b4ded8"/></radialGradient></defs>
  <g stroke="#75aba7" fill="none"><circle cx="120" cy="110" r="84" fill="url(#glow)"/><ellipse cx="120" cy="110" rx="84" ry="34"/><ellipse cx="120" cy="110" rx="34" ry="84" stroke-dasharray="3 4"/><path d="M120 12V208M21 110H220"/></g>
@@ -54,7 +124,9 @@ function experiment(){
  <section><strong>相对相位 φ</strong><output></output>
  <input type="range" min="0" max="360" value="60" aria-label="相对相位">
  <div>沿 z 向上　50%</div><meter value=".5"></meter><div id="px"></div><meter id="bar"></meter><div id="py"></div><meter id="bar-y"></meter></section>
- <figcaption>图 1.1　等幅叠加态的布洛赫球表示。橙点表示态矢量对应的球面点。</figcaption></figure>`)
+ <figcaption>图 1.1　等幅叠加态的布洛赫球表示。橙点表示态矢量对应的球面点。</figcaption></figure>`
+function experiment(){
+ $('#phase-figure').innerHTML=phaseFigureHTML
  const slider=$('#phase-figure input')
  slider.oninput=()=>{
  const a=slider.value*Math.PI/180,c=Math.cos(a),p=(1+c)/2
@@ -223,6 +295,8 @@ function lampMeasurement(){
 }
 function read(){
  const id=current(),n=order.indexOf(id)
+ if(page.dataset.lesson===id){jump();return}
+ page.dataset.lesson=id
  const [i,j]=Object.keys(lessons)[n].split('-').map(Number)
  page.classList.toggle('physics-notes',i===0 || id==='qubit' || id==='tensor' || id==='joint' || id==='bell')
  page.innerHTML='<small>'+stages[i][0]+'　 /　 '+String(j+1).padStart(2,'0')+'</small>'+document.getElementById(id).innerHTML
@@ -252,16 +326,43 @@ function read(){
  })
  const link=(key,prev)=>key?'<a href="#'+key+'">'+(prev?'← ':'')+document.getElementById(key).content.querySelector('h1').textContent+(prev?'':' →')+'</a>':'<span></span>'
  page.insertAdjacentHTML('beforeend','<div class="turn">'+link(order[n-1],true)+link(order[n+1],false)+'</div>')
- $('#crumb').textContent='课程目录　/　'+stages[i][0]
+ $('#crumb').textContent='课程目录 / '+stages[i][0]+' / '+page.querySelector('h1').textContent
+ buildOutline(id)
  document.title=$('h1').textContent+' · 量子计算研习录'
- renderMathInElement(page,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})
+ for(const root of [page,sections])renderMathInElement(root,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})
  mark()
- const target=document.getElementById(sectionId())
- if(target && page.contains(target))target.scrollIntoView()
- else window.scrollTo(0,0)
+ measureHeader()
+ jump()
 }
-$('#menu').onclick=()=>document.body.classList.toggle('show')
-nav.onclick=e=>{if(e.target.closest('a'))document.body.classList.remove('show')}
+$('#menu').onclick=()=>{
+ if(mobile.matches)panels(document.body.classList.contains('show')?null:'course')
+ else {document.body.classList.toggle('hide-course');panels()}
+}
+$('#outline-toggle').onclick=()=>panels(document.body.classList.contains('show-outline')?null:'outline')
+document.addEventListener('click',e=>{
+ const link=e.target.closest('a[href^="#"]')
+ if(link){
+  panels()
+  if(link.getAttribute('href')===location.hash){e.preventDefault();jump()}
+ }else if(!e.target.closest('#course,#outline,#menu,#outline-toggle'))panels()
+})
+document.addEventListener('keydown',e=>{if(e.key==='Escape')panels()})
 $('#search').oninput=catalog
 window.onhashchange=read
-catalog();read()
+let readingSize=100
+function setReadingSize(percent){
+ const anchor=headings[activeHeading]
+ const before=anchor?.getBoundingClientRect().top
+ readingSize=Math.max(70,Math.min(200,percent))
+ page.style.setProperty('--scale',readingSize/100)
+ $('#smaller').disabled=readingSize===70
+ $('#larger').disabled=readingSize===200
+ $('#reset-size').textContent=readingSize+'%'
+ $('#reset-size').setAttribute('aria-label','当前正文大小 '+readingSize+'%，点击恢复默认字号')
+ if(anchor)window.scrollBy(0,anchor.getBoundingClientRect().top-before)
+ scheduleOutline()
+}
+$('#smaller').onclick=()=>setReadingSize(readingSize-10)
+$('#larger').onclick=()=>setReadingSize(readingSize+10)
+$('#reset-size').onclick=()=>setReadingSize(100)
+panels();catalog();read()

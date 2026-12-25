@@ -1,5 +1,5 @@
 <template id="density-dynamics"><h1>密度矩阵的测量、演化与退相干</h1>
-<div class="abstract"><strong>摘要</strong><p>用密度矩阵计算期望值、投影测量概率和测后态，比较不测量、筛选一个结果和测量后忽略读数三种情况。推导幺正演化公式和冯诺依曼方程，说明幺正演化保持纯度，并重新解释两次旋转实验。以退相位为例讨论退相干，比较相位转动与相干项衰减对干涉和纯度的影响，利用布洛赫向量的方向和长度描述这两种变化。</p></div>
+<div class="abstract"><strong>摘要</strong><p>用密度矩阵计算期望值、投影测量概率和测后态，比较不测量、筛选一个结果和测量后忽略读数三种情况。对照主动演化与被动换基的密度矩阵变换规则，推导冯诺依曼方程，说明幺正演化保持纯度，并重新解释两次旋转实验。以退相位为例讨论退相干，比较相位转动与相干项衰减对干涉和纯度的影响，利用布洛赫向量的方向和长度描述这两种变化。</p></div>
 <p>还记得我们在两次旋转中间插入的那台仪器吗？如果它只接通一个出口，出来的是一个纯态。如果它测完以后把两个出口都接到下一台仪器，又没有告诉我们读数，应该怎样写出新的密度矩阵呢？</p>
 <p><a href="#density-dynamics/13.2">重新解释连续测量实验</a>　<a href="#density-dynamics/13.6">观察相位与纯度的变化</a></p>
 <p><a href="#density-dynamics/13.7">密度矩阵知识图谱与公式对照</a></p>
@@ -207,13 +207,27 @@ p_a
 \rho(t)=U(t)\rho(0)U^\dagger(t)
 }$$</div>
 <p>这个公式适用于纯态和混合态。</p>
-<p>特别注意，它与之前的基底变换公式排列顺序有所不同</p>
+<h3 id="density-dynamics/13.3-rules">主动变换与被动变换　密度矩阵两边各乘什么？</h3>
+<p>刚才算时间演化时，$U^\dagger$ 写在右边。可是上一节证明纯度与基底无关时，$P^\dagger$ 却写在左边。到底应该放在哪一边？</p>
+<p>先看态的坐标列。假设它左乘一个幺正矩阵 $M$，那么对应的行向量就要右乘 $M^\dagger$。</p>
+<div class="math">$$\begin{aligned}
+\psi'&amp;=M\psi\\
+(\psi')^\dagger&amp;=\psi^\dagger M^\dagger\\
+\psi'(\psi')^\dagger&amp;=M(\psi\psi^\dagger)M^\dagger
+\end{aligned}$$</div>
+<p>混合态中的每一项也按同一规则变换，求加权平均后仍有</p>
+<div class="math">$$\boxed{\rho'=M\rho M^\dagger}$$</div>
+<p>沿用<a href="#basis-change/5.5">5.5 的约定</a>，$U$ 的每一列都是新基矢在旧基底下的坐标。把同一个 $U$ 分别用作量子门和过渡矩阵，就得到下表。</p>
 <table>
-<tr><th>操作</th><th>公式</th></tr>
-<tr><td>被动基底变换</td><td>$\rho'=V^\dagger\rho V$</td></tr>
-<tr><td>主动时间演化</td><td>$\rho'=U\rho U^\dagger$</td></tr>
+<tr><th>比较项</th><th>主动变换</th><th>被动变换</th></tr>
+<tr><td>物理态</td><td>一般改变</td><td>不变</td></tr>
+<tr><td>基底</td><td>不变</td><td>旧基换到新基</td></tr>
+<tr><td>几何直观</td><td>转动向量</td><td>转动坐标系</td></tr>
+<tr><td>左乘矩阵 $M$</td><td>$U$</td><td>$U^\dagger$</td></tr>
+<tr><td>变换后的坐标</td><td>$U\psi$</td><td>$U^\dagger\psi$</td></tr>
+<tr><td>变换后的密度矩阵</td><td>$U\rho U^\dagger$</td><td>$U^\dagger\rho U$</td></tr>
 </table>
-<p>前者改变描述状态所使用的坐标系，后者描述物理状态的实际演化。</p>
+<blockquote>新基矢，旧坐标，按列排。主动左乘正变换，被动左乘逆变换。密度矩阵左乘什么，右乘它的共轭转置。</blockquote>
 <h3>冯诺依曼方程（Von Neumann equation）</h3>
 <p>对于态向量，我们既可以用 $U(t)$ 写出一段时间之后的状态，也可以用薛定谔方程描述每一瞬间的变化。密度矩阵也有相应的微分方程。</p>
 <div class="math">$$\boxed{

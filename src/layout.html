@@ -1,6 +1,25 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>量子计算研习录</title>
 <link rel="stylesheet" href="assets/katex/katex.min.css"><link rel="stylesheet" href="src/style.css">
-<body><aside><div class="logo"><b>ψ</b> 量子计算研习录</div><input id="search" placeholder="搜索章节或概念" aria-label="搜索章节或概念"><nav></nav></aside>
-<main><header><button id="menu">☰ 目录</button><span id="crumb"></span><button id="export-md" type="button" title="导出完整目录与当前小节">导出 Markdown</button></header><article></article></main>
+<body><aside id="course"><div class="logo"><b><span>ψ</span></b> 量子计算研习录</div><input id="search" placeholder="搜索章节或概念" aria-label="搜索章节或概念"><nav aria-label="课程目录"></nav></aside>
+<main><header><button id="menu" aria-controls="course" aria-expanded="true">☰ 目录</button><span id="crumb"></span><button id="outline-toggle" aria-controls="outline" aria-expanded="false">本页目录</button><div id="reading-size" role="group" aria-label="正文缩放">
+<button id="smaller" type="button" aria-label="缩小正文" title="缩小正文">−</button>
+<button id="reset-size" type="button" title="恢复默认字号" aria-live="polite">100%</button>
+<button id="larger" type="button" aria-label="放大正文" title="放大正文">+</button>
+</div><button id="export-md" type="button" aria-haspopup="dialog" aria-controls="export-dialog">导出 Markdown</button></header><nav id="outline" aria-label="本页目录"><strong>本页目录</strong><div id="sections"></div></nav><article></article></main>
+<dialog id="export-dialog" aria-labelledby="export-title">
+<form method="dialog">
+<h2 id="export-title">导出 Markdown</h2>
+<p id="export-current"></p>
+<fieldset><legend>选择正文范围</legend>
+<label><input type="radio" name="scope" value="page" checked><span>当前页 + 前文摘要<small>适合向 AI 提问，保留前面各节的学习背景。</small></span></label>
+<label><input type="radio" name="scope" value="chapterToHere"><span>本章读到这里<small>从本章第一节到当前页，不包含后续正文。</small></span></label>
+<label><input type="radio" name="scope" value="chapter"><span>本章全部<small>包含本章当前页之后已编写的小节。</small></span></label>
+<label><input type="radio" name="scope" value="through"><span>全书读到这里<small>从全书第一节到当前页，包含此前各章的正文。</small></span></label>
+<label><input type="radio" name="scope" value="all"><span>全书全部内容<small>将所有已编写的小节合并为一个 Markdown 文件。</small></span></label>
+</fieldset>
+<p id="export-range" aria-live="polite"></p>
+<div><button value="cancel">取消</button><button value="download">下载 Markdown</button></div>
+</form>
+</dialog>
 <!-- lessons -->
 <script src="assets/katex/katex.min.js"></script><script src="assets/katex/auto-render.min.js"></script><script src="src/catalog.js"></script><script src="src/reader.js"></script><script src="src/export.js"></script></body></html>
