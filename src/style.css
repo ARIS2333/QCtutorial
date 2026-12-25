@@ -101,8 +101,10 @@ article pre{font-size:calc(15px * var(--scale))}
 }
 @media(max-width:410px){
  #reading-size{order:2}
- #crumb{order:2;flex:1;min-width:0}
+ #crumb{order:2;flex:1 0 50%;min-width:0}
  #export-md{margin-left:auto}
 }
 
 .logo b span{letter-spacing:0;transform:translateY(-5.5px)}
+.map-scroll{overflow-x:auto}
+.spectrum-figure .map-scroll svg{min-width:680px;max-width:720px}
