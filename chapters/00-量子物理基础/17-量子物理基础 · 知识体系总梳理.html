@@ -383,6 +383,27 @@ $$</div>
 \cos\theta
 \end{pmatrix}
 $$</div>
+<p>从北极 $|0\rangle$ 向下量的角是 $\theta$。把箭头投影到赤道面，从 $+x$ 朝 $+y$ 量到投影方向的角是 $\phi$。球上的箭头表示三维实向量 $\mathbf r$，它和两行复数写成的态向量描述同一个纯态。</p>
+<figure class="quantum bloch-demo" data-description="单位球的北极和南极分别表示 |0⟩ 和 |1⟩。θ 从正 z 轴量起，φ 在赤道面从正 x 朝正 y 量起。沿各轴得到正结果的概率为对应坐标加 1 再除以 2。">
+<svg viewBox="0 0 340 346" role="img" aria-label="布洛赫球，橙色箭头为纯态的布洛赫向量，虚线为投影">
+<defs>
+<radialGradient id="bloch-fill" cx=".32" cy=".26" r=".76"><stop stop-color="#fff"/><stop offset=".72" stop-color="#d7eeeb"/><stop offset="1" stop-color="#afd8d4"/></radialGradient>
+<marker id="bloch-tip" markerWidth="5" markerHeight="5" refX="4.6" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="#c54b19"/></marker>
+</defs>
+<circle cx="170" cy="173" r="128" fill="url(#bloch-fill)" stroke="#79aaa6"/>
+<g fill="none" stroke="#80b3ae"><path data-grid="" stroke-dasharray="3 4"/><path data-equator="" stroke="#47897f" stroke-width="1.4"/></g>
+<g data-axes="" font-size="14" font-weight="600" text-anchor="middle"></g>
+<g fill="none"><path data-shadow="" stroke="#775731" stroke-dasharray="4 3" stroke-width="1.5"/><path data-theta="" stroke="#bd4a1a" stroke-width="2"/><path data-phi="" stroke="#2957ac" stroke-width="2"/><path data-vector="" stroke="#c54b19" stroke-width="3.5" marker-end="url(#bloch-tip)"/></g>
+<circle cx="170" cy="173" r="3"/>
+</svg>
+<div class="bloch-panel">
+<label>极角 θ <b></b><input id="bloch-theta" type="range" min="0" max="180" value="55"></label>
+<label>方位角 φ <b></b><input id="bloch-phi" type="range" min="0" max="360" value="80"></label>
+<div class="bloch-presets"><button>+x</button><button>−x</button><button>+y</button><button>−y</button><button>+z</button><button>−z</button></div>
+<output aria-live="polite"></output>
+</div>
+<figcaption>图 0.37a　先选 +x，再将 φ 从 0° 调到 180°。箭头沿赤道从 +x 经过 +y 到达 −x。测 Z 始终正负各半，测 X 得正的概率却从 100% 降到了 0%。在两极，φ 不影响物理态。</figcaption>
+</figure>
 <table>
 <tr><th>量子态</th><th>布洛赫向量</th></tr>
 <tr><td>$\lvert0\rangle$</td><td>$(0,0,1)$</td></tr>

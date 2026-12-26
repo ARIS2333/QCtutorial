@@ -108,3 +108,13 @@ article pre{font-size:calc(15px * var(--scale))}
 .logo b span{letter-spacing:0;transform:translateY(-5.5px)}
 .map-scroll{overflow-x:auto}
 .spectrum-figure .map-scroll svg{min-width:680px;max-width:720px}
+.bloch-demo{display:grid;grid-template-columns:1.05fr 1fr;gap:12px;padding:16px}
+.bloch-demo svg{height:auto;max-width:360px;margin:auto}
+.bloch-panel label{display:block;font-weight:600;color:#ac431d}
+.bloch-panel label+label{color:#2957ac}
+.bloch-panel input{display:block;margin:6px 0 16px;accent-color:currentColor;color:inherit}
+.bloch-panel b{float:right;font-variant-numeric:tabular-nums}
+.bloch-presets{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.bloch-presets button{padding:6px 0;color:#11675f}
+.bloch-panel output{display:block;float:none;margin-top:12px;color:#214849;font-size:.9em;white-space:pre-line;font-variant-numeric:tabular-nums}
+@media(max-width:720px),(min-width:851px) and (max-width:1010px),(min-width:1151px) and (max-width:1260px){.bloch-demo{grid-template-columns:1fr}}

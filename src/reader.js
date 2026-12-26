@@ -293,6 +293,57 @@ function lampMeasurement(){
  weight.oninput=phase.oninput=update
  update()
 }
+function blochDemo(){
+ const fig=page.querySelector('.bloch-demo')
+ const [theta,phi]=fig.querySelectorAll('input')
+ const {cos,sin,PI}=Math, rad=PI/180
+ // Orthographic projection, with the observer above the equatorial plane.
+ const tilt=22*rad
+ function project([x,y,z]){
+  return [170+128*(-.6*x+.8*y),173+128*(sin(tilt)*(.8*x+.6*y)-cos(tilt)*z)]
+ }
+ const polar=(t,p)=>[sin(t)*cos(p),sin(t)*sin(p),cos(t)]
+ const path=points=>'M'+points.map(project).join('L')
+ const arc=(end,fn)=>path(Array.from({length:81},(_,i)=>fn(end*i/80)))
+ const draw=(name,d)=>fig.querySelector('[data-'+name+']').setAttribute('d',d)
+ draw('grid',[0,PI/2].map(p=>arc(2*PI,t=>polar(t,p))).join(''))
+ draw('equator',arc(2*PI,p=>polar(PI/2,p)))
+ const axes=fig.querySelector('[data-axes]')
+ for(const [i,label] of ['x','y','z'].entries()){
+  const axis=n=>[0,1,2].map(j=>j===i?n:0)
+  const [x,y]=project(axis(1.29))
+  axes.insertAdjacentHTML('beforeend','<path d="'+path([axis(-1.09),axis(1.15)])+'" stroke="#44716b"/><text x="'+x+'" y="'+(y+5)+'">'+(i===2?' +z  |0⟩':'+'+label)+'</text>')
+ }
+ axes.insertAdjacentHTML('beforeend','<text x="170" y="334">−z  |1⟩</text>')
+ function update(){
+  const t=theta.valueAsNumber*rad,p=phi.valueAsNumber*rad
+  const r=polar(t,p),foot=[r[0],r[1],0],origin=[0,0,0]
+  const scale=(v,k)=>v.map(x=>x*k)
+  draw('shadow',path([origin,foot,r]))
+  draw('theta',arc(t,a=>scale(polar(a,p),.39)))
+  draw('phi',Math.abs(sin(t))<1e-8?'':arc(p,a=>scale(polar(PI/2,a),.58*sin(t))))
+  draw('vector',path([origin,r]))
+  for(const slider of [theta,phi]){
+   slider.previousElementSibling.textContent=slider.value+'°'
+   slider.setAttribute('aria-valuetext',slider.value+'°')
+  }
+  const fmt=x=>Number(x.toFixed(3))
+  const probs=r.map((x,i)=>'P(+'+'xyz'[i]+') = '+Number((50*(1+x)).toFixed(1))+'%')
+  fig.querySelector('output').textContent=[
+   'θ = '+theta.value+'°　φ = '+phi.value+'°',
+   '|ψ⟩ ≈ '+fmt(cos(t/2))+' |0⟩ + '+fmt(sin(t/2))+' e^(i·'+phi.value+'°) |1⟩',
+   'r ≈ ('+r.map(fmt).join(', ')+')',...probs
+  ].join('\n')
+ }
+ theta.oninput=phi.oninput=update
+ const presets=[[90,0],[90,180],[90,90],[90,270],[0,0],[180,0]]
+ fig.querySelectorAll('button').forEach((btn,i)=>btn.onclick=()=>{
+  theta.value=presets[i][0]
+  phi.value=presets[i][1]
+  update()
+ })
+ update()
+}
 function read(){
  const id=current(),n=order.indexOf(id)
  if(page.dataset.lesson===id){jump();return}
@@ -300,6 +351,7 @@ function read(){
  const [i,j]=Object.keys(lessons)[n].split('-').map(Number)
  page.classList.toggle('physics-notes',i===0 || id==='qubit' || id==='tensor' || id==='joint' || id==='bell')
  page.innerHTML='<small>'+stages[i][0]+'　 /　 '+String(j+1).padStart(2,'0')+'</small>'+document.getElementById(id).innerHTML
+ if(id==='physics-map') blochDemo()
  if(id==='qubit') experiment()
  if(id==='bell'){
   const angle=$('#bell-angle'), out=angle.closest('figure').querySelector('output')
